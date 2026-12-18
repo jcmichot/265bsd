@@ -1,0 +1,30 @@
+C4(1)    BSD65 0.17.4-alpa
+
+c4 [-b ou -E ou -S ou -c] [-Dnom=valeur] [-O] [-o sortie] source.c
+Compile un seul fichier sur le 65C02. La sortie par defaut est a.out. Le
+mode normal genere des instructions 65C02 et integre les routines de calcul.
+-b encapsule le bytecode dans a.out et lance /lib/c4rt. Sortie sur V7. Le
+mode natif peut remplacer une sortie N65 reconnue. Le mode -b exige une
+destination libre.
+
+Le frontal de /bin/c4 derive de C4. /lib/c65 transforme la representation
+intermediaire en code machine 65C02, avec appels et retours natifs.
+/lib/crt65 fournit le bloc initial integre de 6 Kio avec les donnees. Le
+programme peut s'executer sans le moteur C4. Ce format necessite l'interface
+BSD65 et se lance au premier plan. La table N65 en fin de fichier est
+destinee a nm.
+
+Entiers et adresses sur 16 bits, char, pointeurs, fonctions, variables
+locales declarees en tete, if, else, while et return. Les inclusions
+initiales stdio.h et stdlib.h fournissent puts, putchar et abs. printf
+accepte %d, %u, %c, %s et %%. Autres primitives disponibles pour memset,
+memcmp et exit. Pas de structures, flottants, for, preprocesseur general,
+allocation dynamique ni stdio sur fichiers. Le source apres inclusion tient
+dans 1534 octets. Les 40 symboles incluent les mots reserves. La
+representation intermediaire tient dans moins de 1 Kio de code. La
+profondeur d'appels natifs est limitee a 24. Aucun isolement memoire. Tester
+uniquement du code de confiance sur une copie de disque.
+
+Les options -E, -S et -c donnent le texte pretraite, la source assembleur et
+le fichier objet. c4 -o prog a.o b.o appelle ld. Le noyau reste construit
+avec cc65.

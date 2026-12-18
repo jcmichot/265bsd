@@ -1,0 +1,7 @@
+LD(1)    BSD65 0.17.4-alpa
+
+ld [-s] [-M ou -X] [-o sortie] fichier.o ... [-lc]
+Lie les objets et archives V7 dans l'ordre indique. -lc recherche
+/lib/libc.a. -s omet les symboles. -M lie un module a $A800 ou $A400 (7168
+octets). -X cree un programme appelable a $8000 avec saut vers _main (16381
+octets hors saut), sans crt0. Sortie libre, a.out par defaut.

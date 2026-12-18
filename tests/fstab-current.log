@@ -1,0 +1,13 @@
+SmartPort card
+reset
+ROM RESET => ProDOS /data RO
+cat /data/hello => # cat /data/hello
+mount => /dev/hd2     prodos  /data  ro
+mkfile /tmp/big 9 => 4608
+mount => /dev/hd2     prodos  /data  ro
+write /ram/test no => WRITE ERROR
+rm /tmp/big => REMOVED
+write /ram/test yes => SAVED
+cat /ram/test => yes
+fsck => FSCK OK
+FSTAB PASS

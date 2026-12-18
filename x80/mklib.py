@@ -1,0 +1,63 @@
+"""Small relocatable assembly routines. AX = low/high bytes, $28-$29 scratch."""
+from pathlib import Path
+from struct import pack
+from subprocess import run
+import runpy
+runpy.run_path("x80/ctype161.py")
+out=Path('out')
+def module(code, symbols, reloc=b''):
+    table=b''.join(pack('<Hc13s',offset,kind,name.encode()) for offset,kind,name in symbols)
+    table+=b'N65!'+pack('<H',len(symbols))
+    return pack('<8H',0o407,len(code),0,0,len(table),0,len(reloc),128)+code+reloc+table
+
+# A single external reference to the assembly main function.
+(out/'crt0.o').write_bytes(module(bytes.fromhex('20 00 00 4c 06 03'),
+    [(0,b't','_start'),(0,b'U','_main')],pack('<HBBH',1,0,1,0)))
+# Include the actual V7 objects built by the native compiler, plus independent
+# 65C02 members for hardware calls, ctype, printf and arithmetic helpers.
+archive=Path('pcc65/v7native.a').read_bytes()
+assert archive[:2]==pack('<H',0o177545)
+members=[]
+off=2
+while off<len(archive):
+    name=archive[off:off+14].split(b'\0')[0].decode().removesuffix('.o')
+    size=int.from_bytes(archive[off+24:off+26],'little')
+    obj=archive[off+26:off+26+size]
+    assert len(obj)==size and size>=16
+    members.append((name,obj))
+    off+=26+size+(size&1)
+assert off==len(archive)
+routines="""
+malloc free indcall setjmp longjmp mul16 sync puts puts80 utoa strtoul putchar exit getpid getppid fork wait read write close open
+isalpha isupper islower isdigit isxdigit isspace ispunct isalnum isprint
+iscntrl toupper tolower printf getchar creat unlink inv16 not16 eq16 ne16
+bfread bfwrite ult16 ugt16 ule16 uge16 udiv16 umod16 ushr16
+lt16 gt16 le16 ge16 shl16 shr16 div16 mod16 memcpy memset memcmp strchr strrchr strstr
+"""
+for name in routines.split()+["w"+str(i) for i in range(38)]:
+    src=out/'routine.s'
+    binary="WBINARY = 1\n" if name[0]=='w' and name[1:].isdigit() and (8<=int(name[1:])<=20 or name=="w23") else ""
+    src.write_text(binary+'.setcpu "65C02"\nFN_'+name+' = 1\n.include "x80/libc65.inc"\n')
+    run(['cl65','-t','none','--asm-include-dir','.','-C','app.cfg','-o','out/routine',str(src)],check=True)
+    members.append((name,module((out/'routine').read_bytes(),[(0,b'T','_'+name)])))
+
+def record(name,size):
+    return pack('<14s4xBBHHH',name.encode(),0,0,0o644,0,size)
+
+# One exported symbol per member. The native linker reads this directory
+# before accessing the selected members and their dependencies.
+def archive65(path, members):
+    index=bytearray()
+    lib=bytearray()
+    for name,obj in members:
+        index+=pack('<14sH',('_'+name).encode(),28+16*len(members)+len(lib))
+        lib+=record(name+'.o',len(obj))+obj+bytes(len(obj)%2)
+    path.write_bytes(pack('<H',0o177545)+record('__.SYMDEF',len(index))+index+lib)
+
+archive65(out/'libc.a',members)
+# The resident dispatcher supplies bank-aware versions of the ABI helpers.
+bridge=[]
+for i,name in enumerate(("indcall","setjmp","longjmp")):
+    code=bytes([0x4c,0xa4+3*i,0x80])
+    bridge.append((name,module(code,[(0,b'T','_'+name)])))
+archive65(out/'bank.a',bridge)

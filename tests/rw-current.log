@@ -1,0 +1,61 @@
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+newfs -F /dev/hd2 => NEWFS OK
+newfs -F /dev/hd3 => NEWFS OK
+mount -t v7 -o rw /dev/hd2 /home => /dev/hd2     v7      /home  rw
+mount -o rw -t v7 /dev/hd3 /work => /dev/hd3     v7      /work  rw
+write a alpha => SAVED
+write /work/a beta => SAVED
+append a gamma => SAVED
+mkfile big 15 => 7680
+umount /home => unmounted
+mount -t v7 /dev/hd2 /home => /dev/hd3     v7      /work  rw
+cat /home/test/a => gamma
+write /home/test/a no => WRITE ERROR
+cat /work/a => beta
+ls -l /home/test => -r--r--r--  1 root      7680 2024-03-01 00:00 big
+cksum /home/test/big => 1811709843 7680 /home/test/big
+umount /home => unmounted
+mount -t v7 -o rw /dev/hd2 /home => /dev/hd3     v7      /work  rw
+rm /home/test/big => REMOVED
+rm /home/test/a => REMOVED
+cat /home/test/b => gamma
+rm /home/test/b => REMOVED
+umount /home => unmounted
+write /etc/fstab '/dev/hd2 /home v7 rw 0 0' => SAVED
+mount -a => mount: v7 -o rw /dev/hd2 /home
+write /home/start yes => SAVED
+cat /home/start => yes
+df -i => /dev/hd3         40     4    36  10% /work
+REMOVED
+# cat /home/test/b
+alpha
+gamma
+# rm /home/test/b
+REMOVED
+# rmdir /home/test
+# umount /home
+unmounted
+# write /etc/fstab '/dev/hd2 /home v7 rw 0 0'
+SAVED
+# mount -a
+mount: v7 -o rw /dev/hd2 /home
+# write /home/start yes
+SAVED
+# cat /home/start
+yes
+# df -i
+Filesystem   Inodes IUsed IFree  IU% Mount
+/dev/hd1       8192   484  7708   6% /
+AUX /ram + /tmp: 0/2047 pages (512 B), /tmp overflow on V7
+/dev/hd2         40     4    36  10% /home
+/dev/hd3         40     4    36  10% /work
+# _
+append /home/start bad => WRITE ERROR
+append /home/start bad => WRITE ERROR
+cat /home/start => yes
+write /work/b isolated => SAVED
+cat /work/b => isolated
+fsck => FSCK OK
+RW PASS

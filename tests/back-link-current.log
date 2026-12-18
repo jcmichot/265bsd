@@ -1,0 +1,6 @@
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+bld -o stage -g plan b00.o b01.o b02.o b03.o b04.o -lc => BANKS 5 RESIDENT 4096
+file stage => stage: BSD65 a.out 0407 65C02 RAMWorks executable
+fsck => FSCK OK

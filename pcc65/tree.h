@@ -1,0 +1,67 @@
+/* BSD65: typed-by-production reduction nodes. Zero denotes an empty list.
+ * Keep node indices independent of the host pointer width. */
+#include <string.h>
+#include <ctype.h>
+#include <setjmp.h>
+#ifdef HOST
+#define PROC void
+#include <stdio.h>
+#include <stdlib.h>
+typedef unsigned char u8;
+typedef unsigned short u16;
+static char src[65536];
+#else
+#include "target.h"
+#endif
+typedef struct { u8 op,l,r,extra; } Node;
+#ifdef FLATIR
+/* Identical wire layout: 256 four-byte records, then two control bytes.
+ * Do arithmetic in bytes, independent of the native record size limit. */
+#define IR ((char*)0x7100)
+#define IRROOT (*(char*)0x7500)
+#define IRMAGIC (*(char*)0x7501)
+static Node *nodeAt(index)
+u8 index;
+{return (Node*)(0x7100+((u16)index<<2));}
+#define NODE(i) (*nodeAt(i))
+#else
+#define IRROOT (IR->root)
+#define IRMAGIC (IR->magic)
+typedef struct {Node n[256];u8 root,magic;} PccTree;
+#ifdef HOST
+extern PccTree tree;
+#define IR (&tree)
+#else
+#define IR ((PccTree*)0x7100)
+#endif
+#ifdef HOST
+#define NODE(i) (IR->n[i])
+#else
+/* Share address computation across the hundreds of IR accesses. */
+static Node *nodeAt(index)
+u8 index;
+{return IR->n+index;}
+#define NODE(i) (*nodeAt(i))
+#endif
+#endif
+#define TOK(i) (src+NODE(i).l+((u16)256)*NODE(i).r)
+#ifdef __PCC65__
+static int errors[JMP_WORDS];
+#else
+static jmp_buf errors;
+#endif
+static PROC error65(s)
+char *s;
+{
+#ifdef HOST
+    fprintf(stderr,"pcc: %s\n",s);
+#else
+    outs("pcc: ");puts80(s);
+#endif
+    longjmp(errors,1);
+}
+
+#ifndef HOST
+#define PAGE_ERROR error65
+#include "pages.h"
+#endif

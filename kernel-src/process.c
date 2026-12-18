@@ -1,0 +1,711 @@
+#include "sys.h"
+#include "monitor.h"
+#include <stdlib.h>
+extern void run(void);
+#pragma code-name ("PROC")
+#pragma rodata-name ("RODATA")
+#define IMAGE ((u8*)0x8000)
+#define RESUME REG(0x9f00)
+#pragma bss-name ("TASKDATA")
+#pragma bss-name(push,"BSS")
+
+#pragma bss-name(pop)
+u8 pid;
+u8 background;
+u8 front; /* indice + 1 de la commande ajoutée au premier plan */
+
+#define queue ((u8*)0x280)
+static u8 head,tail;
+#pragma code-name ("CODE")
+u8 getbyte(void) {
+    if(head==tail) return 0;
+    return queue[head++ & 31];
+}
+void __fastcall__ channel(u8 c) {
+    if((u8)(tail-head)<32) queue[tail++ & 31]=c;
+}
+/* Un emplacement de 16 blocs par tâche. Le dernier contient la pile
+ * et le contexte, même pour les programmes les plus courts. */
+#pragma bss-name(push,"BSS")
+u8 pages[TASKS],mapped[TASKS];
+#pragma bss-name(pop)
+u8 runBank;
+u16 bankRuns,contextBlocks,relocated;
+
+static u8 native[TASKS],direct,inherit;
+/* Avec une seule banque, le deuxième processus BRK peut emprunter
+ * les 8 Kio d'annulation. editor() les libère avant toute édition. */
+u8 borrowed;
+#pragma code-name ("PROC")
+static u8 swap(u8 op,u8 task) {
+    u8 aux=0;
+
+    u8 i,index;
+    u8 *ptr;
+    if(borrowed!=2&&task==(bankCount==1?1:bankCount-1)){
+        if(op==2)borrowed=1;
+        aux=borrowed;
+    }
+    for(i=mapped[task]?pages[task]:0;i<=pages[task];i++) {
+        contextBlocks++;
+        index=i==pages[task]?15:i;
+        ptr=IMAGE+512u*index;
+        if(aux)auxblock(op,0,0xa0+2*index,ptr);
+        else if(bankCount>task+1) auxblock(op,bankmap[task+1],0x60+2*index,ptr);
+        else if(!io(op,swapStart+16*task+index,ptr)) return 0;
+    }
+    if(aux||bankCount>task+1) ramSwaps++;
+    else diskSwaps++;
+    return 1;
+}
+static u16 inputPos;
+extern u8 *pipein;
+extern u16 pipeLen;
+#pragma code-name ("CODE")
+/* Déplacer une image relogeable sur la seconde page lorsque de la RAM
+ * additionnelle est disponible. La table est exclue de la BSS. */
+u16 relocate(u16);
+#pragma code-name ("CLOCK")
+u16 relocBody(u16 len) {
+    u16 size,pos,off;
+    if(len<10||len>5120)return 0;
+    len-=2;
+    size=*(u16*)(IMAGE+len);
+    if(size<6||size>len||((len-size)&1))return 0;
+    for(pos=size;pos<len;pos+=2){
+        off=*(u16*)(IMAGE+pos);
+        if(off>=size)return 0;
+        if(bankCount>1)IMAGE[off]++;
+    }
+    if(bankCount>1){
+        memmove(IMAGE+256,IMAGE,size);
+        size+=256;
+        relocated++;
+    }
+    return size;
+}
+#pragma code-name ("PROC")
+static u8 reason;
+static u8 load(char *name,u8 task) {
+    Exec h;
+    char full[25],*arg=strchr(name,' ');
+    u16 ino,len;
+    if(arg)*arg++=0;
+    /* Les noms nus cherchent d'abord /bin puis le répertoire courant. */
+    ino=0;
+    if(!strchr(name,'/')&&strlen(name)<=14){
+        strcpy(full,"/usr/bin/");strcat(full,name);
+        ino=fs->find(full+4);
+        if(!ino)ino=fs->find(full);
+    }
+    if(!ino)ino=fs->find(name);
+    reason=ino?BADEXEC:NOTFOUND;
+    if(!ino || (fs->mode(ino)&01001)!=1 || (fs->mode(ino)&DIR)) return 0;
+    if(!executable(ino,&h)||h.flags>3||h.syms||h.flags==2)return 0;
+    if(fs->size(ino)>7696||(u32)h.codeSize+h.data+h.bss>7680){reason=TOOBIG;return 0;}
+    len=h.codeSize+h.data+h.reloc;
+    pages[task]=(len+511)/512;
+    if(fs->read(ino,16,IMAGE,len)!=len)return 0;
+    {char *base=strrchr(name,47);if(base)name=base+1;}
+    strncpy(tasks[task].name,name,11);tasks[task].name[11]=0;
+    tasks[task].bytes=len;
+    counters.launches++;
+    mapped[task]=0;
+    native[task]=h.flags&A_PROC;
+    if(h.flags&A_RELOC){
+        len=relocate(len);
+        if(!len)return 0;
+        native[task]=1;
+#if TIMER!=1
+        if(!RTC->active&&!direct&&bankCount>task+1)mapped[task]=bankmap[1+task];
+#endif
+    }
+    memset(IMAGE+len,0,8192-len);
+    if(native[task]){
+        pages[task]=15;
+        if(arg)strcpy((char*)0x9d00,arg);
+        if(mapped[task]){
+            u8 k;
+            for(k=0;k<15;k++)
+                auxblock(2,mapped[task],0x80+2*k,IMAGE+512u*k);
+        }
+    }
+    /* La première image est déjà en place, il suffit de la lancer. */
+    if(direct&&(native[task]||direct==2))return 1;
+    direct=0;
+    return swap(2,task);
+}
+/* Le numéro zéro désigne un descripteur libre. fork et dup partagent
+ * les positions et gardent les extrémités du tube ouvertes. */
+#define NF 8
+#define OPEN 32
+#define PIPES 4
+#define ERROR 255
+#define BLOCKED 254
+#define READY 1
+#define ZOMBIE 2
+#define STOP 3
+#define CALL REG(0x9f02)
+#define RESULT REG(0x9f03)
+#define ARG REG(0x9f04)
+#define COUNT REG(0x9f05)
+#define PATH ((char*)0x9f10)
+#define DATA ((u8*)0x9f80)
+#define INPUT 1
+#define OUTPUT 2
+#define READER 3
+#define WRITER 4
+#define FILEIN 5
+#define FILEOUT 6
+typedef struct {
+    u8 type,refs;
+    u16 node;
+    u32 pos;
+} Handle;
+typedef struct {
+    u8 data[128],in,out,readers,writers;
+} Ring;
+Process tasks[TASKS];
+#pragma bss-name(push,"BSS")
+static Handle table[OPEN];
+#pragma bss-name(pop)
+static Ring rings[PIPES];
+#define SELF tasks[pid]
+
+u8 attach(u8,u8,u16);
+void detach(u8,u8);
+#pragma code-name ("PROCEX")
+#pragma code-name ("PROC")
+static u8 handle(u8 type){
+    u8 h;
+    if(type<=OUTPUT)return type;
+    for(h=3;h<OPEN&&table[h].refs;h++);
+    return h;
+}
+#pragma code-name ("CLOCK")
+u8 attachBody(u8 t,u8 type,u16 node) {
+    u8 d,h;
+    for(d=0;d<NF&&tasks[t].fd[d];d++);
+    /* Les descriptions de console sont partagées entre jobs. */
+    h=handle(type);
+    if(d==NF||h==OPEN)return ERROR;
+    tasks[t].fd[d]=h;
+    table[h].refs=1;
+    table[h].node=node;
+    table[h].pos=0;
+    table[h].type=type;
+    return d;
+}
+void detachBody(u8 t,u8 d) {
+    Handle *f=&table[tasks[t].fd[d]];
+    tasks[t].fd[d]=0;
+    if(f->type<=OUTPUT||--f->refs)return;
+    if(f->type==READER)rings[f->node].readers=0;
+    if(f->type==WRITER)rings[f->node].writers=0;
+}
+#pragma code-name ("PROC")
+static void finish(u8 t,u8 status) {
+    u8 k;
+    taskAlarm[t]=wakeAt[t]=alarmFn[t]=0;
+    for(k=0;k<NF;k++)detach(t,k);
+    for(k=0;k<maxproc;k++)if(tasks[k].parent==t+1) {
+        RTC->adopted++;tasks[k].parent=255; /* orphelin adopté par init */
+        if(tasks[k].state==ZOMBIE)tasks[k].state=0;
+    }
+    tasks[t].state=(u8)(tasks[t].parent-1)<TASKS?ZOMBIE:0;
+    tasks[t].status=status;counters.exits++;
+    if(status){counters.lastExit=status;counters.logFlags|=8;}
+}
+u8 newpipe(void);
+#pragma code-name ("CLOCK")
+u8 pipeBody(void) {
+    u8 i,r,w;
+    for(i=0;i<PIPES;i++)if(!rings[i].readers&&!rings[i].writers) {
+        r=attachBody(pid,READER,i);
+        if(r==ERROR)return ERROR;
+        w=attachBody(pid,WRITER,i);
+        if(w==ERROR){detachBody(pid,r);return ERROR;}
+        rings[i].in=rings[i].out=0;
+        rings[i].readers=rings[i].writers=1;
+        ARG=w;
+        return r;
+    }
+    return ERROR;
+}
+/* Les lectures et écritures peuvent être courtes. Si rien ne progresse,
+ * l'ordonnanceur réessaie sans refaire exécuter le BRK utilisateur. */
+#pragma code-name ("PROC")
+static u8 stream(Handle *f,u8 put) {
+    u8 n=COUNT,i,used;
+    Ring *r;
+    if(!n)return 0;
+    if(n>128)return ERROR;
+    if(f->type==OUTPUT&&put) {
+        for(i=0;i<n;i++)emit(DATA[i]);
+        return n;
+    }
+    if(f->type==INPUT&&!put) {
+        if(native[pid]&&pipein&&(!front||front==pid+1)){
+            if(inputPos>=pipeLen)return 0;
+            if(n>pipeLen-inputPos)n=pipeLen-inputPos;
+            /* Une lecture courte évite de franchir une limite de page. */
+            {
+                u16 off=inputPos;
+                if(pipeLen>768){
+                    /* Précharger la première page à côté du préfixe. */
+                    if(!off&&!pipeBlock(1,pipein,256))return ERROR;
+                    if(off>=768){
+                        off=PIPE_INDEX(inputPos);
+                        if(off==256&&!pipeBlock(1,pipein,inputPos))return ERROR;
+                    }
+                    if(off+n>768)n=768-off;
+                }
+                memcpy(DATA,pipein+off,n);
+                inputPos+=n;
+            }
+            return n;
+        }
+        if(background&&front!=pid+1)return BLOCKED;
+        DATA[0]=key();
+        if(DATA[0]==4)return 0;
+        if(DATA[0]==3){finish(pid,130);return ERROR;}
+        return 1;
+    }
+    if(f->type==(put?FILEOUT:FILEIN)) {
+        if(put)n=fs->write(f->node,f->pos,DATA,n);
+        else n=fs->read(f->node,f->pos,DATA,n);
+        f->pos+=n;
+        if(put&&!n)return ERROR;
+        return n;
+    }
+    if(f->type!=(put?WRITER:READER))return ERROR;
+    r=&rings[f->node];
+    used=r->in-r->out;
+    if(put) {
+        if(!r->readers)return ERROR;
+        if(used==128)return BLOCKED;
+        if(n>128-used)n=128-used;
+        if(n==128&&!(r->in&127)){memcpy(r->data,DATA,n);r->in+=n;}
+        else for(i=0;i<n;i++)r->data[r->in++&127]=DATA[i];
+    } else {
+        if(!used)return r->writers?BLOCKED:0;
+        if(n>used)n=used;
+        if(n==128&&!(r->out&127)){memcpy(DATA,r->data,n);r->out+=n;}
+        else for(i=0;i<n;i++)DATA[i]=r->data[r->out++&127];
+    }
+    return n;
+}
+/* Conventions locales BSD. SIGKILL et SIGSTOP ne sont pas capturables. */
+#pragma code-name ("CODE")
+#pragma code-name ("RTCIO")
+static u8 handlerIndex(u8 sig) {
+    switch(sig) {
+    case 14:return 4;
+    case 2:return 0;
+    case 15:return 1;
+    case 30:return 2;
+    case 31:return 3;
+    }
+    return ERROR;
+}
+#pragma code-name ("CODE")
+static u16 *handler(u8 i,u8 h){
+    if(h==4)return (u16*)&alarmFn[i];
+    return &tasks[i].handler[h];
+}
+/* Internal parent links remain slot+1. Export an ID independent of
+ * the swap slot. 255 is reserved for errors. Only read/write/sleep/wait can block. */
+#pragma code-name ("RTCIO")
+static u8 lookupPid(u8 id){
+    u8 i;
+    for(i=0;i<maxproc;i++)if(tasks[i].state && publicPid[i]==id)return i;
+    return ERROR;
+}
+static u8 issuePid(u8 slotId){
+    do{
+        if(++lastPid==255)lastPid=8;
+    }while(lastPid==RTC->consolePid||lookupPid(lastPid)!=ERROR);
+    return publicPid[slotId]=lastPid;
+}
+#pragma code-name ("CODE")
+static u8 signalTask(u8 i,u8 sig) {
+    u8 h=handlerIndex(sig);
+    Process *t;
+    if(i>=maxproc)return ERROR;
+    t=&tasks[i];
+    if(!t->state||t->state==ZOMBIE)return ERROR;
+    if(sig){counters.signals++;counters.lastSignal=sig;counters.logFlags|=4;}
+    if(h<5&&*handler(i,h)) {
+        if(*handler(i,h)!=1){t->pending=sig;wakeAt[i]=0;}
+        return 0;
+    }
+    switch(sig) {
+    case 0:break;
+    
+    case 17:case 19:t->state=STOP;break;
+    case 18:t->state=READY;break;
+    case 16:case 20:case 23:case 28:case 29:break;
+    case 21:case 22:t->state=STOP;break;
+    default:if(sig>31)return ERROR;finish(i,128+sig);
+    }
+    return 0;
+}
+#pragma code-name ("PROC")
+/* Ces appels utilisent la fenêtre de transfert du processus. Aucun
+ * pointeur vers une banque utilisateur ne survit à la commutation. */
+#pragma code-name ("PROCEX")
+extern u8 *sink;
+
+extern u16 ticks;
+extern void clearVideo(void);
+static u8 consoleCall(void){
+    u16 node;
+    switch(ARG){
+    case 0:strcpy((char*)DATA,pathbuf);return 0;
+    case 1:
+        PATH[47]=0;
+        node=fs->find(PATH);
+        if(!node)return ERROR;
+        *(u32*)DATA=fs->size(node);return 0;
+    case 2:
+        *(u32*)DATA=RTC->last;
+        return RTC->active?2:RTC->started?1:0;
+    case 3:
+        DATA[0]=(pipein!=0)||table[SELF.fd[0]].type==READER;
+        return !(output||sink||table[SELF.fd[1]].type!=OUTPUT);
+    case 5: /* Instantané des compteurs pour mem et ticks. */
+        DATA[0]=bankCount;
+        *(u16*)(DATA+1)=ticks;
+        return 0;
+    case 6:
+        clearVideo();return 0;
+    case 4:
+        if(background&&front!=pid+1)return ERROR;
+        return key();
+    }
+    return ERROR;
+}
+#pragma code-name ("PROC")
+extern u8 fsSync65(void);
+static u8 service(void) {
+    u8 i,d,pending=0;
+    u16 ino;
+    Handle *f;
+    switch(CALL) {
+    case 13:case 116:case 27:case 35:return timedCall();
+    case 36:return fsSync65();
+    case 65:return consoleCall();
+    case 60:finish(pid,ARG);return 0;
+    case 62: /* unlink, mkdir ou rmdir selon ARG. */
+        PATH[47]=0;
+        if(ARG==1)return !fs->create(PATH,1);
+        if(ARG==0||ARG==2)return !fs->unlink(PATH,ARG==2);
+        return ERROR;
+    case 61:
+        PATH[47]=0;
+        return fs->find(PATH)||fs->create(PATH,0)?0:ERROR;
+    case 0:return 0;
+    case 2:
+        for(i=0;i<maxproc;i++)if(!tasks[i].state) {
+            pages[i]=pages[pid];native[i]=native[pid];mapped[i]=0;
+            if(mapped[pid]){
+                u8 k;
+                for(k=0;k<15;k++)
+                    auxblock(1,mapped[pid],0x80+2*k,IMAGE+512u*k);
+            }
+            RESULT=0;
+            /* Le prochain PID peut reprendre directement l'image du
+             * père après sa sauvegarde. Aucun retour utilisateur entre
+             * fork et la prise en charge du fils. */
+            inherit=i==pid+1;
+            if(!inherit&&!swap(2,i))return ERROR;
+            counters.forks++;tasks[i]=SELF;tasks[i].turns=tasks[i].irq=0;
+            alarmFn[i]=alarmFn[pid];
+            taskQuantum[i]=taskQuantum[pid];taskHigh[i]=0;tasks[i].parent=pid+1;
+            tasks[i].retry=0;
+            for(d=0;d<NF;d++)if(SELF.fd[d]>OUTPUT)table[SELF.fd[d]].refs++;
+            return issuePid(i);
+        }
+        return ERROR;
+    case 5: /* open en lecture ou création avec troncature */
+        PATH[47]=0;
+        if(ARG>2)return ERROR;
+        if(ARG==2&&fs->find(PATH))return ERROR;
+        d=attach(pid,ARG?FILEOUT:FILEIN,0);
+        if(d==ERROR)return ERROR;
+        ino=ARG?storefile(PATH,DATA,0,0):fs->find(PATH);
+        if(!ino||(fs->mode(ino)&DIR)){detach(pid,d);return ERROR;}
+        table[SELF.fd[d]].node=ino;
+        return d;
+    case 63: /* waitpid, ARG=0 pour tout fils, COUNT bit 0 = WNOHANG */
+    case 7:
+        for(i=0;i<maxproc;i++)if(tasks[i].state&&tasks[i].parent==pid+1&&
+            (CALL==7||!ARG||ARG==publicPid[i])) {
+            if(tasks[i].state==ZOMBIE) {
+                ARG=tasks[i].status;
+                tasks[i].state=0;
+                return publicPid[i];
+            }
+            pending=1;
+        }
+        return pending?(CALL==63&&(COUNT&1)?0:1):ERROR;
+    case 64:return maxproc;
+    case 20:return publicPid[pid];
+    case 66:return SELF.parent==255?1:SELF.parent?publicPid[SELF.parent-1]:RTC->consolePid;
+    case 37:return signalTask(lookupPid(ARG),COUNT);
+    case 48: /* signal(sig, adresse), 0 = défaut, 1 = ignorer */
+        if(mapped[pid]&&*(u16*)DATA>1)return ERROR;
+        i=handlerIndex(ARG);
+        if(i>=5)return ERROR;
+        ino=*(u16*)DATA;
+        if(ino>1&&(ino<0x8000||ino>=0x8000u+512u*pages[pid]))return ERROR;
+        *handler(pid,i)=ino;
+        return 0;
+    case 42:return newpipe();
+    }
+    if(ARG>=NF||!SELF.fd[ARG])return ERROR;
+    f=&table[SELF.fd[ARG]];
+    switch(CALL) {
+    case 3:case 4:return stream(f,CALL==4);
+    case 6:detach(pid,ARG);return 0;
+    case 19:
+        if(f->type<FILEIN||*(u32*)DATA>fs->size(f->node))return ERROR;
+        f->pos=*(u32*)DATA;return 0;
+    case 41:
+        for(i=0;i<NF;i++)if(!SELF.fd[i]) {
+            SELF.fd[i]=SELF.fd[ARG];if(f->type>OUTPUT)f->refs++;return i;
+        }
+    }
+    return ERROR;
+}
+#pragma code-name ("CODE")
+#pragma code-name ("PROC")
+#pragma code-name ("PROCEX")
+static u8 start(char *name,u8 id) {
+    if(!load(name,id))return 0;
+    issuePid(id);taskHigh[id]=0;tasks[id].state=READY;
+    attach(id,INPUT,0);attach(id,OUTPUT,0);attach(id,OUTPUT,0);
+    return 1;
+}
+/* Un groupe reste résident dans les emplacements de swap. Au prompt
+ * une passe est exécutée entre deux consultations du clavier. */
+#pragma code-name ("CODE")
+u8 groupPresent(void) {
+    u8 i;
+    for(i=0;i<maxproc;i++)if(tasks[i].state)return 1;
+    return 0;
+}
+#pragma code-name ("PROC")
+#pragma code-name ("CODE")
+static void groupSignal(u8 sig) {
+    u8 i;
+    for(i=0;i<maxproc;i++)signalTask(i,sig);
+}
+#pragma rodata-name(push,"DIAG")
+static const char badSignal[]="BAD PID OR SIGNAL\n";
+static const char badPipe[]="PIPE SOURCE DEST\n";
+static const char stopped[]="STOPPED OR BLOCKED\n";
+#pragma rodata-name(pop)
+#pragma code-name ("PROC")
+#pragma rodata-name ("PROCEX")
+static const char busyMsg[]="JOB ACTIVE\n", noJob[]="NO JOB\n";
+#pragma rodata-name ("RODATA")
+#pragma code-name ("CODE")
+static u8 manage(char *command) {
+    u8 i,sig=15;
+    if(signalTargets[TASKS]){
+        for(i=0;i<maxproc;i++)if(signalTargets[i]){
+            sig=signalTargets[i]-1;
+            if(signalTask(i,sig)==ERROR){failed=1;text(badSignal);}
+        }
+        signalTargets[TASKS]=0;
+        if(!groupPresent())background=0;
+        else if(sig==18){background=1;}
+    } else {
+        if(!groupPresent()){failed=1;text(noJob);return 0;}
+        if(strcmp(command,"wait"))groupSignal(18);
+         background=!strcmp(command,"bg");
+        return !background;
+    }
+    return 0;
+}
+#pragma code-name ("PROCEX")
+/* Une passe normale entre deux contrôles du premier plan. La table
+ * des fichiers et les images des autres tâches restent intactes. */
+static void joinJob(char *name,u8 pipeline){
+    u8 i,k=0;
+    if(pipeline==1||pipeline==2)goto busy;
+    for(i=0;i<maxproc&&tasks[i].state;i++);
+    if(i==maxproc)goto busy;
+
+    memset(tasks+i,0,sizeof(Process));
+    if(!start(name,i)){failed=shfail(name,reason);return;}
+    taskQuantum[i]=RTC->nextQuantum;
+    RTC->nextQuantum=0;
+    background=1;
+    if(pipeline==5){number(RTC->lastJob=publicPid[i]);emit(10);return;}
+    front=i+1;
+    inputPos=0;
+    while(tasks[i].state==READY){
+        k=REG(0xc000);
+        if(k==0x83||k==0x9a){
+            REG(0xc010)=0;
+            signalTask(i,k==0x83?2:19);
+        }
+        schedule(name,4);
+        if(!background)break;
+    }
+    front=0;
+    if(!failed)failed=tasks[i].status;
+    return;
+busy:
+    text(busyMsg);failed=1;
+}
+#pragma code-name ("PROC")
+extern u8 sleepPending(void);
+void schedule(char *name,u8 pipeline) {
+    u16 turns=16384;
+    u8 progress,active,result,blocked;
+    char target[48];
+#if TIMER
+    u16 prior;
+#endif
+    char *reader="upper";
+    direct=pipeline==6&&!groupPresent();
+    if(pipeline==3||pipeline==7) {
+        signalTargets[TASKS]=pipeline==7;
+        if(!manage(line))return;
+        goto resume;
+    }
+    if(pipeline==4)goto resume;
+    if(groupPresent()){joinJob(name,pipeline);return;}
+    borrowed=0;background=0;inputPos=0;
+    if(pipeline==6)pipeline=0;
+    if(pipeline==5) {background=1;pipeline=0;}
+    if(pipeline==2) {
+        reader=strchr(name,30);
+        if(!reader)reader=strchr(name,' ');
+        if(!reader){text(badPipe);failed=1;return;}
+        *reader++=0;
+    }
+    head=tail=0;
+    memset((void*)taskQuantum,RTC->nextQuantum,TASKS);
+    RTC->nextQuantum=0;
+    memset(tasks,0,sizeof(tasks));
+    memset(table,0,sizeof(table));
+
+    memset(rings,0,sizeof(rings));
+    if(!start(name,0)||(pipeline&&!start(reader,1))) {
+        if(tasks[0].state)name=reader;
+        background=0;memset(tasks,0,sizeof(tasks));failed=shfail(name,reason);return;
+    }
+    /* Une paire native hérite du tube sur stdout et stdin.
+     * La commande sans argument garde la démo historique à $0309. */
+    if(pipeline==2) {
+        detach(0,1);detach(1,0);
+        rings[0].writers=rings[0].readers=1;
+        if(attach(0,WRITER,0)!=1||attach(1,READER,0)!=0)goto error;
+    }
+    if(direct){
+        direct=0;pid=0;active=progress=1;
+        goto resident;
+    }
+    if(background){number(RTC->lastJob=publicPid[0]);emit(10);return;}
+resume:
+    do {
+        if(!background) {
+            result=REG(0xc000);
+            if(result==0x83||result==0x9a) {
+                REG(0xc010)=0;
+                groupSignal(result==0x83?2:19);
+                if(result==0x9a){text("STOPPED\n");return;}
+            }
+        }
+        active=progress=0;
+        for(pid=0;pid<maxproc;pid++) {
+            if(SELF.state==STOP)active=1;
+            if(SELF.state!=READY)continue;
+            active=1;
+            if(!--turns){failed=1;text("YIELD LIMIT\n");return;}
+            /* Tester le délai sans relire 16 blocs pour une tâche endormie.
+             * Le BRK original termine le délai une fois son image restaurée. */
+            if(sleepPending()){progress=1;turns++;continue;}
+            if(!swap(1,pid))goto error;
+resident:
+            if(RTC->started||RTC->active)sampleClock();
+            if(taskAlarm[pid]&&expired(pid)){
+                signalTask(pid,14);
+                if(SELF.state!=READY)continue;
+            }
+            if(SELF.pending && RESUME) {
+                REG(0x9f08)=SELF.pending;
+                *(u16*)0x9f09=*handler(pid,handlerIndex(SELF.pending));
+                SELF.pending=0;wakeAt[pid]=0;
+                if(SELF.retry){SELF.retry=0;RESULT=ERROR;}
+            }
+            if(!SELF.retry) {
+                SELF.turns++;counters.dispatches++;
+                runBank=mapped[pid];
+                if(runBank)bankRuns++;
+#if TIMER
+                prior=(u16)irqTotal;
+#endif
+                run();progress=1;
+#if TIMER
+                prior=(u16)irqTotal-prior;
+                SELF.irq+=prior;
+                if(SELF.irq<prior)taskHigh[pid]++;
+#endif
+                if(!RESUME){finish(pid,0);continue;}
+            }
+            inherit=0;
+            blocked=0;
+            if(CALL==11) {
+                memcpy(target,PATH,47);target[47]=0;
+                direct=(!background&&!pipeline)?2:0;
+                if(load(target,pid)) {
+                    memset(SELF.handler,0,sizeof(SELF.handler));alarmFn[pid]=0;
+                    SELF.pending=0;
+                    if(direct){direct=0;if(!--turns)goto error;goto resident;}
+                    continue;
+                }
+                direct=0;result=ERROR;
+            } else {
+                result=service();
+                /* Seuls les appels pouvant dormir interprètent 254.
+                 * wait utilise un marqueur interne 1 (PID réservé). */
+                if(CALL==7||CALL==63) blocked=result==1;
+                else if(CALL==3||CALL==4||CALL==35) blocked=result==BLOCKED;
+            }
+            if(!SELF.state||SELF.state==ZOMBIE)continue;
+            /* Réessai sans modification des registres ni du tampon. */
+            if(SELF.retry&&blocked){if(CALL==35){progress=1;turns++;}continue;}
+            SELF.retry=blocked;
+            if(!SELF.retry){RESULT=result;progress=1;}
+            /* Un appel BRK synchrone ne justifie pas un aller-retour
+             * disque si le processus BRK est seul et au premier plan. */
+            if(native[pid]&&!background&&!pipeline&&!SELF.retry&&CALL!=2&&
+               !tasks[1].state&&pid==0&&REG(0xc000)!=0x83&&REG(0xc000)!=0x9a){
+                if(!--turns)goto error;
+                goto resident;
+            }
+            if(!swap(2,pid))goto error;
+            if(inherit){
+                pid++;RESULT=0;
+                if(!--turns)goto error;
+                goto resident;
+            }
+        }
+        if(background){
+            if(!groupPresent())background=0;
+            return;
+        }
+        if(active&&!progress){text(stopped);return;}
+    } while(active);
+    /* Un lecteur peut fermer le tube avant la fin (head). */
+    if(!failed)failed=(pipeline==2?tasks[1].status:tasks[0].status);
+    if(!native[0])emit(10);return;
+error:
+    background=0;memset(tasks,0,sizeof(tasks));
+    failed=1;text("SWAP ERROR\n");
+}

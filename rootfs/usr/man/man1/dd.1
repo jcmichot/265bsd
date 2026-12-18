@@ -1,0 +1,23 @@
+DD(1)    BSD65 0.17.4-alpa
+
+dd if=source of=cible [options]
+Copie des enregistrements. Sans if, utiliser un tube. Sans of, sortie du
+shell. Les compteurs vont a la console.
+
+- ibs=N et obs=N reglent les tailles d'entree et de sortie de 1 a 2048
+octets, 512 par defaut. bs=N impose les deux tailles. cbs=N fixe la longueur
+des enregistrements de conversion jusqu'a 2048.
+- skip=N saute N blocs d'entree. seek=N positionne la sortie a N blocs et
+preserve le reste du fichier si N est positif. count=N limite le nombre de
+blocs lus. La valeur zero signifie jusqu'a la fin comme en V7. Une seule
+entree, files=1.
+- Les suffixes w, b et k multiplient par 2, 512 et 1024. Le separateur x
+permet les produits.
+- conv=liste accepte ascii, ebcdic, ibm, lcase, ucase, swab, sync, noerror
+et notrunc separes par des virgules. sync complete les blocs courts par des
+zeros. noerror poursuit apres erreur de lecture. notrunc conserve la fin du
+fichier de destination.
+- Par defaut, un fichier ordinaire de sortie existant est tronque. La copie
+sur le meme inode est refusee. Les acces directs de /dev/hd1 a /dev/hd9 sont
+reserves a la lecture. Le montage de hd2 necessite un volume ProDOS valide.
+Pour preserver les octets binaires, utiliser of= directement.

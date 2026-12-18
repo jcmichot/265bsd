@@ -1,0 +1,7 @@
+cards
+cards probe
+time ls
+time /bin/ls -la /tmp
+time ps
+time sleep 2
+.exit

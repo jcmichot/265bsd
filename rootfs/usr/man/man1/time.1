@@ -1,0 +1,8 @@
+TIME(1)    BSD65 0.17.4-alpa
+
+time commande [arg ...]
+Mesure une commande simple, par exemple time /bin/ls -la /tmp. real inclut
+le chargement. Sans IRQ, la ThunderClock mesure real a la seconde. Le pont
+MAME fournit des millisecondes. Seules les IRQ permettent de separer user et
+sys. Les commandes executees en mode noyau sont comptees dans sys. Les tubes
+sont analyses par le shell avant time.

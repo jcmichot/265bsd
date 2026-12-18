@@ -1,0 +1,184 @@
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 219
+# _
+OUTPUT KROK
+PASS float
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 364
+# _
+OUTPUT KROK
+PASS long
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 127
+# _
+OUTPUT KROK
+PASS register
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 276
+# _
+OUTPUT KROK
+PASS unsigned
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 189
+# _
+OUTPUT KROK
+PASS arguments
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 181
+# _
+OUTPUT KROK
+PASS functionptr
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 130
+# _
+OUTPUT KROK
+PASS macro
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 363
+# _
+OUTPUT KROK
+PASS shortcircuit
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 362
+# _
+OUTPUT KROK
+PASS bitfield
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 288
+# _
+OUTPUT KROK
+PASS global
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 318
+# _
+OUTPUT KROK
+PASS matrix
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 264
+# _
+OUTPUT KRFAIL
+Error: wrong result
+    at boot (/tmp/tmpcdd9dm8p/boot.cjs:355:34)
+    at async /tmp/tmpcdd9dm8p/boot.cjs:1475:24
+FAIL static
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 312
+# _
+OUTPUT observed -496
+Error: wrong result
+    at boot (/tmp/tmp3ydvrx6x/boot.cjs:355:34)
+    at async /tmp/tmp3ydvrx6x/boot.cjs:1475:24
+FAIL distance
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 218
+# _
+OUTPUT KROK
+PASS goto
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 354
+# _
+OUTPUT observed -771 -1285
+Error: wrong result
+    at boot (/tmp/tmpfvgluupn/boot.cjs:355:34)
+    at async /tmp/tmpfvgluupn/boot.cjs:1475:24
+FAIL persist
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD pcc: array store
+# _
+Error: build failed
+    at boot (/tmp/tmpny7cf19b/boot.cjs:351:19)
+    at async /tmp/tmpny7cf19b/boot.cjs:1475:24
+FAIL structcopy
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 371
+# _
+OUTPUT KROK
+PASS double
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 334
+# _
+OUTPUT KROK
+PASS index
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 375
+# _
+OUTPUT KRFAIL
+Error: wrong result
+    at boot (/tmp/tmpgc1yc8kp/boot.cjs:355:34)
+    at async /tmp/tmpgc1yc8kp/boot.cjs:1475:24
+FAIL pointer
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 299
+# _
+OUTPUT KROK
+PASS switch
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD 12pcc: syntax
+# _
+Error: build failed
+    at boot (/tmp/tmpahhu4c5c/boot.cjs:351:19)
+    at async /tmp/tmpahhu4c5c/boot.cjs:1475:24
+FAIL enum
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 237
+# _
+OUTPUT KROK
+PASS initarray
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 208
+# _
+OUTPUT KROK
+PASS recursion
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 280
+# _
+OUTPUT KROK
+PASS union

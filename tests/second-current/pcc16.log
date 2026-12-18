@@ -1,0 +1,41 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cc -S -o /tmp/test.s pcc16.c million instructions 100 PC 856c bank changes 939484
+cc -S -o /tmp/test.s pcc16.c million instructions 200 PC b052 bank changes 2910096
+cc -S -o /tmp/test.s pcc16.c million instructions 300 PC b007 bank changes 5408790
+cc -S -o /tmp/test.s pcc16.c million instructions 400 PC 81f5 bank changes 7795182
+LR last index 8241 tree pages 129
+LR last index 8241 tree pages 129
+cc -S -o /tmp/test.s pcc16.c million instructions 500 PC 8235 bank changes 9275018
+cc -S -o /tmp/test.s pcc16.c million instructions 600 PC d063 bank changes 11004923
+cc -S -o /tmp/test.s pcc16.c million instructions 700 PC 8255 bank changes 12370530
+. Up to 16 secondary volumes can be mounted.
+. Run /bin/cards to list detected hardware.
+. Project: https://github.com/jcmichot/265bsd
+# cd /usr/src/x80
+# cc -S -o /tmp/test.s pcc16.c
+# _
+LR last index 8241 tree pages 129
+ls -l /tmp/test.s => -rw-r--r--  1 root    179305 2024-03-01 00:38 /tmp/test.s
+LR last index 8241 tree pages 129
+as -o /trial.o /tmp/test.s million instructions 100 PC 5353 bank changes 12827088
+as -o /trial.o /tmp/test.s million instructions 200 PC a59c bank changes 12852604
+as -o /trial.o /tmp/test.s => OBJECT BYTES 38167
+LR last index 8241 tree pages 129
+osplit /trial.o /t => /t03.o 11618 bytes
+/trial.o /t
+/t00.o 11138 bytes
+/t01.o 5837 bytes
+/t02.o 9574 bytes
+/t03.o 11618 bytes
+# _
+LR last index 8241 tree pages 129
+fsck => FSCK OK
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+osplit t03.o q 9000 => q01.o 3037 bytes
+bld -p stage -g plan t00.o t01.o t02.o q00.o q01.o -lc => BANKS 5 RESIDENT 3972
+file stage => stage: BSD65 a.out 0407 65C02 RAMWorks executable
+fsck => FSCK OK

@@ -1,0 +1,29 @@
+FIND(1)    BSD65 0.17.4-alpa
+
+find chemin ... [expression]
+Parcours des volumes V7. Sans action explicite, affiche les chemins
+selectionnes. Voir ci-dessous.
+
+sh
+find /tmp -ls
+find /bin -type f -perm -111 -ls
+find /usr /tmp '(' -name '*.h' -o -name '*.c' ')' -print
+find /tmp ! -type d -size +4 -links 1 -ls
+
+
+- Actions - -print affiche le chemin. -ls affiche inode, blocs, mode, liens,
+UID, GID, octets, date disponible ou tiret et chemin. C'est une extension de
+BSD65 au find V7.
+- Nom et nature - -name motif accepte *, ? et les classes entre crochets. Un
+nom cache exige un point initial dans le motif. -type f, d, b ou c
+selectionne les fichiers, repertoires, peripheriques blocs ou caracteres.
+- Metadonnees - -inum n, -links n et -size n comparent l'inode, le nombre de
+liens et la taille en blocs de 512 octets. +n signifie strictement plus et
+-n strictement moins. -perm 644 verifie le mode, -perm -111 impose la
+presence des bits. -user et -group acceptent un numero ou root. -newer
+fichier compare les dates d'inodes.
+- Logique - ! inverse le test suivant. -a, egalement implicite, est
+prioritaire sur -o. Proteger les parentheses. Les actions s'executent au
+cours de l'evaluation.
+- Limites - 24 niveaux, chemins de 199 caracteres, 24 mots d'expression. Pas
+de -exec, -ok ou -cpio.

@@ -1,0 +1,58 @@
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 264
+# _
+OUTPUT KRFAIL
+Error: wrong result
+    at boot (/tmp/tmpa6pbwlvf/boot.cjs:355:34)
+    at async /tmp/tmpa6pbwlvf/boot.cjs:1475:24
+FAIL static
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 354
+# _
+OUTPUT observed -771 -1285
+Error: wrong result
+    at boot (/tmp/tmp0ikc0t7q/boot.cjs:355:34)
+    at async /tmp/tmp0ikc0t7q/boot.cjs:1475:24
+FAIL persist
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 312
+# _
+OUTPUT observed -496
+Error: wrong result
+    at boot (/tmp/tmpo4oatkg4/boot.cjs:355:34)
+    at async /tmp/tmpo4oatkg4/boot.cjs:1475:24
+FAIL distance
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD OBJECT BYTES 375
+# _
+OUTPUT KRFAIL
+Error: wrong result
+    at boot (/tmp/tmp_2bgip0y/boot.cjs:355:34)
+    at async /tmp/tmp_2bgip0y/boot.cjs:1475:24
+FAIL pointer
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD 12pcc: syntax
+# _
+Error: build failed
+    at boot (/tmp/tmpg1othiug/boot.cjs:351:19)
+    at async /tmp/tmpg1othiug/boot.cjs:1475:24
+FAIL enum
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+BUILD pcc: array store
+# _
+Error: build failed
+    at boot (/tmp/tmpe8i08p56/boot.cjs:351:19)
+    at async /tmp/tmpe8i08p56/boot.cjs:1475:24
+FAIL structcopy

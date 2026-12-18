@@ -1,0 +1,6 @@
+SLEEP(1)    BSD65 0.17.4-alpa
+
+sleep secondes
+Attend de 1 a 32767 secondes. Avec IRQ, la tache reste en attente sans
+relecture repetee de son image. En polling le delai utilise le calendrier.
+Sans horloge, la commande echoue.

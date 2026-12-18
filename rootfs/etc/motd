@@ -1,0 +1,6 @@
+Welcome to 2.65BSD
+Documentation is installed in /usr/local/265BSD.
+. The K&R C compiler (cc) for the 65C02 is based on PCC.
+. Up to 16 secondary volumes can be mounted.
+. Run /bin/cards to list detected hardware.
+. Project: https://github.com/jcmichot/265bsd

@@ -1,0 +1,43 @@
+SH(1)    BSD65 0.17.4-alpa
+
+sh, sh -c 'commandes', sh fichier [arg ...]
+Selectionne le mode Bourne, execute une chaine ou lit un script. /bin/sh est
+le module du shell adapte au 65C02. L'appel ne cree pas un nouveau processus
+Unix independant.
+
+Si la table est vide, pour deux commandes simples compatibles avec les
+appels systeme BRK, le shell lance deux taches avec leurs arguments. Le
+producteur ecrit sur le descripteur 1 et le lecteur recoit les donnees sur
+le descripteur 0. Un tampon circulaire de 128 octets regule le debit. Le
+processus bloque reprend des que le tampon contient des donnees ou retrouve
+de la place. Le statut de la commande de droite decide de la suite avec &&
+et ||.
+
+    mkfile /tmp/big 96
+    cat /tmp/big | wc -c
+    cat /tmp/big | wc -l
+
+Sur un disque ou /tmp/big est absent, mkfile ecrit 49 152 octets et place le
+numero de chaque bloc dans son dernier octet. Le resultat attendu est 49152
+puis 1, car seul le bloc 10 contient un saut de ligne. Aucune copie complete
+du flux ne passe par le swap. Les sauvegardes des processus peuvent encore
+utiliser le disque sur 128 Kio. Un garde-fou de 16 384 tours de
+l'ordonnanceur limite les traitements tres longs.
+
+Les commandes de 16 Kio comme ls, les redirections explicites, les chemins
+virtuels /net, certains formats printf et les substitutions de commande
+conservent leur traitement anterieur. Les chaines de trois commandes ou plus
+peuvent encore materialiser un resultat intermediaire.
+
+Les tubes intermediaires conservent jusqu'a 768 octets en RAM. Au-dela, les
+256 premiers octets restent en memoire et les pages suivantes passent par le
+swap. Chaque etape materialisee accepte au maximum 48 896 octets (256 + 95
+512). Le shell termine le producteur avant de lancer le filtre. Si le volume
+est en lecture seule ou si la capacite est depassee, la creation du tube
+long echoue avec cannot make pipe. Les donnees temporaires peuvent subsister
+dans le swap. Les tubes natifs entre deux processus et la pagination directe
+vers less ou more sans argument echappent a ce plafond.
+
+TAB complete la commande ou le chemin. Ctrl-O et Ctrl-K coupent le suffixe.
+Sur Apple II, Ctrl-K en fin de ligne equivaut a Haut. Ctrl-P/N rappelle
+toujours les commandes.

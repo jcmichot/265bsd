@@ -1,0 +1,9 @@
+#define BSIZE 512
+#define NINDIR 128
+#define DIRSIZ 14
+#define BMASK 0777
+#define BSHIFT 9
+#define NMASK 0177
+#define NSHIFT 7
+#define NOFILE 8
+#define NICFREE 50

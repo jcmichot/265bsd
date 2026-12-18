@@ -1,0 +1,22 @@
+--- a/src/osd/modules/netdev/taptun.cpp
++++ b/src/osd/modules/netdev/taptun.cpp
+@@ -102,8 +102,17 @@
+ netdev_tap::netdev_tap(const char *name, network_handler &handler)
+ 	: network_device_base(handler)
+ {
+-#if defined(__linux__)
+-	m_fd = -1;
++#if defined(__FreeBSD__)
++    // BSD65: dedicated L2 endpoint, no automatic bridge to a physical NIC.
++    m_fd = open("/dev/tap65", O_RDWR | O_NONBLOCK | O_CLOEXEC);
++    if (m_fd < 0)
++    {
++        osd_printf_verbose("tap: open /dev/tap65 failed, errno %d\n", errno);
++        return;
++    }
++    osd_printf_verbose("tap: /dev/tap65 open\n");
++#elif defined(__linux__)
++    m_fd = -1;
+ 	if((m_fd = open("/dev/net/tun", O_RDWR)) == -1) {
+ 		osd_printf_verbose("tap: open failed %d\n", errno);
+ 		return;

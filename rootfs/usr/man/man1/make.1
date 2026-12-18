@@ -1,0 +1,22 @@
+MAKE(1)    BSD65 0.17.4-alpa
+
+make [-nsqB] [-f fichier] [nom=valeur ...] [cible ...]
+Lit makefile puis a defaut Makefile. -f choisit le fichier. Sans cible,
+traite la premiere regle. -n affiche le plan, -s le masque, -q ne lance rien
+et renvoie 1 si une reconstruction est prevue, -B force la reconstruction.
+
+Une regle porte sur une cible unique. Apres cible: dependances, placer les
+commandes sur des lignes indentees ou la premiere apres un point-virgule. #
+introduit un commentaire. Les variables acceptent NOM=valeur, $(NOM), ${NOM}
+et $x. CC vaut cc et AS vaut as. Dans une recette, $@ designe la cible, $<
+la premiere dependance, $* le nom sans suffixe, $$ un dollar. @ en debut de
+recette masque son affichage. Si t.c existe, make t peut produire t sans
+regle explicite.
+
+Le parcours recursif de doname est adapte de V7. L'analyseur et le lancement
+ont ete reecrits. Une recette lance une commande simple par ligne. Eviter
+les tubes, les redirections, les sous-make et les constructions complexes du
+shell. Les dates absentes peuvent entrainer une reconstruction systematique.
+Limites de 2048 octets pour le fichier, 24 regles, 16 variables, profondeur
+7 sous la racine, 36 lignes de recette, 24 commandes planifiees et 149
+caracteres par commande developpee.

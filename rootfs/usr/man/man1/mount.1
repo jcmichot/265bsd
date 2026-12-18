@@ -1,0 +1,55 @@
+MOUNT(1)    BSD65 0.17.4-alpa
+
+mount [hd2]
+Liste les volumes ou attache le second disque V7 compatible en lecture seule
+sous /hd2.
+
+mount
+Liste les volumes actifs. Maximum 16 volumes secondaires. Les inodes
+secondaires accessibles vont de 1 a 1023.
+
+mount -a
+Lit /etc/fstab, puis /etc/mtab en l'absence de volume secondaire configure.
+Voir man fstab.
+
+mount -t v7 /dev/hd3 /mnt
+Monter un volume de donnees V7 secondaire en lecture seule.
+
+mount -t v7 -o rw /dev/hd3 /home
+Monter un disque V7 inscriptible (1016 inodes maximum).
+
+mount -t prodos -o rw /dev/hd2 /pro
+Montage ProDOS en ecriture pour write, append et copie. Montage en lecture
+seule par defaut.
+
+mount hd2
+Attache une seconde image V7 en lecture seule sous /hd2.
+
+mount -t nfs ip port_mountd /export
+Charge le client NFSv3/UDP sur demande, si la carte reseau est presente. Le
+point de montage est /net.
+
+mount nfs umount
+Detache /net.
+
+mount -t prodos hd2
+Valide le volume ProDOS de la seconde unite puis l'expose sous /pro en
+lecture seule.
+
+mount -t prodos /dev/hd2 /chemin
+Monte le disque sur un repertoire existant.
+
+Disk II (ProDOS 140 Kio, 16 secteurs, lecture seule)
+ls -la /dev
+mkdir /prodos
+mount -t prodos /dev/fds6d2 /prodos
+df -h
+umount /prodos
+fds6d2 designe le lecteur 2 du slot 6. Deux noms par controleur detecte,
+meme sans disquette. Pour SmartPort, utiliser /dev/hd2.
+16 volumes secondaires V7 ou ProDOS. V7 rw avec -o rw sur support
+inscriptible (1016 inodes maximum). Quitter son repertoire et le demonter
+avant de changer de support.
+
+16 volumes secondaires maximum. Un repertoire V7 distinct par volume. Inodes
+secondaires 1 a 1023. Voir man fstab et man tmpfs.

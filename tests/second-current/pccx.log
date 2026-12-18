@@ -1,0 +1,32 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cc -S -o /tmp/test.s pccx.c million instructions 100 PC 8197 bank changes 1540462
+LR last index 2152 tree pages 34
+LR last index 2152 tree pages 34
+cc -S -o /tmp/test.s pccx.c million instructions 200 PC 9945 bank changes 3593262
+. Up to 16 secondary volumes can be mounted.
+. Run /bin/cards to list detected hardware.
+. Project: https://github.com/jcmichot/265bsd
+# cd /usr/src/x80
+# cc -S -o /tmp/test.s pccx.c
+# _
+LR last index 2152 tree pages 34
+ls -l /tmp/test.s => -rw-r--r--  1 root     60639 2024-03-01 00:12 /tmp/test.s
+LR last index 2152 tree pages 34
+as -o /trial.o /tmp/test.s => OBJECT BYTES 12783
+LR last index 2152 tree pages 34
+osplit /trial.o /t 5120 => /t02.o 2958 bytes
+/trial.o /t 5120
+/t00.o 5112 bytes
+/t01.o 4713 bytes
+/t02.o 2958 bytes
+# _
+LR last index 2152 tree pages 34
+fsck => FSCK OK
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+bld -p stage -g plan t00.o t01.o t02.o -lc => BANKS 3 RESIDENT 2907
+file stage => stage: BSD65 a.out 0407 65C02 RAMWorks executable
+fsck => FSCK OK

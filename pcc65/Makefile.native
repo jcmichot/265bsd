@@ -1,0 +1,12 @@
+# Build in an empty directory on BSD65. Keep the active pass intact.
+pccflow: flow.o
+	ld -M -o pccflow flow.o -lc
+flow.o: /usr/src/pcc/flow.c
+	pcc -c -o flow.o /usr/src/pcc/flow.c
+
+pccinit: init.o initmain.o
+	ld -X -o pccinit init.o initmain.o -lc
+init.o: /usr/src/pcc/init.c
+	pcc -c /usr/src/pcc/init.c
+initmain.o: /usr/src/pcc/initmain.c
+	pcc -c /usr/src/pcc/initmain.c

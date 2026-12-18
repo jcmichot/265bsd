@@ -1,0 +1,6 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cc -c /usr/src/pcc/init.c => OBJECT BYTES 4094
+fsck => FSCK OK
+NATIVE INIT PASS

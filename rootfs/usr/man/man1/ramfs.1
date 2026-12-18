@@ -1,0 +1,6 @@
+RAMFS(1)    BSD65 0.17.4-alpa
+
+/tmp et /ram partagent des pages de 512 octets. /tmp deborde sur V7. /ram
+refuse une page si le pool est plein. Les inodes et la reservation des blocs
+utilisent V7. Les fichiers sont effaces au prochain demarrage. df -h indique
+les pages occupees. Voir man fstab.

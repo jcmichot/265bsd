@@ -1,0 +1,12 @@
+FSTAB(1)    BSD65 0.17.4-alpa
+
+/etc/fstab : device directory type options dump pass
+
+Exemple : /dev/hd2 /pro prodos ro 0 0
+
+16 volumes secondaires maximum. Types prodos (ro ou rw), v7 (ro ou rw).
+noauto desactive le rappel. Le repertoire doit exister. Sans entree, mount
+-a reprend /etc/mtab, ecrit apres montage et efface par umount.
+
+tmpfs /tmp tmpfs rw,size=auto 0 0. Remplacer auto par 8k ou 256k pour
+plafonner la memoire commune au demarrage.

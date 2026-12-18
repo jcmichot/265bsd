@@ -1,0 +1,27 @@
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+LR last index 5045 tree pages 79
+LR last index 5045 tree pages 79
+Disk II tested [1,2,3,4,5,6] found slot 6
+Uthernet II W5100 tested [2,3,5] not found
+Uthernet CS8900A tested [2,3,5] not found
+# cd /usr/src/x80
+# cc -S -o /tmp/test.s pccw.c
+# _
+LR last index 5045 tree pages 79
+ls -l /tmp/test.s => -rw-r--r--  1 root    151334 2024-03-01 00:20 /tmp/test.s
+LR last index 5045 tree pages 79
+as -o /trial.o /tmp/test.s => OBJECT BYTES 32527
+LR last index 5045 tree pages 79
+osplit /trial.o /t 7680 => /t05.o 6164 bytes
+/trial.o /t 7680
+/t00.o 4867 bytes
+/t01.o 6136 bytes
+/t02.o 7191 bytes
+/t03.o 1992 bytes
+/t04.o 6177 bytes
+/t05.o 6164 bytes
+# _
+LR last index 5045 tree pages 79
+fsck => FSCK OK

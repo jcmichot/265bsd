@@ -1,0 +1,19 @@
+pcc 33808
+pcc1 40976
+pcc2 44048
+pcc16 45072
+pccg16 44560
+pccpack 24080
+pccx 17424
+pccw 38416
+SmartPort card
+reset
+ROM RESET => Uthernet CS8900A tested [2,3,5] not found
+cc -o zpcc tiny.c => OBJECT BYTES 28
+zpcc => CC PASS
+cc -o zpccx jump.c => OBJECT BYTES 38
+zpccx => JUMP PASS
+cc -o zpccw /usr/src/pcc/wide.c => OBJECT BYTES 312
+zpccw => 4 1 210 9
+fsck => FSCK OK
+STAGE PASS

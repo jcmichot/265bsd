@@ -1,0 +1,27 @@
+ls -la /dev
+mkdir /prodos
+file /dev/fds5d1
+mount -t prodos /dev/fds5d1 /prodos
+mount
+cat /prodos/hello
+df -h
+umount /prodos
+file /dev/fds5d2
+mount -t prodos /dev/fds5d2 /prodos
+mount
+cat /prodos/hello
+df -h
+umount /prodos
+file /dev/fds6d1
+mount -t prodos /dev/fds6d1 /prodos
+mount
+cat /prodos/hello
+df -h
+umount /prodos
+file /dev/fds6d2
+mount -t prodos /dev/fds6d2 /prodos
+mount
+cat /prodos/hello
+df -h
+umount /prodos
+.exit
