@@ -1,43 +1,43 @@
 SmartPort card
 reset
 ROM RESET => . Project: https://github.com/jcmichot/265bsd
-cc -S -o /tmp/test.s pccg16.c million instructions 100 PC 85c3 bank changes 799214
-cc -S -o /tmp/test.s pccg16.c million instructions 200 PC 985f bank changes 2027706
-cc -S -o /tmp/test.s pccg16.c million instructions 300 PC acfe bank changes 4197408
-cc -S -o /tmp/test.s pccg16.c million instructions 400 PC d044 bank changes 6367365
-LR last index 6350 tree pages 100
-cc -S -o /tmp/test.s pccg16.c million instructions 500 PC a5ec bank changes 6706020
-LR last index 6350 tree pages 100
-cc -S -o /tmp/test.s pccg16.c million instructions 600 PC 53d8 bank changes 8252486
-cc -S -o /tmp/test.s pccg16.c million instructions 700 PC 8247 bank changes 9598940
-cc -S -o /tmp/test.s pccg16.c million instructions 800 PC 87be bank changes 10732730
+cc -S -o /tmp/test.s pccg16.c million instructions 100 PC 9c93 bank changes 857146
+cc -S -o /tmp/test.s pccg16.c million instructions 200 PC 50f8 bank changes 2108638
+cc -S -o /tmp/test.s pccg16.c million instructions 300 PC 89db bank changes 4269384
+cc -S -o /tmp/test.s pccg16.c million instructions 400 PC 8571 bank changes 6418112
+LR last index 6894 tree pages 108
+cc -S -o /tmp/test.s pccg16.c million instructions 500 PC 87ca bank changes 8556766
+cc -S -o /tmp/test.s pccg16.c million instructions 600 PC a9fd bank changes 8595072
+LR last index 6894 tree pages 108
+cc -S -o /tmp/test.s pccg16.c million instructions 700 PC 5c8f bank changes 10421720
+cc -S -o /tmp/test.s pccg16.c million instructions 800 PC c76f bank changes 11887504
+cc -S -o /tmp/test.s pccg16.c million instructions 900 PC a3a3 bank changes 13224548
 . Up to 16 secondary volumes can be mounted.
 . Run /bin/cards to list detected hardware.
 . Project: https://github.com/jcmichot/265bsd
 # cd /usr/src/x80
 # cc -S -o /tmp/test.s pccg16.c
 # _
-LR last index 6350 tree pages 100
-ls -l /tmp/test.s => -rw-r--r--  1 root    197289 2024-03-01 00:45 /tmp/test.s
-LR last index 6350 tree pages 100
-as -o /trial.o /tmp/test.s million instructions 100 PC aa25 bank changes 11464178
-as -o /trial.o /tmp/test.s million instructions 200 PC 8d88 bank changes 11499266
-as -o /trial.o /tmp/test.s million instructions 300 PC 8a09 bank changes 11533818
-as -o /trial.o /tmp/test.s => OBJECT BYTES 39431
-LR last index 6350 tree pages 100
-osplit /trial.o /t => /t04.o 1242 bytes
+LR last index 6894 tree pages 108
+ls -l /tmp/test.s => -rw-r--r--  1 root    214555 2024-03-01 00:49 /tmp/test.s
+LR last index 6894 tree pages 108
+as -o /trial.o /tmp/test.s million instructions 100 PC aa2a bank changes 14032520
+as -o /trial.o /tmp/test.s million instructions 200 PC a36a bank changes 14071704
+as -o /trial.o /tmp/test.s million instructions 300 PC a7d0 bank changes 14111036
+as -o /trial.o /tmp/test.s => OBJECT BYTES 42856
+LR last index 6894 tree pages 108
+osplit /trial.o /t => /t03.o 11753 bytes
 /trial.o /t
-/t00.o 10638 bytes
-/t01.o 10519 bytes
-/t02.o 5385 bytes
-/t03.o 11647 bytes
-/t04.o 1242 bytes
+/t00.o 11663 bytes
+/t01.o 11470 bytes
+/t02.o 7970 bytes
+/t03.o 11753 bytes
 # _
-LR last index 6350 tree pages 100
+LR last index 6894 tree pages 108
 fsck => FSCK OK
 SmartPort card
 reset
 ROM RESET => . Project: https://github.com/jcmichot/265bsd
-bld -o stage -g plan t00.o t01.o t02.o t03.o t04.o -lc => BANKS 5 RESIDENT 4049
+bld -o stage -g plan t00.o t01.o t02.o t03.o -lc => BANKS 4 RESIDENT 3900
 file stage => stage: BSD65 a.out 0407 65C02 RAMWorks executable
 fsck => FSCK OK

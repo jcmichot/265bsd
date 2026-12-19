@@ -1,4 +1,5 @@
-CMP(1)    BSD65 0.17.4-alpa
+CMP(1)    BSD65 0.22.3-alpa
 
-cmp fichier1 fichier2
-Compare les contenus. Code de retour nul si identiques.
+cmp [-s] [-l] file1 file2 [skip1 [skip2]] - Compare bytes. -s suppresses
+differences. -l lists byte positions and octal values. A leading zero
+selects octal offsets.

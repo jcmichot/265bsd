@@ -3,31 +3,31 @@
 #include "x80/abi.h"
 extern u8 inode(u16,u8*,u8);
 extern u8 borrowed;
+extern u8 native[];
 extern u16 end2,poolSize,poolUsed;
 extern u16 bankRuns,contextBlocks,relocated;
 extern u8 _BSS_RUN__,_BSS_SIZE__,_TABLES_LAST__;
 static Monitor info={110,TIMER,&maxproc,&counters,tasks,pages,mapped,bankmap,&slot,ip,
-    &clockSlot,&serialSlot,&serial,tags,super,&reserved,&background,&irqTotal,rd,serget,0,(u16)&_TABLES_LAST__,sampleClock};
+    &clockSlot,&serialSlot,&serial,tags,super,&reserved,&background,&irqTotal,rd,serget,0,(u16)&_TABLES_LAST__,sampleClock,native};
 u8 mountedPro;
 extern u16 mountIno;
 extern u8 mountedNFS;
+extern char vars[24][48];
+extern u8 attributes[24],groups[];
 static Xapi api={&fs,emit,text,inode,storefile,markexec,line,0,&pipein,&pipeLen,&output,&second,&sink,
     io,linkfile,groupPresent,pathbuf,&swapStart,&errorBlock,&ticks,
     &bankRuns,&contextBlocks,&relocated,&ramSwaps,&diskSwaps,&hits,&misses,
     &bankCount,&fsStage,&driveError,&readOnly,&noCache,legacyCards,&end2,
-    plot,&borrowed,&pos,flush,key,auxblock,0,number,&bash,&info,&failed,&mountedPro,&mountedNFS,mountPath,&cwd,&csSlot,ip,mac,&mountIno,cooperate,&poolSize,&poolUsed};
+    plot,&borrowed,&pos,flush,key,auxblock,0,number,&bash,&info,&failed,&mountedPro,&mountedNFS,mountPath,&cwd,&csSlot,ip,mac,&mountIno,cooperate,&poolSize,&poolUsed,(char*)vars,attributes,groups};
 static u8 extended(char *name,char *arg) {
-    char path[21];
+
     Exec h;
     u16 ino,n,obj;
     u8 chained=0;
 nextpass:
-    ino=obj=0;
+    obj=0;
     if(!strcmp(name,"cp"))name="/lib/pcopy";
-    if(!strchr(name,'/')&&strlen(name)<=14){
-        strcpy(path,"/bin/");strcat(path,name);ino=fs->find(path);
-    }
-    if(!ino)ino=fs->find(name);
+    ino=findCommand(name);
     if(!ino||(fs->mode(ino)&(REGULAR|1))!=(REGULAR|1)){
         if(!chained)return 0;
         goto bad;
@@ -51,6 +51,13 @@ reload:
     n=h.codeSize+h.data;
     if(fs->read(ino,16,(void*)0x8000,n)!=n)goto bad;
     memset((void*)(0x8000u+n),0,16384u-n);
+    /* Multi-bank ABI. The resident bootstrap is the only entry point.
+     * Refuse before calling it, including on an exec from another pass. */
+    if(h.flags==(A_MULTI|A_CALL)){
+        if(n!=12288)goto bad;
+        if(bankCount<REG(0x8006))goto nomem;
+        *(u16*)0x8008=ino;
+    }
     if(obj){
         n=fs->size(obj)-16;
         if(fs->read(obj,16,(void*)0x7100,n)!=n)goto bad;
@@ -63,7 +70,7 @@ reload:
         for(page=0;page<(h.reloc>>9);page++){
             bank=2+(page>>3);
             if(bank>=8)bank++;
-            if(bank>=bankCount){text("RAMWorks required\n");goto bad;}
+            if(bank>=bankCount)goto nomem;
             if(fs->read(ino,4112UL+512UL*page,(void*)0x9000,512)!=512)goto bad;
             REG(0x80ad)=bankmap[1]; /* scratch for the lexer window */
             REG(0x8010+(page>>3))=bankmap[bank];
@@ -127,6 +134,8 @@ reload:
     }
     counters.refresh=0;
     return 1;
+nomem:
+    text("RAMWorks required\n");failed=1;return 1;
 bad:
     failed=shfail(name,BADEXEC);return 1;
 }
@@ -139,10 +148,14 @@ BashFrame bash;
 static char functionStore[220];
 #pragma bss-name(pop)
 #pragma bss-name(pop)
+/* Resident pointers survive parser and shell overlay replacements. */
+char *bashPath, *bashVersion;
+/* Compare only a complete command name. Return its byte length. */
+extern u8 __fastcall__ shellName(char *p);
 u8 bashParse(void){
     bash.parsing=1;
     bash.error=1;
-    if(!extended("/bin/bash",""))text("bash: unavailable\n");
+    if(!extended(bash.mode?bashPath:"/lib/shparse",""))text("bash: unavailable\n");
     bash.parsing=0;
     if(!overlay(1)){flush();for(;;){}}
     return bash.root;
@@ -151,7 +164,7 @@ u8 bashParse(void){
 #pragma rodata-name ("DIAG")
 static void interpret(void){
     char *s=line;
-    u8 parent=bash.mode,started=0;
+    u8 parent=bash.mode,started=0,n;
     if(!strncmp(s,"/bin/",5))s+=5;
     if(!strncmp(s,"sh",2)&&(!s[2]||s[2]==' ')){
         if(s!=line)memmove(line,s,strlen(s)+1);
@@ -164,12 +177,15 @@ static void interpret(void){
         bash.mode=parent;
         return;
     }
-    if(!strncmp(s,"bash",4)&&(!s[4]||s[4]==' ')){
-        s+=4;
+    n=shellName(s);
+    if(n){
+        s+=n;
         while(*s==' ')s++;
         if(parent){text("bash: nested shell unavailable\n");return;}
+        bashPath=n==10?"/lib/bash205":"/bin/bash";
+        bashVersion=n==10?"2.05b-bsd65":"1.14.7-bsd65";
         bash.launching=1;
-        if(!extended("/bin/bash",s))text("bash: unavailable\n");
+        if(!extended(bashPath,s))text("bash: unavailable\n");
         bash.launching=0;
         bash.functions=functionStore;memset(functionStore,0,sizeof(functionStore));
         if(!parent&&bash.mode){bashContext(2);started=1;}

@@ -1,32 +1,32 @@
 SmartPort card
 reset
 ROM RESET => . Project: https://github.com/jcmichot/265bsd
-LR last index 6382 tree pages 100
-LR last index 6382 tree pages 100
+LR last index 6919 tree pages 109
+LR last index 6919 tree pages 109
 . Project: https://github.com/jcmichot/265bsd
 # cd /usr/src/pcc
 # cc -S -o /tmp/back.s back.c
 # _
-LR last index 6382 tree pages 100
+LR last index 6919 tree pages 109
 # ls -l /tmp/back.s
--rw-r--r--  1 root    192354 2024-03-01 00:44 /tmp/back.s
+-rw-r--r--  1 root    208673 2024-03-01 00:48 /tmp/back.s
 # _
-LR last index 6382 tree pages 100
-as -o /back.o /tmp/back.s => OBJECT BYTES 38614
-LR last index 6382 tree pages 100
-ls -l /back.o => -rw-r--r--  1 root     75404 2024-03-01 01:02 /back.o
-LR last index 6382 tree pages 100
+LR last index 6919 tree pages 109
+as -o /back.o /tmp/back.s => OBJECT BYTES 41839
+LR last index 6919 tree pages 109
+ls -l /back.o => -rw-r--r--  1 root     81901 2024-03-01 01:07 /back.o
+LR last index 6919 tree pages 109
 osplit /back.o /b => /b04.o 1611 bytes
 /back.o /b
-/b00.o 9202 bytes
-/b01.o 10503 bytes
-/b02.o 5278 bytes
-/b03.o 12020 bytes
+/b00.o 10227 bytes
+/b01.o 11413 bytes
+/b02.o 7779 bytes
+/b03.o 10809 bytes
 /b04.o 1611 bytes
 # _
-LR last index 6382 tree pages 100
-bld -o back -g /usr/src/pcc/back.gl b00.o b01.o b02.o b03.o b04.o -lc => BANKS 5 RESIDENT 4096
-ls -l /back => -rwxr-xr-x  1 root     44048 2024-03-01 01:08 /back
+LR last index 6919 tree pages 109
+bld -o back -g /usr/src/pcc/back.gl b00.o b01.o b02.o b03.o b04.o -lc => BANKS 5 RESIDENT 3916
+ls -l /back => -rwxr-xr-x  1 root     47632 2024-03-01 01:12 /back
 cat /tmp/.pcc.i => NO FILE
 fsck => FSCK OK
 SPLIT PASS back

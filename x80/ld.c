@@ -261,7 +261,7 @@ static void relocateUnit(Unit *u,u16 origin){
 #else
 int program(int argc,char **argv){
     u16 i,j;
-    u8 strip=0,module=0,overlay=0;
+    u8 heap=0,strip=0,module=0,overlay=0;
     u16 origin,entry,crt,count;
     char *dest="a.out";
     Exec h;
@@ -273,7 +273,7 @@ int program(int argc,char **argv){
         else if(EQ(argv[i],"-s"))strip=1;
         else if(EQ(argv[i],"-X")){overlay=1;strip=1;}
         else if(EQ(argv[i],"-M")){module=1;strip=1;}
-        else input(EQ(argv[i],"-lc")?"/lib/libc.a":argv[i]);
+        else input(EQ(argv[i],"-lcurses")?"/lib/libcurses.a":EQ(argv[i],"-lc")?"/lib/libc.a":argv[i]);
     }
     if(!nu||vol->find(dest))die("need objects and new output");
     for(i=0;i<ng;i++)if(GLOBAL(i)->type=='U'){outs("undefined ");die(GLOBAL(i)->name);}
@@ -283,10 +283,10 @@ int program(int argc,char **argv){
     if(useC&&length>8192)die("C65 stack overlap");
     if(!module&&!overlay&&!useC){
         if(length>7424)die("BRK image too big; use -X for passes");
-        if(lookup("_malloc")!=ng||lookup("_free")!=ng){
-            if(length>6144)die("BRK heap overlap");
-            if(length+ng*16UL+6>6144)strip=1;
-        }
+        /* Debug symbols otherwise occupy writable process memory. */
+        if(lookup("_malloc")!=ng || lookup("_calloc")!=ng ||
+           lookup("_realloc")!=ng || lookup("_brk")!=ng ||
+           lookup("_sbrk")!=ng || lookup("_xmalloc")!=ng || lookup("_xmallocram")!=ng)heap=strip=1;
         if(length+ng*16UL+6>7424)strip=1;
     }
     /* Preserve addresses of small existing modules. Large modules can
@@ -312,6 +312,14 @@ int program(int argc,char **argv){
         h.flags=A_CALL;h.codeSize+=6144;
     }else{
         /* Le chargeur BRK charge une image contiguë sans section supplémentaire. */
+        /* Reserve a private environment only for programs that use it. */
+        if(lookup("_envptr")!=ng || lookup("_getenv")!=ng || lookup("_setenv")!=ng ||
+           lookup("_putenv")!=ng || lookup("_unsetenv")!=ng ||
+           lookup("_execve")!=ng){
+            if(length>6912)die("environment exceeds image");
+            h.bss=512;h.syms=0;strip=heap=1;
+        }
+        if(heap)h.flags=A_PROC;
         h.codeSize+=h.syms;h.syms=0;
     }
     outputIno=os->save(dest,&h,16,0);if(!outputIno)die("create");offset=16;

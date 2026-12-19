@@ -1,3 +1,5 @@
+/* Cleared by startup with the other Language Card tables. */
+#pragma bss-name ("TASKDATA")
 /* Sessions simples, déclenchées localement. Pas de démon persistant.
  * Seul /pub est publié, sans accès aux commandes du noyau à distance. */
 #pragma code-name ("TRANSFER")
@@ -104,7 +106,7 @@ static u8 monitor(void) {
     if(!sendtext("2.65BSD STATUS\r\n"))return 0;
     while(sendtext("> ") && netline(1)) {
         if(!strcmp(RX,"quit"))return sendtext("Bye\r\n");
-        if(!strcmp(RX,"uname"))sendtext("2.65BSD 0.17.4-alpa APPLE2E 65C02\r\n");
+        if(!strcmp(RX,"uname"))sendtext("2.65BSD\r\n");
         else if(!strcmp(RX,"pwd"))sendtext("/pub\r\n");
         else sendtext("help uname pwd quit\r\n");
     }

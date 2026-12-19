@@ -1,7 +1,8 @@
-VI(1)    BSD65 0.17.4-alpa
+VI(1)    BSD65 0.22.3-alpa
 
 vi fichier
-Editeur plein ecran. Memoire de texte limitee a 8191 octets.
+Editeur plein ecran. Text capacity 65536 bytes, including line endings.
+RAMWorks with swap fallback.
 
 Dans vi,h, j, k, l deplacent le curseur, 0 et $ vont aux extremites, w et b
 changent de mot, gg et G vont au debut et a la fin. i, I, a, A passent en
@@ -13,3 +14,6 @@ ligne. :s/a/b/ remplace sur la ligne et :%s/a/b/ sur le texte. :w ecrit, :w
 nom enregistre sous un nom, :wq, :x ou ZZ enregistrent et quittent. :q
 quitte et :q! abandonne les changements. Valider chaque commande commencant
 par deux-points avec Entree.
+
+Search with /pattern and n. Substitution accepts V7 basic patterns and
+literal replacement text. Regex searches use lines up to 511 bytes.

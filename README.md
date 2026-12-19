@@ -4,21 +4,40 @@
 
 The system boots from a Unix V7 filesystem, runs a shell on an 80-column console, and includes `vi`, Unix utilities and a native K&R C toolchain. The project's own kernel runs on a 65C02 with **128 KiB of RAM**. RAMWorks adds space for process images, disk caching and large builds.
 
+[Release notes](docs/UPDATE.md)
+
+[Technical documentation](docs/TECH.md)
+
 ## Download image
 
-[**Download 265bsd.po**](https://raw.githubusercontent.com/jcmichot/265bsd/HEAD/265bsd.po) (32 MiB) — bootable disk image for the Apple //e Enhanced, Apple2js and MAME.
+[**Download 265bsd-025.po**](https://raw.githubusercontent.com/jcmichot/265bsd/HEAD/265bsd-025.po) (32 MiB) — bootable disk image for the Apple //e Enhanced, Apple2js and MAME.
 
 Keep the original image as a backup and boot from a writable copy.
 
 - **Apple //e Enhanced** — use a compatible hard disk controller such as BOOTi and select the image as the boot disk.
 - **[Apple2js](https://www.scullinsteel.com/apple//e)** — load the image as the first SmartPort hard disk and reset the emulator.
-- **MAME** — place `265bsd.po` next to `run.sh` in the [project directory](https://github.com/jcmichot/265bsd). The script creates `work.po` on first launch. See [EMULATORS.md](EMULATORS.md) for details.
+- **MAME** — place `265bsd-025.po` next to `run.sh` in the [project directory](https://github.com/jcmichot/265bsd). The script creates `work.po` on first launch. See [EMULATORS.md](docs/EMULATORS.md) for details.
 
 ## Processes and scheduling
 
 The kernel provides 4 to 64 process slots, depending on available RAM. At boot it tests periodic IRQ sources and uses the first one that delivers interrupts. A working timer lets the scheduler preempt processes that use the BRK interface.
 
 Without a periodic IRQ, scheduling is cooperative. The kernel polls the real-time clock when available, but a program that never yields or makes a system call can monopolize the CPU. Some commands, including compiler passes, run synchronously.
+
+## Console
+
+Boot always uses the built-in 80-column display. Run `cards` to check the ROM probes and `console` to see the active driver and geometry. Switch back with `console apple80`. The Apple keyboard stays active.
+
+| Command | Display | TERM |
+| --- | --- | --- |
+| `console apple80` | 80 by 24 | apple80 |
+| `console ultraterm` | Videx UltraTerm, 132 by 24, experimental | ultraterm |
+| `console serial 100 30` | Super Serial Card, 9600 8N1 | vt100 |
+| `console telnet 192.0.2.10 2323` | Outbound W5100 connection to a trusted console peer | vt100 |
+
+**Telnet gives the peer control of the shell without authentication or encryption.** Use only on an isolated network. No listener starts at boot. See `man console` and [TECH.md](docs/TECH.md#console-and-pipes).
+
+Both interactive shells set `COLUMNS`, `LINES` and `TERM`. The editor, system monitor, column listing and pager use the active size. Native C programs can use `ioctl(1, TIOCGWINSZ, &ws)` or the single-screen curses subset. See `man curses`.
 
 ## Storage
 
@@ -81,7 +100,7 @@ ProDOS also supports `-o rw` for selected operations, including copying to a new
 
 ## Native C compiler
 
-`/bin/cc` and `/bin/pcc` share an inode. PCC generates 65C02 machine code. All eight compiler programs rebuilt themselves byte for byte on a system with 64 auxiliary banks. The K&R compatibility suite currently passes 18 of 24 tests.
+`/bin/cc` and `/bin/pcc` share an inode. PCC generates 65C02 machine code. All 24 [K&R regression tests](tests/kr-current/) pass on the native compiler. The suite covers selected features of the language.
 
 Save this small K&R program as `twice.c` in a writable directory.
 
@@ -108,17 +127,17 @@ OBJECT BYTES 100
 42
 ```
 
-Plain ASCII copies of all three documents are installed in `/usr/local/265BSD` as `README.TXT`, `TECH.TXT` and `EMULATORS.TXT`.
+Plain ASCII copies of all four documents are installed in `/usr/local/265BSD` as `README.TXT`, `TECH.TXT`, `EMULATORS.TXT` and `UPDATE.TXT`.
 
-See [TECH.md](TECH.md) for the architecture, hardware support and known compiler limitations.
+See [TECH.md](docs/TECH.md) for the architecture, hardware support and known compiler limitations.
 
-## Apple2js console — 0.17.4
+## Apple2js console — 0.25-alpha
 
 ![265BSD running in Apple2js with a ProDOS floppy mounted on /prodos](docs/apple2js.webp)
 
-*265BSD 0.17.4 running in Apple2js on an emulated Apple //e Enhanced with 128 KiB of RAM. The 80-column display shows the output of the pipeline on the first line.*
+*265BSD 0.25-alpha running in Apple2js on an emulated Apple //e Enhanced with 128 KiB of RAM. The 80-column display shows the output of the pipeline on the first line.*
 
-### Reproduce the session on 0.17.4
+### Reproduce the session on 0.25-alpha
 
 In [Apple2js](https://www.scullinsteel.com/apple//e), insert a ProDOS floppy in Disk II drive 2. With the controller in slot 6, the drive appears as `/dev/fds6d2`. Create `/prodos` once and make sure it is free before mounting the floppy.
 
@@ -135,23 +154,24 @@ uptime
 
 `STREAM OK` confirms that the pipe transferred all 2,048 bytes. The floppy mounts read-only. Look for `/dev/fds6d2` on `/prodos` in the output of `df -hi`. The V7 floppy in the storage example above uses the same drive with different media.
 
-## A session on 265BSD 0.17.4
+## A session on 265BSD 0.25
 
 In this boot, the TimeMaster in slot 4 supplies the calendar clock. The Mockingboard in slot 1 supplies the scheduler IRQ. The first command sends 2,048 bytes through a pipe. `consume` prints `STREAM OK` after checking every byte and reaching end of file.
 
 ```console
-2.65BSD 0.17.4-alpa APPLE2E 65C02
+2.65BSD 0.25 APPLE2E 65C02
 Cards: last scan
 Boot controller: found slot 7
 Auxiliary RAM: 64 banks, total 4160 KiB
+Videx UltraTerm tested [1,2,3,4,5,6] not found
 Super Serial Card (SSC) tested [1,2,3,4,5,6] not found
 TimeMaster II H.O. tested [1,2,3,4,5,6] found slot 4
 No-Slot Clock: not probed (slot clock active)
 AppleMouse II tested [1,2,3,4,5,6] not found
-VIA 6522 #1 tested [1,2,5] found slot 1
-Mockingboard (2 VIA) tested [1] found slot 1
+VIA 6522 at +00 tested [1,2,5] found slot 1
+Mockingboard/Phasor tested [1] found slot 1
 VIA T1 IRQ: verified
-Timer: Mockingboard slot 1 IRQ 128 Hz
+Timer: Mockingboard/Phasor slot 1 IRQ 128 Hz
 Quantum 62.5 ms
 Disk II tested [1,2,3,4,5,6] found slot 6
 Uthernet II W5100 tested [2,3,5] not found
@@ -170,55 +190,65 @@ STREAM OK
 total 67
 drwxr-xr-x 12 root       208                - .
 drwxr-xr-x 12 root       208                - ..
-drwxr-xr-x  2 root      2064                - bin
+drwxr-xr-x  2 root      2080                - bin
 dr-xr-xr-x  2 root        32                - dev
-drwxr-xr-x  2 root        80                - etc
+drwxr-xr-x  2 root        96                - etc
 drwxr-xr-x  2 root        32                - home
 drwxr-xr-x  2 root       256                - lib
 drwxr-xr-x  2 root        32                - lost+found
 drwxr-xr-x  2 root        32                - ram
+drwxr-xr-x  2 root        32                - root
 drwxr-xr-x  2 root        32                - tmp
 -r--r--r--  1 root     26112                - unix
 drwxr-xr-x  7 root       112                - usr
 drwxr-xr-x  3 root        48                - var
 # ls -FCa /bin
-./          cut*        hd*         netstat*    reboot*     tcp*
-../         date*       head*       newfs*      renice*     tee*
-append*     dd*         help*       nfs*        rev*        telnet*
-ar*         df*         ifconfig*   nice*       rm*         telnetd*
-as*         dhcp*       iostat*     nl*         rmdir*      test*
-basename*   dirname*    jobs*       nm*         save*       ticks*
-bash*       disk*       kill*       nslookup*   sed*        time*
-benchmark*  diskcheck*  killall*    od*         sh*         top*
-bld*        diskerr*    ld*         osplit*     sha1*       touch*
-c4*         dmesg*      less*       pcc*        sha256*     tr*
-cache*      dns*        let*        pcc1*       size*       udp*
-cards*      du*         listen*     pcc16*      sleep*      umount*
-cat*        echo*       ln*         pcc2*       sort*       uname*
-cc*         ed*         ls*         pccg16*     strip*      uniq*
-cc1*        expr*       make*       pccpack*    sum*        uptime*
-cgen*       file*       man*        pccw*       swap*       vi*
-cksum*      find*       mem*        pccx*       sync*       vmstat*
-clear*      free*       mkdir*      ping*       sysctl*     wc*
-clocktest*  fsck*       mkfile*     printf*     systat*     write*
-cmp*        ftp*        more*       ps*         tac*
-cp*         ftpd*       mount*      pwd*        tail*
-cpp*        grep*       mv*         ranlib*     tar*
+./            date*         jobs*         pcc1*         swap*
+../           dd*           join*         pcc16*        sync*
+../           dhcp*         kill*         pcc2*         sysctl*
+append*       dirname*      killall*      pccg16*       systat*
+ar*           disk*         ld*           pccpack*      tac*
+as*           diskcheck*    less*         pccw*         tail*
+awk*          diskerr*      let*          pccx*         tar*
+basename*     dmesg*        lex*          ping*         tcp*
+bash*         dns*          listen*       primes*       tee*
+bash-1.14.7*  du*           ln*           printenv*     telnet*
+bash-2.05b*   echo*         look*         printf*       telnetd*
+benchmark*    ed*           ls*           ps*           test*
+bld*          egrep*        make*         pwd*          ticks*
+c4*           env*          man*          random*       time*
+cache*        expr*         mem*          ranlib*       top*
+cal*          factor*       mkdir*        reboot*       touch*
+cards*        false*        mkfifo*       renice*       tr*
+cat*          fgrep*        mkfile*       rev*          true*
+cc*           file*         more*         rm*           tsort*
+cc1*          find*         mount*        rmdir*        tty*
+cgen*         free*         mv*           save*         udp*
+checkeq*      fsck*         netstat*      sed*          umount*
+cksum*        ftp*          newfs*        sh*           uname*
+clear*        ftpd*         nfs*          sha1*         uniq*
+clocktest*    grep*         nice*         sha256*       uptime*
+cmp*          hd*           nl*           size*         vi*
+comm*         head*         nm*           sleep*        vmstat*
+console*      help*         nslookup*     sort*         wc*
+cp*           hostname*     od*           split*        write*
+cpp*          ifconfig*     osplit*       strip*        yacc*
+cut*          iostat*       pcc*          sum*          yes*
 #
 ```
 
 ### Disk usage with four secondary volumes
 
-After mounting the sample disks shown above, `df -hi` reports both space and inode usage. ProDOS has no Unix inode table, so its inode columns contain dashes. The AUX line shows the memory pool shared by `/ram` and `/tmp`.
+After mounting the sample disks shown above, `df -hi` reports both space and inode usage. ProDOS has no Unix inode table, so its inode columns contain dashes. The final AUX line shows the memory pool shared by `/ram` and `/tmp`. Use `df / /home` to select just those filesystems. Files and relative paths work too. Each volume appears once.
 
 ```console
 # df -hi
 Filesystem       Size     Used    Avail Use% Inodes IUsed IFree  IU% Mount
-/dev/hd1      31.1MiB   1.8MiB  29.3MiB   6%   8192   491  7701   6% /
-AUX /ram + /tmp: 0/2047 pages (512 B), /tmp overflow on V7
+/dev/hd1      30.1MiB   1.8MiB  28.3MiB   7%   8192   505  7687   7% /
 /dev/hd3      16.0MiB  65.5KiB  15.9MiB   1%   1016     3  1013   1% /home
 /dev/hd4       8.0MiB  65.5KiB   7.9MiB   1%   1016     3  1013   1% /opt
 /dev/hd2      32.0KiB   8.0KiB  24.0KiB  25%      -     -     -    - /prodos
 /dev/fds6d2  140.0KiB   4.5KiB 135.5KiB   4%     40     3    37   8% /floppy
+AUX /ram + /tmp: 0/2039 pages (512 B), /tmp overflow on V7
 #
 ```

@@ -30,6 +30,7 @@ typedef struct {
     u8 (*serialKey)(void);
     u16 residentEnd,lcEnd;
     void (*sample)(void);
+    u8 *native;
 } Monitor;
 extern Metrics counters;
 extern Process tasks[];

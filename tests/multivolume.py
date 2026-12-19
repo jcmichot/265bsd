@@ -1,9 +1,11 @@
 """Inject block media at the ProDOS driver entry, keeping guest FS code intact."""
 import hashlib, json, os, subprocess, sys, tempfile
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from installbin import Volume
 
-v=Volume(bytearray(Path('265bsd.po').read_bytes()))
+v=Volume(bytearray(Path('265bsd-025.po').read_bytes()))
 checks=[]
 for i in [0,3,55,56,64,513]:
     data=bytes((j*37+1)%256 for j in range(i))

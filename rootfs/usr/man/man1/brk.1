@@ -1,0 +1,6 @@
+BRK(1)    BSD65 0.22.3-alpa
+
+Include <stdlib.h> for malloc(n), calloc(count,size), realloc(ptr,n),
+free(ptr). Zero size returns NULL. Failed growth preserves ptr. Include
+<unistd.h> for brk(address) and sbrk(increment). Query with sbrk(0). Errors
+return -1 for break changes. Code and heap share 7424 bytes.

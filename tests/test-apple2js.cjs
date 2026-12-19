@@ -117,6 +117,17 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         portB=(v&62)|((v&32)?128:0)|((v&16)?0:64);
     }
     const mb=Number(process.env.MB_SLOT||0);
+    // Phasor native chip selects: bit 4 = VIA 1, bit 7 = VIA 2.
+    // The guest must never broadcast writes or access the sound ports.
+    const nativePhasor=process.env.PHASOR_MODE==='native';
+    function viaOffset(o) {
+        if (!process.env.PHASOR_MODE) return process.env.MB_MIRROR ? o&127 : o;
+        if (nativePhasor) {
+            if (o<16 || (o&0x60)) return -1;
+            if ((o&0x90)===0x90) return -1;
+        }
+        return (process.env.MB_MIRROR ? 0 : o&128) | (o&15);
+    }
     const via=new Uint8Array(256);
     via[14]=via[142]=128;
     let due=Infinity, period=0, tcDue=Infinity;
@@ -137,7 +148,8 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
             }
             if(ms&&p===192+ms)return signature[o]||0;
             if(mb&&p===0xc0+mb){
-                if(process.env.MB_MIRROR)o&=127;
+                o=viaOffset(o);
+                if(o<0)return 0;
                 if(o===13)return cpu.getCycles()>=due?0xc0:0;
                 if(o===4&&due<=cpu.getCycles()){
                     do due+=period;while(due<=cpu.getCycles());
@@ -151,7 +163,9 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
             return p===0xc0+drive?sp.read(p,o):0;},
         write(p,o,v){
             if(mb&&p===0xc0+mb){
-                if(process.env.MB_MIRROR)o&=127;
+                o=viaOffset(o);
+                if(process.env.PHASOR_MODE)
+                    assert.ok([4,5,6,11,14,134].includes(o),'unexpected VIA write '+o);
                 via[o]=v;
                 if(o===14)via[o]=(v&128)?v:128;
                 if(o===5){
@@ -342,7 +356,8 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         }
         throw Error('timeout '+cmd+' PC='+cpu.getPC().toString(16)+'\n'+screen());
     }
-    await until('','Cards: last scan');
+    if(process.env.PHASOR_MODE)await until('','Welcome to 2.65BSD');
+    else await until('','Cards: last scan');
     assert.equal(seen.size,3);
     if(process.env.MAKE_FLOW){
         await until('cd /tmp','');
@@ -406,7 +421,7 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
             await until('df -h','AUX /ram + /tmp: 2/');
             await until('cp /bin/pccg16 /tmp/large','');
             await until('cmp /tmp/large /bin/pccg16 && echo MATCH','\nMATCH\n');
-            await until('mount',nb===1?'31/31':'34/2047');
+            await until('mount',nb===1?'23/23':'34/2039');
             await until('rm /tmp/large','REMOVED');
             await until('mount','AUX /ram + /tmp: 2/');
             await until('mount -t prodos hd2','ProDOS /pro RO');
@@ -437,9 +452,16 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         const prefix='/'+unit[0];
         await until('as -o '+obj+' '+base+'.s','OBJECT BYTES');
         await until('ls -l '+obj,obj);
-        await until('osplit '+obj+' '+prefix,'00.o ');
+        // The + entries in front.gl live in the last module. Keep
+        // parse65 with program by cutting before the parser loop.
+        const limit=unit==='front'?' 11200':'';
+        await until('osplit '+obj+' '+prefix+limit,'00.o ');
         console.log(screen().split('osplit ').at(-1));
-        const count=unit==='front'?4:5;
+        // The number of modules depends on function boundaries.
+        const listing=screen().split('osplit ').at(-1);
+        assert.ok(!listing.includes('osplit:'),listing);
+        const count=(listing.match(/\d\d\.o \d+ bytes/g)||[]).length;
+        assert.ok(count>0,listing);
         const pieces=Array.from({length:count},(_,i)=>unit[0]+'0'+i+'.o');
         await until('cd /','');
         await until('bld -o '+unit+' -g /usr/src/pcc/'+unit+'.gl '+pieces.join(' ')+' -lc','BANKS '+count);
@@ -606,7 +628,7 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         keys.push(113);await until('','Context blocks');
         await until('vmstat 1 2','Delta read');
         assert.equal(screen().split('Context blocks').length,2,screen());
-        await until('sysctl kern.osrelease','0.17.4-alpa');
+        await until('sysctl kern.osrelease','0.25');
         console.log('VIDEO PASS',nb);return null;
     }
     if(process.env.YIELD_TEST){
@@ -715,15 +737,18 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         console.log('PID PASS',nb);return null;
     }
     if(process.env.JOBS_TEST){
-        const banner='2.65BSD 0.17.4-alpa APPLE2E 65C02';
+        const banner='2.65BSD 0.25 APPLE2E 65C02';
         assert.ok(screen().startsWith(banner+'\nCards: last scan\n'),screen());
-        const initial=screen().split('\n').slice(1,-1).join('\n');
+        const initial=screen().split('Welcome to 2.65BSD')[0].split('\n').slice(1,-1).join('\n');
         console.log(screen());
         await until('cards',initial);
-        await until('sleep 220 &','\n9\n');
-        await until('sleep 200 &','\n10\n');
-        await until('jobs','10 8 WAIT');
-        assert.ok(screen().includes('9 8 WAIT'));
+        // /etc/rc can launch commands before the first prompt.
+        const shellPid=main.read(3,0xcd);
+        const first=main.read(2,0xa0)+1, next=first+1;
+        await until('sleep 220 &','\n'+first+'\n');
+        await until('sleep 200 &','\n'+next+'\n');
+        await until('jobs',next+' '+shellPid+' WAIT');
+        assert.ok(screen().includes(first+' '+shellPid+' WAIT'));
         console.log(screen());
         await until('echo ONE TWO | wc','1 2 8');
         await until('echo ok > /tmp/msg','');
@@ -731,10 +756,13 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         await until('cp /tmp/msg /tmp/msg2','FILE ERROR');
         await until('size /tmp/msg2','\n3\n');
         await until('less /tmp/msg2','\nok\n');
-        await until('kill -STOP 9','');
-        await until('jobs','9 8 STOP');
-        await until('kill -CONT 9','');
-        await until('jobs','10 8 WAIT');
+        await until('kill -STOP '+first,'');
+        await until('jobs',first+' '+shellPid+' STOP');
+        await until('bg '+first,'');
+        await until('jobs',next+' '+shellPid+' WAIT');
+        await until('kill -TERM -'+first,'');
+        await until('jobs',next+' '+shellPid+' WAIT');
+        assert(!screen().split('# jobs').at(-1).includes(first+' '+shellPid+' WAIT'));
         await until('killall sleep','');
         await until('jobs','No scheduled tasks');
         await until('sleep 1 &','');
@@ -750,6 +778,22 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         await until('cards','Timer: ');
         console.log(screen());
         assert.equal(cpu.read(0x2ed),Number(process.env.EVENT_TEST));
+        if(process.env.PHASOR_MODE){
+            if(process.env.EVENT_TEST==='2'){
+                assert.equal(cpu.read(0x2ef),mb);
+                assert.equal(period,7990);
+                assert.ok(screen().includes('Timer: '+(nativePhasor?'Phasor native':'Mockingboard/Phasor')+' slot '+mb+' IRQ 128 Hz'));
+                await until('produce | consume','STREAM OK');
+                await until('systat -irq -1',nativePhasor?'Timer Phasor native':'Timer Mockingboard/Phasor');
+                await until('dmesg',nativePhasor?'Phasor native slot ':'Mockingboard/Phasor slot ');
+                assert.ok(samples>5);
+                console.log('Verified IRQ returns',samples);
+            }else{
+                assert.equal(via[14]&64,0);
+                assert.equal(via[11],0);
+            }
+            return null;
+        }
         if(cpu.read(0x2ed)){
             await until("write spin.s 'jmp $8000'","SAVED");
             await until('as spin.s spin','NATIVE BYTES');
@@ -1034,20 +1078,38 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         await until('dmesg','signal 30');
         console.log('MONITOR PASS',nb);return;
     }
-    if(quick==='bash'){
-        await until('/bin/bash --version','GNU bash 1.14.7 - BSD65 partial port');
+    if(quick==='bash'||quick==='bash205'){
+        const modern=quick==='bash205';
+        const shell=modern?'bash-2.05b':'bash';
+        const version=modern?'2.05b':'1.14.7';
+        await until('/bin/bash-1.14.7 --version','GNU bash 1.14.7');
+        await until('/bin/'+shell+' --version','GNU bash '+version+' - BSD65 partial port');
         await until('x=parent','');
-        await until("bash -c 'x=child; cd /tmp; echo $x; pwd'","\nchild\n/tmp\n");
+        await until(shell+" -c 'x=child; cd /tmp; echo $x; pwd'","\nchild\n/tmp\n");
         await until('echo $x; pwd','\nparent\n/\n');
-        await until("bash -c 'if false; then echo NO; elif true; then echo YES; fi'","\nYES\n");
-        await until("bash -c 'case xyz in x*) echo CASE_OK ;; *) echo NO ;; esac'","\nCASE_OK\n");
-        await until("bash -c '! false && echo BANG_OK'","\nBANG_OK\n");
-        await until("bash -c 'i=0; while [ $i -lt 3 ]; do i=$(($i+1)); done; echo $i'","\n3\n");
-        await until('bash','bash$ _');
-        await until('echo $BASH_VERSION','\n1.14.7-bsd65\n');
+        await until(shell+" -c 'if false; then echo NO; elif true; then echo YES; fi'","\nYES\n");
+        await until(shell+" -c 'case xyz in x*) echo CASE_OK ;; *) echo NO ;; esac'","\nCASE_OK\n");
+        await until(shell+" -c '! false && echo BANG_OK'","\nBANG_OK\n");
+        await until(shell+" -c 'i=0; while [ $i -lt 3 ]; do i=$(($i+1)); done; echo $i'","\n3\n");
+        await until(shell,'bash$ _');
+        await until('echo $BASH_VERSION','\n'+version+'-bsd65\n');
+        if(modern){
+            await until('echo $0','/bin/bash-2.05b');
+            await until('a[2]=two; a[45]=remote','');
+            await until('echo ${a[2]} ${a[45]} ${#a[45]}','\ntwo remote 6\n');
+            await until('p=aa/bb/cc','');
+            await until('echo ${p#*/} ${p##*/} ${p%/*} ${p%%/*}','\nbb/cc cc aa/bb aa\n');
+            await until('echo $p','\naa/bb/cc\n');
+            await until('[[ $p == aa* ]] && echo MATCH','\nMATCH\n');
+            await until('[[ $p != aa* ]] || echo NEG','\nNEG\n');
+            await until('if [[ $p == zz* ]]; then echo BAD; else echo MISS; fi','\nMISS\n');
+            await until('i=0; until [ $i -eq 2 ]; do i=$(($i+1)); done; echo $i','\n2\n');
+            await until('while true; do echo ONCE; break; done','\nONCE\n');
+            await until('for i in ; do echo WRONG; done; echo EMPTY_OK','\nEMPTY_OK\n');
+        }
         await until('help for','for NAME [in WORDS ... ;] do COMMANDS; done');
         await until("alias ll='ls -FC'",'');
-        await until('ll /usr','include/\n');
+        await until('ll /usr','include/');
         await until('unalias ll','');
         await until('echo a{1,2}{x,y}','\na1x a1y a2x a2y\n');
         await until('echo "{x,y}"','\n{x,y}\n');
@@ -1069,7 +1131,7 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         await until("echo 'g() { echo arg:$1; }' > /tmp/s",'');
         for(const row of ['g pass','if test 1 -eq 1','then','echo outer:$1','fi'])
             await until("echo '"+row+"' >> /tmp/s",'');
-        await until('bash /tmp/s Jean','\narg:pass\nouter:Jean\n');
+        await until(shell+' /tmp/s Jean','\narg:pass\nouter:Jean\n');
         await until('fsck','FSCK OK');
         console.log('BASH PORT PASS',nb);return;
     }
@@ -1223,7 +1285,7 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         console.log('MIXED PASS',nb);return;
     }
     if(quick==='unix') {
-        await until('uname','2.65BSD 0.11.6 APPLE2E');
+        await until('uname -v','2.65BSD 0.25 APPLE2E');
         await until('/bin/let "2+3*4"','\n14\n');
         await until('let "12/0"','division by 0');
         await until('x=15; echo $((($x+1)*3))','\n48\n');
@@ -1374,12 +1436,11 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
     await until('disk','BOOT SLOT '+drive+' BLOCKS '+blocks+' SWAP '+(blocks-256)+'-'+(blocks-1));
     await until('ifconfig',card?'W5100 SLOT '+slot:'W5100 ABSENT');
     if(peripherals) {
-        await until('cards','SSC 2 THUNDERCLOCK 5');
-        await until('console serial','SSC 9600 8N1');
-        serialKeys.push(...Buffer.from('echo SERIALOK\r'));
-        await until('','SERIALOK');
+        await until('cards','Super Serial Card (SSC)');
+        serialKeys.push(...Buffer.from('echo SERIALOK\rconsole apple80\r'));
+        await until('console serial','apple80 80x24');
         assert.ok(serialText.includes('\r\nSERIALOK\r\n'));
-        await until('console local','LOCAL');
+        await until('console local','apple80 80x24');
         return {until,screen};
     }
     if(quick) return;
@@ -1485,6 +1546,7 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
     if(process.argv.includes('--release'))return boot(Number(process.env.BANKS||1),null,3,'release');
     if(process.argv.includes('--large'))return boot(Number(process.env.BANKS||1),null,3,'large');
     if(process.argv.includes('--monitor'))return boot(Number(process.env.BANKS||1),null,3,'monitor');
+    if(process.argv.includes('--bash205'))return boot(Number(process.env.BANKS||1),null,3,'bash205');
     if(process.argv.includes('--bash'))return boot(Number(process.env.BANKS||1),null,3,'bash');
     if(process.argv.includes('--find'))return boot(Number(process.env.BANKS||1),null,3,'find');
     if(process.argv.includes('--dev'))return boot(Number(process.env.BANKS||1),null,3,'dev');

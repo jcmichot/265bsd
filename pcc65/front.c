@@ -45,7 +45,7 @@ static PROC slide()
 #endif
 #ifdef HOST
 PccTree tree;
-static short big[3958];
+static short big[4864];
 #define table(i) big[i]
 #else
 static u16 ino;
@@ -56,15 +56,20 @@ static int table(index)
 u16 index;
 {
     u8 page=index>>8,slot=index>=1979;
-    u16 size=page==15?236:512;
+    /* The three new pages use a separate bank to avoid the source
+     * spool at $4000. Small configurations read through V7. */
+    u8 bank=page<16?2:3;
+    u8 low=page&15;
+    u16 size=512;
     if(pccTags[slot]!=page+1){
-        if(tablePages&(((u16)1)<<page)){
-            os->aux(1,os->monitor->bankmap[2],0x20+2*page,tableSlot(slot));
+        if(page<16?(tablePages&(((u16)1)<<low)):(pccTags[2]&(1<<low))){
+            os->aux(1,os->monitor->bankmap[bank],0x20+2*low,tableSlot(slot));
         }else{
             if(vol->read(ino,(u16)page*512,tableSlot(slot),size)!=size)error65("pcc.tbl");
-            if(*os->banks>=3){
-                os->aux(2,os->monitor->bankmap[2],0x20+2*page,tableSlot(slot));
-                tablePages|=((u16)1)<<page;
+            if(*os->banks>bank){
+                os->aux(2,os->monitor->bankmap[bank],0x20+2*low,tableSlot(slot));
+                if(page<16)tablePages|=((u16)1)<<low;
+                else pccTags[2]|=1<<low;
             }
         }
         pccTags[slot]=page+1;
@@ -128,10 +133,13 @@ static u8 aliasCount,declaring,fileAliases;
 #define RETURNS
 #endif
 static Index pointerFn;
+static u8 localStatic;
+static u16 enumNext,enumValue[16];
 #ifdef RETURNS
 static char fnName[144];
 static Index fnBase[12];
 static u8 fnCount;
+#endif
 static PROC spelling(id, out)
 Index id;
 char *out;
@@ -150,6 +158,7 @@ char *out;
     while(isalnum(*p)||*p=='_')*out++=*p++;
     *out=0;
 }
+#ifdef RETURNS
 static Index invocation(op, target, args)
 u8 op;
 Index target;
@@ -172,7 +181,7 @@ Index args;
 #else
 #define invocation(op,target,args) node(op,target,args,0)
 #endif
-#if defined(BIGTREE) && defined(__PCC65__)
+#ifdef __PCC65__
 /* Keep each dispatch table and its cases inside one 12 KiB module. */
 static Index reduceRest();
 #endif
@@ -182,7 +191,29 @@ Index *v;
 {
     switch(r){
     case 1:case 12:return v[0]?node(r,v[0],v[1],0):v[1];
-    case 5:return node(5,v[0],0,0);
+    case 5:localStatic=0;fileAliases=aliasCount;return v[0]==2?0:node(5,v[0],0,0);
+    case 7:localStatic=0;return 0;
+    case 14:localStatic=0;return v[0];
+    /* V7 cgram.y enum productions. A zero alias type marks an integer
+     * constant. Store its value independently of the current IR window. */
+    case 31:case 32:case 33:return 2;
+    case 34:case 35:enumNext=0;return 0;
+    case 36:case 37:return 0;
+    case 38:case 39:
+        if(aliasCount==16)error65("aliases");
+        if(r==39){
+            Index value=v[2];
+            if(NODE(value).op==180)enumNext=NODE(value).l+256*NODE(value).r;
+            else{
+                if(NODE(value).op!=165)error65("enum value");
+                spelling(value,candidate);
+                enumNext=wordValue(candidate);
+            }
+        }
+        spelling(v[0],aliasAt(aliasCount));
+        aliasType[aliasCount]=0;
+        enumValue[aliasCount++]=enumNext++;
+        return 0;
     case 30:case 44:return v[0];
     case 42:return node(42,0,0,v[0]);
     case 40:return node(r,v[0],v[2],NODE(v[0]).extra);
@@ -221,6 +252,10 @@ Index *v;
     case 63:return v[0];
     case 24:return 2; /* implicit int, e.g. register n */
     case 6:case 15:
+        if(localStatic){
+            localStatic=0;
+            if(r==15)return node(185,v[0],v[2],v[1]);
+        }
         if(declaring){
             u8 local=r==15;
             Index id=v[1+local];
@@ -248,7 +283,7 @@ Index *v;
         error65("type combination");return 0;
     case 61:return v[1];
     case 178:case 57:return v[0];
-#if defined(BIGTREE) && defined(__PCC65__)
+#ifdef __PCC65__
     default:return reduceRest(r,v);
     }
 }
@@ -308,7 +343,8 @@ Index *v;
     case 159:return node(r,0,0,v[2]);
     case 139:case 140:case 141:case 142:case 143:case 144:case 145:case 146:
         return node(r,v[0],v[3],v[1]);
-    case 93:case 90:case 26:return 0;
+    case 26:localStatic=v[0]==4;return 0;
+    case 93:case 90:return 0;
     case 48:case 52:case 60:case 69:case 70:case 94:case 150:
     case 164:case 165:case 167:case 177:case 3:return v[0];
     case 67:return node(r,v[0],v[1],0);
@@ -366,12 +402,12 @@ static char words65[]={
     'f','l','o','a','t',0,
     'd','o','u','b','l','e',0,
     'g','o','t','o',0,
-    's','t','a','t','i','c',0
+    's','t','a','t','i','c',0,'e','n','u','m',0
 };
-static u8 kwStart[]={0,4,9,16,19,24,30,34,41,50,55,61,68,74,83,86,93,98,106,113,119,127,136,141,147,154,159};
+static u8 kwStart[]={0,4,9,16,19,24,30,34,41,50,55,61,68,74,83,86,93,98,106,113,119,127,136,141,147,154,159,166};
 static char punct[]={'(',')','{','}','[',']',',',';','=',0};
-static u8 values[]={2,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,1,2,7,3,4,6,2,2};
-static u8 codes[]={33,33,36,38,39,43,45,48,34,34,33,34,41,42,44,40,47,46,35,35,34,33,33,33,33,37,34};
+static u8 values[]={2,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,1,2,7,3,4,6,2,4,2};
+static u8 codes[]={33,33,36,38,39,43,45,48,34,34,33,34,41,42,44,40,47,46,35,35,34,33,33,33,33,37,34,49};
 /* Classify a token before conversion. No 32-bit arithmetic is needed
  * to tell whether a decimal, octal or hex integer fits in one word. */
 static int needsLong(first, end)
@@ -414,6 +450,10 @@ Index *value;
         }
         for(k=0;k<aliasCount;k++){
             if(strlen(aliasAt(k))==cursor-start&&!strncmp(start,aliasAt(k),cursor-start)){
+                if(!aliasType[k]){
+                    *value=node(180,enumValue[k]&255,enumValue[k]>>8,0);
+                    return 4;
+                }
                 *value=aliasType[k];return 33;
             }
         }
@@ -516,9 +556,9 @@ static PROC parse65()
                 IRMAGIC=153;return;
 #endif
             }
-            a=action(yysindex[state],token);
+            a=action(table(4096+2*state),token);
             if(a>=0){v=val;token=-1;goto push;}
-            r=action(yyrindex[state],token);
+            r=action(table(4097+2*state),token);
             if(r<=0){
 #ifdef HOST
                 fprintf(stderr,"offset %lu before %.42s ",(unsigned long)(cursor-src),cursor);
@@ -562,7 +602,7 @@ char **argv;
 {
     FILE *f;
     if(argc!=3||!(f=fopen(argv[1],"rb")))return 2;
-    if(fread(big,2,3958,f)!=3958)return 2;
+    if(fread(big,2,4864,f)!=4864)return 2;
     fclose(f);f=fopen(argv[2],"rb");
     if(!f||fread(src,1,65535,f)>65534)return 2;
     fclose(f);
@@ -579,6 +619,9 @@ char **argv;
     case 0:break;
 #ifndef BIGTREE
     case 2:
+        /* Compact spills reuse the command marker. Restore it before
+         * restarting the parser with 16-bit indices. */
+        memcpy((char*)0x7100,"PCC!",4);
         os->command="/bin/pcc16";goto resume;
 #endif
     default:freePages();return 1;

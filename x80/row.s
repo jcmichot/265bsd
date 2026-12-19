@@ -3,14 +3,14 @@
 .setcpu "65C02"
 .export _showRow, _emptyRow, _textRow
 .importzp ptr1
-line = $72a0
+line = $7240
 .segment "CODE"
 _emptyRow:
         lda #$a0
-        ldx #79
-:       sta line,x
-        dex
-        bpl :-
+        ldx $e063
+:       dex
+        sta line,x
+        bne :-
         rts
 
 ; AX pointe sur une ligne terminée par LF ou NUL. Retourner la position
@@ -23,7 +23,7 @@ _textRow:
         beq @end
         cmp #10
         beq @end
-        cpy #80
+        cpy $e063
         bcs @skip
         cmp #9
         bne :+
@@ -53,8 +53,40 @@ _textRow:
 ; 80STORE restreint PAGE2 à la mémoire vidéo texte. Restaurer la banque
 ; principale avant de réautoriser les IRQ et avant le retour à l'appelant.
 _showRow:
-        cmp #24
+        cmp $e064
         bcs @done
+        ldx $e062
+        beq @apple
+        ldx #3
+        ldy #0
+        jsr $d0d0
+        ; VT100 erase-to-end avoids transmitting trailing blanks at 9600.
+        ldy $e063
+        lda $e062
+        cmp #2
+        bcc @length
+@trim:  lda line-1,y
+        cmp #$a0
+        bne @length
+        dey
+        bne @trim
+@length:sty ptr1
+        ldy #0
+        cpy ptr1
+        beq @tail
+@out:   phy
+        lda line,y
+        ldx #4
+        jsr $d0d0
+        ply
+        iny
+        cpy ptr1
+        bcc @out
+@tail:  cpy $e063
+        bcs @done
+        ldx #5
+        jmp $d0d0
+@apple:
         asl
         tax
         lda rows,x

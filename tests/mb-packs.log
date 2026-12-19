@@ -1,0 +1,12 @@
+/tmp/tmpc2btfql_/many.c(24): Warning: Parameter 'ac' is never used
+/tmp/tmpc2btfql_/many.c(24): Warning: Parameter 'av' is never used
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+many => invalid module pack
+fsck => FSCK OK
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+many => module 256 and return OK
+fsck => FSCK OK

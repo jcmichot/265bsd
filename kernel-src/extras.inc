@@ -129,13 +129,31 @@ static u8 readvars(char *file) {
     return err;
 }
 static u8 lastBuiltin(void);
+#pragma code-name ("SH")
+static u8 exportVar(char *name){
+    char *eq=strchr(name,'=');
+    u8 len=eq?eq-name:strlen(name),i;
+    if(!len||!alpha(*name))return 1;
+    for(i=0;name[i];i++)if(name[i]==31)name[i]=' ';
+    if(eq || slotOf(name,len)==NVARS)setvar(name,len,eq?eq+1:"");
+    i=slotOf(name,len);
+    if(i==NVARS||err)return 1;
+    attributes[i]=1;
+    return 0;
+}
+#pragma code-name ("SHX")
 static u8 builtin(void) {
     char *p;
     u8 i;
-    if(!strncmp(line,"export ",7)) {
-        p=strchr(line+7,'=');
-        if(p)setvar(line+7,p-line-7,p+1);
-        return err;
+    if(!strncmp(line,"export ",7)){
+        char *next;
+        p=line+7;
+        while(*p){
+            next=split(p);
+            if(exportVar(p))return 1;
+            p=next;
+        }
+        return 0;
     }
     if(!strncmp(line,"[ ",2)) {
         i=strlen(line);
@@ -154,14 +172,22 @@ static u8 builtin(void) {
     if(!strcmp(line,"set -u")||!strcmp(line,"set +u")){
         strict=line[4]=='-';return 0;
     }
-    if(!strcmp(line,"set")) {
-        for(i=0;i<NVARS;i++)if(*vars[i]){text(vars[i]);emit(10);}
+    if(!strcmp(line,"set")||!strcmp(line,"export")) {
+        for(i=0;i<NVARS;i++)if(*vars[i]&&attributes[i]!=2&&(*line==115||attributes[i])){text(vars[i]);emit(10);}
         return 0;
     }
     if(!strncmp(line,"unset ",6)){
-        for(i=0;i<NVARS;i++)if(!strncmp(line+6,vars[i],strlen(line+6))&&vars[i][strlen(line+6)]=='=')vars[i][0]=0;
+        p=line+6;
+        while(*p){
+            char *next=split(p);
+            i=slotOf(p,strlen(p));
+            if(i==23){vars[23][5]=0;attributes[23]=0;}
+            else if(i<23)releaseVar(i);
+            p=next;
+        }
         return 0;
     }
+#pragma code-name ("SHX")
     if(!strcmp(line,"shift")) {
         if(!argc)return shfail("shift",BADSHIFT);
         for(i=1;i<argc;i++)strcpy(params[i],params[i+1]);
@@ -176,7 +202,7 @@ static u8 builtin(void) {
     }
     return lastBuiltin();
 }
-#pragma code-name ("DIAG")
+#pragma code-name ("SHX")
 static u8 lastBuiltin(void){
     char *p;
     u8 i;

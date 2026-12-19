@@ -1,0 +1,11 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cc -o check check.c => OBJECT BYTES 2970
+check => v7 math OK
+RTC OK
+v7 syscalls OK
+result 0
+
+echo $? => 0
+fsck => FSCK OK

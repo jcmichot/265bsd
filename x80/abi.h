@@ -1,7 +1,12 @@
 #ifndef BSD65_CALL_ABI
 #define BSD65_CALL_ABI
+#ifdef BSD65_SOURCE_TREE
+#include "../kernel-src/sys.h"
+#include "../kernel-src/monitor.h"
+#else
 #include "../sys.h"
 #include "../monitor.h"
+#endif
 #include "../bash/frame.h"
 /* ABI appel, commandes de premier plan. La table reste en RAM principale.
  * Tous les participants emploient la même pile C cc65 en page zéro $80. */
@@ -47,6 +52,9 @@ typedef struct {
     void (*yieldCPU)(void);
     /* The pool limit is fixed before the first temporary file is opened. */
     u16 *poolSize,*poolUsed;
+    char *bindings;
+    u8 *attributes;
+    u8 *groups;
 } Xapi;
 typedef u8 (*Xentry)(Xapi*);
 #endif

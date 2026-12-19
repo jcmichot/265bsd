@@ -1,0 +1,7 @@
+MKFIFO(1)    BSD65 0.22.3-alpa
+
+mkfifo path ... - Create a V7 FIFO for scheduled processes. Open both ends
+before transferring data.
+
+Example: mkfifo /tmp/f, then consume < /tmp/f & in the background, produce >
+/tmp/f and wait.

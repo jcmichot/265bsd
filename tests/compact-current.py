@@ -1,13 +1,15 @@
 """Rebuild one compact compiler pass from an installed BSD65 toolchain."""
 from pathlib import Path
 import argparse, os, subprocess, tempfile
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from installbin import Volume
 
 parser = argparse.ArgumentParser()
 parser.add_argument('deps',type=Path)
 parser.add_argument('unit',choices=['front','back'])
 parser.add_argument('output',type=Path)
-parser.add_argument('--boot',type=Path,default=Path('265bsd.po'))
+parser.add_argument('--boot',type=Path,default=Path('265bsd-025.po'))
 args = parser.parse_args()
 if args.output.exists():
     parser.error('output exists')

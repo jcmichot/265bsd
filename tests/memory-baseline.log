@@ -1,0 +1,50 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+ -o heap heap.c
+OBJECT BYTES 1731
+# _
+ -o large large.c
+OBJECT BYTES 2415
+# _
+PASS native cc
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+mem => 1 AUX BANKS / 128 KIB
+heap => heap passed
+large => large passed
+heap 20 calls, reads/call [ 25 ]
+xmem 22 calls, reads/call [ 25 ]
+fsck => FSCK OK
+
+break ok
+move ok
+heap passed
+# large
+disk only
+large passed
+# fsck
+FSCK OK
+# _
+PASS 128 KiB
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+mem => 64 AUX BANKS / 4160 KIB
+heap => heap passed
+large => large passed
+heap 20 calls, reads/call [ 25 ]
+xmem 22 calls, reads/call [ 25 ]
+fsck => FSCK OK
+
+break ok
+move ok
+heap passed
+# large
+36 frames
+large passed
+# fsck
+FSCK OK
+# _
+PASS 4160 KiB

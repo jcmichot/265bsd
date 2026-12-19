@@ -1,8 +1,9 @@
 """Boot a private disk, check the installed docs and mount four secondary volumes."""
 import os,sys,subprocess,tempfile
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from installbin import Volume
-v=Volume(bytearray(Path(os.environ.get('BSD65_BOOT','265bsd.po')).read_bytes()))
+v=Volume(bytearray(Path(os.environ.get('BSD65_BOOT','265bsd-025.po')).read_bytes()))
 s=Path('tests/test-apple2js.cjs').read_text()
 s=s.replace('cpu.step();',r"""
     if(globalThis.media && media.has(cpu.read(0x43)) &&
@@ -35,7 +36,7 @@ probe=r"""
         await until(cmd,'');console.log('SNAP',screen());
     }
     await until('ls -l /usr/local/265BSD','TECH.TXT');
-    for(const name of ['README.TXT','EMULATORS.TXT'])assert.ok(screen().includes(name));
+    for(const name of ['README.TXT','EMULATORS.TXT','UPDATE.TXT'])assert.ok(screen().includes(name));
     console.log('DOCS',screen());
     globalThis.media=new Map();
     Buffer.from('BSD6').forEach((b,i)=>cpu.write(0x8a0+i,b));
@@ -60,6 +61,20 @@ probe=r"""
     const df=screen().split('# df -hi').at(-1);
     for(const path of ['/home','/opt','/prodos','/floppy'])assert.ok(df.includes(path));
     console.log('RESULT',screen());
+    assert.ok(df.indexOf('AUX /ram')>df.indexOf('/floppy'));
+    const checkDF=async(cmd,expected)=>{
+        await until(cmd,'');
+        const report=screen().split('# '+cmd+'\n').at(-1);
+        console.log(cmd,report);
+        assert.deepEqual(report.match(/^\/dev\/\S+|^AUX/gm)||[],expected);
+    };
+    await checkDF('df / /home',['/dev/hd1','/dev/hd3']);
+    await checkDF('df -hi /prodos /floppy',['/dev/hd2','/dev/fds6d2']);
+    await checkDF('df -i /etc/hostname /bin',['/dev/hd1']);
+    await checkDF('df /tmp',['/dev/hd1','AUX']);
+    await checkDF('df /missing /opt',['/dev/hd4']);
+    await until('cd /home','');
+    await checkDF('df .',['/dev/hd3']);
     return null;
 """
 s=s.replace("await until('','Cards: last scan');","await until('','Welcome to 2.65BSD');if(true){"+probe+"}")

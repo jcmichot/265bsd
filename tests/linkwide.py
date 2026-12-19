@@ -4,13 +4,15 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from installbin import Volume
 
 parser = argparse.ArgumentParser()
 parser.add_argument('deps',type=Path)
 parser.add_argument('unit',choices=['front','back','pcc16','pccg16','pccpack','pcc','pccx','pccw'])
 parser.add_argument('stage',type=Path)
-parser.add_argument('--boot',type=Path,default=Path('265bsd.po'))
+parser.add_argument('--boot',type=Path,default=Path('265bsd-025.po'))
 parser.add_argument('output',type=Path)
 args = parser.parse_args()
 if args.output.exists():
@@ -32,6 +34,9 @@ v.file(2,'plan',plan,0o100644)
 probe = r"""
     let modules=process.env.MODULES;
     if(process.env.WIDE_FRONT==='1'){
+        // Keep the scanner's two pages at $bc00 free while reading source.
+        await until('osplit t00.o r 11000','r01.o');
+        modules=modules.replace('t00.o','r00.o r01.o');
         await until('osplit t03.o q 9000','q01.o');
         modules=modules.replace('t03.o','q00.o q01.o');
     }

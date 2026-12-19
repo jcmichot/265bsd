@@ -1,0 +1,111 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+/bin/ls /etc => fstab     hostname  motd      rc
+ls /etc => fstab     hostname  motd      rc
+l /etc => total 6
+drwxr-xr-x  2 root        96                - .
+drwxr-xr-x 12 root       336                - ..
+-rw-r--r--  1 root        79                - fstab
+-rw-r--r--  1 root        18                - hostname
+-r--r--r--  1 root       260                - motd
+-rw-r--r--  1 root        23                - rc
+/bin/ls -la /etc => total 6
+drwxr-xr-x  2 root        96                - .
+drwxr-xr-x 12 root       336                - ..
+-rw-r--r--  1 root        79                - fstab
+-rw-r--r--  1 root        18                - hostname
+-r--r--r--  1 root       260                - motd
+-rw-r--r--  1 root        23                - rc
+lf /usr => ./        ../       bin/      include/  local/    man/      src/
+/bin/ls -FCa /usr => ./        ../       bin/      include/  local/    man/      src/
+bash => 
+alias => alias l='ls -la'
+alias lf='ls -FCa'
+/bin/ls /etc => fstab     hostname  motd      rc
+ls /etc => fstab     hostname  motd      rc
+l /etc => total 6
+drwxr-xr-x  2 root        96                - .
+drwxr-xr-x 12 root       336                - ..
+-rw-r--r--  1 root        79                - fstab
+-rw-r--r--  1 root        18                - hostname
+-r--r--r--  1 root       260                - motd
+-rw-r--r--  1 root        23                - rc
+/bin/ls -la /etc => total 6
+drwxr-xr-x  2 root        96                - .
+drwxr-xr-x 12 root       336                - ..
+-rw-r--r--  1 root        79                - fstab
+-rw-r--r--  1 root        18                - hostname
+-r--r--r--  1 root       260                - motd
+-rw-r--r--  1 root        23                - rc
+lf /usr => ./        ../       bin/      include/  local/    man/      src/
+/bin/ls -FCa /usr => ./        ../       bin/      include/  local/    man/      src/
+unalias l => 
+ls /etc => fstab     hostname  motd      rc
+exit => 
+cal 9 1752 => September 1752
+ S  M Tu  W Th  F  S
+       1  2 14 15 16
+17 18 19 20 21 22 23
+24 25 26 27 28 29 30
+
+
+
+factor 84 => 84: 2 2 3 7
+primes 10 20 => 11
+13
+17
+19
+tty => /dev/console
+tsort graph => red
+blue
+pink
+uniq -c dup => 2 apple
+1 pear
+checkeq bad => bad:
+   Unfinished EQ
+join -a one two => a foo red
+a foo blue
+a bar red
+a bar blue
+b two
+c three
+grep -n pear aa => 3:pear
+comm -12 aa bb => pear
+cmp -l aa bb => 1 141 142
+2 160 154
+3 160 165
+4 154 145
+5 145 12
+6 12 160
+7 157 145
+8 162 141
+9 141 162
+10 156 12
+cmp: EOF on bb
+fgrep -in APP aa => 1:apple
+look -f PE aa => pear
+cat aa | random 1 => apple
+orange
+pear
+split -2 aa part => 
+echo $? => 0
+cat partaa => apple
+orange
+cat partab => pear
+tail +2 aa => orange
+pear
+tail -1 aa => pear
+head -n 2 aa => apple
+orange
+yes ok | head => ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+ok
+fsck => FSCK OK

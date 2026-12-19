@@ -28,12 +28,15 @@ while off<len(archive):
     off+=26+size+(size&1)
 assert off==len(archive)
 routines="""
-malloc free indcall setjmp longjmp mul16 sync puts puts80 utoa strtoul putchar exit getpid getppid fork wait read write close open
+time alarm sleep envptr getenv setenv unsetenv putenv execve dup2 waitpid getpgrp setpgid killpg mkfifo index rindex swab ltol3 l3tol atol srand rand dup pipe kill isatty mkdir rmdir
+malloc free calloc realloc brk sbrk xmalloc xmallocram xfree xread xwrite xram indcall setjmp longjmp mul16 sync puts puts80 utoa strtoul putchar exit getpid getppid fork wait read write close open
 isalpha isupper islower isdigit isxdigit isspace ispunct isalnum isprint
 iscntrl toupper tolower printf getchar creat unlink inv16 not16 eq16 ne16
 bfread bfwrite ult16 ugt16 ule16 uge16 udiv16 umod16 ushr16
 lt16 gt16 le16 ge16 shl16 shr16 div16 mod16 memcpy memset memcmp strchr strrchr strstr
 """
+curses="initscr endwin clear erase refresh move addch addstr getch ttycols ttylines".split()
+routines+=" ioctl "+" ".join(curses)
 for name in routines.split()+["w"+str(i) for i in range(38)]:
     src=out/'routine.s'
     binary="WBINARY = 1\n" if name[0]=='w' and name[1:].isdigit() and (8<=int(name[1:])<=20 or name=="w23") else ""
@@ -55,6 +58,7 @@ def archive65(path, members):
     path.write_bytes(pack('<H',0o177545)+record('__.SYMDEF',len(index))+index+lib)
 
 archive65(out/'libc.a',members)
+archive65(out/'libcurses.a',[(n,o) for n,o in members if n in curses])
 # The resident dispatcher supplies bank-aware versions of the ABI helpers.
 bridge=[]
 for i,name in enumerate(("indcall","setjmp","longjmp")):

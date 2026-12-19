@@ -1,0 +1,24 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cd /usr/src/lang => 
+awk '$2 > 4 {print NR,$1,$2}' rows => 2 blue 7
+3 red 10
+cat rows | awk '{print $NF}' => 3
+7
+10
+awk '/^red/' rows => red 3
+red 10
+awk -f sum.awk rows => start
+3 20 13
+awk -f bykey.awk rows => red 13
+blue 7
+lex math.l => 
+yacc -d math.y => 
+cat y.tab.h => #define NUMBER 257
+lex math.l => lex: output exists
+cc -o math y.tab.c => OBJECT BYTES 4975
+cat formula | math => answer 14
+echo '3*4+2' | math => answer 14
+echo '1+2+3' | math => answer 6
+fsck => FSCK OK

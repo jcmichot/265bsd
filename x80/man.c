@@ -12,6 +12,7 @@ int program(int argc, char **argv){
     if(!strcmp(topic,"-k"))topic="index";
     if(!strncmp(topic,"/bin/",5))topic+=5;
     if(!strncmp(topic,"/usr/bin/",9))topic+=9;
+    if(!strncmp(topic,"/usr/local/bin/",15))topic+=15;
     if(!*topic||strlen(topic)>12||strchr(topic,'/'))goto missing;
     strcpy(path,"/usr/man/man1/");
     strcat(path,topic);

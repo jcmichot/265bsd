@@ -1,5 +1,9 @@
-SYSCTL(1)    BSD65 0.17.4-alpa
+SYSCTL(1)    BSD65 0.22.3-alpa
 
 sysctl [-a ou cle]
 Toutes les valeurs ou une cle, par exemple sysctl kern.uptime ou sysctl
 hw.physmem. Lecture seule.
+
+vm.heap and vm.stack report allocator and stack diagnostics. kern.textcheck
+compares resident code with disk on request. 0 equal, 1 mismatch, 2 read
+error.

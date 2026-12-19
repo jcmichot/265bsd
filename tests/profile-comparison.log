@@ -1,0 +1,68 @@
+hits231
+Phase 2: 163,446,447 cycles
+  67,422,117  41.25%  kernel copy and cache
+  44,978,894  27.52%  kernel low
+  28,609,205  17.50%  GNU direct relay
+   7,388,648   4.52%  GNU bridge
+   3,589,742   2.20%  slot and firmware
+   3,180,645   1.95%  GNU resident and runtime
+   2,319,132   1.42%  main $6cxx
+   1,253,371   0.77%  main $6bxx
+   1,076,323   0.66%  main $9cxx
+     966,452   0.59%  main $80xx
+Phase 7: 4,352,490 cycles
+   2,832,698  65.08%  GNU direct relay
+     627,571  14.42%  kernel copy and cache
+     187,506   4.31%  GNU resident and runtime
+     168,062   3.86%  kernel low
+     107,690   2.47%  main $9cxx
+      99,744   2.29%  main $6cxx
+      88,242   2.03%  GNU generated code
+      86,493   1.99%  slot and firmware
+      61,740   1.42%  GNU bridge
+      53,952   1.24%  main $6bxx
+Phase 8: 8,270,830 cycles
+   5,501,070  66.51%  GNU direct relay
+     784,455   9.48%  kernel copy and cache
+     596,101   7.21%  GNU resident and runtime
+     365,735   4.42%  kernel low
+     205,689   2.49%  main $9cxx
+     204,056   2.47%  GNU bridge
+     169,132   2.04%  GNU generated code
+     157,928   1.91%  main $6cxx
+     124,554   1.51%  slot and firmware
+      85,424   1.03%  main $6bxx
+final232
+Phase 2: 134,506,901 cycles
+  53,737,760  39.95%  kernel copy and cache
+  41,105,374  30.56%  kernel low
+  16,833,330  12.51%  GNU direct relay
+   6,783,030   5.04%  GNU bridge
+   5,687,311   4.23%  slot and firmware
+   3,148,732   2.34%  GNU resident and runtime
+   2,169,511   1.61%  main $6cxx
+   1,172,443   0.87%  main $6bxx
+     966,452   0.72%  main $80xx
+     825,930   0.61%  GNU generated code
+Phase 7: 3,215,459 cycles
+   1,801,838  56.04%  GNU direct relay
+     558,426  17.37%  kernel copy and cache
+     188,108   5.85%  kernel low
+     183,430   5.70%  GNU resident and runtime
+      99,744   3.10%  main $6cxx
+      94,179   2.93%  slot and firmware
+      88,202   2.74%  GNU generated code
+      61,740   1.92%  GNU bridge
+      53,952   1.68%  main $6bxx
+      44,275   1.38%  main $9cxx
+Phase 8: 6,006,196 cycles
+   3,481,573  57.97%  GNU direct relay
+     698,020  11.62%  kernel copy and cache
+     591,776   9.85%  GNU resident and runtime
+     343,611   5.72%  kernel low
+     204,036   3.40%  GNU bridge
+     169,096   2.82%  GNU generated code
+     157,928   2.63%  main $6cxx
+     119,871   2.00%  slot and firmware
+      85,424   1.42%  main $6bxx
+      82,071   1.37%  main $9cxx

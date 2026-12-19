@@ -136,8 +136,8 @@ local function transfer()
     elseif op == 2 then
         -- La zone réservée au noyau et aux modules reste en lecture seule.
         if block == 0 or (block >= 1026 and block < 1078)
-           or (block >= 65090 and block < 65153)
-           or (block >= 65237 and block < 65279) then return 0x2b end
+           or (block >= 65090 and block < 65174)
+           or (block >= 65216 and block < 65279) then return 0x2b end
         local data = {}
         for i = 1, 512 do
             data[i] = string.char(space:read_u8(address + i - 1))

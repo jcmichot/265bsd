@@ -2,21 +2,7 @@
  * à la compilation. Aucun appel direct aux routines du noyau. */
 #include "io.h"
 static u8 failed;
-#if defined(CMD_cmp)
-static void command(char *arg) {
-    char *other=split(arg),copy[128];
-    u8 a=openfile(arg,0),b=openfile(other,0),n,i;
-    u32 pos=0;
-    do {
-        n=readbuf(a);memcpy(copy,BUF,n);
-        if(n!=readbuf(b))error("SIZE DIFFERS");
-        for(i=0;i<n;i++)if(copy[i]!=BUF[i]){
-            text("DIFFER BYTE ");number(pos+i+1);emit(10);failed=1;return;
-        }
-        pos+=n;
-    }while(n);
-}
-#elif defined(CMD_touch)
+#if defined(CMD_touch)
 static void command(char *arg) {
     char *p;
     if(!*arg)error("TOUCH FILE");
@@ -96,7 +82,7 @@ static void command(char *arg) {
 #else
 /* Réserver une marge pour le code, la pile et le tableau de lignes. */
 static char data[4096];
-#if !defined(CMD_sed) && !defined(CMD_tr)
+#if !defined(CMD_tr)
 static char *rows[256];
 #endif
 static u16 input(char *file) {
@@ -109,28 +95,6 @@ static u16 input(char *file) {
     data[total]=0;
     return total;
 }
-#ifdef CMD_sed
-static void command(char *arg) {
-    char *file=split(arg),*from=arg+2,*to,*flags,*p;
-    u8 global,done=0,n;
-    if(*arg!='s'||!arg[1]||!(to=strchr(from,arg[1]))||to==from||
-       !(flags=strchr(to+1,arg[1]))){error("SED SYNTAX");return;}
-    *to++=0;*flags++=0;
-    global=!strcmp(flags,"g");
-    if(*flags&&!global){error("SED FLAG");return;}
-    n=strlen(from);
-    input(file);
-    if(failed)return;
-    for(p=data;*p;) {
-        if(!done&&*p==*from&&!strncmp(p,from,n)){
-            text(to);p+=n;done=!global;
-        } else {
-            if(*p==10)done=0;
-            emit(*p++);
-        }
-    }
-}
-#else
 static void command(char *arg) {
     char *p,*q,*a=arg,*b=arg,*file=arg,*end;
     u16 i,j,n,count=0;
@@ -155,8 +119,6 @@ static void command(char *arg) {
         if(!strncmp(file,"-u ",3)||!strcmp(file,"-u"))unique=1;
         if(reverse||unique)file=split(file);
     }
-#elif defined(CMD_uniq)
-    unique=1;
 #endif
     n=input(file);
     if(failed)return;
@@ -216,7 +178,6 @@ static void command(char *arg) {
     }
 #endif
 }
-#endif
 #endif
 int entry(void) {
     command(args);flush();return failed;

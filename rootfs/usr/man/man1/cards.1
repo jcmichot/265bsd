@@ -1,4 +1,4 @@
-CARDS(1)    BSD65 0.17.4-alpa
+CARDS(1)    BSD65 0.22.3-alpa
 
 dmesg, cards, probe
 dmesg lit /var/log/messages en entier. cards affiche les cartes et les slots
@@ -10,3 +10,7 @@ II, VIA et les essais IRQ sont ceux de l'amorcage. Les pilotes actifs de
 stockage et d'horloge restent inchanges. Les numeros entre crochets donnent
 les slots effectivement testes. Not found indique un test negatif, not
 probed un test non effectue. Le W5100 est prioritaire sur le CS8900A.
+
+Phasor native uses VIA 1 at $Cn10. Mockingboard/Phasor means compatible mode
+at $Cn00. Timer 1 provides 128 Hz after IRQ verification. Do not change
+modes while the timer is active.

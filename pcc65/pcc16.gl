@@ -4,8 +4,6 @@ _errors 6
 _yylen 179
 +_yydefred 305
 +_yydgoto 114
-+_yysindex 610
-+_yyrindex 610
 +_yygindex 114
 _used 2
 _cursor 2
@@ -25,8 +23,11 @@ _dirty 1
 _fnName 144
 _fnBase 24
 _fnCount 1
-_words65 166
-_kwStart 27
+_words65 171
+_kwStart 28
 _punct 10
-_values 27
-_codes 27
+_values 28
+_codes 28
+_localStatic 1
+_enumNext 2
+_enumValue 32

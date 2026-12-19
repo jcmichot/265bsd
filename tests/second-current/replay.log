@@ -1,1 +1,19 @@
-pcc 33808 46de14a3b1287caf9c40fe51eec9f991a0a20253843c1f9c5071307a59910b12
+pcc 33808
+pcc1 43536
+pcc2 47632
+pcc16 46608
+pccg16 47632
+pccpack 25616
+pccw 39440
+pccx 18448
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cc -o zpcc tiny.c => OBJECT BYTES 28
+zpcc => CC PASS
+cc -o zpccx jump.c => OBJECT BYTES 38
+zpccx => JUMP PASS
+cc -o zpccw /usr/src/pcc/wide.c => OBJECT BYTES 312
+zpccw => 4 1 210 9
+fsck => FSCK OK
+STAGE PASS

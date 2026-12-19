@@ -1,4 +1,8 @@
 #include "../out/bashhelp.h"
+#ifdef BASH205
+#undef SHELL_VERSION
+#define SHELL_VERSION "2.05b"
+#endif
 /* Le texte de mkbuiltins peut documenter des options absentes du port.
  * Les syntaxes réduites ont leur propre fiche. */
 static const char *localHelp[]={

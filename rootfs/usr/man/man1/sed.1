@@ -1,5 +1,40 @@
-SED(1)    BSD65 0.17.4-alpa
+SED(1)    BSD65 0.22.3-alpa
 
-sed 's/ancien/nouveau/g' [fichier]
-Remplacement litteral. Sans g, remplace la premiere occurrence de chaque
-ligne.
+sed [-ng] script [file ...] or sed [-ng] [-e script] [-f scriptfile] ...
+[file ...]
+
+V7 stream editor. -n suppresses default printing. -g makes substitutions
+global. Repeat -e and -f in execution order. With no file, sed reads a pipe
+or the console (Ctrl-D to end). A single dash selects standard input.
+
+Select lines by number, $ (last line), /RE/ or a comma-separated inclusive
+range. Use ! to invert selection and braces to group commands. Separate
+commands with semicolons or newlines.
+
+Regular expressions: ^ $ . * [a-z] [^a-z] and \( ... \) with \1 to \9. Use
+\n to match an embedded newline and // to reuse the previous RE. No extended
+regex syntax.
+
+s/RE/replacement/[gpP] replaces the first match, or all matches with g. Use
+& for the whole match and \1 to \9 for captured text. p prints on success, P
+prints the first line. An alternate delimiter is allowed. s///w file writes
+successful results.
+
+p P print all or the first line. d D delete all or the first line. n N read
+or append the next line. h H copy or append to hold space. g G copy or
+append from hold space. x exchanges spaces. = prints the line number. l
+lists escaped text. q quits. y/abc/ABC/ translates characters.
+
+:label defines a target. b branches, t branches on substitution success.
+With no target they end the cycle. Use a, i or c followed by a backslash and
+a newline in a script file to append, insert or change text. r file reads
+after the cycle. w file writes pattern space. Output files are truncated
+during compilation. Never use an input file as output.
+
+Limits: 1024 bytes each for pattern space, hold space and logical script
+lines, 47 instructions, 1800 bytes of compiled text and expressions, 20
+nested groups, 12 matcher frames. Use ASCII text. Shell pipes are staged.
+Prefer a file argument for large inputs.
+
+Examples: sed -n '2,5p' file  /  sed 's/^/ > /' file  /  sed -n
+'s/^\([^:]*\):.*/\1/p' file

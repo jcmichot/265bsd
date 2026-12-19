@@ -1,0 +1,16 @@
+AWK(1)    BSD65 0.22.3-alpa
+
+awk [-Fc] 'pattern { action }' [file ...] or awk [-Fc] -f script [file ...].
+Use a pipe for stdin. Default separator is whitespace. -F sets one delimiter
+byte.
+
+BEGIN, END, NR, NF, $0, $1 to $32, $NF, FS, OFS, length(), print, printf (%s
+and %d), next, exit, assignments, +=, -=, ++, integer arithmetic and
+comparisons. Patterns support /text/, ~, !~, V7 extended regular
+expressions. Use for (k in a) print k,a[k] to iterate keys.
+
+Limits: 16 rules, 1024 script bytes, 383 bytes per record, 24 variables
+including array entries, 47 bytes per value, 16-bit integers. No floating
+point, nested control blocks.
+
+Example: awk -f /usr/src/lang/bykey.awk /usr/src/lang/rows

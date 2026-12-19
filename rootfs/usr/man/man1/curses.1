@@ -1,0 +1,7 @@
+CURSES(1)    BSD65 0.22.3-alpa
+
+Single screen, immediate output. Include <curses.h>. Compile with cc -c
+demo.c then cc -o demo demo.o -lcurses. Use initscr(), move(row,col),
+addch(c), addstr(s), refresh(), getch(), clear(), erase(), endwin().
+Coordinates start at zero. LINES and COLS query the active console. No
+windows or colors.

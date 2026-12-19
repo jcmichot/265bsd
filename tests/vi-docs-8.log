@@ -1,0 +1,16 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+vi /usr/local/265BSD/README.TXTiTEST-G0rZ:wq => VI EXIT
+vi /usr/local/265BSD/TECH.TXTiTEST-G0rZ:wq => VI EXIT
+fsck => FSCK OK
+PASS 8 edit README.TXT 13457
+PASS 8 edit TECH.TXT 44357
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+vi /usr/local/265BSD/README.TXTGgg:q => VI EXIT
+vi /usr/local/265BSD/TECH.TXTGgg:q => VI EXIT
+fsck => FSCK OK
+PASS 8 yes README.TXT 13457
+PASS 8 yes TECH.TXT 44357

@@ -1,0 +1,113 @@
+IMAGE 0.19.1
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cc -o check check.c => OBJECT BYTES 1731
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+mem => 1 AUX BANKS / 128 KIB
+trial 1
+check => heap passed
+whole command 2625578
+cycles 0 14687,14803,14406
+cycles 1 14812,14812,14821,14812
+cycles 2 21474,22022,14594
+cycles 3 102045,14333,15429
+cycles 4 28635,15047
+cycles 5 14393,14370,14457,14486,14457
+sum 408895
+trial 2
+check => heap passed
+whole command 2556045
+cycles 0 14803,14687,14406
+cycles 1 14812,14812,14821,14812
+cycles 2 21590,21906,14603
+cycles 3 103940,14209,15429
+cycles 4 14417,15047
+cycles 5 14509,14486,14457,14486,14465
+sum 396697
+trial 3
+check => heap passed
+whole command 2570023
+cycles 0 14803,14803,14406
+cycles 1 14812,14821,14821,14821
+cycles 2 21590,21906,14478
+cycles 3 117813,14325,15313
+cycles 4 14417,15047
+cycles 5 14509,14486,14457,14486,14457
+sum 410571
+trial 4
+check => heap passed
+whole command 2555877
+cycles 0 14803,14803,14406
+cycles 1 14812,14812,14821,14812
+cycles 2 21590,22022,14594
+cycles 3 101541,14325,15429
+cycles 4 14417,14931
+cycles 5 28913,14486,14457,14486,14457
+sum 408917
+trial 5
+check => heap passed
+whole command 2549047
+cycles 0 14687,14803,14406
+cycles 1 14812,14812,14821,14812
+cycles 2 21474,22022,14594
+cycles 3 97461,14325,15429
+cycles 4 14309,14931
+cycles 5 14393,14370,14341,14370,14457
+sum 389629
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+mem => 64 AUX BANKS / 4160 KIB
+trial 1
+check => heap passed
+whole command 2931575
+cycles 0 14803,14687,14290
+cycles 1 14820,14696,14705,14863
+cycles 2 55631,21906,14594
+cycles 3 114239,14325,15429
+cycles 4 14417,15047
+cycles 5 14509,14486,14457,14486,14341
+sum 440731
+trial 2
+check => heap passed
+whole command 2853723
+cycles 0 14803,14687,14406
+cycles 1 14812,14812,14705,48946
+cycles 2 21474,21906,14594
+cycles 3 114230,14325,15429
+cycles 4 14417,15055
+cycles 5 14509,14486,14457,14486,14457
+sum 440996
+trial 3
+check => heap passed
+whole command 2820954
+cycles 0 14803,14687,14406
+cycles 1 14696,14696,14705,14812
+cycles 2 21474,22073,14594
+cycles 3 114239,14325,15429
+cycles 4 14301,14931
+cycles 5 14509,14486,14457,14486,14465
+sum 406574
+trial 4
+check => heap passed
+whole command 2853700
+cycles 0 14687,14803,14406
+cycles 1 14696,14696,14821,14812
+cycles 2 21474,22030,14478
+cycles 3 148280,14209,15429
+cycles 4 14301,15047
+cycles 5 14509,14486,14457,14370,14457
+sum 440448
+trial 5
+check => heap passed
+whole command 2820897
+cycles 0 14854,14803,14415
+cycles 1 14812,14812,14821,14812
+cycles 2 21474,22022,14594
+cycles 3 114230,14325,15313
+cycles 4 14301,15047
+cycles 5 14393,14378,14341,14370,14457
+sum 406574

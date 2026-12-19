@@ -1,5 +1,15 @@
-CONSOLE(1)    BSD65 0.17.4-alpa
+CONSOLE(1)    BSD65 0.22.3-alpa
 
-console local, console serial
-Ecran Apple ou Super Serial Card a 9600 bit/s, 8N1. Verifier la detection
-avant la bascule.
+console, console apple80, console ultraterm
+Show the active driver or switch to Apple 80x24 or Videx 132x24. Use cards
+to check the ROM. The Apple keyboard remains active. console local selects
+apple80.
+
+console serial [cols rows]
+SSC 9600 8N1. VT100, 40 to 132 columns, 12 to 60 rows. Default 80x24.
+
+console telnet IPv4 port [cols rows]
+Configure W5100 with ifconfig first. Connect out to a trusted console peer.
+The peer controls the shell without encryption or authentication. Isolated
+networks only. NAWS can override the initial size. Return with console
+apple80.

@@ -1,5 +1,12 @@
-GREP(1)    BSD65 0.17.4-alpa
+GREP(1)    BSD65 0.22.3-alpa
 
-grep texte [fichier]
-Selectionne les lignes contenant le texte litteral. Pas d'expressions
-regulieres.
+grep [-bchilnsvxy] [-e pattern] [-f file] [pattern] [file ...]
+
+Read files, a pipe or console input (Ctrl-D to finish). -b block number, -c
+count, -h hide filenames, -i or -y ignore ASCII case, -l list files, -n line
+numbers, -s silent, -v invert, -x whole line. Shell success requires a
+match. Errors also print a diagnostic.
+
+Use ^ $ . * and ranges [a-z] or [^0-9]. Lines up to 1024 bytes.
+
+Basic V7 expressions. Use \( and \) for capture and \1 to \9 for references.

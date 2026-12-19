@@ -260,7 +260,7 @@ ret:    rts
         rts
 .endif
 .endif
-.ifdef FN_strchr
+.if .defined(FN_strchr) .or .defined(FN_index)
         pairargs
         ldy #0
 scan:   lda ($28),y

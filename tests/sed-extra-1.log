@@ -1,0 +1,31 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+sed 's/hello/HELLO/'hello world => #
+RUN sed -n 's/^red/ok/p' rows
+OUT ok 11
+ok 33
+RUN sed -n '1h;2g;2p' rows
+OUT red 11
+RUN sed -n '1h;2H;3g;3p' rows
+OUT red 11
+blue 22
+RUN sed -n '1h;3G;3P' rows
+OUT red 33
+RUN sed -n 'n;p' rows
+OUT blue 22
+RUN sed -n 'l' last
+OUT red
+RUN sed -n '1s/red/a/;1p' rows
+OUT a 11
+RUN sed -n ':loop;s/1//;t loop;1p' rows
+OUT red
+RUN sed -n 's/a*/&&/p' edge
+OUT sed: Output line too long.
+RUN sed -n '1h;1G' edge
+OUT sed: pattern space full
+RUN sed 'b missing' rows
+OUT sed: Undefined label
+RUN sed -n 's/blue/B/p' rows
+OUT B 22
+fsck => FSCK OK

@@ -20,6 +20,6 @@ with tempfile.TemporaryDirectory() as work:
     # Accelerate only the masked two-page copy in this long compiler test.
     script = script.replace('cpu.step();',Path('tests/fastcopy-current.js').read_text())
     (root/'boot.cjs').write_text(script.replace(marker,marker+"if(true){"+probe+"}"))
-    (root/'test.po').write_bytes(Path(sys.argv[2] if len(sys.argv)>2 else '265bsd.po').read_bytes())
+    (root/'test.po').write_bytes(Path(sys.argv[2] if len(sys.argv)>2 else '265bsd-025.po').read_bytes())
     subprocess.run(['node','boot.cjs','--console'],cwd=root,check=True,
         env=dict(os.environ,BANKS='64',MB_SLOT='1',TIMER='2',INIT_TEST='1',IMAGE=str(root/'test.po')))

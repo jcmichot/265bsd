@@ -1,0 +1,20 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+uname => 2.65BSD
+uname -s => 2.65BSD
+uname -m => 65C02
+uname -r => 0.19.1-alpa
+uname -v => 2.65BSD 0.19.1-alpa APPLE2E
+uname -n => 265bsd.domain.tld
+hostname -s => lab
+uname -mn -s => 2.65BSD lab.example.org 65C02
+hostname invalid..name => usage: hostname [-s] [name]
+uname -z => usage: uname [-amnrsv]
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+hostname => lab.example.org
+uname -a => 2.65BSD lab.example.org 0.19.1-alpa 2.65BSD 0.19.1-alpa APPLE2E 65C02
+write /etc/hostname lab => SAVED
+uname -n => lab

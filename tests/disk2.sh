@@ -6,7 +6,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 ln -s "$src/deps" "$tmp/deps"
 cp tests/disk2.cjs tests/disk2.commands tests/prodos.py "$tmp"
-export IMAGE="$PWD/265bsd.po" TIMER=2 FDS=56
+export IMAGE="$PWD/265bsd-025.po" TIMER=2 FDS=56
 cd "$tmp"
 FLOPPY140=1 python3 prodos.py
 node disk2.cjs --console <disk2.commands >screen.log

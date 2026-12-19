@@ -35,7 +35,17 @@ int	rflg	= 1;
 static struct lbuf pool[NFILES], *flist[NFILES];
 static struct lbuf **firstp=flist, **lastp=flist;
 static int flags;
-static signed char statreq,Fflg,Cflg,status;
+static signed char statreq,Fflg,Cflg;
+static u8 status;
+
+/* Clear the keyboard strobe only for Ctrl-C. Keep typeahead intact. */
+static u8 cancelled(void){
+    if(REG(0xc000)==0x83){
+        REG(0xc010)=0;
+        status=130;
+    }
+    return status==130;
+}
 static long tblocks;
 static char *filename(struct lbuf *p){
     return (p->lflags&ISARG)?p->ln.namep:p->ln.lname;
@@ -130,6 +140,7 @@ static struct lbuf *gstat(char *file,int argfl,u16 ino) {
             rep->lflags=W(0)&06777; /* 01000 réservé au chargeur a.out */
             if(ino>16384)rep->lflags&=~0222;
             if((W(0)&0170000)==040000)rep->ltype='d';
+            if((W(0)&0170000)==0010000)rep->ltype='p';
             rep->lnl=W(2);rep->luid=W(4);rep->lgid=W(6);rep->lsize=L(8);
             if(uflg)rep->lmtime=L(52);
             else if(cflg)rep->lmtime=L(60);
@@ -146,6 +157,7 @@ static void readdir80(u16 dir){
     u16 off=0;
     tblocks=0;dentry.d_name[14]=0;
     while(off<65520u&&directoryEntry(dir,off,&dentry)==16){
+        if(cancelled())return;
         if(!(off&255))os->yieldCPU();
         off+=16;
 
@@ -160,6 +172,7 @@ static void sortlist(struct lbuf **base){
     struct lbuf **i,**j,*cur;
     if(base==lastp)return;
     for(i=base+1;i<lastp;i++){
+        if(cancelled())return;
         cur=*i;
         for(j=i;j>base&&compar(j-1,&cur)>0;j--) *j=*(j-1);
         *j=cur;
@@ -197,11 +210,12 @@ static void columns(struct lbuf **base) {
             p=base[i];len=strlen(filename(p))+(suffix(p)!=0)+2;
             if(len>width)width=len;
         }
-        cols=80/width;
+        cols=REG(0xe063)/width;
         if(!cols)cols=1;
     }
     rows=(n+cols-1)/cols;
     for(r=0;r<rows;r++){
+        if(cancelled())return;
         for(i=r;i<n;i+=rows){
             p=base[i];pentry(p);
             if(i+rows<n){
@@ -285,6 +299,7 @@ int program(int argc,char **argv){
 
     if(argc==0){argc=1;argv[1]=".";}
     for(i=0;i<argc;i++){
+        if(cancelled())return status;
         ep=gstat(*++argv,1,0);
         if(!ep)continue;
         ep->ln.namep=*argv;
@@ -293,13 +308,16 @@ int program(int argc,char **argv){
     if(!fflg)sortlist(firstp);
     slastp=lastp;
     for(epp=firstp;epp<slastp;epp++){
+        if(cancelled())return status;
         ep=*epp;
         if(ep->ltype=='d'&&!dflg){
             if(argc>1){putchar(10);outs(ep->ln.namep);puts80(":");}
             lastp=slastp;
             if(ep->lnum>=32768u){vol->list(ep->lnum);continue;}
             else readdir80(ep->lnum);
+            if(cancelled())return status;
             if(!fflg)sortlist(slastp);
+            if(cancelled())return status;
             if(lflg||sflg){outs("total ");dec80(tblocks,1);putchar(10);}
             columns(slastp);
         }else{pentry(ep);putchar(10);}

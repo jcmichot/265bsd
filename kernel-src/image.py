@@ -5,13 +5,15 @@ from struct import pack_into
 
 out = Path("out")
 blocks = int(os.getenv("BLOCKS","65535"))
-if not 4096 <= blocks <= 65535:
-    raise SystemExit("BLOCKS entre 4096 et 65535")
+if not 8192 <= blocks <= 65535:
+    raise SystemExit("BLOCKS entre 8192 et 65535")
 disk=bytearray(blocks*512)
-modules=['SH','PROBE','READLINE',None,None,None,None,'PROC','CLOCK']
+modules=['SH','PROBE','READLINE','MEMORY','FAULT','TTY','EXSYS','PROC','CLOCK']
 end=blocks-256-21*len(modules)
 def put(b,data):
     disk[b*512:b*512+len(data)]=data
+assert (out/"EXSYS").stat().st_size<=3584
+assert (out/"MEMORY").stat().st_size<=4608
 for i,name in enumerate(modules):
     if name is None:continue  # ancien module réservé pour compatibilité disque
     file=out/name
@@ -22,12 +24,20 @@ for i,name in enumerate(modules):
 # Après copie du pilote en Language Card, les routines de démarrage
 # à $9600 ne sont plus nécessaires et seront écrasées par le shell.
 # Suite de PROC dans deux blocs réservés après les 8 Kio du scheduler.
+put(end+6*21+12,(out/"LEASE").read_bytes())
+put(end+6*21+7,(out/"POSIX").read_bytes())
 put(end+7*21+16,(out/'PROCEX').read_bytes())
+put(end+7*21+18,(out/"GUARD").read_bytes())
 put(end+8*21+8,(out/'INIT').read_bytes())
 assert (out/'INIT').stat().st_size<=4096
 put(end+8*21+16,(out/'DIAG').read_bytes())
+# Last two CLOCK sectors are already read during boot.
+heap=(out/'HEAP').read_bytes()
+assert len(heap)<=722
+put(end+8*21+19,heap)
 # La seconde partie du shell occupe les onze derniers blocs du module NET.
 assert (out/"PROBE").stat().st_size<=2048
+put(end+21+5,(out/"CONSOLE").read_bytes())
 assert (out/"READLINE").stat().st_size<=5120
 put(end+2*21+10,(out/"SHX").read_bytes())
 # Garder la géométrie des volumes 0.6.2.
@@ -38,6 +48,9 @@ assert len(boot)<=512 and len(kernel)<=50*512
 put(0,boot)
 assert len(kernel)<=45*512
 put(1026,kernel)
+# Startup must return below $8600 when overlay 9 replaces its upper half.
+early=next(line for line in (out/"kernel.map").read_text().splitlines() if line.startswith("EARLY "))
+assert int(early.split()[2],16)<0x8600, "EARLY overlaps the probe overlay"
 put(1071,(out/'EARLY').read_bytes())
 def inode(ino,mode,length,addresses,links=1):
     p=1024+(ino-1)*64
@@ -81,7 +94,7 @@ from aout import DEMOS, image
 tools=[item for item in entries if item[0] in DEMOS]
 directory(2,1078,2,[item for item in entries if item not in tools]+[('unix',3)])
 # Independent ProDOS metadata windows and two pages of mount paths.
-end-=1346
+end-=1346+2048  # XBLOCKS before the secondary mount tables
 pack_into('<HHH',disk,512,1026,0,end)
 def chain(pos,values):
     pack_into('<H',disk,pos,len(values))
@@ -108,8 +121,10 @@ assert ram==19
 disk[volume.node(12)+51]=1
 disk[volume.node(ram)+51]=2
 system_dirs(volume)
+volume.directory(2,"root")
 volume.file(11,"fstab",b"/dev/hd1 / v7 rw 1 1\nramfs /ram ramfs rw 0 0\ntmpfs /tmp tmpfs rw,size=auto 0 0\n",0o100644)
 volume.file(11,"rc",Path("rootfs/etc/rc").read_bytes(),0o100644)
+volume.file(11,"hostname",Path("rootfs/etc/hostname").read_bytes(),0o100644)
 srcdir=volume.directory(13,"src")
 volume.file(srcdir,"sync.c",Path("pcc65/sync.c").read_bytes(),0o100644)
 pccdir=volume.directory(srcdir,"pcc")
@@ -124,14 +139,42 @@ for local in ("x80/pcc.c","x80/cc.c","x80/pcc1.c","x80/pcc16.c","x80/pccg16.c","
 usrbin=volume.directory(13,'bin')
 for name,index in tools:
     volume.add(usrbin,name,index)
-install(disk, (("c4" if f.name=="cc" else f.name,f.read_bytes()) for f in sorted((out/'bin').iterdir())))
+# System tools retain /bin. Optional applications are installed once.
+local=volume.directory(volume.directory(13,"local"),"bin")
+localNames="hack arithmetic backgammon chess fish fortune hangman lantern quiz mbtest mpcheck b2e".split()
+install(disk, (("c4" if f.name=="cc" else f.name,f.read_bytes()) for f in sorted((out/'bin').iterdir()) if f.name not in localNames))
+for app in localNames:
+    volume.file(local,app,(out/"bin"/app).read_bytes(),0o100555 if app in ("mpcheck","b2e","hack") else 0o101555)
+bash=volume.entries(10)["bash"]
+volume.add(10,"bash-1.14.7",bash)
+volume.put(volume.node(bash)+2,2)
+helpdir=volume.directory(volume.directory(13,"lib"),"b205")
+for page in sorted((out/"gnu"/"help").iterdir()):
+    name="group_braces" if page.name=="grouping_braces" else page.name
+    volume.file(helpdir,name,page.read_bytes(),0o100444)
 pcc=volume.entries(10)["pcc"]
 volume.add(10,"cc",pcc)
 volume.put(volume.node(pcc)+2,2)
+games=volume.directory(13,"games")
+hackdir=volume.directory(games,"hack")
+for item in sorted((out/"hack-data").iterdir()):
+    volume.file(hackdir,item.name,item.read_bytes(),0o100444)
+for folder in ("lib","quiz.k"):
+    parent=volume.directory(games,folder)
+    for item in sorted(Path("rootfs/usr/games",folder).iterdir()):
+        volume.file(parent,item.name,item.read_bytes(),0o100444)
 from installbin import system_files
+from repro_ar65 import canonical_archive
 def files(folder):
-    paths=[Path("pcc65/pcc.tbl"),Path("pcc65/pccflow"),Path("pcc65/pccinit"),out/"bankcore",out/"bankparse",out/"bank.a",out/"pcopy",out/"crt0.o",out/"libc.a",out/"c4rt",out/"libx80.a",out/"c65",out/"crt65",out/"prodos"] if folder=="lib" else sorted(Path("rootfs/usr/include").iterdir())
-    return [(f.name,f.read_bytes()) for f in paths if f.is_file()]
+    paths=[Path("pcc65/pcc.tbl"),Path("pcc65/pccflow"),Path("pcc65/pccinit"),out/"bankcore",out/"bankparse",out/"bank.a",out/"shparse",out/"b2lex",out/"bash205",out/"pcopy",out/"crt0.o",out/"libc.a",out/"libcurses.a",out/"c4rt",out/"libx80.a",out/"c65",out/"crt65",out/"prodos",out/"sedrun",out/"bre",out/"ere"] if folder=="lib" else sorted(Path("rootfs/usr/include").iterdir())
+    entries = []
+    for path in paths:
+        if path.is_file():
+            payload = path.read_bytes()
+            if path.name == "libx80.a":
+                payload = canonical_archive(payload)
+            entries.append((path.name, payload))
+    return entries
 system_files(disk,files)
 # Historical sources and active headers live in distinct trees.
 def headers(parent, directory):
@@ -145,13 +188,17 @@ headers_dir=volume.directory(volume.directory(srcdir,"v7"),"libc")
 for unit in sorted(Path("pcc65/usr/src/libc/gen").glob("*.c")):
     volume.file(headers_dir,unit.name,unit.read_bytes(),0o100444)
 headers(volume.directory(volume.directory(13,"include"),"sys"),Path("rootfs/usr/include/sys"))
+langdir=volume.directory(srcdir,"lang")
+for unit in sorted(Path("rootfs/usr/src/lang").iterdir()):
+    volume.file(langdir,unit.name,unit.read_bytes(),0o100644)
 from installbin import manuals
 manuals(disk,[(p.name,p.read_bytes()) for p in sorted(Path("rootfs/usr/man/man1").glob("*.1"))])
 # Install plain ASCII documentation after allocating the fixed system inodes.
 docs = volume.directory(volume.directory(13, "local"), "265BSD")
-for name in ("EMULATORS.TXT", "README.TXT", "TECH.TXT"):
+for name in ("EMULATORS.TXT", "README.TXT", "TECH.TXT", "UPDATE.TXT"):
     text = (Path("rootfs/usr/local/265BSD") / name).read_bytes()
     text.decode("ascii")
-    volume.file(docs, name, text, 0o100444)
+    # The owner may edit the installed documentation with vi.
+    volume.file(docs, name, text, 0o100644)
 (out/os.getenv('DISK_NAME','bsd65.po')).write_bytes(disk)
 print('kernel',len(kernel),'boot',len(boot),'image',len(disk))

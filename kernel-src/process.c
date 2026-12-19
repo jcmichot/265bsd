@@ -1,5 +1,6 @@
 #include "sys.h"
 #include "monitor.h"
+typedef char ProcessStrideCheck[1/(sizeof(Process)==39)];
 #include <stdlib.h>
 extern void run(void);
 #pragma code-name ("PROC")
@@ -7,9 +8,9 @@ extern void run(void);
 #define IMAGE ((u8*)0x8000)
 #define RESUME REG(0x9f00)
 #pragma bss-name ("TASKDATA")
-#pragma bss-name(push,"BSS")
 
-#pragma bss-name(pop)
+
+
 u8 pid;
 u8 background;
 u8 front; /* indice + 1 de la commande ajoutée au premier plan */
@@ -26,13 +27,16 @@ void __fastcall__ channel(u8 c) {
 }
 /* Un emplacement de 16 blocs par tâche. Le dernier contient la pile
  * et le contexte, même pour les programmes les plus courts. */
-#pragma bss-name(push,"BSS")
+
 u8 pages[TASKS],mapped[TASKS];
-#pragma bss-name(pop)
+
 u8 runBank;
 u16 bankRuns,contextBlocks,relocated;
 
-static u8 native[TASKS],direct,inherit;
+/* Bit 7 records ownership of extended allocations until exec or slot reuse. */
+u8 native[TASKS];
+static u8 direct,inherit;
+extern u8 memoryGate(void);
 /* Avec une seule banque, le deuxième processus BRK peut emprunter
  * les 8 Kio d'annulation. editor() les libère avant toute édition. */
 u8 borrowed;
@@ -86,31 +90,65 @@ u16 relocBody(u16 len) {
 }
 #pragma code-name ("PROC")
 static u8 reason;
-static u8 load(char *name,u8 task) {
+
+u8 groups[TASKS];
+static u16 fifoNodes[4];
+static u8 focus,ttyGroup;
+u16 stdinNode,fifoOut;
+static u8 redirectTask,seenWriter[4];
+
+extern u8 __fastcall__ extraCall(u8 op);
+#define ENV_BASE ((char*)0x9b00)
+#define EXEC_ARGS ((char*)0x9d00)
+#define CEILING REG(0x9def)
+
+/* The bank payload is not a relocation stream. Both launch and execve
+ * must validate it before modifying the caller's image or environment. */
+#pragma code-name ("CLOCK")
+u8 __fastcall__ bankHeaderBody(Exec *h){
+    return h->flags==(A_MULTI|A_PROC) && h->codeSize==4096 &&
+           !h->data && h->syms<128 && h->bss==512 &&
+           (h->syms || h->reloc) && !(h->reloc & 2047);
+}
+#pragma code-name ("PROC")
+extern u8 __fastcall__ bankHeader(Exec *h);
+/* The last guest may be an orphan. Drop the lease on exit or exec,
+ * never when the first child merely replaces its image. */
+extern void __fastcall__ releaseGuest(u8 id);
+extern u16 nodeRead(u16,u32,void *,u16);
+static u8 load(char *name,u8 task,u8 replacing) {
     Exec h;
-    char full[25],*arg=strchr(name,' ');
+    char *arg=strchr(name,' ');
     u16 ino,len;
     if(arg)*arg++=0;
-    /* Les noms nus cherchent d'abord /bin puis le répertoire courant. */
-    ino=0;
-    if(!strchr(name,'/')&&strlen(name)<=14){
-        strcpy(full,"/usr/bin/");strcat(full,name);
-        ino=fs->find(full+4);
-        if(!ino)ino=fs->find(full);
-    }
-    if(!ino)ino=fs->find(name);
+    ino=findCommand(name);
     reason=ino?BADEXEC:NOTFOUND;
-    if(!ino || (fs->mode(ino)&01001)!=1 || (fs->mode(ino)&DIR)) return 0;
-    if(!executable(ino,&h)||h.flags>3||h.syms||h.flags==2)return 0;
-    if(fs->size(ino)>7696||(u32)h.codeSize+h.data+h.bss>7680){reason=TOOBIG;return 0;}
+    if(!ino || (fs->mode(ino)&(01001|DIR))!=1) return 0;
+    if(!executable(ino,&h))return 0;
+    if(bankHeader(&h)){
+        h.entry=0; /* Normalized header marks a scheduled bank image. */
+        h.flags=A_PROC;
+        h.reloc=0;
+    }else{
+        if(h.flags>3||h.syms||h.flags==2)return 0;
+        if(fs->size(ino)>7696||(u32)h.codeSize+h.data+h.bss>7680){reason=TOOBIG;return 0;}
+    }
     len=h.codeSize+h.data+h.reloc;
+    if(h.bss==512 && h.flags==A_PROC){
+        if(replacing==1 && CEILING!=0x9b)return 0;
+        if(len>6912)return 0;
+        if(!replacing && extraCall(0))return 0;
+    }
     pages[task]=(len+511)/512;
-    if(fs->read(ino,16,IMAGE,len)!=len)return 0;
+    if(nodeRead(ino,16,IMAGE,len)!=len)return 0;
+    if(!h.entry)
+        *(u16*)(IMAGE+6)=ino;
     {char *base=strrchr(name,47);if(base)name=base+1;}
     strncpy(tasks[task].name,name,11);tasks[task].name[11]=0;
     tasks[task].bytes=len;
     counters.launches++;
     mapped[task]=0;
+    releaseGuest(task);
     native[task]=h.flags&A_PROC;
     if(h.flags&A_RELOC){
         len=relocate(len);
@@ -120,7 +158,19 @@ static u8 load(char *name,u8 task) {
         if(!RTC->active&&!direct&&bankCount>task+1)mapped[task]=bankmap[1+task];
 #endif
     }
-    memset(IMAGE+len,0,8192-len);
+    if(native[task]&&len>7424)return 0;
+    if(h.bss==512 && h.flags==A_PROC){
+        memset(IMAGE+len,0,6912-len);
+        if(replacing!=2)memset(EXEC_ARGS,0,160);
+        memset((void*)0x9dee,0,530);
+        CEILING=0x9b;
+    }else{
+        if(replacing==2 && len<=7424){
+            memset(IMAGE+len,0,7424-len);
+            memset((void*)0x9da0,0,608);
+        }else memset(IMAGE+len,0,8192-len);
+        CEILING=0x9d;
+    }
     if(native[task]){
         pages[task]=15;
         if(arg)strcpy((char*)0x9d00,arg);
@@ -166,16 +216,16 @@ typedef struct {
     u8 data[128],in,out,readers,writers;
 } Ring;
 Process tasks[TASKS];
-#pragma bss-name(push,"BSS")
+
 static Handle table[OPEN];
-#pragma bss-name(pop)
+
 static Ring rings[PIPES];
 #define SELF tasks[pid]
 
 u8 attach(u8,u8,u16);
 void detach(u8,u8);
 #pragma code-name ("PROCEX")
-#pragma code-name ("PROC")
+#pragma code-name ("CODE")
 static u8 handle(u8 type){
     u8 h;
     if(type<=OUTPUT)return type;
@@ -200,12 +250,33 @@ void detachBody(u8 t,u8 d) {
     Handle *f=&table[tasks[t].fd[d]];
     tasks[t].fd[d]=0;
     if(f->type<=OUTPUT||--f->refs)return;
-    if(f->type==READER)rings[f->node].readers=0;
-    if(f->type==WRITER)rings[f->node].writers=0;
+    if(f->type==READER)rings[f->node].readers--;
+    if(f->type==WRITER)rings[f->node].writers--;
 }
 #pragma code-name ("PROC")
+extern u8 duplicate(void);
+#pragma code-name ("CLOCK")
+u8 duplicateBody(void){
+    u8 i=COUNT;
+    Handle *f=&table[SELF.fd[ARG]];
+    if(CALL==41)for(i=0;i<NF&&SELF.fd[i];i++);
+    if(i>=NF)return ERROR;
+    if(i!=ARG){
+        if(SELF.fd[i])detachBody(pid,i);
+        SELF.fd[i]=SELF.fd[ARG];
+        if(f->type>OUTPUT)f->refs++;
+    }
+    return i;
+}
+#pragma code-name ("PROC")
+extern void clearVideo(void);
 static void finish(u8 t,u8 status) {
     u8 k;
+    /* Restore the foreground screen while the MP1 lease is still
+     * identifiable. Leave ordinary shell output and background jobs alone. */
+    if(status==130 && (native[t]&64) && (!background || front==t+1))
+        clearVideo();
+    releaseGuest(t);
     taskAlarm[t]=wakeAt[t]=alarmFn[t]=0;
     for(k=0;k<NF;k++)detach(t,k);
     for(k=0;k<maxproc;k++)if(tasks[k].parent==t+1) {
@@ -225,7 +296,7 @@ u8 pipeBody(void) {
         if(r==ERROR)return ERROR;
         w=attachBody(pid,WRITER,i);
         if(w==ERROR){detachBody(pid,r);return ERROR;}
-        rings[i].in=rings[i].out=0;
+        fifoNodes[i]=0; rings[i].in=rings[i].out=0;
         rings[i].readers=rings[i].writers=1;
         ARG=w;
         return r;
@@ -265,7 +336,7 @@ static u8 stream(Handle *f,u8 put) {
             }
             return n;
         }
-        if(background&&front!=pid+1)return BLOCKED;
+        if((ttyGroup && groups[pid]!=ttyGroup)||(background&&front!=pid+1))return BLOCKED;
         DATA[0]=key();
         if(DATA[0]==4)return 0;
         if(DATA[0]==3){finish(pid,130);return ERROR;}
@@ -288,7 +359,7 @@ static u8 stream(Handle *f,u8 put) {
         if(n==128&&!(r->in&127)){memcpy(r->data,DATA,n);r->in+=n;}
         else for(i=0;i<n;i++)r->data[r->in++&127]=DATA[i];
     } else {
-        if(!used)return r->writers?BLOCKED:0;
+        if(!used)return r->writers || (fifoNodes[f->node]&&!seenWriter[f->node])?BLOCKED:0;
         if(n>used)n=used;
         if(n==128&&!(r->out&127)){memcpy(DATA,r->data,n);r->out+=n;}
         else for(i=0;i<n;i++)DATA[i]=r->data[r->out++&127];
@@ -342,10 +413,10 @@ static u8 signalTask(u8 i,u8 sig) {
     switch(sig) {
     case 0:break;
     
-    case 17:case 19:t->state=STOP;break;
+    case 17:case 19:case 21:case 22:t->status=sig;t->state=STOP;break;
     case 18:t->state=READY;break;
     case 16:case 20:case 23:case 28:case 29:break;
-    case 21:case 22:t->state=STOP;break;
+
     default:if(sig>31)return ERROR;finish(i,128+sig);
     }
     return 0;
@@ -358,12 +429,21 @@ extern u8 *sink;
 
 extern u16 ticks;
 extern void clearVideo(void);
+#pragma code-name(push,"GUARD")
+/* No truncation of an unterminated syscall pathname. */
+static u8 validPath(void){
+    u8 i;
+    for(i=0;i<48;i++)if(!PATH[i])return 1;
+    REG(0xe0f8)++;
+    return 0;
+}
+#pragma code-name(pop)
 static u8 consoleCall(void){
     u16 node;
     switch(ARG){
     case 0:strcpy((char*)DATA,pathbuf);return 0;
     case 1:
-        PATH[47]=0;
+        if(!validPath())return ERROR;
         node=fs->find(PATH);
         if(!node)return ERROR;
         *(u32*)DATA=fs->size(node);return 0;
@@ -387,27 +467,66 @@ static u8 consoleCall(void){
 }
 #pragma code-name ("PROC")
 extern u8 fsSync65(void);
+/* Memory faults must not return to a damaged user context. signalTask
+ * applies the same exit and parent notification rules as kill(2). */
+#pragma code-name(push,"CODE")
+extern u8 faultReport(void);
+static u8 checked(void){
+    u8 result=0,sig;
+    if(CALL==70)result=memoryGate();
+    if(REG(0xe0f3)){
+        sig=faultReport();
+        REG(0xe0f3)=0;
+        if(sig)return signalTask(pid,sig);
+    }
+    if(CALL==60)finish(pid,ARG);
+    return result;
+}
+#pragma code-name(pop)
+extern u8 termCall(void);
+#pragma code-name ("PROCEX")
+static u8 sendGroup(void){
+    u8 i,d=ERROR,g=ARG?ARG:groups[pid];
+    for(i=0;i<maxproc;i++)if(tasks[i].state && groups[i]==g)
+        if(!signalTask(i,COUNT))d=0;
+    return d;
+}
+#pragma code-name ("PROC")
+#if GNU_AUX
+extern u8 __fastcall__ forkFlags(u8 parent);
+#endif
 static u8 service(void) {
     u8 i,d,pending=0;
     u16 ino;
     Handle *f;
     switch(CALL) {
+    case 91:case 81:case 71:case 72:case 73:case 74:case 76:case 77:case 78:
+        return extraCall(CALL);
+    case 79:return sendGroup();
     case 13:case 116:case 27:case 35:return timedCall();
+    case 70:case 60:return checked();
     case 36:return fsSync65();
+    case 54:return termCall();
     case 65:return consoleCall();
-    case 60:finish(pid,ARG);return 0;
+
     case 62: /* unlink, mkdir ou rmdir selon ARG. */
-        PATH[47]=0;
+        if(!validPath())return ERROR;
         if(ARG==1)return !fs->create(PATH,1);
         if(ARG==0||ARG==2)return !fs->unlink(PATH,ARG==2);
         return ERROR;
     case 61:
-        PATH[47]=0;
+        if(!validPath())return ERROR;
         return fs->find(PATH)||fs->create(PATH,0)?0:ERROR;
     case 0:return 0;
     case 2:
         for(i=0;i<maxproc;i++)if(!tasks[i].state) {
-            pages[i]=pages[pid];native[i]=native[pid];mapped[i]=0;
+            pages[i]=pages[pid];
+#if GNU_AUX
+            native[i]=forkFlags(pid);
+#else
+            native[i]=native[pid]&1;
+#endif
+            mapped[i]=0;
             if(mapped[pid]){
                 u8 k;
                 for(k=0;k<15;k++)
@@ -420,7 +539,7 @@ static u8 service(void) {
             inherit=i==pid+1;
             if(!inherit&&!swap(2,i))return ERROR;
             counters.forks++;tasks[i]=SELF;tasks[i].turns=tasks[i].irq=0;
-            alarmFn[i]=alarmFn[pid];
+            groups[i]=groups[pid];alarmFn[i]=alarmFn[pid];
             taskQuantum[i]=taskQuantum[pid];taskHigh[i]=0;tasks[i].parent=pid+1;
             tasks[i].retry=0;
             for(d=0;d<NF;d++)if(SELF.fd[d]>OUTPUT)table[SELF.fd[d]].refs++;
@@ -428,9 +547,11 @@ static u8 service(void) {
         }
         return ERROR;
     case 5: /* open en lecture ou création avec troncature */
-        PATH[47]=0;
+        if(!validPath())return ERROR;
         if(ARG>2)return ERROR;
         if(ARG==2&&fs->find(PATH))return ERROR;
+        ino=fs->find(PATH);
+        if(ino && (fs->mode(ino)&0170000)==0010000)return extraCall(5);
         d=attach(pid,ARG?FILEOUT:FILEIN,0);
         if(d==ERROR)return ERROR;
         ino=ARG?storefile(PATH,DATA,0,0):fs->find(PATH);
@@ -438,6 +559,7 @@ static u8 service(void) {
         table[SELF.fd[d]].node=ino;
         return d;
     case 63: /* waitpid, ARG=0 pour tout fils, COUNT bit 0 = WNOHANG */
+        if(COUNT&2)return extraCall(63);
     case 7:
         for(i=0;i<maxproc;i++)if(tasks[i].state&&tasks[i].parent==pid+1&&
             (CALL==7||!ARG||ARG==publicPid[i])) {
@@ -458,7 +580,7 @@ static u8 service(void) {
         i=handlerIndex(ARG);
         if(i>=5)return ERROR;
         ino=*(u16*)DATA;
-        if(ino>1&&(ino<0x8000||ino>=0x8000u+512u*pages[pid]))return ERROR;
+        if(ino>1&&(ino<0x8000||ino>=0x9d00u||ino>=0x8000u+512u*pages[pid]))return ERROR;
         *handler(pid,i)=ino;
         return 0;
     case 42:return newpipe();
@@ -471,35 +593,36 @@ static u8 service(void) {
     case 19:
         if(f->type<FILEIN||*(u32*)DATA>fs->size(f->node))return ERROR;
         f->pos=*(u32*)DATA;return 0;
-    case 41:
-        for(i=0;i<NF;i++)if(!SELF.fd[i]) {
-            SELF.fd[i]=SELF.fd[ARG];if(f->type>OUTPUT)f->refs++;return i;
-        }
+    case 90:case 41:return duplicate();
     }
     return ERROR;
 }
 #pragma code-name ("CODE")
 #pragma code-name ("PROC")
 #pragma code-name ("PROCEX")
+#pragma code-name ("PROC")
 static u8 start(char *name,u8 id) {
-    if(!load(name,id))return 0;
-    issuePid(id);taskHigh[id]=0;tasks[id].state=READY;
-    attach(id,INPUT,0);attach(id,OUTPUT,0);attach(id,OUTPUT,0);
+    if(!load(name,id,0))return 0;
+    groups[id]=issuePid(id);taskHigh[id]=0;tasks[id].state=READY;
+    if(stdinNode||fifoOut){
+        redirectTask=id;
+        if(extraCall(80)){
+            finish(id,1);
+            return 0;
+        }
+    }else{
+        attach(id,INPUT,0);attach(id,OUTPUT,0);attach(id,OUTPUT,0);
+    }
     return 1;
 }
 /* Un groupe reste résident dans les emplacements de swap. Au prompt
  * une passe est exécutée entre deux consultations du clavier. */
-#pragma code-name ("CODE")
-u8 groupPresent(void) {
-    u8 i;
-    for(i=0;i<maxproc;i++)if(tasks[i].state)return 1;
-    return 0;
-}
 #pragma code-name ("PROC")
-#pragma code-name ("CODE")
+#pragma code-name ("PROC")
+#pragma code-name ("PROCEX")
 static void groupSignal(u8 sig) {
     u8 i;
-    for(i=0;i<maxproc;i++)signalTask(i,sig);
+    for(i=0;i<maxproc;i++)if(ttyGroup ? groups[i]==ttyGroup : (!focus||groups[i]==focus))signalTask(i,sig);
 }
 #pragma rodata-name(push,"DIAG")
 static const char badSignal[]="BAD PID OR SIGNAL\n";
@@ -511,6 +634,7 @@ static const char stopped[]="STOPPED OR BLOCKED\n";
 static const char busyMsg[]="JOB ACTIVE\n", noJob[]="NO JOB\n";
 #pragma rodata-name ("RODATA")
 #pragma code-name ("CODE")
+#pragma code-name ("PROC")
 static u8 manage(char *command) {
     u8 i,sig=15;
     if(signalTargets[TASKS]){
@@ -523,8 +647,15 @@ static u8 manage(char *command) {
         else if(sig==18){background=1;}
     } else {
         if(!groupPresent()){failed=1;text(noJob);return 0;}
-        if(strcmp(command,"wait"))groupSignal(18);
-         background=!strcmp(command,"bg");
+        if(*command){
+            i=lookupPid(atoi(command));
+            if(i==ERROR){failed=1;text(noJob);return 0;}
+            focus=groups[i];
+        }
+        /* execute has already validated fg, bg or wait. Capture the operation before signaling. */
+        sig=*line;
+        if(sig!='w')groupSignal(18);
+        background=sig=='b';
         return !background;
     }
     return 0;
@@ -574,12 +705,12 @@ void schedule(char *name,u8 pipeline) {
     direct=pipeline==6&&!groupPresent();
     if(pipeline==3||pipeline==7) {
         signalTargets[TASKS]=pipeline==7;
-        if(!manage(line))return;
+        focus=0;if(!manage(name))return;
         goto resume;
     }
     if(pipeline==4)goto resume;
     if(groupPresent()){joinJob(name,pipeline);return;}
-    borrowed=0;background=0;inputPos=0;
+    ttyGroup=0;focus=0;borrowed=0;background=0;inputPos=0;
     if(pipeline==6)pipeline=0;
     if(pipeline==5) {background=1;pipeline=0;}
     if(pipeline==2) {
@@ -594,14 +725,16 @@ void schedule(char *name,u8 pipeline) {
     memset(tasks,0,sizeof(tasks));
     memset(table,0,sizeof(table));
 
+    memset(fifoNodes,0,sizeof(fifoNodes));
     memset(rings,0,sizeof(rings));
     if(!start(name,0)||(pipeline&&!start(reader,1))) {
         if(tasks[0].state)name=reader;
-        background=0;memset(tasks,0,sizeof(tasks));failed=shfail(name,reason);return;
+        background=0;if(bankCount==64)maxproc=64;memset(tasks,0,sizeof(tasks));failed=shfail(name,reason);return;
     }
     /* Une paire native hérite du tube sur stdout et stdin.
      * La commande sans argument garde la démo historique à $0309. */
     if(pipeline==2) {
+        groups[1]=groups[0];
         detach(0,1);detach(1,0);
         rings[0].writers=rings[0].readers=1;
         if(attach(0,WRITER,0)!=1||attach(1,READER,0)!=0)goto error;
@@ -618,11 +751,12 @@ resume:
             if(result==0x83||result==0x9a) {
                 REG(0xc010)=0;
                 groupSignal(result==0x83?2:19);
-                if(result==0x9a){text("STOPPED\n");return;}
+                if(result==0x9a&&!ttyGroup){focus=0;background=1;text("STOPPED\n");return;}
             }
         }
         active=progress=0;
         for(pid=0;pid<maxproc;pid++) {
+            if(focus && !background && groups[pid]!=focus)continue;
             if(SELF.state==STOP)active=1;
             if(SELF.state!=READY)continue;
             active=1;
@@ -660,10 +794,10 @@ resident:
             }
             inherit=0;
             blocked=0;
-            if(CALL==11) {
+            if((CALL==11 || (CALL==75 && !extraCall(75))) && validPath()) {
                 memcpy(target,PATH,47);target[47]=0;
                 direct=(!background&&!pipeline)?2:0;
-                if(load(target,pid)) {
+                if(load(target,pid,CALL==75?2:1)) {
                     memset(SELF.handler,0,sizeof(SELF.handler));alarmFn[pid]=0;
                     SELF.pending=0;
                     if(direct){direct=0;if(!--turns)goto error;goto resident;}
@@ -702,10 +836,19 @@ resident:
         }
         if(active&&!progress){text(stopped);return;}
     } while(active);
+    if(focus){focus=0;background=groupPresent();}
     /* Un lecteur peut fermer le tube avant la fin (head). */
     if(!failed)failed=(pipeline==2?tasks[1].status:tasks[0].status);
     if(!native[0])emit(10);return;
 error:
-    background=0;memset(tasks,0,sizeof(tasks));
+    background=0;if(bankCount==64)maxproc=64;memset(tasks,0,sizeof(tasks));
     failed=1;text("SWAP ERROR\n");
 }
+
+/* Only the resident gate calls this code. No calls into overwritten PROC. */
+#pragma code-name ("EXSYS")
+#pragma rodata-name ("EXSYS")
+#include "extended.inc"
+#pragma code-name ("POSIX")
+#pragma rodata-name ("POSIX")
+#include "posix.inc"

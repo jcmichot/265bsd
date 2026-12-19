@@ -4,7 +4,7 @@ set -eu
 src=$(cd "$1" && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-export IMAGE="$PWD/265bsd.po" TIMER=2 BANKS=1
+export IMAGE="$PWD/265bsd-025.po" TIMER=2 BANKS=1
 cp tests/inventory.cjs tests/inventory.commands "$tmp/"
 for f in deps w5100.cjs cs8900.cjs;do ln -s "$src/$f" "$tmp/$f";done
 cd "$tmp"

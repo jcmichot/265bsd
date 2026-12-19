@@ -60,6 +60,36 @@ disk_status: .byte 0
 ; Les colonnes paires sont en AUX. La pile et la page zéro restent MAIN.
 .export _plot,_scroll
 _flush: rts                     ; écriture vidéo immédiate
+; Reset both halves of Apple80 without touching the ROM screen holes.
+; Use the same row table as plot and scroll. RAMWRT starts in MAIN.
+.export _clearVideo
+_clearVideo:
+        lda _serial
+        beq :+
+        lda #12
+        jmp _serput
+:       stz _pos
+        stz _pos+1
+        php
+        sei
+        ldx #46
+@row:   lda rows,x
+        sta $72
+        lda rows+1,x
+        sta $73
+        ldy #39
+        lda #$a0
+@pair:  sta ($72),y
+        stz $c005
+        sta ($72),y
+        stz $c004
+        dey
+        bpl @pair
+        dex
+        dex
+        bpl @row
+        plp
+        rts
 _plot:  php
         sei
         pha
@@ -174,6 +204,11 @@ scan:   stx $c073
         sta $d040,x
         dex
         bpl :-
+        ldx #cacheEnd-cacheStart-1
+:       lda cacheStart,x
+        sta $d0e0,x
+        dex
+        bpl :-
         ldx #gate_end-gate-1
 :       lda gate,x
         sta $d080,x
@@ -197,7 +232,14 @@ back:   stz $c002
 endread:
 
 ; Interface des binaires natifs, chargés à $8000.
+.import __MEMGATE_LOAD__, __MEMGATE_SIZE__
 _install:
+        ; The boot stub has returned. Keep the disk entry at $0880 intact.
+        ldx #<__MEMGATE_SIZE__
+:       lda __MEMGATE_LOAD__-1,x
+        sta $07ff,x
+        dex
+        bne :-
         ldx #endapi-api-1
 :       lda api,x
         sta $0300,x
@@ -230,16 +272,21 @@ _irqTotal: .dword 0
 
 
 ; Sauvegarder la pile C du noyau. Chaque tâche garde A,X,Y,P et sa pile.
+.segment "CODE"
 _run:   sei
         tsx
         stx kernel_sp
-        ldx #0
+        ; Only bytes above SP are live. IRQs stay masked here.
+        inx
 :       lda $0100,x
         sta $0900,x
         inx
         bne :-
         bit $c08b
         bit $c08b
+        jmp run_dispatch
+.segment "GUARD"
+run_dispatch:
         lda _runBank
         beq ordinary
         ; Copier la fenêtre système avant de rendre la main au programme.
@@ -262,6 +309,17 @@ ordinary:
         lda #>trap
         sta $ffff
 vector_ok:
+        ; A non-relocated MP1 task can run its window in the high
+        ; half of its own process bank. Zero selects the main fallback.
+        .import _bankCount
+        ldx _pid
+        inx
+        stz $9f0e
+        cpx _bankCount
+        bcs :+
+        lda _bankmap,x
+        sta $9f0e
+:
         ldx #$3f
 :       lda $9f40,x
         sta $20,x
@@ -312,7 +370,12 @@ vector_ok:
         plp
         rts
 user_handler: jmp ($9f09)
-first:  ldx #$ff
+first:  ldx #7
+        lda #$a5
+:       sta $0100,x
+        dex
+        bpl :-
+        ldx #$ff
         txs
 .if TIMER = 2
         lda running
@@ -350,6 +413,63 @@ terminate:
         sei
         lda #0
 finish: sta $9f00
+        ; Sample actual hardware stack depth at the trap boundary.
+        tsx
+        txa
+        eor #$ff
+        ldx _pid
+        ldy _native,x
+        beq :+
+        ldy _mapped,x
+        bne :+
+        cmp $9dfa
+        bcc :+
+        sta $9dfa
+:       cmp $e0fb
+        bcc :+
+        sta $e0fb
+:       ldx #7
+        lda #$a5
+stackTest:
+        cmp $0100,x
+        bne stackFault
+        dex
+        bpl stackTest
+        bra stackOk
+stackFault:
+        inc $e0fa
+        lda #1
+        sta $9f00
+        lda #60
+        sta $9f02
+        lda #11
+        sta $e0f3
+        bra notExit
+stackOk:
+        ; Count exiting images with outstanding ordinary allocations.
+        lda $9f00
+        beq exiting
+        lda $9f02
+        cmp #60
+        bne notExit
+exiting:
+        ldx _pid
+        lda _native,x
+        beq notExit
+        lda _mapped,x
+        bne notExit
+        lda $9df3
+        ora $9df2
+        beq notExit
+        lda #1                  ; inspect live blocks before discarding the image
+        sta $e0f3
+        lda $9f00
+        bne notExit
+        inc $9f00
+        lda #60
+        sta $9f02
+        stz $9f04
+notExit:
 .if TIMER = 2
         jsr setvector
 .elseif TIMER = 1
@@ -359,7 +479,8 @@ finish: sta $9f00
 .endif
         bit $c08b
         cld
-        ldx #0
+        ldx kernel_sp
+        inx
 :       lda $0900,x
         sta $0100,x
         inx
@@ -385,22 +506,29 @@ _moveblock:
         php
         sei
         sta $c073
-        jsr $d040
+        ; Select RAMRD for reads and RAMWRT for writes. Switch only
+        ; after entering the always-visible Language Card code.
+        ldx #3
+        ldy $74
+        dey
+        beq :+
+        inx
+        inx
+:       jsr $d040
         stz $c073
         plp
         rts
+.segment "COPYBOOT"
 copycode:
-        ldx #2
         ldy #0
-        lda $74
-        cmp #1
-        bne save
-        stz $c003
-        bra loop
-save:   stz $c005
-loop:   lda ($70),y
+        stz $c000,x
+        ldx #2
+copyLoop = $d040+(*-copycode)
+loop:   .repeat 8
+        lda ($70),y
         sta ($72),y
         iny
+        .endrepeat
         bne loop
         inc $71
         inc $73
@@ -410,6 +538,8 @@ loop:   lda ($70),y
         stz $c004
         rts
 copyend:
+.assert copyend-copycode <= $40, error, "bank switch code overlaps BRK gate"
+.segment "CODE"
 ; Vecteur BRK en RAM Language Card pendant la tâche uniquement.
 ; BRK suivi du numéro système, voir README. IRQ matérielle avec TIMER=1.
 .if TIMER = 2
@@ -549,9 +679,45 @@ banktrap = $d080 + (* - gate)
         stz $c073
         pla
         jmp dispatch
+        .res 80-(*-gate),$ea
+; Enter AUX0 from main RAM. No access to main code until RAMRD is reset.
+        php
+        sei
+        stz $c073
+        stz $c003
+        jsr $8800
+        stz $c002
+        plp
+        rts
 gate_end:
-.assert gate_end-gate <= $80, error, "passerelle trop longue"
+.assert gate_end-gate <= $60, error, "bank gate overlaps cache copy"
+.segment "COPYBOOT"
+cacheStart:
+; Only mask IRQs for one page. During the copy RAMRD selects AUX,
+; RAMWRT stays main, and the execution bank in the Language Card
+; remains visible. Restore bank zero before allowing interrupts.
+cachePage = $d0e0
+        ; Share the eight-byte loop without lengthening the one-page
+        ; IRQ critical section. copyLoop advances both pointers.
+        php
+        sei
+        sta $c073
+        phx
+        stz $72
+        lda $71
+        sta $73
+        ldx #1
+        ldy #0
+        stz $c003
+        jsr copyLoop
+        plx
+        stz $c073
+        plp
+        rts
+cacheEnd:
+.assert cacheEnd-cacheStart <= $20,error,"cache copy overflow"
 .assert copyend-copycode <= $40, error, "copie trop longue"
+.segment "CODE"
 
 ; La seconde banque D000-DFFF est reservee au module CLOCK.
 ; Aucun pointeur de la banque du shell ne doit traverser cet appel.
@@ -570,12 +736,16 @@ public: bit $c083
 bridge _cards, _scanHardware
 bridge _clockInit, _initBody
 .segment "CODE"
+.segment "MEMGATE"
 bridge _sampleClock, _sampleBody
 bridge _stamp, _stampBody
+.segment "CODE"
 bridge _timedCall, _timedBody
 bridge _expired, _expiredBody
+bridge _bankHeader, _bankHeaderBody
 bridge _relocate, _relocBody
 bridge _newpipe, _pipeBody
+bridge _duplicate, _duplicateBody
 bridge _attach, _attachBody
 bridge _detach, _detachBody
 .segment "EARLY"
@@ -798,29 +968,45 @@ scanPair:
         sta setIER+2
         sta stopIER+2
         sta restoreACR+2
+        ; Select VIA 1 without changing the sound card mode.
+        lda bits,x
+        and $2f6             ; base VIA present in compatible mode
+        ldx #0
+        cmp #0
+        bne :+
+        ldx #$10             ; native Phasor
+:       txa
+        ora #$0d
+        sta viaAck+1
+        txa
+        ora #4
+        sta viaLow+1
         lda #2
         sta kind
         lda #8
         sta stepSize
-readACR:lda $c10b
+readACR:lda $c10b,x
         pha
         ora #$40
-writeACR:sta $c10b
+writeACR:sta $c10b,x
         lda #<7988      ; 1022727 / 128 - 2
-loadLo: sta $c104
+loadLo: sta $c104,x
         lda #>7988
-loadHi: sta $c105
+loadHi: sta $c105,x
         lda #$c0
-setIER: sta $c10e
+setIER: sta $c10e,x
         jsr qualify
         pla
         bcc :+
         jmp activate
 :       pha
+        lda viaLow+1
+        and #$10
+        tax
         lda #$40
-stopIER:sta $c10e
+stopIER:sta $c10e,x
         pla
-restoreACR:sta $c10b
+restoreACR:sta $c10b,x
         ldx viaSlot
 nextPair:
         inx
@@ -1303,3 +1489,519 @@ selectVolume:
         lda $e091,y
         sta _end2+1
         rts
+
+; BRK 70 runs outside the user window. Reload PROC before returning to
+; its dispatcher. Never execute a partially restored process scheduler.
+.segment "MEMGATE"
+.import _swapStart, _memoryBody, _io, pusha, pushax, __MEMORY_SIZE__
+.export _memoryGate
+_memoryGate:
+        jmp dispatchHeap
+overlayCall:
+        lda #126                ; slot 4, six 21-block modules before swap
+        jsr selector
+        beq failedLoad
+        jsr _memoryBody
+        lda #0
+        bra restoreProc
+failedLoad:
+        lda #255
+restoreProc:
+        pha
+retryProc:
+        lda #42                 ; PROC, slot 8
+        jsr selector
+        beq retryProc           ; resume only after a complete reload
+        pla
+        ldx #0
+        rts
+; Native heap operations can run without replacing PROC. The slow
+; implementation also handles C4 reclamation and invalid contexts.
+.segment "CODE"
+.import _native, _mapped, _tasks
+dispatchHeap:
+        lda $9f04
+        cmp #6
+        bcs slow
+        ldx _pid
+        lda _native,x
+        beq slow
+        lda _mapped,x
+        bne slow
+        lda $e0f2
+        beq :+
+        jsr overlayCall         ; recover the heap code borrowed by C4
+        lda $e0f2
+        bne recoveryFailed
+
+:       tsx
+        stx heapSP
+        ldx _pid
+        stz $9f1a
+        stz $9f1b
+        stz $6b                ; no old block selected
+        lda $9df1              ; zero on first use
+        jmp heapEntry
+slow:   jmp overlayCall
+recoveryFailed:
+        lda #255
+        rts
+heapSP: .byte 0
+.segment "MEMGATE"
+diskExchange:
+        txa
+        lsr
+        tax
+        stx blocksLeft
+        lda #$a0
+        sta pageHi
+nextBlock:
+        lda #1
+        jsr pusha
+        sec
+        lda _swapStart
+        sbc distance
+        ldx _swapStart+1
+        bcs :+
+        dex
+:       jsr pushax
+        lda #0
+        ldx pageHi
+        jsr _io
+        cmp #0
+        beq doneBlock
+        dec distance
+        inc pageHi
+        inc pageHi
+        dec blocksLeft
+        bne nextBlock
+doneBlock:
+        cmp #0
+        rts
+distance: .byte 0
+pageHi: .byte 0
+blocksLeft: .byte 0
+
+.import __XMEM_SIZE__, __CACHEGATE_LOAD__, __CACHEGATE_SIZE__
+.export _installSelector, _cacheReady, _memoryBlocks
+localBlocks = (__MEMORY_SIZE__+511)/512
+allBlocks = (__MEMORY_SIZE__+__XMEM_SIZE__+511)/512
+.segment "EARLY"
+_memoryBlocks: .byte <allBlocks
+_installSelector:
+        ldx #<__CACHEGATE_SIZE__
+:       lda __CACHEGATE_LOAD__-1,x
+        sta $cfff,x
+        dex
+        bne :-
+        rts
+
+; LC bank 2 stays visible while RAMRD maps the source. RAMWRT remains
+; main. The shared copy loop resets both soft switches before returning.
+.segment "CACHEGATE"
+selector:
+        sta distance
+        ldy #3
+        cmp #126
+        beq :+
+        iny
+:       ldx #<(2*localBlocks)
+        lda $9f04
+        cmp #6
+        bcc choose
+        ldx #<(2*allBlocks)
+        cpy #3
+        beq choose
+        ldx #24                 ; code and scratch only through $B7FF
+choose:
+_cacheReady = * + 1
+        lda #0                  ; set to 1 after successful preload
+        bne cached
+        jmp diskExchange
+cached:
+        lda _bankmap,y
+        sta $74
+        stz $70
+        lda #$a0
+        sta $71
+nextPage:
+        lda $74
+        jsr cachePage
+        dex
+        bne nextPage
+        lda #1
+        rts
+.include "heap.inc"
+
+; A report replaces only the first eight scheduler blocks. Enter from
+; the kernel stack, after the BRK or IRQ context has been saved.
+.segment "CODE"
+.export _faultReport
+.import _faultBody
+_faultReport:
+        lda #105
+        sta distance
+        ldx #16
+        jsr diskExchange
+        beq unavailable
+        jsr _faultBody
+        bra restore
+unavailable:
+        lda #6                  ; fail closed if the reporter cannot load
+restore:
+        pha
+        ldx #16
+        jmp diskRestore
+
+; Slot 7 contains infrequent process services. Scratch through $B7FF
+; belongs to this overlay. The lease check also borrows three blocks above $B7FF.
+.segment "CODE"
+.export _extraCall,_extraReady
+.import _extraBody
+
+.import _mapProgramBank,__MPMAP_SIZE__
+.assert __MPMAP_SIZE__ <= 512, lderror, "MP1 mapping exceeds one block"
+_extraCall:
+        pha
+_extraReady = * + 1
+        lda #0
+        beq diskServices
+        ; AUX $B200..$BFFF -> MAIN $A000..$ADFF
+        stz $70
+        stz $72
+        lda #$b2
+        sta $71
+        lda #$a0
+        sta $73
+        lda #1
+        sta $74
+        jsr cacheServices
+        pla
+        cmp #81
+        bne fullServices
+        jsr _mapProgramBank
+        pha
+        ldx #2
+        bra checkRestore
+fullServices:
+        pha
+:       jsr cacheServices
+        lda $71
+        cmp #$c0
+        bne :-
+        bra runServices
+cacheServices:
+        lda _bankmap+3
+        jmp _moveblock
+diskServices:
+        lda #63
+        sta distance
+        ldx #14
+        jsr diskExchange
+        beq extraFailed
+runServices:
+        pla
+        jsr _extraBody
+        bra extraRestore
+extraFailed:
+        pla
+        lda #255
+extraRestore:
+        pha
+        ldx #24
+        lda $9f04
+        cmp #10
+        bne :+
+        ldx #30
+:
+checkRestore:
+        lda _cacheReady
+        beq diskRestore
+restoreCached:
+        ldy #4
+        jsr cached
+        bra extraDone
+diskRestore:
+        phx
+        lda #42
+        sta distance
+        jsr diskExchange
+        plx
+        cmp #0
+        beq diskRestore
+extraDone:
+        pla
+        ldx #0
+        rts
+.segment "CODE"
+.include "terminal.inc"
+
+; Command search for foreground commands, scheduled processes and pipes.
+; The final variable slot is outside GUARD and holds PATH= plus at most
+; 42 bytes. Keep the candidate on the C stack, never in the I/O window.
+.segment "CODE"
+.import _vars, _fs, subysp, addysp, pushax, popax, jmpvec
+.importzp sp, ptr1
+.export _findCommand
+.proc _findCommand
+path = _vars + 23*48 + 5
+        jsr pushax
+        sta ptr1
+        stx ptr1+1
+        ldy #0
+scan:   lda (ptr1),y
+        beq search
+        cmp #'/'
+        beq exact
+        iny
+        cpy #15
+        bne scan
+exact:  jsr popax
+        jmp lookup
+search: ldy #60
+        jsr subysp
+        ldx #0
+next:   ldy #0
+prefix: lda path,x
+        beq append
+        inx
+        cmp #':'
+        beq append
+        sta (sp),y
+        iny
+        bra prefix
+append: cpy #0
+        beq fallback
+        lda #'/'
+        sta (sp),y
+        iny
+        phx
+        phy
+        ldy #60
+        lda (sp),y
+        sta ptr1
+        iny
+        lda (sp),y
+        sta ptr1+1
+        ply
+copy:   lda (ptr1)
+        sta (sp),y
+        beq test
+        iny
+        inc ptr1
+        bne copy
+        inc ptr1+1
+        bra copy
+test:   lda sp
+        ldx sp+1
+        jsr lookup
+        ply
+        cpx #0
+        bne done
+        cmp #0
+        bne done
+        tya
+        tax
+        bra next
+fallback:
+        ldy #60
+        jsr addysp
+        bra exact
+done:   ldy #62
+        jmp addysp
+lookup: pha
+        lda _fs
+        sta ptr1
+        lda _fs+1
+        sta ptr1+1
+        ldy #2
+        lda (ptr1),y
+        sta jmpvec+1
+        iny
+        lda (ptr1),y
+        sta jmpvec+2
+        pla
+        jmp jmpvec
+.endproc
+
+; Match an entire shell name before switching the parser overlay.
+; fastcall passes the input pointer in A/X. Return its matched length.
+.segment "DIAG"
+.export _shellName
+.proc _shellName
+        sta ptr1
+        stx ptr1+1
+        ldx #0
+again:  ldy #0
+check:  lda names,x
+        beq endword
+        cmp (ptr1),y
+        bne skip
+        inx
+        iny
+        bra check
+endword:
+        lda (ptr1),y
+        beq found
+        cmp #' '
+        beq found
+skip:   lda names,x
+        inx
+        cmp #0
+        bne skip
+        lda names,x
+        bne again
+        rts
+found:  tya
+        rts
+.segment "RODATA"
+names:  .byte "bash",0,"bash-1.14.7",0,0
+.endproc
+
+; Check process states without 16-bit multiplication on each iteration.
+; The process ABI puts state at offset zero. The C build checks the stride.
+.segment "CODE"
+.import _maxproc
+.export _groupPresent
+_groupPresent:
+        lda #<_tasks
+        sta ptr1
+        lda #>_tasks
+        sta ptr1+1
+        ldx _maxproc
+        jmp scan_group
+.segment "DIAG"
+scan_group:
+        lda (ptr1)
+        bne found_group
+        clc
+        lda ptr1
+        adc #39
+        sta ptr1
+        bcc :+
+        inc ptr1+1
+:       dex
+        bne scan_group
+        txa
+        rts
+found_group:
+        rts
+
+; Consume the child's RAMWorks reservation during fork. Other tasks
+; inherit only the native code bit, never their parent's heap ownership.
+.segment "PROCEX"
+.export _forkFlags
+_forkFlags:
+        tax
+        lda _native,x
+        and #$30
+        beq ordinaryFlags
+        lsr
+        lsr
+        lsr
+        ora #65
+        pha
+        lda _native,x
+        and #$cf
+        sta _native,x
+        pla
+        rts
+ordinaryFlags:
+        lda _native,x
+        and #1
+        rts
+
+; Bits 1-2 encode a live guest. Bits 4-5 hold a reservation until fork.
+; ProcessStrideCheck in process.c guards the stride used by this scan.
+.segment "POSIX"
+.export _reserveGuest
+.import _tasks, _maxproc
+_reserveGuest:
+        ldx _pid
+        lda _native,x
+        and #$cf
+        sta _native,x
+        and #64
+        beq noGuest
+        lda #2
+        sta candidate
+retrySlot:
+        lda #<_tasks
+        sta taskState+1
+        lda #>_tasks
+        sta taskState+2
+        ldx #0
+scanSlot:
+        lda _native,x
+        and #64
+        beq advanceSlot
+taskState:
+        lda $ffff
+        beq advanceSlot
+        cmp #2
+        beq advanceSlot
+        lda _native,x
+        and #6
+        cmp candidate
+        beq occupied
+        lda _native,x
+        lsr
+        lsr
+        lsr
+        and #6
+        cmp candidate
+        beq occupied
+advanceSlot:
+        clc
+        lda taskState+1
+        adc #39
+        sta taskState+1
+        bcc :+
+        inc taskState+2
+:       inx
+        cpx _maxproc
+        bcc scanSlot
+        ldx candidate
+        lda _bankmap+35,x
+        sta $9f80
+        lda _bankmap+36,x
+        sta $9f81
+        txa
+        asl
+        asl
+        asl
+        ldx _pid
+        ora _native,x
+        sta _native,x
+        lda #0
+        rts
+occupied:
+        inc candidate
+        inc candidate
+        lda candidate
+        cmp #8
+        bcc retrySlot
+noGuest:lda #255
+        rts
+candidate: .byte 0
+
+; Drop the shared lease only after the last GNU process leaves.
+.segment "CODE"
+.export _releaseGuest
+.proc _releaseGuest
+        tax
+        lda _native,x
+        and #64
+        beq done
+        lda #1
+        sta _native,x
+        ldx #34
+scan:   lda _native,x
+        and #64
+        bne done
+        dex
+        bpl scan
+        lda #64
+        sta _maxproc
+done:   rts
+.endproc

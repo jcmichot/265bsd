@@ -10,6 +10,7 @@ typedef struct {
 #define A_RELOC 2
 #define A_CALL 4
 #define A_BANKED 512
+#define A_MULTI 1024
 #define A_NET 8
 #define A_SHELL 16
 #define A_VM 32

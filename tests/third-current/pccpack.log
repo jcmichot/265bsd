@@ -1,34 +1,34 @@
 SmartPort card
 reset
 ROM RESET => . Project: https://github.com/jcmichot/265bsd
-cc -S -o /tmp/test.s pccpack.c million instructions 100 PC 8b10 bank changes 1087574
-cc -S -o /tmp/test.s pccpack.c million instructions 200 PC 8212 bank changes 3323082
-LR last index 3038 tree pages 48
-LR last index 3038 tree pages 48
-cc -S -o /tmp/test.s pccpack.c million instructions 300 PC d057 bank changes 3552587
-cc -S -o /tmp/test.s pccpack.c million instructions 400 PC c76f bank changes 5241460
+cc -S -o /tmp/test.s pccpack.c million instructions 100 PC ac43 bank changes 1197272
+cc -S -o /tmp/test.s pccpack.c million instructions 200 PC 85d6 bank changes 3396178
+LR last index 3196 tree pages 50
+cc -S -o /tmp/test.s pccpack.c million instructions 300 PC a9e7 bank changes 4313056
+LR last index 3196 tree pages 50
+cc -S -o /tmp/test.s pccpack.c million instructions 400 PC 8250 bank changes 5616291
 . Up to 16 secondary volumes can be mounted.
 . Run /bin/cards to list detected hardware.
 . Project: https://github.com/jcmichot/265bsd
 # cd /usr/src/x80
 # cc -S -o /tmp/test.s pccpack.c
 # _
-LR last index 3038 tree pages 48
-ls -l /tmp/test.s => -rw-r--r--  1 root     84765 2024-03-01 00:21 /tmp/test.s
-LR last index 3038 tree pages 48
-as -o /trial.o /tmp/test.s million instructions 100 PC a824 bank changes 5497224
-as -o /trial.o /tmp/test.s => OBJECT BYTES 19603
-LR last index 3038 tree pages 48
-osplit /trial.o /t => /t01.o 7468 bytes
+LR last index 3196 tree pages 50
+ls -l /tmp/test.s => -rw-r--r--  1 root     89359 2024-03-01 00:23 /tmp/test.s
+LR last index 3196 tree pages 50
+as -o /trial.o /tmp/test.s million instructions 100 PC aa25 bank changes 6686270
+as -o /trial.o /tmp/test.s => OBJECT BYTES 20644
+LR last index 3196 tree pages 50
+osplit /trial.o /t => /t01.o 10306 bytes
 /trial.o /t
-/t00.o 12135 bytes
-/t01.o 7468 bytes
+/t00.o 10338 bytes
+/t01.o 10306 bytes
 # _
-LR last index 3038 tree pages 48
+LR last index 3196 tree pages 50
 fsck => FSCK OK
 SmartPort card
 reset
 ROM RESET => . Project: https://github.com/jcmichot/265bsd
-bld -p stage -g plan t00.o t01.o -lc => BANKS 2 RESIDENT 3896
+bld -p stage -g plan t00.o t01.o -lc => BANKS 2 RESIDENT 3949
 file stage => stage: BSD65 a.out 0407 65C02 RAMWorks executable
 fsck => FSCK OK

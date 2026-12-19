@@ -60,7 +60,7 @@ static u8 checkVolume(void) {
     claimed=0;
     if(!io(1,1,BLOCK))return 0;
     limit=U16(BLOCK+4);
-    if(limit!=*os->swapBase-OVL_SIZE*OVL_COUNT-1346 || limit<=1078)return 0;
+    if(limit!=*os->swapBase-OVL_SIZE*OVL_COUNT-1346-XBLOCKS || limit<=1078)return 0;
     freeCount=U16(BLOCK+420);
     unused=U16(BLOCK+422);
     p=BLOCK+6;

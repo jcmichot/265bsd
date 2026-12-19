@@ -43,3 +43,7 @@ _sleepfd: brk
 _query: brk
         .byte 65
         rts
+.export _seekfd
+_seekfd: brk
+        .byte 19
+        rts

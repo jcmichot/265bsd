@@ -1,55 +1,88 @@
-/* Filtres de flux. Copier le bloc avant d'écrire, car les appels BRK
- * utilisent la même fenêtre pour l'entrée et la sortie. */
+/* Stream head and tail +N directly. Only tail -N needs a ring buffer. */
 #include "io.h"
 #ifdef CMD_tail
 static char rows[10][512];
-#else
-static char rows[1][512];
+static u8 count=10,forward,index,lines;
+static u16 len;
+
+static void saveLine(void) {
+    rows[index][len]=0;
+    len=0;
+    if(lines<count)lines++;
+    if(++index==count)index=0;
+}
 #endif
-static char block[128];
+#define block args  /* Reuse the argument area once openfile has returned. */
+
 int entry(void) {
-    u8 index=0,lines=0,fd,n,i,hit=0;
-    u16 len=0;
-#ifdef CMD_grep
-    fd=openfile(split(args),0);
-#else
-    fd=openfile(args,0);
+    static char *file=args,*p=args;
+#ifndef CMD_tail
+    static u16 count=10;
 #endif
-    do {
-        n=readbuf(fd);
-        if(n)memcpy(block,BUF,n);
-        else if(len)block[0]=10;
-        else break;
-        i=0;
-        do {
-            if(block[i]!=10) {
-                if(len==511)error("LINE LIMIT");
+    static u8 fd,n,i;
+#ifdef CMD_tail
+
+    forward=(*p=='+');
+#endif
+    if((*p=='-'&&p[1])
+#ifdef CMD_tail
+       ||forward
+#endif
+    ){
+        p++;
+        if(*p=='n'&&p[1]==' ')p=split(p);
+        if(*p<'0'||*p>'9')error("BAD COUNT");
+        count=0;
+        while(*p>='0'&&*p<='9'){
+#ifdef CMD_tail
+            if(count>25||(count==25&&*p>'5'))error("BAD COUNT");
+#else
+            if(count>6553||(count==6553&&*p>'5'))error("BAD COUNT");
+#endif
+            count=count*10+(*p++-'0');
+        }
+#ifdef CMD_tail
+        if(*p=='l')p++;
+        if(!forward&&count>10)error("BAD COUNT");
+#endif
+        if(*p&&*p!=' ')error("BAD COUNT");
+        file=split(p);
+    }
+    fd=openfile((*file=='-'&&!file[1])?"":file,0);
+#ifdef CMD_tail
+    if(forward){if(count)count--;}
+    else if(!count)return 0;
+#else
+    if(!count)return 0;
+#endif
+    while((n=readbuf(fd))!=0){
+        /* A flush overwrites the shared BRK I/O window. */
+        memcpy(block,BUF,n);
+        for(i=0;i<n;i++){
+#ifdef CMD_tail
+            if(forward){
+                if(!count)emit(block[i]);
+                else if(block[i]==10)count--;
+            }else if(block[i]!=10){
+                if(len==sizeof(rows[0])-1)error("LINE LIMIT");
                 rows[index][len++]=block[i];
-            } else {
-                rows[index][len]=0;len=0;
-#ifdef CMD_tail
-                if(lines<10)lines++;
-                if(++index==10)index=0;
-#elif defined(CMD_head)
-                puts65(rows[0]);
-                if(++lines==10){flush();return 0;}
-#else
-                if(strstr(rows[0],args)){puts65(rows[0]);hit=1;}
-#endif
+            }else{
+                saveLine();
             }
-        }while(++i<n);
-    }while(n);
+#else
+            emit(block[i]);
+            if(block[i]==10&&!--count){flush();return 0;}
+#endif
+        }
+    }
 #ifdef CMD_tail
-    if(lines<10)index=0;
+    if(len)saveLine();
+    if(lines<count)index=0;
     while(lines--){
         puts65(rows[index]);
-        if(++index==10)index=0;
+        if(++index==count)index=0;
     }
 #endif
     flush();
-#ifdef CMD_grep
-    return !hit;
-#else
     return 0;
-#endif
 }

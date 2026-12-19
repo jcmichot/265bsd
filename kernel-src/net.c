@@ -70,8 +70,8 @@ static u8 command(u8 op) {
 static u8 reservedSlot(u8 candidate) {
     u16 rom=0xc000u+((u16)candidate<<8);
     u8 masked,skip;
-    if(candidate==MOUSE_SLOT || candidate==serialSlot || candidate==clockSlot ||
-       ((serialROM|clockROM|diskROM|fdMask|VIA_FIRST)&(1u<<candidate)))return 1;
+    if(candidate==REG(0xe06f) || candidate==MOUSE_SLOT || candidate==serialSlot || candidate==clockSlot ||
+       ((serialROM|clockROM|diskROM|fdMask|VIA_FIRST|VIA_PAIR)&(1u<<candidate)))return 1;
     if(candidate==(REG(0x0883)>>4)) return 1;
 #if TIMER==1
     if(candidate==4) return 1;
@@ -157,6 +157,7 @@ void detect(void) {
 u8 init(void) {
     u16 n=LIMIT;
     if(!slot) return 0;
+    if(serial==3)return 1; /* Preserve the live console socket. */
     setmode(0x80);
     while(mode()&0x80) if(!--n) return 0;
     setmode(3); /* IND et AI */
@@ -266,7 +267,9 @@ void netcmd(char *cmd,char *args) {
         if(*args) {
             if(!parseip(dest)||*cursor++!=' '||!parseip(m)||
                *cursor++!=' '||!parseip(g)||*cursor) goto syntax;
+            if(serial==3){text("CONSOLE IN USE\n");return;}
             memcpy(ip,dest,4); memcpy(mask,m,4); memcpy(gw,g,4);
+            if(slot&&!init()){text("W5100 INIT FAILED\n");return;}
         }
         netinfo();
         return;

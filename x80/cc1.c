@@ -335,6 +335,7 @@ int program(int argc,char **argv){
   if(setjmp(abortcc))return 1;
   if(argc!=3||memcmp(HEADER,"CPP!",4))problem("use cc");
   mode=argv[1][0];dest=argv[2];lp=(char*)0xa00;
+  REG(0xe0f2)=1; /* C4 borrows the resident heap code until the next heap call. */
   sym=(int*)0xe100;
   /* 40 symboles et un mot sentinelle, avant le chemin du montage. */
   memset(sym,0,40*Idsz*sizeof(int)+2); memset(HEADER,0,1280);

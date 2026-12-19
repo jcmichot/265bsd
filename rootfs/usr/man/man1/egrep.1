@@ -1,0 +1,13 @@
+EGREP(1)    BSD65 0.22.3-alpa
+
+egrep [-bchilnsvxy] [-e pattern] [-f file] [pattern] [file ...]
+
+Read files, a pipe or console input (Ctrl-D to finish). -b block number, -c
+count, -h hide filenames, -i or -y ignore ASCII case, -l list files, -n line
+numbers, -s silent, -v invert, -x whole line. Shell success requires a
+match. Errors also print a diagnostic.
+
+Use ^ $ . * and ranges [a-z] or [^0-9]. Lines up to 1024 bytes.
+
+Extended V7 expressions include groups (), alternatives |, + and ?. Example:
+egrep '^(red|blue) [0-9]+$' rows

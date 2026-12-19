@@ -29,6 +29,7 @@ extern u16 pos,swapStart,output;
 extern u32 writepos;
 extern char line[];
 extern u8 failed;
+extern u16 streamSize;
 extern u8 fsStage,noCache,background,driveError,readOnly;
 extern u16 errorBlock;
 u8 groupPresent(void);
@@ -36,9 +37,10 @@ u8 io(u8 op,u16 block,void *ptr);
 void console(char *arg);
 void cards(void);
 void showCards(void);
-void serput(u8 c);
+void __fastcall__ serput(u8 c);
 u8 serget(void);
 void execute(void);
+u16 findCommand(char *name);
 void sh(char *s);
 u8 editSave(char *name,void *data,u16 length);
 u8 linkfile(char *src,char *dst);
@@ -91,6 +93,7 @@ typedef struct {u32 start,user,sys,end;u8 source;} TimeRun;
 #define rtcPort REG(0x2a2)
 #define lastPid REG(0x2a0)
 #define signalTargets ((u8*)0x7100)
+#define XBLOCKS 2048u /* dedicated extended heap backing store */
 #define SWAPBLOCKS 256 /* seuls les PID sans banque utilisent le disque */
 extern u8 bankCount,bankmap[];
 extern u16 diskSwaps,ramSwaps,hits,misses;

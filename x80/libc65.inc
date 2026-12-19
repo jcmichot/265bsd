@@ -332,7 +332,7 @@ positive:
 
 ; PCC native ABI. First pointer in AX, second operand on page one.
 ; Relative branches keep both routines position independent.
-.ifdef FN_strrchr
+.if .defined(FN_strrchr) .or .defined(FN_rindex)
         sta $28
         stx $29
         tsx
@@ -390,3 +390,6 @@ found:  lda $28
         ldx $29
         rts
 .endif
+.include "x80/curses.inc"
+.include "x80/v7lib.inc"
+.include "x80/process211.inc"

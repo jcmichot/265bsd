@@ -4,3 +4,4 @@ struct exec {
     int a_magic,a_text,a_data,a_bss;
     int a_syms,a_entry,a_reloc,a_flag;
 };
+#define A_MULTI 1024

@@ -4,7 +4,11 @@
 int abs(int n){if(n<0)return -n;return n;}
 #endif
 #ifdef __PCC65__
-extern char *malloc();
+extern char *getenv();
+extern int putenv(),setenv(),unsetenv();
+extern char *malloc(), *calloc(), *realloc();
 extern int free();
+extern long atol();
+extern int rand(),srand();
 extern int abs(),atoi(),exit();
 #endif

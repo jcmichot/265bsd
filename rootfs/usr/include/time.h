@@ -9,3 +9,7 @@ struct tm { /* see ctime(3) */
 	int	tm_yday;
 	int	tm_isdst;
 };
+
+#ifdef __PCC65__
+extern long time();
+#endif

@@ -1,0 +1,122 @@
+Apple2js 1 AUX banks vi
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+vi note
+iRed Red
+Red\x1b:%s/Red/Blue/g
+:wq => VI EXIT
+cat note => Blue
+vi small
+iStart\x1bG0rZ:wq => VI EXIT
+size small => 11269
+vi large
+iX\x1bG0rZgg0rA:wq => VI EXIT
+size large => 65536
+vi grow
+GA!\x1b:wq => VI EXIT
+size grow => 65536
+vi large
+ggxu/00512
+rB:w copy
+:q! => VI EXIT
+size copy => 65536
+mkfile huge 129 => 66048
+vi huge => FILE TOO LARGE
+fsck => FSCK OK
+PASS 1 AUX note 15 bytes
+PASS 1 AUX small 11269 bytes
+PASS 1 AUX large 65536 bytes
+PASS 1 AUX twin 65536 bytes
+PASS 1 AUX grow 65536 bytes
+PASS 1 AUX copy 65536 bytes
+SUCCESS
+
+Apple2js 1 AUX banks VIDEO_TEST
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+insert writes 5
+cursor writes 2
+:wq => VI EXIT
+cat /tmp/paint => DEF
+top refresh writes 114
+ROM RESET => v vm p ps m mem d disk i irq n net b banks +/- page q quit
+vmstat 1 2 => Delta RX 0 TX 0
+sysctl kern.osrelease => kern.osrelease: 0.19.3-alpa
+VIDEO PASS 1
+
+Apple2js 1 AUX banks YIELD_TEST
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+start sigwatch => # READY
+find /bin -name vi -print => /bin/vi
+ls /bin => console find ln pcc sed telnetd
+ROM RESET => VI EXIT
+killall -USR1 sigwatch => # SIGUSR1 OK
+cat /tmp/co => TEST-COOP
+fsck => FSCK OK
+COOP PASS 1 27
+
+Apple2js 64 AUX banks vi
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+vi note
+iRed Red
+Red\x1b:%s/Red/Blue/g
+:wq => VI EXIT
+cat note => Blue
+vi small
+iStart\x1bG0rZ:wq => VI EXIT
+size small => 11269
+vi large
+iX\x1bG0rZgg0rA:wq => VI EXIT
+size large => 65536
+vi grow
+GA!\x1b:wq => VI EXIT
+size grow => 65536
+vi large
+ggxu/00512
+rB:w copy
+:q! => VI EXIT
+size copy => 65536
+mkfile huge 129 => 66048
+vi huge => FILE TOO LARGE
+fsck => FSCK OK
+PASS 64 AUX note 15 bytes
+PASS 64 AUX small 11269 bytes
+PASS 64 AUX large 65536 bytes
+PASS 64 AUX twin 65536 bytes
+PASS 64 AUX grow 65536 bytes
+PASS 64 AUX copy 65536 bytes
+SUCCESS
+
+Apple2js 64 AUX banks VIDEO_TEST
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+insert writes 5
+cursor writes 2
+:wq => VI EXIT
+cat /tmp/paint => DEF
+top refresh writes 112
+ROM RESET => v vm p ps m mem d disk i irq n net b banks +/- page q quit
+vmstat 1 2 => Delta RX 0 TX 0
+sysctl kern.osrelease => kern.osrelease: 0.19.3-alpa
+VIDEO PASS 64
+
+Apple2js 64 AUX banks YIELD_TEST
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+start sigwatch => # READY
+find /bin -name vi -print => /bin/vi
+ls /bin => console find ln pcc sed telnetd
+ROM RESET => VI EXIT
+killall -USR1 sigwatch => # SIGUSR1 OK
+cat /tmp/co => TEST-COOP
+fsck => FSCK OK
+COOP PASS 64 27
+

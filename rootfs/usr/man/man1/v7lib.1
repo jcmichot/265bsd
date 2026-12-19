@@ -1,0 +1,9 @@
+V7LIB(1)    BSD65 0.22.3-alpa
+
+PCC libc: time, alarm, sleep, index, rindex, swab, ltol3, l3tol, atol,
+srand, rand, dup, pipe, kill, isatty, mkdir, rmdir. Include time.h,
+string.h, unistd.h, stdlib.h and l3.h as appropriate.
+
+time(ptr) returns seconds or -1 without an RTC. alarm accepts 0..254
+seconds. sleep returns remaining seconds. Timed waits and alarms require a
+running timer.

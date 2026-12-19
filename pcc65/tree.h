@@ -65,3 +65,26 @@ char *s;
 #define PAGE_ERROR error65
 #include "pages.h"
 #endif
+
+/* The scanner already isolated an unsigned integer token. Accumulate
+ * modulo one target word without pulling in the 32-bit host converter. */
+static u16 wordValue(p)
+char *p;
+{
+    u16 value=0;
+    u8 base=10,digit;
+    if(*p=='0'){
+        base=8;
+        ++p;
+        if(*p=='x'||*p=='X'){base=16;++p;}
+    }
+    while(*p){
+        digit=*p++;
+        if(digit>='0'&&digit<='9')digit-='0';
+        else if((digit|32)>='a'&&(digit|32)<='f')digit=(digit|32)-'a'+10;
+        else break;
+        if(digit>=base)break;
+        value=value*base+digit;
+    }
+    return value;
+}

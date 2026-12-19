@@ -4,9 +4,11 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from installbin import Volume
 
-volume = Volume(Path('265bsd.po').read_bytes())
+volume = Volume(Path('265bsd-025.po').read_bytes())
 
 def read(path):
     inode = 2

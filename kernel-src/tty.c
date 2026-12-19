@@ -1,6 +1,8 @@
+/* Cleared by startup with the other Language Card tables. */
+#pragma bss-name ("TASKDATA")
 #include "sys.h"
-u8 serialSlot,clockSlot,serial;
-static u16 acia;
+u8 serialSlot,clockSlot;
+
 #pragma code-name ("INIT")
 static void inventory(void){
     /* Optional MAME extension, op 6 fills only the drive size table. */
@@ -15,11 +17,25 @@ static void inventory(void){
     diskBlocks[2]=1; /* Direct SmartPort fallback, capacity unknown. */
 }
 #include "cardscan.h"
+/* Memory uses at most nine pages in the upper 8 KiB of bank 3.
+ * Keep seven more pages for the process overlay. */
+extern u8 extraReady;
+static void primeServices(void){
+    u8 i;
+    /* CLOCK maps the other LC bank here. Never read the selector at D01C. */
+    if(bankCount<5)return;
+    for(i=0;i<7;i++){
+        if(!io(1,swapStart-63+i,(void*)0x7600))return;
+        auxblock(2,bankmap[3],0xb2+2*i,(void*)0x7600);
+    }
+    extraReady=1;
+}
 void scanHardware(void){
     u8 s;
     MOUSE_RATE=60;
     PREFERRED=0;
     inventory();
+    primeServices();
     scanROMs();
     fdMask=diskROM;
     proDrive=128;
@@ -38,25 +54,6 @@ void showCards(void){
     else {text(" CLOCK SLOT ");if(clockSlot)number(clockSlot);else text("ABSENT");} emit(10);
 }
 #pragma code-name ("CODE")
-void serput(u8 c) {
-    u16 limit=1024;
-    while(!(REG(acia+1)&16)) if(!--limit) return;
-    REG(acia)=c;
-}
-u8 serget(void) {
-    if(serial && (REG(acia+1)&8)) return REG(acia)&127;
-    return 0;
-}
-void console(char *arg) {
-    if(!strcmp(arg,"local")) { serial=0; text("LOCAL\n"); return; }
-    if(!serialSlot) { text("NO SSC\n");return; }
-    acia=0xc088u+16*serialSlot;
-    REG(acia+1)=0;
-    REG(acia+3)=0x1e; /* 9600, 8N1 */
-    REG(acia+2)=0x0b; /* DTR/RTS actifs, IRQ coupées */
-    serial=1;
-    text("SSC 9600 8N1\n");
-}
 u8 key(void) {
     u8 c;
     RTC->idle=1;

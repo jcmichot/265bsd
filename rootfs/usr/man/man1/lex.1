@@ -1,0 +1,13 @@
+LEX(1)    BSD65 0.22.3-alpa
+
+lex [-t] file.l - Generate lex.yy.c for PCC. -t writes to stdout. Remove old
+output first. Use cat file | scanner for standard input.
+
+Definitions, literal strings, character classes, dot and greedy *, + and ?
+are available. The longest candidate wins, with ties in source order. No
+backtracking within a rule, groups, alternation or start conditions. Input
+is split at LF or 128 bytes. Up to 16 definitions, 24 rules and 2048 source
+bytes.
+
+Example from /usr/src/lang: lex scan.l then cc -o scanner lex.yy.c then cat
+input | scanner.

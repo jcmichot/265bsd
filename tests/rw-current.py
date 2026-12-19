@@ -1,8 +1,9 @@
 """Model two writable block devices, using the guest formatter and kernel."""
 import os,sys,subprocess,tempfile
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from installbin import Volume
-v=Volume(bytearray(Path(os.environ.get('BSD65_BOOT','265bsd.po')).read_bytes()))
+v=Volume(bytearray(Path(os.environ.get('BSD65_BOOT','265bsd-025.po')).read_bytes()))
 for name in ['home','work']:
     if name not in v.entries(2):v.directory(2,name)
 s=Path('tests/test-apple2js.cjs').read_text()

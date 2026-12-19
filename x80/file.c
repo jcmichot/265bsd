@@ -43,12 +43,12 @@ static void type(char *file){
         puts80("BSD65 a.out 0407 relocatable object");return;
     }
     if(in>=16 && a->magic==OMAGIC && a->entry==0x8000){
-        if(!a->codeSize || 16UL+a->codeSize+a->data+a->reloc+a->syms!=vol->size(ino)){
+        if(!a->codeSize || 16UL+a->codeSize+a->data+a->reloc+(a->flags==1025?((u32)a->syms<<16):a->syms)!=vol->size(ino)){
             puts80("invalid BSD65 a.out");return;
         }
         outs("BSD65 a.out 0407 ");
         outs(a->flags&A_VM?"VM":"65C02");
-        if(a->flags&A_BANKED)outs(" RAMWorks");
+        if(a->flags==(A_MULTI|A_PROC))outs(" MP1");else if(a->flags&(A_BANKED|A_MULTI))outs(" RAMWorks");
         if(a->flags&A_RELOC)outs(" relocatable");
         if(a->flags&A_SHELL)outs(" shell");
         if(a->flags&A_NET)outs(" W5100");

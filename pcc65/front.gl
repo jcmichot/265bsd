@@ -4,8 +4,6 @@ _errors 6
 _yylen 179
 +_yydefred 305
 +_yydgoto 114
-+_yysindex 610
-+_yyrindex 610
 +_yygindex 114
 _used 2
 _cursor 2
@@ -20,3 +18,11 @@ _aliasCount 1
 _declaring 1
 _fileAliases 1
 _pointerFn 1
+_localStatic 1
+_enumNext 2
+_enumValue 32
+_words65 171
+_kwStart 28
+_punct 10
+_values 28
+_codes 28

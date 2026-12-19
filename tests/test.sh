@@ -1,5 +1,5 @@
 #!/bin/sh
-# Usage : sh tests/test.sh /chemin/bsd65-0.17.4 avec deps déjà installées.
+# Usage : sh tests/test.sh /chemin/bsd65-0.25 avec deps déjà installées.
 set -eu
 src=$(cd "$1" && pwd)
 base=$PWD
@@ -14,7 +14,7 @@ else
     unset MIGRATE
 fi
 cp -R tests "$initial/boot" "$initial/block.lua" "$tmp/"
-cp "$initial/265bsd.po" "$tmp/work.po"
+cp "$initial/265bsd-025.po" "$tmp/work.po"
 ln -s "$src/deps" "$tmp/deps"
 cd "$tmp"
 python3 - "$src/test.cjs" <<'PY'
@@ -23,7 +23,7 @@ import sys
 s=Path(sys.argv[1]).read_text().replace('    const video=',Path('tests/inject.cjs').read_text()+'\n    const video=')
 s=s.replace("    if(process.argv.includes('--console')) {","""    if (process.env.REOPEN) {
         await until('cat /tmp/test','\\ncoucou\\n');
-        await until('uname','2.65BSD 0.17.4-alpa APPLE2E');
+        await until('uname -v','2.65BSD 0.25 APPLE2E');
         await until('cd /dev','');
         await until('pwd','\\n/dev\\n');
         await until('ls -la','hd5');
@@ -69,7 +69,7 @@ s=s.replace("    if(process.argv.includes('--console')) {","""    if (process.en
         assert.ok(!screen().split('# ps').pop().includes('Shell:'));
         await until('uptime','load averages:');
         assert.ok(!screen().split('# uptime').pop().includes('Timer '));
-        await until('sysctl kern.osrelease','kern.osrelease: 0.17.4-alpa');
+        await until('sysctl kern.osrelease','kern.osrelease: 0.25');
         await until('df -hi','IUsed');
         await until('mkdir /pro','');
         await until('mount -t prodos /dev/hd2 /pro','ProDOS /pro RO');
@@ -149,14 +149,14 @@ cp prodos.po hd5.po
 export IMAGE=boot/START.PO
 TIMER=2 node bridge.cjs --console
 if [ -n "${MIGRATE:-}" ]; then
-    python3 "$base/upgrade.py" work.po new.po --template "$base/265bsd.po"
+    python3 "$base/upgrade.py" work.po new.po --template "$base/265bsd-025.po"
     mv new.po work.po
     cp "$base/boot/START.PO" boot/
     cp "$base/block.lua" .
 fi
 TIMER=2 REOPEN=1 node bridge.cjs --console
-python3 "$base/fsck.py" work.po
-PYTHONPATH="$base" python3 - <<'PY'
+python3 "$base/tools/fsck.py" work.po
+PYTHONPATH="$base/tools" python3 - <<'PY'
 from pathlib import Path
 from installbin import Volume
 import re

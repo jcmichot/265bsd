@@ -98,8 +98,6 @@ int entry(void){
     strcpy(PATH,args);FD=1;
     if(query())error("FILE ERROR");
     number(*(u32*)BUF);emit(10);
-#elif defined(CMD_uname)
-    puts65("2.65BSD 0.16.0-alpa APPLE2E 65C02");
 #endif
     flush();return 0;
 }

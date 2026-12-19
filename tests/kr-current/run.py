@@ -4,15 +4,19 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[2] / "tools"))
 from installbin import Volume
 
 parser = argparse.ArgumentParser()
 parser.add_argument('deps',type=Path)
 parser.add_argument('cases',nargs='*')
-parser.add_argument('--image',type=Path,default=Path('265bsd.po'))
+parser.add_argument('--image',type=Path,default=Path('265bsd-025.po'))
+parser.add_argument('--banks', choices=('1','64'), default='64', help='Apple II auxiliary banks')
+parser.add_argument('--cases-dir',type=Path, default=Path(__file__).parent)
 parser.add_argument('--full-copy',action='store_true')
 args=parser.parse_args()
-here=Path(__file__).parent
+here=args.cases_dir
 cases=args.cases or sorted(p.stem for p in here.glob('*.c'))
 script=Path('tests/test-apple2js.cjs').read_text()
 if not args.full_copy:
@@ -43,7 +47,7 @@ for case in cases:
         (root/'deps').symlink_to(args.deps.resolve())
         (root/'boot.cjs').write_text(script)
         (root/'test.po').write_bytes(disk.data)
-        env=dict(os.environ,BANKS='64',MB_SLOT='1',TIMER='2',INIT_TEST='1',IMAGE=str(root/'test.po'))
+        env=dict(os.environ,BANKS=args.banks,MB_SLOT='1',TIMER='2',INIT_TEST='1',IMAGE=str(root/'test.po'))
         try:
             result=subprocess.run(['node','boot.cjs','--console'],cwd=root,env=env,
                 stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,timeout=240)

@@ -3,11 +3,15 @@
  * Même automate et numérotation des productions. Les actions produisent
  * directement des indices dans l'arbre du moteur d'exécution BSD65. */
 #include "../x80/abi.h"
-#include "../out/grammar.h"
 #define YYFLAG (-32767-1)
+#ifdef BASH205
+#include "../out/grammar205.h"
+#else
+#include "../out/grammar.h"
 #define YYLAST 533
 #define YYNTBASE 45
 #define YYFINAL 258
+#endif
 #define STACK 100
 static BashFrame *b;
 static Xapi *api;
@@ -48,7 +52,30 @@ static void tokenize(void){
                 t==35||t==22||t==23||t==33||t==34||t==37||t==41||t==43||t==44;
         tokens[i]=t;
     }
-    tokens[i]=35; /* Fin d'unité syntaxique. */
+    tokens[i]=35;
+#ifdef BASH205
+    /* Translate the shared lexical vocabulary to 2.05b terminals. */
+    {
+        static const u8 translate[]={
+          0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,20,21,24,25,26,
+          30,31,32,33,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53
+        };
+        for(k=0;k<=i;k++)tokens[k]=translate[tokens[k]];
+        /* GNU yylex returns one COND_CMD between COND_START and COND_END.
+         * Leave the original word indices intact for deferred expansion. */
+        for(k=0;k<i;k++){
+            if(tokens[k]!=24||strcmp(words[k],"[[")!=0)continue;
+            if(k && tokens[k-1]==24)continue;
+            if(k+4>=i || types[k+1]!=1 || types[k+2]!=1 || types[k+3]!=1 ||
+               types[k+4]!=1 || strcmp(words[k+4],"]]") ||
+               (strcmp(words[k+2],"==") && strcmp(words[k+2],"!=") &&
+                strcmp(words[k+2],"="))){bad=1;return;}
+            tokens[k]=17;tokens[k+1]=29;tokens[k+4]=18;
+            k+=4;
+        }
+    }
+#endif
+     /* Fin d'unité syntaxique. */
 }
 static u8 make(u8 kind,u8 l,u8 r,u8 extra){
     Tree *p;
@@ -67,6 +94,12 @@ static u8 action(u8 rule,u8 base,u8 first,u8 end){
     u8 *v=values+base;
     u8 *s=starts+base;
     u8 n;
+#ifdef BASH205
+    if(rule==90)return make(23,first+1,first+3,*words[first+2]=='!');
+    if(bsdAction[rule]==123)return 0; /* for name in ; do ... done */
+    if(!bsdAction[rule])return yyr2[rule]?v[0]:0;
+    rule=bsdAction[rule];
+#endif
     switch(rule){
     case 39: return make(1,first,end,0);
     case 40: tree[v[0]].right=end;return v[0];
@@ -119,7 +152,11 @@ static u8 yyparse(u8 look){
             if(!next||next==YYFLAG)return 1;
             if(next>0){
                 states[++top]=state=next;
-                starts[top]=look;ends[top]=++look;values[top]=0;
+                starts[top]=look;
+#ifdef BASH205
+                if(token==29)look+=2;
+#endif
+                ends[top]=++look;values[top]=0;
                 continue;
             }
             rule=-next;
@@ -154,6 +191,9 @@ u8 entry(Xapi *interface){
     api=interface;b=api->shell;
     if(!b->parsing){
         arg=api->arguments;
+#ifdef BASH205
+        if(!strcmp(arg,"-i"))arg+=2;
+#endif
         if(!strcmp(arg,"--version")){
             api->print("GNU bash " SHELL_VERSION " - BSD65 partial port\n");return 0;
         }
@@ -163,10 +203,27 @@ u8 entry(Xapi *interface){
         }
         if(!b->launching){api->print("bash: launch at prompt only\n");return 2;}
         b->mode=*arg?2:1;
+        memset(b->aliases,0,sizeof(b->aliases));
+        memcpy(b->aliases[0],"l\0ls -la",9);
+        memcpy(b->aliases[1],"lf\0ls -FCa",11);
         return 0;
     }
     tree=b->tree;words=b->words;types=b->types;
     b->root=0;
+#ifdef BASH205
+    if(b->parsing==1){
+        u8 i;
+        for(i=0;i<b->count;i++){
+            if(types[i]==18||
+               (types[i]==1&&(strstr(words[i],"$((")||strstr(words[i],"${")||!strcmp(words[i],"[[")))){
+                b->parsing=2;
+                api->command="/lib/b2lex";
+                api->monitor->m->refresh=7;
+                return 0;
+            }
+        }
+    }
+#endif
     if(b->count&&b->count<=2&&types[0]==1&&!strcmp(words[0],"help")){
         help(b->count==2?words[1]:"");b->error=0;return 0;
     }
@@ -175,6 +232,9 @@ u8 entry(Xapi *interface){
     alias_expand();brace_expand();
     if(bad){api->print("bash: expansion limit\n");return 1;}
     tokenize();
+#ifdef BASH205
+    if(bad){b->error=1;return 0;}
+#endif
     b->error=yyparse(0)||link_functions();
     return 0;
 }

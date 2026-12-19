@@ -1,31 +1,43 @@
 #!/bin/sh
 set -eu
 mkdir -p out/bin
+sh x80/sed/build.sh
 ca65 x80/start.s -o out/xstart.o
 cc65 -t none --cpu 65c02 -Os x80/lib.c -o out/xlib.s
 ca65 out/xlib.s -o out/xlib.o
 rm -f out/libx80.a
 ar65 a out/libx80.a out/xlib.o
+sh x80/re/build.sh
 cc65 -t none --cpu 65c02 -Os x80/time95.c -o out/time95.s
 ca65 out/time95.s -o out/time95.o
 ar65 a out/libx80.a out/time95.o
 ca65 x80/wait.s -o out/wait.o
 ar65 a out/libx80.a out/wait.o
 python3 pcc65/crossdecl.py
-for name in sha1 sha256 cksum dmesg kill killall dd hd od file make ar ranlib newfs nm tar man prodos ping ls find cc pcc pcc1 pcc16 pccg16 pccpack pccx pccw pcc2 c4rt test date du uptime;do
+for name in mkfifo env printenv lex yacc console sha1 sha256 cksum dmesg kill killall dd hd od file make ar ranlib newfs nm tar man prodos ping ls find cc pcc pcc1 pcc16 pccg16 pccpack pccx pccw pcc2 c4rt test date du uptime;do
     case "$name" in cc|pcc*) src=out/cross/x80 ;; *) src=x80 ;; esac
     cc65 -t none --cpu 65c02 -Os "$src/$name.c" -o out/x$name.s
     ca65 out/x$name.s -o out/x$name.o
     ld65 -C x80/x.cfg -m out/$name.map -o out/bin/$name out/xstart.o out/x$name.o out/libx80.a none.lib
 done
+cl65 -t none --cpu 65c02 -Os -C x80/x.cfg -o out/shparse out/xstart.o bash/shparse.c
+python3 bash/arrays205.py
+cl65 -t none --cpu 65c02 -Os -C x80/x.cfg -o out/b2lex out/xstart.o bash/lex205.c
 cc65 -t none --cpu 65c02 -Os bash/parser.c -o out/xbash.s
 ca65 out/xbash.s -o out/xbash.o
 ld65 -C x80/x.cfg -m out/bash.map -o out/bin/bash out/xstart.o out/xbash.o none.lib
+# Separate executable, sharing only the BSD adapter with the older shell.
+cc65 -t none --cpu 65c02 -Os -D BASH205 bash/parser.c -o out/bash205.s
+ca65 out/bash205.s -o out/bash205.o
+ld65 -C x80/x.cfg -m out/bash205.map -o out/bash205 out/xstart.o out/bash205.o none.lib
 mv out/bin/c4rt out/c4rt
 mv out/bin/prodos out/prodos
 # Variante du démarrage conservant la ligne brute pour write et append.
 cc65 -t none --cpu 65c02 -Os -D RAW_ARGS x80/lib.c -o out/raw.s
 ca65 out/raw.s -o out/raw.o
+cc65 -t none --cpu 65c02 -Os x80/awk.c -o out/xawk.s
+ca65 out/xawk.s -o out/xawk.o
+ld65 -C x80/x.cfg -m out/awk.map -o out/bin/awk out/awk-entry.o out/xawk.o out/raw.o none.lib
 for name in pcopy fsck df write append save mv ln mkfile diskerr diskcheck disk mount umount cards swap cache help; do
     cmd=$name; if [ "$cmd" = pcopy ]; then cmd=cp; fi
     cc65 -t none --cpu 65c02 -Os -D "CMD_$cmd" x80/tools.c -o out/x$name.s
@@ -41,10 +53,15 @@ for name,limit in [('fsck',0x9800),('diskcheck',0xb000),('mkfile',0xb000),('df',
     assert end<limit,(name,hex(end))
 PY
 ca65 x80/row.s -o out/row.o
-for name in vi ed; do
+cc65 -t none --cpu 65c02 -Os x80/vi.c -o out/xvi.s
+# Share repeated straight-line 65C02 sequences and retain four text pages.
+python3 outline.py out/xvi.s
+ca65 out/xvi.s -o out/xvi.o
+ld65 -C x80/vi.cfg -m out/vi.map -o out/bin/vi out/vi-entry.o out/xvi.o out/row.o none.lib
+for name in ed; do
     cc65 -t none --cpu 65c02 -Os -D "CMD_$name" x80/editor.c -o out/x$name.s
     ca65 out/x$name.s -o out/x$name.o
-    ld65 -C x80/editor.cfg -m out/$name.map -o out/bin/$name out/xstart.o out/x$name.o out/row.o none.lib
+    ld65 -C x80/editor.cfg -m out/$name.map -o out/bin/$name out/ed-entry.o out/x$name.o out/row.o none.lib
     python3 - "$name" <<'PY'
 from pathlib import Path
 import sys

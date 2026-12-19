@@ -1,0 +1,11 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cc -o gaps gaps.c => OBJECT BYTES 1556
+gaps => gaps passed
+PASS 64 aux banks
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+gaps => gaps passed
+PASS 1 aux banks

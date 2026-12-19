@@ -3,7 +3,7 @@
 set -eu
 cd "$(dirname "$0")"
 if [ ! -e work.po ]; then
-    (set -C; cat 265bsd.po >work.po)
+    (set -C; cat 265bsd-025.po >work.po)
 fi
 if [ ! -w work.po ]; then
     echo "work.po non inscriptible" >&2
@@ -66,10 +66,16 @@ case "${DISKII:-0}" in
     *) echo "DISKII doit valoir 0, 1 ou 2" >&2; exit 2 ;;
 esac
 # Priorité à une horloge explicitement placée en slot 1.
-case "${MOCKINGBOARD:-1}" in
-    1) if [ "$slot" != 1 ]; then set -- -sl1 mockingboard "$@"; fi ;;
-    0) set -- "$@" ;;
-    *) echo "MOCKINGBOARD doit valoir 0 ou 1" >&2; exit 2 ;;
+# The two audio cards share slot 1 in the standard profile.
+case "${PHASOR:-0}" in
+    1) [ "$slot" != 1 ] || { echo "Slot 1 reserved for RTC" >&2; exit 2; }
+       set -- -sl1 phasor "$@" ;;
+    0) case "${MOCKINGBOARD:-1}" in
+        1) if [ "$slot" != 1 ]; then set -- -sl1 mockingboard "$@"; fi ;;
+        0) set -- "$@" ;;
+        *) echo "MOCKINGBOARD doit valoir 0 ou 1" >&2; exit 2 ;;
+       esac ;;
+    *) echo "PHASOR must be 0 or 1" >&2; exit 2 ;;
 esac
 # La souris est optionnelle pour préserver les configurations sans a2mouse.zip.
 EVENTTIMER=${EVENTTIMER:-auto}

@@ -1,0 +1,120 @@
+Apple2js 1 AUX banks console
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+console => apple80 80x24
+echo $COLUMNS $LINES $TERM => 80 24 apple80
+bash => # bash
+echo $COLUMNS $LINES $TERM => 80 24 apple80
+console ultraterm => console: no UltraTerm
+console serial => console: no SSC
+console telnet 10.0.0.1 23 => console: configure W5100 and check peer
+cc -c term.c => OBJECT BYTES 276
+trial => TTY!
+TTY!
+# _
+fsck => FSCK OK
+SUCCESS
+
+Apple2js 1 AUX banks full
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+console serial 100 30
+echo $COLUMNS $LINES $TERM
+console apple80 => apple80 80x24
+"\\u001b[2J\\u001b[1;1Hserial 100x30\\r\
+# echo $COLUMNS $LINES $TERM\\r\
+100 30 vt100\\r\
+# console apple80\\r\
+"
+console ultraterm
+echo $COLUMNS $LINES $TERM
+console apple80 => apple80 80x24
+CRTC 132 24 3245 ultraterm 132x24 # echo $COLUMNS $LINES $TERM 
+console serial => apple80 80x24
+console serial 132 32
+vi /tmp/wide
+iwide\x1b:wq
+console apple80 => apple80 80x24
+cat /tmp/wide => wide
+console serial 132 32
+ls -FC /bin
+console apple80 => apple80 80x24
+Longest ls row 127
+console serial 100 30
+top 1
+qconsole apple80 => apple80 80x24
+console serial 100 16
+ls -l /bin | more
+qconsole apple80 => apple80 80x24
+Pager lines 14
+ifconfig 10.0.0.2 255.255.255.0 10.0.0.1 => W5100 SLOT 5 IP 10.0.0.2 MASK 255.255.255.0 GW 10.0.0.1
+console telnet 10.0.0.1 2323 90 28 => apple80 80x24
+Telnet \x1b[2J\x1b[1;1Htelnet 90x28
+# \ufffd\ufffd\x1fecho $COLUMNS $LINES $TERM
+120 32 vt100
+# console apple80
+
+SUCCESS
+
+Apple2js 64 AUX banks console
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+console => apple80 80x24
+echo $COLUMNS $LINES $TERM => 80 24 apple80
+bash => # bash
+echo $COLUMNS $LINES $TERM => 80 24 apple80
+console ultraterm => console: no UltraTerm
+console serial => console: no SSC
+console telnet 10.0.0.1 23 => console: configure W5100 and check peer
+cc -c term.c => OBJECT BYTES 276
+trial => TTY!
+TTY!
+# _
+fsck => FSCK OK
+SUCCESS
+
+Apple2js 64 AUX banks full
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+console serial 100 30
+echo $COLUMNS $LINES $TERM
+console apple80 => apple80 80x24
+"\\u001b[2J\\u001b[1;1Hserial 100x30\\r\
+# echo $COLUMNS $LINES $TERM\\r\
+100 30 vt100\\r\
+# console apple80\\r\
+"
+console ultraterm
+echo $COLUMNS $LINES $TERM
+console apple80 => apple80 80x24
+CRTC 132 24 3245 ultraterm 132x24 # echo $COLUMNS $LINES $TERM 
+console serial => apple80 80x24
+console serial 132 32
+vi /tmp/wide
+iwide\x1b:wq
+console apple80 => apple80 80x24
+cat /tmp/wide => wide
+console serial 132 32
+ls -FC /bin
+console apple80 => apple80 80x24
+Longest ls row 127
+console serial 100 30
+top 1
+qconsole apple80 => apple80 80x24
+console serial 100 16
+ls -l /bin | more
+qconsole apple80 => apple80 80x24
+Pager lines 14
+ifconfig 10.0.0.2 255.255.255.0 10.0.0.1 => W5100 SLOT 5 IP 10.0.0.2 MASK 255.255.255.0 GW 10.0.0.1
+console telnet 10.0.0.1 2323 90 28 => apple80 80x24
+Telnet \x1b[2J\x1b[1;1Htelnet 90x28
+# \ufffd\ufffd\x1fecho $COLUMNS $LINES $TERM
+120 32 vt100
+# console apple80
+
+SUCCESS
+

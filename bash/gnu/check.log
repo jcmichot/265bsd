@@ -1,0 +1,151 @@
+265BSD 0.24.8 - Apple2js direct execution
+153 of 153 65C02 units assembled
+1986 functions, 2060 fragments, 407 banks
+217 manual pages
+kernel 22400 boot 135 image 33553920
+rebuilt.po OK, 708 inodes nommés, 55061 blocs libres
+== 1 ==
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+mpcheck => MP1 fork execve wait OK
+mpcheck reject => MP1 invalid exec preserved
+b2e 2**8 => 256
+Direct fetches 0 0
+fsck => FSCK OK
+== 64 ==
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+mpcheck => MP1 fork execve wait OK
+mpcheck reject => MP1 invalid exec preserved
+b2e 2**8 => 256
+mbtest => 241664 bytes multi-bank OK
+mbtest depth => depth rejected
+Direct fetches 8 21
+fsck => FSCK OK
+== small ==
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+/bin/bash-2.05b --version => GNU Bash needs 4 MiB RAMWorks (28 free high banks)
+fsck => FSCK OK
+GNU AUX PASS 1
+== busy ==
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+/bin/bash-2.05b --version => GNU Bash needs 4 MiB RAMWorks (28 free high banks)
+/bin/bash-2.05b --version => Copyright (C) 2002 Free Software Foundation, Inc.
+Busy range protected and reusable
+== bench ==
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+/bin/bash-2.05b --version => Copyright (C) 2002 Free Software Foundation, Inc.
+/bin/bash-2.05b --version 35671005 13351 2385405
+/bin/bash-2.05b -c echo GNU65 => GNU65
+/bin/bash-2.05b -c echo GNU65 114954632 144533 14748678
+fsck => FSCK OK
+== int ==
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+BEGIN 10737836 10737836 872 191631 [ '. Project: https://github.com/jcmichot/265bsd', '# _' ]
+CR /bin/bash-2.05b -i 10779912 872 191658
+BEGIN 145286813 134506901 217382 20964331 [ '# /bin/bash-2.05b -i', 'bash-2.05b-2.05b#' ]
+CR echo 150122349 237576 22661012
+BEGIN 168615517 18493168 278980 26630137 [ '', 'bash-2.05b-2.05b#' ]
+CR echo 171823965 298872 28238856
+BEGIN 177829936 6005971 336852 31601121 [ '', 'bash-2.05b-2.05b#' ]
+CR echo 181045395 356744 33209855
+BEGIN 187051591 6006196 394724 36572231 [ '', 'bash-2.05b-2.05b#' ]
+CR echo GNU65 195548229 448714 40919818
+BEGIN 202679150 7130921 493368 45000086 [ 'GNU65', 'bash-2.05b-2.05b#' ]
+CR exit 205894803 513260 46608805
+BEGIN 212497468 6602665 535194 48726867 [ 'exit', '# _' ]
+CR echo END 212516285 535194 48726879
+ROM RESET => END
+Quantum 62.5 ms
+Disk II tested [1,2,3,4,5,6] found slot 6
+Uthernet II W5100 tested [2,3,5] not found
+Uthernet CS8900A tested [2,3,5] not found
+Welcome to 2.65BSD
+Documentation is installed in /usr/local/265BSD.
+. The K&R C compiler (cc) for the 65C02 is based on PCC.
+. Up to 16 secondary volumes can be mounted.
+. Run /bin/cards to list detected hardware.
+. Project: https://github.com/jcmichot/265bsd
+# /bin/bash-2.05b -i
+bash-2.05b-2.05b# echo
+
+bash-2.05b-2.05b# echo
+
+bash-2.05b-2.05b# echo
+
+bash-2.05b-2.05b# echo GNU65
+GNU65
+bash-2.05b-2.05b# exit
+exit
+# echo END
+END
+# _
+== edit ==
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+ROM RESET => exit
+Super Serial Card (SSC) tested [1,2,3,4,5,6] not found
+TimeMaster II H.O. tested [1,2,3,4,5,6] found slot 4
+No-Slot Clock: not probed (slot clock active)
+AppleMouse II tested [1,2,3,4,5,6] not found
+VIA 6522 at +00 tested [1,2,5] found slot 1
+Mockingboard/Phasor tested [1] found slot 1
+VIA T1 IRQ: verified
+Timer: Mockingboard/Phasor slot 1 IRQ 128 Hz
+Quantum 62.5 ms
+Disk II tested [1,2,3,4,5,6] found slot 6
+Uthernet II W5100 tested [2,3,5] not found
+Uthernet CS8900A tested [2,3,5] not found
+Welcome to 2.65BSD
+Documentation is installed in /usr/local/265BSD.
+. The K&R C compiler (cc) for the 65C02 is based on PCC.
+. Up to 16 secondary volumes can be mounted.
+. Run /bin/cards to list detected hardware.
+. Project: https://github.com/jcmichot/265bsd
+# /bin/bash-2.05b --norc -i
+bash-2.05b-2.05b# echo READLINE65
+READLINE65
+bash-2.05b-2.05b# exit
+exit
+# _
+Auxiliary opcode fetches by code bank [
+  356080, 24125,  679, 23764,
+   11779,   262, 6407, 31575,
+    8936,  3732, 2550,  3492,
+    3109,  6363, 8649,  8684,
+    5119,  2549, 1039,     0
+]
+fsck => FSCK OK
+== pipeline ==
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+/gfork => Guest fork OK
+/bin/bash-2.05b --version => Copyright (C) 2002 Free Software Foundation, Inc.
+/bin/bash-2.05b -c 'echo PIPE65 | /bin/cat' => PIPE65
+fsck => FSCK OK
+Slot limits [
+  64, 35, 64, 35,
+  64, 35, 64
+]
+GNU AUX PASS 64
+== job control ==
+. Project: https://github.com/jcmichot/265bsd
+# /bin/bash-2.05b -c 'set -m; /bin/sleep 240 & jobs -l; kill $!; wait; echo DONE
+65'
+[1]+    11 Running                 /bin/sleep 240 &
+DONE65
+# _
+d040: 6345 calls x 512 bytes OK
+d0e0: 7140 calls x 256 bytes OK

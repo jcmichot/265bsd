@@ -79,14 +79,15 @@ static u8 via(volatile u8 *v){
 }
 static void probeTimers(void){
     u8 i,bit;
-    volatile u8 *v;
+    volatile u8 *v,*second;
     MOUSE_SLOT=0;
     VIA_TEST=VIA_FIRST=VIA_PAIR=VIA_SLOT=0;
     for(i=1;i<=7;i++){
         bit=1u<<i;
-        if(!(romTest&bit) || ((clockROM|serialROM|diskROM)&bit))continue;
+        if(i==REG(0xe06f) || !(romTest&bit) || ((clockROM|serialROM|diskROM)&bit))continue;
         if(i==3 && !(REG(0xc017)&128))continue;
         v=(volatile u8*)(0xc000u+256*i);
+        second=v+128;
         /* Signature AppleMouse et table de fonctions de la ROM. */
         if(v[5]==0x38 && v[7]==0x18 && v[11]==1 && v[12]==0x20 &&
            v[0xfb]==0xd6 && v[0xff]==1){
@@ -94,14 +95,19 @@ static void probeTimers(void){
             continue;
         }
         VIA_TEST|=bit;
-        if(!via(v))continue;
-        VIA_FIRST|=bit;
-        if(!via(v+128))continue;
+        /* Native Phasor selects VIA 1 at +$10 and VIA 2 at +$80.
+         * Never touch the mode switches in the slot I/O window. */
+        if(via(v))VIA_FIRST|=bit;
+        else {
+            if(v[14]==0x80 || !via(v+16))continue;
+            v+=16;
+        }
+        if(!via(second))continue;
         /* Deux verrous indépendants, pas une seule VIA en miroir. */
         {
-            u8 save=v[6],other=v[134];
+            u8 save=v[6],other=second[6];
             v[6]=other^255;
-            if(v[134]==other)VIA_PAIR|=bit;
+            if(second[6]==other)VIA_PAIR|=bit;
             v[6]=save;
         }
     }

@@ -1,0 +1,40 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+ -o heap heap.c
+OBJECT BYTES 1731
+# _
+ -o large large.c
+OBJECT BYTES 2415
+# _
+PASS native cc
+SmartPort card
+reset
+Injected preload fault at block 65248
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+mem => 5 AUX BANKS / 384 KIB
+heap => heap passed
+large => large passed
+op 0 calls 3 disk blocks 0 RAM bytes 0
+op 1 calls 4 disk blocks 0 RAM bytes 0
+op 2 calls 3 disk blocks 0 RAM bytes 0
+op 3 calls 3 disk blocks 8 RAM bytes 0
+op 4 calls 2 disk blocks 0 RAM bytes 0
+op 5 calls 5 disk blocks 0 RAM bytes 0
+op 6 calls 6 disk blocks 120 RAM bytes 0
+op 7 calls 4 disk blocks 80 RAM bytes 0
+op 8 calls 5 disk blocks 100 RAM bytes 0
+op 9 calls 2 disk blocks 40 RAM bytes 0
+op 10 calls 5 disk blocks 100 RAM bytes 0
+fsck => FSCK OK
+
+break ok
+move ok
+heap passed
+# large
+two frames
+large passed
+# fsck
+FSCK OK
+# _
+PASS 384 KiB

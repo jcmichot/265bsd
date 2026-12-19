@@ -1,6 +1,6 @@
 SmartPort card
 reset
-ROM RESET => ProDOS /data RO
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
 cat /data/hello => # cat /data/hello
 mount => /dev/hd2     prodos  /data  ro
 mkfile /tmp/big 9 => 4608

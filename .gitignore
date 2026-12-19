@@ -1,0 +1,17 @@
+# Writable disks and local test media
+/work.po
+/hd[3-9].po
+/prodos.po
+/fds[1-7]d[12].po
+/native-test.po
+/rebuilt.po
+/.running/
+/cycle[0-9]*/
+/deps/
+/cfg/
+/nvram/
+/roms/
+__pycache__/
+*.pyc
+/cycle-current/
+/repeat-current/

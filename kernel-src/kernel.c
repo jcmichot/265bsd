@@ -52,7 +52,7 @@ static void pageWait(void){
     text("--More--");flush();
     do c=key();while(c!=' '&&c!=13&&c!=10&&c!='q'&&c!='Q'&&c!=3&&c!=27);
     for(i=0;i<8;i++)emit(8);
-    paging=c==' '?23:(c==13||c==10)?2:255;
+    paging=c==' '?REG(0xe064)-1:(c==13||c==10)?2:255;
 }
 void __fastcall__ emit(u8 c) {
     if(sink && !output) {
@@ -73,9 +73,9 @@ void __fastcall__ emit(u8 c) {
     if(paging){
         if(paging==1)pageWait();
         if(paging==255)return;
-        if(c==10||(c!=8&&pos%80==79))paging--;
+        if(c==10||(c!=8&&(serial?REG(0xe065):pos%80)==REG(0xe063)-1))paging--;
     }
-    if(serial) { if(c==10) serput(13); serput(c); }
+    if(serial){serput(c);return;}
     if(c==10) pos+=80-pos%80;
     else if(c==8) {
         if(pos){--pos;plot(0xa0);}
@@ -95,10 +95,7 @@ static void launch(char *name,u8 pipeline);
 #pragma bss-name(push,"SHELLSTATE")
 static char history[160];
 #pragma bss-name(pop)
-void clearVideo(void){
-    for(pos=0;pos<1920;pos++)plot(0xa0);
-    pos=0;
-}
+extern void clearVideo(void);
 /* $42..$47, convention des périphériques bloc ProDOS. */
 /* Éviter les transferts non alignés, y compris pour le superbloc.
  * Les lectures de modules et de swap sont déjà alignées. */
@@ -173,8 +170,8 @@ u8 overlay(u8 id) {
         if(ino&&fs->size(ino)==16400UL&&
            fs->read(ino,16,(void*)0x8000,16384)==16384)goto loaded;
     }
-    for(i=0;i<(id==3?10:id==2?4:id==8?18:OVL_SIZE);i++) {
-        if(!io(1,swapStart-(OVL_COUNT+1-id)*OVL_SIZE+i,(void*)((id==8?(i<16?0xa000u:0x5200u):(id==1?0x8000u:0x8600u))+i*512u))) return 0;
+    for(i=0;i<(id==3?10:id==2?4:id==8?20:OVL_SIZE);i++) {
+        if(!io(1,swapStart-(OVL_COUNT+1-id)*OVL_SIZE+i,(void*)((id==8?(i<16?0xa000u:i<18?0x5200u:0x4700u):(id==1?0x8000u:0x8600u))+i*512u))) return 0;
     }
     if(id==1)for(i=0;i<11;i++)
         if(!io(1,swapStart-7*OVL_SIZE+10+i,(void*)(0xaa00u+i*512u)))return 0;
@@ -196,8 +193,17 @@ void auxblock(u8 op,u8 bank,u8 page,void *ptr) {
     REG(0x74)=op;
     moveblock(bank);
 }
+/* Only the scheduler uses GUARD. Preserve the overlapping shell state
+ * once per invocation, never during a syscall or process switch. */
+static void saveVars(u8 op) {
+    auxblock(op,0,0x84,(void*)0x6b00);
+    auxblock(op,0,0x86,(void*)0x6d00);
+}
 static void launch(char *name,u8 pipeline) {
+    saveVars(2);
     if(overlay(8)) schedule(name,pipeline);
+    saveVars(1);
+    active=0;
 }
 /* Les grandes commandes cèdent le processeur hors des appels VFS.
  * PROC remplace $7200..75ff et $8000..bfff. Les piles restent sur
@@ -248,6 +254,7 @@ static void stopTime(void){
 #include "x80/loader.inc"
 #pragma code-name ("CODE")
 #include "readline.inc"
+#include "mpconsole.inc"
 void execute(void) {
     char *arg=line;
     while(*arg && *arg!=' ') arg++;
@@ -259,7 +266,7 @@ void execute(void) {
     }
     if(!*line) return;
     if(eq("cd")||eq("chdir")) {if(!chdir65(*arg?arg:"/")) failed=shfail(arg,BADDIR);}
-    else if(eq("console")) console(arg);
+
     else if(eq("probe")) {if(overlay(2)) detect();}
 
     else if(eq("fg")||eq("bg")||eq("wait"))launch(arg,3);
@@ -284,25 +291,53 @@ void execute(void) {
 #pragma rodata-name ("RODATA")
 #pragma code-name(push,"EARLY")
 #pragma rodata-name(push,"EARLY")
+/* The bank probe has finished using LC $D000. Install the selector
+ * even on a base machine. Publish the cache only after both images
+ * have been read successfully. A failed preload leaves disk I/O active. */
+extern u8 cacheReady, memoryBlocks;
+extern void installSelector(void);
+static void primeMemory(void){
+    u8 bank,i;
+    installSelector();
+    /* AUX0 is available on a base 128 KiB machine. */
+    for(i=0;i<4;i++){
+        if(!io(1,swapStart-84+i,DMA))return;
+        auxblock(2,0,0x88+2*i,DMA);
+    }
+    REG(0xe06e)=1;
+    if(bankCount<5)return;
+    for(bank=3;bank<=4;bank++){
+        for(i=0;i<(bank==3?memoryBlocks:15);i++){
+            if(!io(1,swapStart-(bank==3?126:42)+i,DMA))return;
+            auxblock(2,bankmap[bank],0xa0+2*i,DMA);
+        }
+    }
+    cacheReady=1;
+}
 static void startup(void) {
     REG(0xc00d)=0;
-    clearVideo();
+    serial=0;clearVideo();
     install();
     signalTargets[TASKS]=0;
     memset((void*)0x200,0,0xb0);
     lastPid=7;
+    memset((void*)0x6b00,0,1152);
+    strcpy(vars[23],"PATH=/bin:/usr/bin:/usr/local/bin"); /* PATH must exist before /etc/rc. */
     memset(alarmFn,0,384);
     bankCount=banks();
     maxproc=bankCount<4?4:bankCount>TASKS?TASKS:bankCount;
     memset((void*)0xd100,0,0x2ee0);
-    text("2.65BSD 0.17.4-alpa APPLE2E 65C02\n");
+    REG(0xe063)=80;REG(0xe064)=24;
+    text("2.65BSD 0.25 APPLE2E 65C02\n");
 
     devDir=0;
     mounted=fs->mount();
     if(mounted)devDir=fs->find("/dev");
     if(!mounted) {text("ROOT ERROR\n");flush(); for(;;){}}
+    primeMemory();
     if(!overlay(9))for(;;){}
     memcpy((void*)0xfa00,(void*)0xa600,0x5e0);
+    memcpy((void*)0xe100,(void*)0xac00,722);
     loadClock();cards();clockInit();
     RTC->systemState[0]=1;
     RTC->systemState[1]=1;

@@ -28,6 +28,7 @@ static int inventory(char *arg){
     text("Boot controller: found slot ");number(REG(0x883)>>4);emit(10);
     text("Auxiliary RAM: ");number(*os->banks);text(*os->banks==1?" bank, total ":" banks, total ");
     number(64u*(1+*os->banks));puts80(" KiB");
+    report("Videx UltraTerm",romTest,REG(0xe06f)?1u<<REG(0xe06f):0);
     if(!serialROM)report("Super Serial Card (SSC)",romTest,0);
     if(!clockROM)report("ThunderClock / TimeMaster ROM",romTest,0);
     for(i=1;i<=7;i++){
@@ -44,8 +45,9 @@ static int inventory(char *arg){
     else puts80(rtcKind==3?"No-Slot Clock: found":"No-Slot Clock: not found");
     report("AppleMouse II",romTest,MOUSE_SLOT?1u<<MOUSE_SLOT:0);
     if(IRQ_TEST&16)puts80(IRQ_PASS&16?"Mouse VBL IRQ: verified":"Mouse VBL IRQ: failed");
-    report("VIA 6522 #1",VIA_TEST,VIA_FIRST);
-    report("Mockingboard (2 VIA)",VIA_FIRST,VIA_PAIR);
+    report("VIA 6522 at +00",VIA_TEST,VIA_FIRST);
+    report("Mockingboard/Phasor",VIA_FIRST,VIA_PAIR & VIA_FIRST);
+    if(PHASOR_MASK)report("Phasor native",VIA_TEST,PHASOR_MASK);
     if(IRQ_TEST&4)puts80(IRQ_PASS&4?"VIA T1 IRQ: verified":"VIA T1 IRQ: failed");
     if(IRQ_TEST&2)puts80(IRQ_PASS&2?"TimeMaster IRQ: verified":"TimeMaster IRQ: failed");
     if(IRQ_TEST&8)puts80(IRQ_PASS&8?"ThunderClock IRQ: verified":"ThunderClock IRQ: failed");

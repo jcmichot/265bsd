@@ -1,0 +1,28 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+BUILD OBJECT BYTES 236
+# _
+OUTPUT KROK
+PASS count
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+BUILD OBJECT BYTES 183
+# _
+OUTPUT KROK
+PASS items
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+BUILD OBJECT BYTES 321
+# _
+OUTPUT KROK
+PASS negative
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+BUILD OBJECT BYTES 296
+# _
+OUTPUT KROK
+PASS odd

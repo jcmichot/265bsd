@@ -1,0 +1,184 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+phase 0 9099479
+io 0 253 7
+phase 1 15882
+io 1 0 0
+srand 6798 19445077
+Hello player, welcome to hack!
+
+
+
+
+
+
+
+
+
+
+
+
+                  .@
+                  d
+
+
+
+
+
+
+
+
+Level 1    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 2 38130277
+io 2 327 0
+.@
+                  .d
+
+
+
+
+
+
+
+
+Level 1    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 4 1423427
+io 4 0 0
+.@
+                  ..
+                   d
+
+
+
+
+
+
+
+Level 1    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 5 1283455
+io 5 0 0
+.@
+                  ..d
+                   .
+
+
+
+
+
+
+
+Level 1    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 6 1395476
+io 6 0 0
+.@ d
+                  ...
+                   .
+
+
+
+
+
+
+
+Level 1    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 7 1280374
+io 7 0 0
+.@d.
+                  ...
+                   .
+
+
+
+
+
+
+
+Level 1    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 8 1116756
+io 8 0 0
+Really quit?
+
+
+
+
+
+
+
+
+
+
+
+
+                  .@d.
+                  ...
+                   .
+
+
+
+
+
+
+
+Level 1    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 9 1249412
+io 9 8 0
+Really quit?--More--
+
+
+
+
+
+
+
+
+
+
+
+
+                  .@d.
+                  ...
+                   .
+
+
+
+
+
+
+
+Level 1    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 10 2367159
+io 10 27 0
+Goodbye Knight player...
+
+You quit on dungeon level 1 with 50 points,
+and 0 pieces of gold, after 7 moves.
+You were level 1 with a maximum of 12 hit points when you quit.
+Rank  Points  Player    Role  Level
+  1       50  player     K     1
+# _
+phase 11 7482328
+io 11 125 12
+Goodbye Knight player...
+
+You quit on dungeon level 1 with 50 points,
+and 0 pieces of gold, after 7 moves.
+You were level 1 with a maximum of 12 hit points when you quit.
+Rank  Points  Player    Role  Level
+  1       50  player     K     1
+#  _
+phase 12 1310
+io 12 0 0
+Goodbye Knight player...
+
+You quit on dungeon level 1 with 50 points,
+and 0 pieces of gold, after 7 moves.
+You were level 1 with a maximum of 12 hit points when you quit.
+Rank  Points  Player    Role  Level
+  1       50  player     K     1
+#   _
+phase 13 1307
+io 13 0 0
+ROM RESET => #
+phase 15 986697
+io 15 17 0

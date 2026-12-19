@@ -202,6 +202,8 @@ resumed:
         ldx saveX
         rts
 ; $d040 is the kernel's two-page RAMRD copy routine in the Language Card.
+; The kernel expects X=3 (RAMRD) or X=5 (RAMWRT) on each call.
+; The copy loop consumes X, including between consecutive blocks.
 ; Mask interrupts only while the auxiliary bank is actually selected.
 switch: cmp current
         beq done
@@ -232,6 +234,10 @@ block:  lda index
         php
         sei
         sta $c073
+        lda $74
+        asl
+        inc
+        tax
         jsr $d040
         stz $c073
         plp
@@ -504,7 +510,15 @@ store:  stx $71
         sei
         lda scratch
         sta $c073
+        lda $74
+        asl
+        inc
+        tax
         jsr $d040
+        lda $74
+        asl
+        inc
+        tax
         jsr $d040
         stz $c073
         plp
@@ -660,6 +674,10 @@ stackCopy:
         sei
         lda scratch
         sta $c073
+        lda $74
+        asl
+        inc
+        tax
         jsr $d040
         stz $c073
         plp

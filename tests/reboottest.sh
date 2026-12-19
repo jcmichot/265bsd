@@ -1,5 +1,5 @@
 #!/bin/sh
-# Usage : sh tests/test.sh /chemin/bsd65-0.17.4 avec deps déjà installées.
+# Usage : sh tests/test.sh /chemin/bsd65-0.25 avec deps déjà installées.
 set -eu
 src=$(cd "$1" && pwd)
 base=$PWD
@@ -14,7 +14,7 @@ else
     unset MIGRATE
 fi
 cp -R tests "$initial/boot" "$initial/block.lua" "$tmp/"
-cp "$initial/265bsd.po" "$tmp/work.po"
+cp "$initial/265bsd-025.po" "$tmp/work.po"
 ln -s "$src/deps" "$tmp/deps"
 cd "$tmp"
 python3 - "$src/test.cjs" <<'PY'
@@ -24,8 +24,8 @@ s=Path(sys.argv[1]).read_text().replace('    const video=',Path('tests/inject.cj
 s=s.replace("    if(process.argv.includes('--console')) {","""    if (process.env.REOPEN) {
         await until('cat /test','\\ncoucou\\n');
         await until('dmesg','UTC V7 mounted');
-        await until('uname' ,'2.65BSD 0.17.4-alpa APPLE2E');
-        await until('sysctl kern.osrelease','kern.osrelease: 0.17.4-alpa');
+        await until('uname -v','2.65BSD 0.25 APPLE2E');
+        await until('sysctl kern.osrelease','kern.osrelease: 0.25');
         await until("df -h","MiB");
         await until("du -s /tmp"," /tmp");
         await until("less /test","coucou");
@@ -66,14 +66,14 @@ PY
 export IMAGE=boot/START.PO
 TIMER=2 node bridge.cjs --console
 if [ -n "${MIGRATE:-}" ]; then
-    python3 "$base/upgrade.py" work.po new.po --template "$base/265bsd.po"
+    python3 "$base/upgrade.py" work.po new.po --template "$base/265bsd-025.po"
     mv new.po work.po
     cp "$base/boot/START.PO" boot/
     cp "$base/block.lua" .
 fi
 TIMER=2 REOPEN=1 node bridge.cjs --console
-python3 "$base/fsck.py" work.po
-PYTHONPATH="$base" python3 - <<'PY'
+python3 "$base/tools/fsck.py" work.po
+PYTHONPATH="$base/tools" python3 - <<'PY'
 from pathlib import Path
 from installbin import Volume
 v=Volume(Path("work.po").read_bytes())

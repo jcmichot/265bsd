@@ -122,9 +122,19 @@ int program(int argc,char **argv){
     result=!checkVolume()||!checkNames(repair);
     puts80(result?"FSCK ERROR":"FSCK OK");
 #elif defined(CMD_df)
+    u8 all,root=0,aux=0,selected[MCOUNT];
+    u16 ino;
+    char *path;
+    memset(selected,0,sizeof(selected));
     h=inodes=0;
-    while(*arg){
-        if(*arg++!='-'||!*arg)goto usage;
+    while(*arg=='-'){
+        arg++;
+        if(!*arg||*arg==' ')goto usage;
+        if(*arg=='-'&&(!arg[1]||arg[1]==' ')){
+            arg++;
+            while(*arg==' ')arg++;
+            break;
+        }
         while(*arg&&*arg!=' '){
             if(*arg=='i')inodes=1;
             else if(*arg=='h')h=1;
@@ -133,18 +143,46 @@ int program(int argc,char **argv){
         }
         while(*arg==' ')arg++;
     }
+    /* Resolve each operand through V7 before reading any superblocks.
+     * Secondary inode handles encode the mount slot in bits 10..13. */
+    all=!*arg;
+    result=0;
+    while(*arg){
+        path=arg;
+        while(*arg&&*arg!=' ')arg++;
+        while(*arg==' ')*arg++=0;
+        ino=fs->find(path);
+        if(!ino){
+            text("df: ");text(path);puts80(": not found");
+            result=1;
+        }else if(ino>=0x4000&&ino<0x8000u){
+            selected[(ino>>10)&15]=1;
+        }else if(ino>32770u){
+            if(ino==32771u)root=1;
+            else{
+                for(mi=0;mi<MCOUNT;mi++)
+                    if(loadPoint(mi)&&!strcmp(path,proName()))break;
+                if(mi<MCOUNT)selected[mi]=1;
+                else{ text("df: not mounted: ");puts80(path);result=1; }
+            }
+        }else{
+            root=1;
+            /* tmpfs also reserves space on the V7 root. */
+            if(ino<=8192&&os->getinode(ino,mountPage,0)&&mountPage[51])aux=1;
+        }
+    }
     field("Filesystem",12);
     if(h||!inodes)text(h?"     Size     Used    Avail Use%":"   Blocks     Used    Avail Use%");
     if(inodes)text(" Inodes IUsed IFree  IU%");
     puts80(" Mount");
-    result=volume("/dev/hd1","/",0,0);
-    poolInfo();
-    for(mi=0;mi<MCOUNT;mi++)if(loadPoint(mi)){
-        if(*os->proMounted)result|=volume(proName(),os->point,proDrive,1);
-        else result|=volume(proName(),os->point,proDrive,0);
+    if(all||root)result|=volume("/dev/hd1","/",0,0);
+    for(mi=0;mi<MCOUNT;mi++)if((all||selected[mi])&&MROOT[mi]){
+        if(!loadPoint(mi)){puts80("df: mount table read error");result=1;}
+        else result|=volume(proName(),os->point,proDrive,*os->proMounted!=0);
     }
+    if(all||aux)poolInfo();
     return result;
-usage:  puts80("usage: df [-hi]");return 2;
+usage:  puts80("usage: df [-hi] [path ...]");return 2;
 #elif defined(CMD_write)
     edit(arg,0);
 #elif defined(CMD_append)
@@ -277,8 +315,6 @@ bad:
     if(*os->nfsMounted)puts80("nfs          nfs     /net   ro");
 #elif defined(CMD_cards)
     return inventory(arg);
-#elif defined(CMD_uname)
-    puts80("2.65BSD 0.17.4-alpa APPLE2E 65C02");
 #elif defined(CMD_swap)
     text("BANK ");number(*os->runs);text(" BLOCKS ");number(*os->contexts);
     text(" RELOC ");number(*os->relocs);emit(10);

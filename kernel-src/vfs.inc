@@ -1,7 +1,7 @@
 /* tmpfs and ramfs share V7 path lookup and directory operations. */
 #define VOL 16384
 #define DEVROOT 32768u
-static u16 modeNode(u16 i) {
+u16 modeNode(u16 i) {
     u16 mode;
     if(isDisk(i))return 0400;
     if(i>=DEVROOT)return REGULAR|0600;
@@ -11,7 +11,7 @@ static u16 modeNode(u16 i) {
     second=0;
     return mode;
 }
-static u32 nodeSize(u16 i) {
+u32 nodeSize(u16 i) {
     u32 n;
     if(i>=DEVROOT)return 0;
     i=decodeVolume(i);
@@ -19,7 +19,7 @@ static u32 nodeSize(u16 i) {
     second=0;
     return n;
 }
-static u16 nodeRead(u16 i,u32 off,void *p,u16 n) {
+u16 nodeRead(u16 i,u32 off,void *p,u16 n) {
     if(i>=DEVROOT)return 0;
     i=decodeVolume(i);
     n=readfile(i,off,p,n);

@@ -30,7 +30,7 @@ static void message(const char *s){begin(s);add("\n");}
 
 static void hardware(void){
     u8 i;
-    message("***BOOT*** 2.65BSD 0.17.4-alpa Apple //e Enhanced 65C02");
+    message("***BOOT*** 2.65BSD 0.25 Apple //e Enhanced 65C02");
     begin("memory: ");value("",64u*(1+*os->banks));value(" KiB, AUX banks ",*os->banks);
     value(", process slots ",*k->capacity);add("\n");
     item("boot: controller slot ",REG(0x883)>>4);
@@ -49,11 +49,12 @@ static void hardware(void){
     item("V7 free blocks ",*(u16*)(k->super+420));
     item("V7 free inodes ",*(u16*)(k->super+422));
     item("swap: first block ",*os->swapBase);
+    if(REG(0xe06f))item("Videx UltraTerm slot ",REG(0xe06f));else message("Videx UltraTerm absent");
     if(*k->serial)item("SSC slot ",*k->serial);else message("SSC absent");
     if(rtcKind==3)message("No-Slot Clock DS1216");
     else if(rtcKind)item(rtcKind==1?"TimeMaster II H.O. slot ":"ThunderClock slot ",*k->clock);
     else message("clock unavailable");
-    for(i=1;i<=7;i++)if(VIA_PAIR&(1u<<i))item("Mockingboard: dual VIA slot ",i);
+    for(i=1;i<=7;i++)if(VIA_PAIR&(1u<<i))item((u8)(PHASOR_MASK&(1u<<i))?"Phasor native slot ":"Mockingboard/Phasor slot ",i);
     if(MOUSE_SLOT)item("AppleMouse II slot ",MOUSE_SLOT);
     if((IRQ_TEST&16)&&!(IRQ_PASS&16))message("AppleMouse VBL IRQ test failed");
     if((IRQ_TEST&4)&&!(IRQ_PASS&4))message("VIA T1 IRQ test failed");

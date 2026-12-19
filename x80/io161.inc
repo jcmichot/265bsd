@@ -6,7 +6,7 @@
         dex
 :       rts
 .endmacro
-.if .defined(FN_open) .or .defined(FN_unlink) .or .defined(FN_creat)
+.if .defined(FN_open) .or .defined(FN_unlink) .or .defined(FN_mkdir) .or .defined(FN_rmdir) .or .defined(FN_creat) .or .defined(FN_mkfifo)
         sta $28
         stx $29
         ldy #0
@@ -20,8 +20,19 @@ loop:   lda ($28),y
         tax
         rts
 ready:
-.ifdef FN_unlink
+.ifdef FN_mkfifo
+        brk
+        .byte 78
+.elseif .defined(FN_unlink) .or .defined(FN_mkdir) .or .defined(FN_rmdir)
+.ifdef FN_mkdir
+        lda #1
+        sta $9f04
+.elseif .defined(FN_rmdir)
+        lda #2
+        sta $9f04
+.else
         stz $9f04
+.endif
         brk
         .byte 62
 .else

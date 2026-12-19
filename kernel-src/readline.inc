@@ -1,3 +1,4 @@
+#include <stdlib.h>
 /* Le module d'édition est remplacé par PROC lors d'un passage en arrière-plan.
  * La ligne et le brouillon restent dans le noyau. Trois entrées par bloc AUX. */
 extern char vars[24][48];
@@ -9,25 +10,26 @@ static void pollJobs(void){
 #pragma code-name(push,"READLINE")
 #pragma rodata-name(push,"READLINE")
 #include "complete.inc"
+#pragma rodata-name ("READLINE")
 #define HBUF ((char*)0x9c00)
-static char *entry(u8 index,u8 save){
-    char *s=HBUF+(index%3)*160;
-    u8 page=0x50+2*(index/3);
-    auxblock(1,0,page,HBUF);
-    if(save){
-        strcpy(s,line);
-        auxblock(2,0,page,HBUF);
+#include "history.inc"
+static const char colName[]="COLUMNS=",rowName[]="LINES=";
+static const char termApple[]="TERM=apple80",termUltra[]="TERM=ultraterm",termSerial[]="TERM=vt100";
+static void terminalVars(void){
+    if(strlen(pathbuf)<44 && attributes[9]==1 && (!*vars[9]||!strncmp(vars[9],"PWD=",4))){
+        strcpy(vars[9],"PWD=");strcat(vars[9],pathbuf);
     }
-    s[155]=0;return s;
+    strcpy(vars[0],colName);utoa(REG(0xe063),vars[0]+8,10);
+    strcpy(vars[1],rowName);utoa(REG(0xe064),vars[1]+6,10);
+    strcpy(vars[2],!serial?termApple:serial==1?termUltra:termSerial);
 }
-static char *previous(u8 back){
-    return entry((histNext+24-back)%24,0);
-}
-static void back(u8 n){
-    pos-=n;
-    if(serial)while(n--)serput(8);
-}
-static void input(void){
+static const char default3[]="HOME=/root";
+static const char default4[]="LOGNAME=root";
+static const char default5[]="USER=root";
+static const char default6[]="SHELL=/bin/sh";
+static const char default7[]="TMPDIR=/tmp";
+static const char default8[]="HOSTNAME=";
+static void basicInput(void){
     u8 n=0,c,at=0,depth=0,old,i,from,draft=0;
     u16 before;
     /* Init supervises the console independently of the swap slots.
@@ -42,14 +44,30 @@ static void input(void){
         }while(i<maxproc||lastPid==RTC->consolePid);
         RTC->consolePid=lastPid;
         if(RTC->consoleStarts){memset(vars,0,sizeof(vars));RTC->lastJob=0;}
+        /* The last slot survives the GUARD overlay. Reset it on respawn. */
+        if(RTC->consoleStarts)strcpy(vars[23],"PATH=/bin:/usr/bin:/usr/local/bin");
+        strcpy(vars[3],default3);
+        strcpy(vars[4],default4);
+        strcpy(vars[5],default5);
+        strcpy(vars[6],default6);
+        strcpy(vars[7],default7);
+        strcpy(vars[8],default8);
+        i=fs->read(fs->find("/etc/hostname"),0,vars[8]+9,38);
+        if(i>38)i=0;
+        while(i && vars[8][8+i]<=32)i--;
+        vars[8][9+i]=0;
+        memset(attributes,0,24);
+        memset(attributes,1,10);
+        attributes[23]=1;
         RTC->consoleStarts++;
         RTC->systemState[1]=2;
         RTC->systemState[2]=1;
         histNext=histCount=0;
     }
+    terminalVars();
     line[0]=0;
     for(;;){
-        plot(at<n?0x20:0xdf);
+        if(!serial)plot(at<n?0x20:0xdf);
         flush();
         if(background&&!serial&&!(REG(0xc000)&128)){
             before=pos;pollJobs();
@@ -71,7 +89,7 @@ static void input(void){
                 else c=0;
             }
         }
-        plot(at<n?(line[at]|128):0xa0);
+        if(!serial)plot(at<n?(line[at]|128):0xa0);
         old=n;from=at;
         /* EOF on an empty line follows the same path as exit. */
         if(c==4&&!n){strcpy(line,"exit");emit(10);return;}
@@ -114,16 +132,24 @@ static void input(void){
         for(i=n;i<old;i++)emit(32);
         back((old>n?old:n)-at);
     }
-    if(!strcmp(line,"history")){
-        for(i=histCount;i;i--){number(histCount-i+1);text("  ");text(previous(i));emit(10);}
-        *line=0;
-    }else if(!strcmp(line,"history -c")){
-        histNext=histCount=0;*line=0;
-    }else if(*line&&(!histCount||strcmp(line,previous(1)))){
-        entry(histNext,1);
-        histNext=(histNext+1)%24;
-        if(histCount<24)histCount++;
+    terminalVars();
+    remember();
+}
+/* Tail transfer: MP1 replaces the entire editor window. */
+static u8 installConsole(void){
+    u8 i;
+    terminalVars();
+    active=0;
+    for(i=0;i<15;i++)
+        if(!io(1,swapStart-163+i,(void*)(0xa200u+512u*i)))return 0;
+    return 1;
+}
+void mpConsole(void);
+static void input(void){
+    if(bash.mode&&bashVersion[0]=='2'&&installConsole()){
+        __asm__("jmp _mpConsole");
     }
+    basicInput();
 }
 #pragma rodata-name(pop)
 #pragma code-name(pop)

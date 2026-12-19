@@ -202,7 +202,7 @@ Ref id;
 #endif
     if(NODE(id).op!=165)error65("constant required");
     p=TOK(id);
-    if(*p!=39)return strtoul(p,0,0);
+    if(*p!=39)return wordValue(p);
     if(p[1]!=92)return p[1];
     switch(p[2]){
     case 'n':return 10;
@@ -325,8 +325,8 @@ u8 mode;
         bind65(n->l,type,mode);bind65(n->r,type,mode);return;
     }
     if(op==17){bind65(n->l,n->extra,1);return;}
-    if(op==15){
-        bind65(n->l,0,2);bind65(n->r,n->extra,2);return;
+    if(op==15||op==185){
+        bind65(n->l,0,2);bind65(n->r,n->extra,op==185?4:2);return;
     }
 #ifndef GEN16
     if(op==53){
@@ -411,6 +411,16 @@ u8 mode;
     if(nv>=MAXVARS)error65("names full");
     symbols[nv]=position(id);
     b=vars+nv++;b->kind=type;b->size=type==1?1:bytes;
+    if(mode==4){
+        /* Static storage is part of the loaded image. Jump over the data
+         * on every entry, including recursive calls. Use the declaration
+         * offset as a private label, so identical names stay independent. */
+        b->pos=255;
+        label65("jmp .j",id,"\n.v");number65(position(id));emit65(":\n");
+        if(op==79)dataValues(n->r,type);
+        else{emit65(".space ");number65(b->size);emit65("\n");}
+        label65(".j",id,":\n");return;
+    }
     if(mode==3){
         b->pos=0;ng=nv;
         emit65(".globl ");id65(id);emit65("\n");id65(id);emit65(":\n");
@@ -446,6 +456,12 @@ u8 mode;
     b->pos=129-frame;
     while(bytes--)emit65("pha\n");
 }
+/* In a subtraction both arrays and pointers denote addresses. */
+static u8 isAddress(t)
+u8 t;
+{
+    return (t>=3&&t<=6)||(t>=16&&t<32);
+}
 static u8 kind(id)
 Ref id;
 {
@@ -471,6 +487,7 @@ Ref id;
         u8 base=kind(NODE(id).l);
         return base>=8?base+8:base+2;
     }
+    if(NODE(id).op==130&&isAddress(kind(NODE(id).r)))return 2;
     if(NODE(id).op==129||NODE(id).op==130)return kind(NODE(id).l);
     return 2;
 }
@@ -499,6 +516,12 @@ u8 words;
 #endif
 static PROC pop65()
 {emit65("ply\nsty $28\nply\nsty $29\n");temps-=2;}
+/* Move AX to the right operand and pop the left operand. */
+static PROC restoreAX()
+{
+    emit65("sta $28\nstx $29\npla\nplx\n");
+    temps-=2;
+}
 static PROC helper();
 static PROC scale65(type)
 u8 type;
@@ -531,6 +554,11 @@ Ref id;
             emit65(".extern ");id65(id);emit65("\n");
             emit65("lda #<");id65(id);emit65("\nldx #>");id65(id);emit65("\n");
             return 6;
+        }
+        if(b->pos==255){
+            u16 off=symbols[b-vars];
+            emit65("lda #<.v");number65(off);emit65("\nldx #>.v");
+            number65(off);emit65("\n");return b->kind;
         }
         if(!b->pos){
             emit65("lda #<");id65(id);emit65("\nldx #>");id65(id);emit65("\n");
@@ -607,6 +635,7 @@ Ref id;
 #ifdef GEN16
     COPY_NODE(id);
 #endif
+    if(n->op==185){init65(n->l);return;}
     if(n->op==15||n->op==74){init65(n->l);init65(n->r);}
     if(n->op==79){
         Ref target=n->l;
@@ -699,6 +728,48 @@ u8 op;
     }
 #endif
 }
+/* Keep the recursive dispatcher within a 12 KiB native code bank.
+ * These leaves run only after the operand addresses have been prepared. */
+static PROC recordCopy(id,r,t)
+Ref id;
+Ref r;
+Ref t;
+{
+    if(address(r)!=t)error65("record type");
+    pop65();
+    emit65("sta $2a\nstx $2b\nldy #");number65(width[t-8]);
+    label65("\n.cpy",id,":\n");emit65("dey\nlda ($2a),y\nsta ($28),y\ntya\n");
+    label65("bne .cpy",id,"\n");emit65("lda $28\nldx $29\n");
+}
+
+static PROC binary65(op,l,r,t,extra)
+u8 op;
+Ref l;
+Ref r;
+Ref t;
+Ref extra;
+{
+    u8 uns;
+    Ref m;
+    char *ins;
+    uns=kind(l)==7||((op==128||op==126)&&kind(r)==7);
+    if(op==132)helper("mul16");
+    else if(op==128)helper(extra=='/'?(uns?"udiv16":"div16"):(uns?"umod16":"mod16"));
+    else if(op==131)helper(extra=='<'?"shl16":uns?"ushr16":"shr16");
+    else if(op==133)helper(extra=='='?"eq16":"ne16");
+    else if(op==126){
+        m=extra;
+        if(uns)helper(m=='<'?"ult16":m=='>'?"ugt16":m=='l'?"ule16":"uge16");
+        else helper(m=='<'?"lt16":m=='>'?"gt16":m=='l'?"le16":"ge16");
+    }else{
+        if(op==129){ins="adc";emit65("clc\n");}
+        else if(op==130||op==154){ins="sbc";emit65("sec\n");}
+        else ins=op==134?"and":op==135?"ora":"eor";
+        emit65(ins);emit65(" $28\npha\ntxa\n");emit65(ins);emit65(" $29\ntax\npla\n");
+    }
+    if(t)store65(t);
+}
+
 static PROC gen(id)
 Ref id;
 {
@@ -711,8 +782,7 @@ Ref id;
     Ref l,r;
     u8 op;
     Ref m,save,prior,t;
-    u8 old,base,uns;
-    char *ins;
+    u8 old,base;
     /* Consecutive case labels consume no additional expression stack. */
     while(id&&NODE(id).op==110){
         label65(".k",NODE(id).l,":\n");
@@ -834,15 +904,19 @@ Ref id;
          * target afterwards: no live address may remain below the frame. */
         if(op==149&&NODE(r).op==162&&NODE(l).op==164){
             gen(r);push65();t=address(l);
-            emit65("sta $28\nstx $29\npla\nplx\n");
-            temps-=2;write65(t);break;
+            restoreAX();write65(t);break;
         }
         t=address(l);push65();
+        if(op==149&&t>=8&&t<16){
+            /* Record assignment copies the packed bytes, including unions. */
+            recordCopy(id,r,t);
+            break;
+        }
         if(op==149)gen(r);
         else{
             fetch65(t);push65();gen(r);
             if(op==141||op==142)scale65(t);
-            emit65("sta $28\nstx $29\npla\nplx\n");temps-=2;
+            restoreAX();
             op=op==139?132:op==140?128:op==141?129:op==142?130:op==143?131:op-10;
             goto arithmetic;
         }
@@ -893,7 +967,7 @@ Ref id;
         if(NODE(l).op!=164||lookup(l)){
             push65();
             gen(NODE(l).op==152?NODE(l).l:l);
-            emit65("sta $28\nstx $29\npla\nplx\n");temps-=2;
+            restoreAX();
             helper("indcall");
         }else{
             emit65(".extern ");id65(l);emit65("\njsr ");id65(l);emit65("\n");
@@ -902,29 +976,25 @@ Ref id;
     case 126:case 128:case 131:case 133:
     case 132:case 129:case 130:case 134:case 135:case 136:case 154:
         gen(op==154?l:r);
+        /* For pointer differences subtract addresses first, then divide
+         * the signed byte distance by the element width. */
+        if(op==130 && isAddress(kind(r))){
+            m=kind(l);
+            if(m==4||m==6||(m>=16&&m<32)){
+                push65();gen(l);pop65();
+                emit65("sec\nsbc $28\npha\ntxa\nsbc $29\ntax\npla\n");
+                push65();literal65(m>=16&&m<24?width[m-16]:2);
+                restoreAX();
+                helper("div16");break;
+            }
+        }
         if(op==129||op==130)scale65(kind(l));
         push65();
         if(op==154)literal65(0);else gen(l);
-        temps-=2;
-        emit65("ply\nsty $28\nply\nsty $29\n");
+        pop65();
         t=0;
 arithmetic:
-        uns=kind(l)==7||((op==128||op==126)&&kind(r)==7);
-        if(op==132)helper("mul16");
-        else if(op==128)helper(EXTRA65=='/'?(uns?"udiv16":"div16"):(uns?"umod16":"mod16"));
-        else if(op==131)helper(EXTRA65=='<'?"shl16":uns?"ushr16":"shr16");
-        else if(op==133)helper(EXTRA65=='='?"eq16":"ne16");
-        else if(op==126){
-            m=EXTRA65;
-            if(uns)helper(m=='<'?"ult16":m=='>'?"ugt16":m=='l'?"ule16":"uge16");
-            else helper(m=='<'?"lt16":m=='>'?"gt16":m=='l'?"le16":"ge16");
-        }else{
-            if(op==129){ins="adc";emit65("clc\n");}
-            else if(op==130||op==154){ins="sbc";emit65("sec\n");}
-            else ins=op==134?"and":op==135?"ora":"eor";
-            emit65(ins);emit65(" $28\npha\ntxa\n");emit65(ins);emit65(" $29\ntax\npla\n");
-        }
-        if(t)store65(t);
+        binary65(op,l,r,t,EXTRA65);
         break;
     default:error65("invalid tree");
     }

@@ -1,14 +1,9 @@
-/* Un exécutable pour chaque éditeur. $A000–$BFFF reste réservé au texte. */
+/* Line editor (ed). The full-screen editor now lives in vi.c. */
 #include "abi.h"
 #include <stdlib.h>
 static Xapi *api;
 #define fs (*api->volume)
-#ifdef CMD_vi
-#define rowBuffer ((u8*)0x72a0)
-extern void emptyRow(void);
-extern void __fastcall__ showRow(u8 row);
-extern char *__fastcall__ textRow(char *p);
-#endif
+
 #define flush() api->refresh()
 /* Ne pas monopoliser le processeur en attendant une touche. */
 static u8 editorKey(void){
@@ -77,11 +72,7 @@ static u16 endline(u16 p) {
 static u16 next(u16 p) {
     p=endline(p);return p<len?p+1:p;
 }
-#ifdef CMD_vi
-static u16 previous(u16 p) {
-    p=bol(p);return p?bol(p-1):0;
-}
-#endif
+
 #ifdef CMD_ed
 static u16 lineno(u16 p) {
     u16 i,n=1;
@@ -121,55 +112,7 @@ static void add(char *s,u16 n) {
     memcpy(DATA+cur,s,n);
     len+=n;cur+=n;dirty=1;
 }
-#ifdef CMD_vi
-static void paint(u8 i,const char *s) {
-    while(*s && i<80)rowBuffer[i++]=*s++|128;
-}
-static void draw(void) {
-    u16 start=bol(cur),row=0,p,col=cur-start,left=col/80*80;
-    u8 i;
-    if(top>start || top>len) top=start;
-    p=top;
-    while(p<start) {row++;p=next(p);}
-    while(row>=23) {top=next(top);row--;}
-    p=top;
-    for(i=0;i<23;i++){
-        emptyRow();
-        if(p>len)rowBuffer[0]=0xfe;
-        else {
-            if(i==row)p+=left;
-            p=textRow(DATA+p)-DATA;
-        }
-        if(i==row){
-            /* Espace inverse : pavé plein. DATA reste inchangé. */
-            rowBuffer[col-left]=0x20;
-        }
-        showRow(i);
-    }
-    emptyRow();
-    paint(0,insert?"-- INSERT --":filename);
-    if(dirty)paint(28,"[+]");
-    if(msg)paint(34,msg);
-    showRow(23);
-    msg=0;
-}
-static void ask(u8 prefix) {
-    u8 n=0,c;
-    for(;;) {
-        emptyRow();
-        rowBuffer[0]=prefix|128;
-        prompt[n]=0;
-        paint(1,prompt);
-        rowBuffer[1+n]=0x20;
-        showRow(23);
-        c=editorKey();
-        if(c==13) return;
-        if(c==27) {prompt[0]=0;return;}
-        if(c==8||c==127) {if(n)n--;}
-        else if(c>=32&&n<77) prompt[n++]=c;
-    }
-}
-#endif
+
 static u8 save(void) {
     if(len && DATA[len-1]!=10) {
         if(len==MAXTEXT) {msg="BUFFER FULL";return 0;}
@@ -178,132 +121,7 @@ static u8 save(void) {
     if(!editSave(filename,DATA,len)) {msg="WRITE FAILED";return 0;}
     dirty=0;msg="WRITTEN";return 1;
 }
-#ifdef CMD_vi
-static void find(void) {
-    char *p;
-    if(!pattern[0]) return;
-    p=strstr(DATA+cur+(cur<len),pattern);
-    if(!p) p=strstr(DATA,pattern);
-    if(p) cur=p-DATA;
-    else msg="NOT FOUND";
-}
-static void vertical(u8 up) {
-    u16 col=cur-bol(cur),p=up?previous(cur):next(cur),end;
-    if((!up&&p>=len)||(up&&!bol(cur))) return;
-    end=endline(p);
-    cur=p+col<end?p+col:end;
-}
-/* :s/ancien/nouveau/ ou :%s/ancien/nouveau/g, texte littéral.
- * Le tampon original est restauré si le résultat dépasse la capacité. */
-static void substitute(void) {
-    u8 all=prompt[0]=='%',global;
-    char *a=prompt+all+2,*b=strchr(a,'/'),*flags,*hit;
-    u16 pos=all?0:bol(cur),end,m,n;
-    if(!b||a==b)goto bad;
-    *b++=0;
-    flags=strchr(b,'/');
-    if(!flags)goto bad;
-    *flags++=0;
-    if(*flags&&strcmp(flags,"g"))goto bad;
-    global=*flags;
-    m=strlen(a);n=strlen(b);
-    end=all?len:endline(pos);
-    hit=strstr(DATA+pos,a);
-    if(!hit||hit-DATA>=end) {msg="NOT FOUND";return;}
-    snapshot();
-    do {
-        pos=hit-DATA;
-        if(len-m+n>MAXTEXT) {undo();msg="BUFFER FULL";return;}
-        erase(pos,m);add(b,n);
-        end=end-m+n;
-        pos=cur;
-        if(!global)pos=next(pos);
-        hit=strstr(DATA+pos,a);
-    } while(hit&&hit-DATA<end);
-    top=bol(cur);
-    return;
-bad:msg="BAD SUBSTITUTE";
-}
-static void visual(void) {
-    u8 c;
-    u16 n,p;
-    for(;;) {
-        draw();c=editorKey();
-        if(insert) {
-            if(c==27||c==3) {insert=0;if(cur && DATA[cur-1]!=10) cur--;}
-            else if(c==8||c==127) {if(cur) erase(cur-1,1);}
-            else if(c==13||c==9||c>=32) {
-                if(c==13)c=10;
-                add((char*)&c,1);
-            }
-            continue;
-        }
-        switch(c) {
-        case 'h':case 8: if(cur>bol(cur))cur--;break;
-        case 'l':case 21: if(cur<endline(cur))cur++;break;
-        case 'j':case 10:vertical(0);break;
-        case 'k':case 11:vertical(1);break;
-        case '0':cur=bol(cur);break;
-        case '$':p=endline(cur);cur=p>bol(cur)?p-1:p;break;
-        case 'G':cur=bol(len?len-1:0);break;
-        case 'g':if(editorKey()=='g')cur=0;break;
-        case 'w':
-            while(cur<len&&DATA[cur]>32)cur++;
-            while(cur<len&&DATA[cur]<=32)cur++;
-            break;
-        case 'b':
-            while(cur&&DATA[cur-1]<=32)cur--;
-            while(cur&&DATA[cur-1]>32)cur--;
-            break;
-        case 'i':case 'a':case 'A':case 'I':case 'o':case 'O':
-            snapshot();
-            if(c=='a'&&cur<endline(cur))cur++;
-            if(c=='A')cur=endline(cur);
-            if(c=='I')cur=bol(cur);
-            if(c=='o'||c=='O') {
-                cur=c=='o'?endline(cur):bol(cur);
-                n=len;add("\n",1);
-                if(c=='O'&&len>n)cur--;
-            }
-            insert=1;break;
-        case 3:insert=0;msg="INTERRUPT";break;
-        case 'J':p=endline(cur);if(p+1<len){snapshot();DATA[p]=' ';cur=p;dirty=1;}break;
-        case 'r':c=editorKey();if(c>=32&&cur<len){snapshot();DATA[cur]=c;dirty=1;}break;
-        case 'D':case 'C':snapshot();erase(cur,endline(cur)-cur);insert=c=='C';break;
-        case 'x':snapshot();erase(cur,1);break;
-        case 'y':case 'd':
-            if(editorKey()!=c) break;
-            p=bol(cur);n=next(cur)-p;
-            if(n>=sizeof(yank)) {msg="LINE TOO LONG";break;}
-            memcpy(yank,DATA+p,n);yank[n]=0;
-            if(c=='d') {snapshot();erase(p,n);}
-            break;
-        case 'p':snapshot();cur=next(cur);p=cur;add(yank,strlen(yank));cur=p;break;
-        case 'u':undo();break;
-        case '/':ask('/');if(strlen(prompt)<sizeof(pattern))strcpy(pattern,prompt);
-            find();break;
-        case 'n':find();break;
-        case 'Z':if(editorKey()=='Z'&&save()) return;break;
-        case ':':
-            ask(':');
-            if(!strncmp(prompt,"s/",2)||!strncmp(prompt,"%s/",3))substitute();
-            else if(!strcmp(prompt,"w"))save();
-            else if(!strncmp(prompt,"w ",2)&&prompt[2]) {
-                if(fs->find(prompt+2))msg="FILE EXISTS";
-                else msg=storefile(prompt+2,DATA,len,0)?"COPIED":"WRITE FAILED";
-            }
-            else if(!strcmp(prompt,"wq")||!strcmp(prompt,"x")) {if(save())return;}
-            else if(!strcmp(prompt,"q!")) return;
-            else if(!strcmp(prompt,"q")) {if(!dirty)return;msg="USE :q! TO DISCARD";}
-            else if(*prompt>='1'&&*prompt<='9')cur=nth(atoi(prompt));
-            else msg="UNKNOWN COMMAND";
-            break;
-        }
-        if(cur>len)cur=len;
-        if(top>len || (top&&DATA[top-1]!=10))top=0;
-    }
-}
-#endif
+
 #ifdef CMD_ed
 static u8 edline(void) {
     u8 c,n=0;
@@ -323,6 +141,59 @@ static u16 addr(char **s,u16 def) {
     while(**s>='0'&&**s<='9') (*s)++;
     return nth(n);
 }
+#include "re/request.h"
+/* Search each line without exposing a newline or the next line to $. */
+static u8 lineMatch(u16 a,char *pat){
+    u16 e=next(a);
+    char saved;
+    u8 result;
+    if(e>a&&DATA[e-1]==10)e--;
+    saved=DATA[e];DATA[e]=0;
+    request->patternText=pat;
+    request->subject=DATA+a;
+    request->continuation=0;
+    result=rx();
+    DATA[e]=saved;
+    return result;
+}
+static u8 editRE(u16 a,char *s){
+    u16 first,n;
+    u8 result;
+    u8 searching=*s=='/';
+    char *end,*rep;
+    if(!searching)s++;
+    end=strchr(s+1,'/');
+    if(searching){
+        if(end)*end=0;
+        a=next(bol(cur));
+        if(a>=len)a=0;
+        first=a;
+        do{
+            if(a>=len)a=0;
+            result=lineMatch(a,s+1);
+            if(result==2)return 0;
+            if(result){
+                cur=a;n=next(a);
+                while(a<n)emit(DATA[a++]);
+                return 1;
+            }
+            a=next(a);
+            if(a>=len)a=0;
+        }while(a!=first);
+        return 0;
+    }
+    if(!end)return 0;
+    *end=0;rep=end+1;
+    end=strchr(rep,'/');
+    if(!end||end[1])return 0;
+    *end=0;
+    if(lineMatch(a,s+1)!=1)return 0;
+    n=strlen(rep);
+    if(len-request->length+n>MAXTEXT)return 0;
+    snapshot();cur=a+request->start;
+    erase(cur,request->length);add(rep,n);cur=a;
+    return 1;
+}
 static void ed(void) {
     u16 a,b,n;
     char *s,c;
@@ -333,7 +204,11 @@ static void ed(void) {
         if(*s==',') {s++;b=addr(&s,bol(len?len-1:0));}
         c=*s;
         if(a>b) {text("?\n");continue;}
-        if(c=='Q'||(c=='q'&&!dirty))return;
+        if(c=='/'||(c=='s'&&s[1]=='/')){
+            if(!editRE(a,s))text("?\n");
+            continue;
+        }
+        if(c=='Q' ||(c=='q'&&!dirty))return;
         if(c=='w'&&save()) {number(len);emit(10);continue;}
         if(c=='u') {undo();continue;}
         if(c=='=') {number(lineno(b));emit(10);continue;}
@@ -366,7 +241,7 @@ u8 entry(Xapi *interface) {
     api=interface;
     /* Le texte remplace la copie initiale du code de sauvegarde. */
     memcpy(&_SAVE_RUN__,&_SAVE_LOAD__,(u16)&_SAVE_SIZE__);
-    
+
     name=api->arguments;
     ino=fs->find(name);
     if(!*name||(ino&&(fs->mode(ino)&DIR))) {text("BAD NAME\n");return 1;}
@@ -384,14 +259,8 @@ u8 entry(Xapi *interface) {
     filename=name;DATA[len]=0;
     if(strlen(DATA)!=len) {text("BINARY FILE\n"); return 1;}
     cur=top=dirty=insert=canundo=0;msg=0;pattern[0]=yank[0]=0;
-    #ifdef CMD_vi
-        visual();
-        emptyRow();
-        for(block=0;block<24;block++)showRow(block);
-        *api->cursor=0;
-        text("VI EXIT\n");
-#else
+
     ed();
-#endif
+
     return 0;
 }

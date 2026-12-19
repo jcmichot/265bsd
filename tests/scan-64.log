@@ -1,0 +1,9 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cd /usr/src/lang => 
+lex scan.l => 
+cc -o scanner lex.yy.c => OBJECT BYTES 3319
+cat input | scanner => word abc
+num 123
+fsck => FSCK OK

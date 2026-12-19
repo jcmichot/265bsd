@@ -8,7 +8,7 @@ trap 'rm -rf "$tmp"' EXIT
 cp tests/test-apple2js.cjs "$tmp/boot.cjs"
 ln -s "$deps" "$tmp/deps"
 cd "$tmp"
-export IMAGE="$base/265bsd.po" TIMER=2
+export IMAGE="$base/265bsd-025.po" TIMER=2
 run(){
     echo "Testing $*"
     env "$@" node boot.cjs --console </dev/null

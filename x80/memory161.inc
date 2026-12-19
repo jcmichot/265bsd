@@ -1,90 +1,64 @@
-; PCC leaves $9800..$9cff free between the image and process arguments.
-; Allocation map at $9800: zero=free, $ff=continuation, 1..75=run length.
-; The first payload block is $9850. The kernel clears this area at exec.
+; PCC passes the first word in A/X, then words above the return address.
+; No absolute code references: archive members remain relocatable.
+.macro memcall op, words
+        sta $9f10
+        stx $9f11
+        tsx
+        .repeat words*2, I
+            lda $0103+I,x
+            sta $9f12+I
+        .endrepeat
+        lda #op
+        sta $9f04
+        brk
+        .byte 70
+        cmp #255
+        beq :+
+        lda $9f1a
+        ldx $9f1b
+        rts
+:
+        .if op < 4 .or op = 6 .or op = 11
+            lda #0
+        .endif
+        tax
+        rts
+.endmacro
 .ifdef FN_malloc
-        clc
-        adc #15
-        sta $28
-        txa
-        adc #0
-        bcs fail
-        cmp #5
-        bcs fail
-        ldy #4
-round:  lsr
-        ror $28
-        dey
-        bne round
-        lda $28
-        beq fail
-        ldx #0
-scan:   lda $9800,x
-        bne occupied
-        iny
-        cpy $28
-        beq found
-        bra advance
-occupied:
-        ldy #0
-advance:inx
-        cpx #75
-        bcc scan
-fail:   lda #0
-        tax
-        rts
-found:  lda #255
-mark:   dey
-        beq first
-        sta $9800,x
-        dex
-        bra mark
-first:  lda $28
-        sta $9800,x
-        txa
-        clc
-        adc #5
-        sta $28
-        lsr
-        lsr
-        lsr
-        lsr
-        ora #$98
-        tax
-        lda $28
-        asl
-        asl
-        asl
-        asl
-        rts
+        memcall 0, 0
 .endif
 .ifdef FN_free
-        cpx #$98
-        bcc done
-        cpx #$9d
-        bcs done
-        sta $28
-        and #15
-        bne done
-        txa
-        and #7
-        ldy #4
-shift:  asl $28
-        rol
-        dey
-        bne shift
-        sec
-        sbc #5
-        bcc done
-        tax
-        ldy $9800,x
-        beq done
-        cpy #255
-        beq done
-clear:  stz $9800,x
-        inx
-        dey
-        bne clear
-done:   rts
+        memcall 1, 0
+.endif
+.ifdef FN_calloc
+        memcall 2, 1
+.endif
+.ifdef FN_realloc
+        memcall 3, 1
+.endif
+.ifdef FN_brk
+        memcall 4, 0
+.endif
+.ifdef FN_sbrk
+        memcall 5, 0
+.endif
+.ifdef FN_xmallocram
+        memcall 11, 1
+.endif
+.ifdef FN_xmalloc
+        memcall 6, 1
+.endif
+.ifdef FN_xfree
+        memcall 7, 0
+.endif
+.ifdef FN_xread
+        memcall 8, 4
+.endif
+.ifdef FN_xwrite
+        memcall 9, 4
+.endif
+.ifdef FN_xram
+        memcall 10, 0
 .endif
 ; Save the stack pointer and the return address. Only valid while the
 ; function containing setjmp is active. No signal mask is saved.

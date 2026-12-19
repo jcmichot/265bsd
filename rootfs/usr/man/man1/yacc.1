@@ -1,0 +1,13 @@
+YACC(1)    BSD65 0.22.3-alpa
+
+yacc [-d] file.y - Generate y.tab.c and optionally y.tab.h. Remove old
+outputs first. SLR(1) with integer values, %token, %start, %left, %right,
+%nonassoc and %prec. End each production group with a semicolon. Use final
+actions with $$ and $1 through $9. Supply yylex, yyerror and main.
+
+Limits: 2048 source bytes, 15 terminals, 30 user symbols, 23 productions, 94
+item positions, 39 states and 46 parser stack entries. Symbols must be at
+most 13 bytes. No error recovery, typed values or mid-rule actions.
+
+Example from /usr/src/lang: lex math.l then yacc -d math.y then cc -o math
+y.tab.c then cat formula | math. Expected answer 14.

@@ -293,6 +293,8 @@ Node *n;
     Signature *sig;
     u8 i,index=0;
     symbol(n->l);
+    /* The native libc returns long in A, X, $32 and $33. */
+    if(!strcmp(name,"atol")||!strcmp(name,"time")){lower(n->r);return LONG_T;}
     for(i=0;i<functions;i++){
         sig=signatures+i;
         if(strcmp(name,sig->name))continue;

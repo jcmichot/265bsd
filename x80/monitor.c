@@ -1,3 +1,4 @@
+#define VIEW_ROWS (REG(0xe064)-8)
 /* Supervision BSD65. Aucun compteur n'est mis à zéro par une lecture.
  * Les commandes appel s'exécutent dans le moniteur, hors de la table des PID. */
 #include "lib.h"
@@ -71,6 +72,29 @@ static void location(u8 i){
     else if(i==(banks==1?1:banks-1)&&*os->loan==1)outs("AUX0");
     else field("D",*os->swapBase+16*i);
 }
+#ifdef PROCESS_VIEW
+/* Inspect a suspended image without mapping it into the running command.
+ * The last image block holds the break, the context holds the stack mark. */
+static void taskMemory(u8 i){
+    u8 *buf=(u8*)0x7600;
+    u8 page,aux=0,base=0;
+    u16 brk,bytes;
+    if(!k->native[i]||k->tasks[i].state==2||k->pages[i]!=15||k->mapped[i]){
+        outs(" - - ");location(i);return;
+    }
+    if(i+1<banks){aux=k->bankmap[i+1];base=0x60;}
+    else if(i==(banks==1?1:banks-1)&&*os->loan==1)base=0xa0;
+    page=14;
+    if(base)os->aux(1,aux,base+2*page,buf);
+    else if(!os->block(1,*os->swapBase+16*i+page,buf)){
+        outs(" ? ? disk");return;
+    }
+    brk=W(buf+0x1f0);
+    bytes=0x8000u+k->tasks[i].bytes;
+    field(" ",brk>=bytes&&brk<=0x9d00u?brk-bytes:0);
+    field(" ",buf[0x1fa]);putchar(' ');location(i);
+}
+#endif
 static void processes(u8 mode){
     u8 i,j,n,h,order[TASKS];
     Process *p;
@@ -82,27 +106,34 @@ static void processes(u8 mode){
         }
         order[j]=i;
     }
-    if(mode=='s')puts80("PID PPID STATE PENDING H-INT H-TERM H-USR1 H-USR2 CMD");
-    else if(mode=='j')puts80("PID PPID STATE TURNS CMD");
+    if(mode=='m')puts80("PID PPID STATE HEAP-B STACK-PEAK STORE CMD");
+    else if(mode=='s')puts80("PID PPID STATE PENDING H-INT H-TERM H-USR1 H-USR2 CMD");
+    else if(mode=='j')puts80("PID PPID STATE PGID TURNS CMD");
     else puts80("PID PPID STATE TURNS  BIN-B  SAVE-B  STORE  FD IRQ CPU% CMD");
 #ifdef PROCESS_VIEW
     if(mode!='j'){
         for(i=0;i<3;i++)if(RTC->systemState[i]){
             dec80(i==2?RTC->consolePid:i,1);field(" ",RTC->systemParent[i]);
             outs(RTC->systemState[i]==2?" WAIT ":" SYS ");
-            if(i==1)dec80(RTC->adopted,1);
-            if(i==2)dec80(RTC->consoleStarts,1);
+            if(mode=='m')outs("- - MAIN ");
+            else if(i==1)dec80(RTC->adopted,1);
+            if(mode!='m'&&i==2)dec80(RTC->consoleStarts,1);
             puts80(!i?"kernel":i==1?" init":os->shell->mode?" bash":" sh");
         }
     }
 #endif
     if(full&&mode=='t'){
         if(m->offset>=n)m->offset=0;
-        if(n>m->offset+16)n=m->offset+16;
+        if(n>m->offset+VIEW_ROWS)n=m->offset+VIEW_ROWS;
     }
     for(j=full&&mode=='t'?m->offset:0;j<n;j++){
         i=order[j];p=k->tasks+i;
         dec80(publicPid[i],1);field(" ",p->parent==255?1:p->parent?publicPid[p->parent-1]:RTC->consolePid);putchar(' ');outs(state(p));
+        if(mode=='j')field(" ",os->groups[i]);
+#ifdef PROCESS_VIEW
+        if(mode=='m')taskMemory(i);
+        else
+#endif
         if(mode=='s'){
             dec80(p->pending,8);
             for(h=0;h<4;h++)dec80(p->handler[h],7);
@@ -135,14 +166,14 @@ static void processes(u8 mode){
 int program(int argc,char **argv){
     k=os->monitor;m=k->m;banks=*os->banks;cmd=argv[0];
     collect();
-    processes(argc>1&&EQ(argv[1],"-s")?'s':'l');
+    processes(argc>1&&EQ(argv[1],"-m")?'m':argc>1&&EQ(argv[1],"-s")?'s':'l');
     return 0;
 }
 #else
 static void memory(void){
     field("Physical KiB ",64u*(1+banks));field("  Main 64  AUX ",64u*banks);
     field("  Banks ",banks);newline();
-    field("Kernel main B ",k->residentEnd-0x1000);field("  Free B ",0x6f80-k->residentEnd);newline();
+    field("Kernel main B ",k->residentEnd-0x1000);field("  Free B ",0x6b00-k->residentEnd);newline();
     field("LC tables B ",k->lcEnd-0xe400);field("  LC free B ",0xffe0-k->lcEnd);newline();
     field("Cache blocks ",valid);field("/",capacity);field("  Bytes valid ",(u32)valid*512);newline();
     field("Task bytes AUX ",(u32)(ram+auxTasks)*512);field("  Disk ",(u32)disk*512);newline();
@@ -178,7 +209,7 @@ static void irq_stats(void){
     field("  Boot ",REG(0x883)>>4);newline();
 }
 static void vm(void){
-    puts80("2.65BSD 0.17.4-alpa   Apple //e 65C02   cumulative counters");
+    puts80("2.65BSD 0.25   Apple //e 65C02   cumulative counters");
     if(RTC->started||RTC->active)uptime();
     memory();
     field("Run ",ready);field(" Wait ",waiting);field(" Stop ",stopped);field(" Zombie ",zombie);newline();
@@ -193,7 +224,7 @@ static void vm(void){
     if(*os->cs)field("CS8900A slot ",*os->cs);else if(*k->slot)field("W5100 slot ",*k->slot);else outs("W5100 ABSENT");field(" RX bytes ",m->netRx);field(" TX bytes ",m->netTx);newline();
 }
 static void bank_view(void){
-    u8 i,j,last=m->offset+16;
+    u8 i,j,last=m->offset+VIEW_ROWS;
     if(last>banks)last=banks;
     puts80("RAMWorks   ID  block copies   assignment / live PID");
     for(i=m->offset;i<last;i++){
@@ -247,11 +278,30 @@ static void item(const char *name,u32 value){
     if(len&&(strncmp(query,name,len)||(name[len]&&name[len]!='.')))return;
     outs(name);field(": ",value);newline();found=1;
 }
+/* Explicit audit only. Exclude startup, writable vectors and drivers
+ * with self-modifying instructions. Return 2 for a disk read failure. */
+static u8 textCheck(void){
+    u8 page;
+    for(page=0x12;page<0x4e;page+=2){
+        if(!os->block(1,1026+(page-16)/2,(void*)0x7600))return 2;
+        if(memcmp((void*)((u16)page<<8),(void*)0x7600,512))return 1;
+    }
+    return 0;
+}
 static int sysctl(const char *arg){
+    if(EQ(arg,"kern.textcheck")){
+        found=0;query=arg;item(arg,textCheck());return 0;
+    }
+
     query=arg;if(EQ(arg,"-a"))query="";
     if(!*query||EQ(query,"kern")||EQ(query,"kern.osrelease")){
-        puts80("kern.osrelease: 0.17.4-alpa");found=1;
+        puts80("kern.osrelease: 0.25");found=1;
     }
+    item("vm.heap.calls",W(0xe0fc));item("vm.heap.corrupt",REG(0xe0f4));
+    item("vm.heap.invalid",REG(0xe0f5));item("vm.heap.repeat",REG(0xe0f6));
+    item("vm.heap.liveexit",REG(0xe0f7));item("vm.heap.badbuf",REG(0xe0f8));
+    item("vm.heap.badhandle",REG(0xe0f9));item("vm.stack.faults",REG(0xe0fa));
+    item("vm.stack.peak",REG(0xe0fb));
     item("kern.maxproc",*k->capacity);item("kern.nproc",active);
     item("kern.dispatches",m->dispatches);item("kern.signals",m->signals);
     item("kern.forks",m->forks);item("kern.foreground",m->x80);
@@ -298,31 +348,31 @@ static u8 pollkey(void){
 }
 /* La bibliothèque écrit dans une table locale, jamais dans celle du noyau.
  * Les sorties simples et redirigées restent dans le flux normal. */
-#define rowBuffer ((u8*)0x72a0)
+#define rowBuffer ((u8*)0x7240)
 extern void emptyRow(void);
 extern void __fastcall__ showRow(u8 row);
 static Xapi display;
 static u8 row,col;
 static void __fastcall__ screenChar(u8 c){
-    if(row>=23)return;
+    if(row>=REG(0xe064)-1)return;
     if(c==10){
         showRow(row++);
         emptyRow();col=0;
-    }else if(col<80)rowBuffer[col++]=c|128;
+    }else if(col<REG(0xe063))rowBuffer[col++]=c|128;
 }
 static void screenText(const char *s){
     while(*s)screenChar(*s++);
 }
 static void finishScreen(void){
     if(col)screenChar(10);
-    *os->cursor=80u*row;
-    while(row<24)showRow(row++);
+    if(!*k->tty)*os->cursor=80u*row;
+    while(row<REG(0xe064))showRow(row++);
 }
 static u8 live(void){
     u16 ticks;
     u32 start;
     u8 c,first=m->refresh!=2;
-    full=(!first||m->remaining!=1)&&!*k->tty&&!*os->destination&&!*os->capture;
+    full=(!first||m->remaining!=1)&&!*os->destination&&!*os->capture;
     if(full){
         display=*os;
         display.put=screenChar;display.print=screenText;
@@ -337,7 +387,14 @@ static u8 live(void){
         case 'd':io_stats();break;
         case 'i':irq_stats();break;
         case 'n':network();break;
-        case 'm':memory();break;
+        case 'm':
+            memory();
+            field("Heap calls ",W(0xe0fc));field("  corrupt ",REG(0xe0f4));
+            field("  invalid free/resize ",REG(0xe0f5));newline();
+            field("Repeat free ",REG(0xe0f6));field("  exits with live heap ",REG(0xe0f7));newline();
+            field("Bad buffer/path ",REG(0xe0f8));field("  bad handle ",REG(0xe0f9));newline();
+            field("Stack faults ",REG(0xe0fa));field("  sampled peak B ",REG(0xe0fb));newline();
+            break;
         default:vm();
         }
         sample(first);first=0;
@@ -362,8 +419,8 @@ static u8 live(void){
                 if(c>='A'&&c<='Z')c+=32;
                 if(c=='q'||c==3){RTC->idle=0;return 0;}
                 if(strchr("vpmdinb",c)){m->view=c;m->offset=0;}
-                if(c=='+'&&m->offset+16<(m->view=='p'?active:banks))m->offset+=16;
-                if(c=='-'&&m->offset)m->offset-=16;
+                if(c=='+'&&m->offset+VIEW_ROWS<(m->view=='p'?active:banks))m->offset+=VIEW_ROWS;
+                if(c=='-'&&m->offset)m->offset=m->offset>VIEW_ROWS?m->offset-VIEW_ROWS:0;
                 break;
             }
             if(!RTC->active)delay50();

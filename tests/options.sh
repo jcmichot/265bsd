@@ -5,7 +5,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cp run.sh "$tmp"
 cd "$tmp"
-touch 265bsd.po
+touch 265bsd-025.po
 cat >mame <<'PY'
 #!/usr/bin/env python3
 import os,sys
@@ -21,7 +21,9 @@ if slot:
     assert slots[slot]==rtc
 else:
     assert slots[4]=='' and 'tm2ho' not in a and 'thclock' not in a
-if slot!=1:
+if os.getenv('PHASOR')=='1':
+    assert slots[1]=='phasor' and 'mockingboard' not in a
+elif slot!=1:
     assert (slots.get(1)=='mockingboard')==(os.getenv('MOCKINGBOARD','1')=='1')
 if slot!=2:
     assert slots[2]=='twarp'
@@ -35,6 +37,8 @@ if os.getenv('APPLEMOUSE')=='1' or os.getenv('EVENTTIMER')=='mouse':
 print('MAME CLI PASS')
 PY
 chmod +x mame
+PHASOR=1 EVENTTIMER=via PATH="$tmp:$PATH" sh run.sh
+if PHASOR=1 RTC_SLOT=1 PATH="$tmp:$PATH" sh run.sh; then exit 1; fi
 PATH="$tmp:$PATH" sh run.sh
 MOCKINGBOARD=0 PATH="$tmp:$PATH" sh run.sh
 UTHERNET=0 PATH="$tmp:$PATH" sh run.sh

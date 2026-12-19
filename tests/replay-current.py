@@ -1,6 +1,8 @@
 """Install selected native passes on a disposable disk, then compile and run."""
 from pathlib import Path
 import argparse,hashlib,os,subprocess,tempfile
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from installbin import Volume
 parser=argparse.ArgumentParser()
 parser.add_argument('deps',type=Path)
@@ -9,7 +11,7 @@ parser.add_argument('--image',type=Path)
 parser.add_argument('--from-dir', type=Path, help='Use rebuilt NAME.bin files')
 parser.add_argument('--fast-copy', action='store_true')
 args=parser.parse_args()
-v=Volume(bytearray(Path('265bsd.po').read_bytes()))
+v=Volume(bytearray(Path('265bsd-025.po').read_bytes()))
 commands=v.entries(2)['bin']
 for name in args.passes:
     if name not in ('pcc','pcc1','pcc2','pcc16','pccg16','pccpack','pccx','pccw'):

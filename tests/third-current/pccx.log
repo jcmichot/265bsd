@@ -1,32 +1,32 @@
 SmartPort card
 reset
 ROM RESET => . Project: https://github.com/jcmichot/265bsd
-cc -S -o /tmp/test.s pccx.c million instructions 100 PC 91e0 bank changes 1540496
-LR last index 2152 tree pages 34
-LR last index 2152 tree pages 34
-cc -S -o /tmp/test.s pccx.c million instructions 200 PC 8a12 bank changes 3593248
+cc -S -o /tmp/test.s pccx.c million instructions 100 PC 85b9 bank changes 1618034
+LR last index 2310 tree pages 37
+LR last index 2310 tree pages 37
+cc -S -o /tmp/test.s pccx.c million instructions 200 PC b018 bank changes 3858410
 . Up to 16 secondary volumes can be mounted.
 . Run /bin/cards to list detected hardware.
 . Project: https://github.com/jcmichot/265bsd
 # cd /usr/src/x80
 # cc -S -o /tmp/test.s pccx.c
 # _
-LR last index 2152 tree pages 34
-ls -l /tmp/test.s => -rw-r--r--  1 root     60639 2024-03-01 00:12 /tmp/test.s
-LR last index 2152 tree pages 34
-as -o /trial.o /tmp/test.s => OBJECT BYTES 12783
-LR last index 2152 tree pages 34
-osplit /trial.o /t 5120 => /t02.o 2958 bytes
+LR last index 2310 tree pages 37
+ls -l /tmp/test.s => -rw-r--r--  1 root     65237 2024-03-01 00:13 /tmp/test.s
+LR last index 2310 tree pages 37
+as -o /trial.o /tmp/test.s => OBJECT BYTES 13824
+LR last index 2310 tree pages 37
+osplit /trial.o /t 5120 => /t02.o 4795 bytes
 /trial.o /t 5120
-/t00.o 5112 bytes
-/t01.o 4713 bytes
-/t02.o 2958 bytes
+/t00.o 4979 bytes
+/t01.o 4050 bytes
+/t02.o 4795 bytes
 # _
-LR last index 2152 tree pages 34
+LR last index 2310 tree pages 37
 fsck => FSCK OK
 SmartPort card
 reset
 ROM RESET => . Project: https://github.com/jcmichot/265bsd
-bld -p stage -g plan t00.o t01.o t02.o -lc => BANKS 3 RESIDENT 2907
+bld -p stage -g plan t00.o t01.o t02.o -lc => BANKS 3 RESIDENT 2929
 file stage => stage: BSD65 a.out 0407 65C02 RAMWorks executable
 fsck => FSCK OK

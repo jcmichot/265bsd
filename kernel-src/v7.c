@@ -1,3 +1,5 @@
+/* Cleared by startup with the other Language Card tables. */
+#pragma bss-name ("TASKDATA")
 /* V7 little-endian PDP-11. Blocs de 512, inode 64, dirent 16.
  * Adaptation de bmap et de la liste de blocs libres V7.
  * Copyright(C) Caldera International Inc. 2001-2002. All rights reserved.
@@ -16,18 +18,23 @@ u8 writing;
 #define IFREE WORD(super+422)
 #define VALID(b) ((b)>=first && (b)<end)
 #define TMP ((u8*)0x0a00)
-/* Tampons de blocs en Language Card. Le pilote passe toujours par
- * un tampon de transfert aligné en RAM principale. */
-#pragma bss-name(push,"TASKDATA")
+/* Keep the V7 buffer in aligned main RAM so io() can read directly.
+ * The superblock still lives in the Language Card. The first read
+ * fills the whole buffer before use (cached starts at zero). */
 u8 super[512];
+#pragma bss-name(push,"V7CACHE")
 static u8 cache[512];
 #pragma bss-name(pop)
 #pragma bss-name(push,"TASKDATA")
 static u16 cached,end;
 u16 end2;
 #pragma bss-name(pop)
+/* The boot disk driver runs before the Language Card is mapped. */
+#pragma bss-name(push,"BSS")
 u8 second; /* bit de sélection du second lecteur ProDOS */
 u16 cwd=ROOT,swapStart;
+#pragma bss-name(pop)
+u16 fileMode=0x81a4;
 char pathbuf[80]="/";
 
 /* Cache direct en AUX, écritures synchrones et invalidation sur erreur.
@@ -36,6 +43,7 @@ char pathbuf[80]="/";
 u16 tags[128];
 #pragma bss-name(pop)
 u16 hits,misses;
+u16 streamSize;
 u8 fsStage,noCache;
 u8 reserved;
 /* Écarter les quatre lignes AUX empruntées par le shell enfant. */
@@ -99,18 +107,19 @@ static u8 syncsuper(void) { return io(2,1,super); }
 #pragma code-name(push,"EARLY")
 static u8 mount(void) {
     u8 page;
-    poolSize=bankCount==64?2047:bankCount>8?((u16)(bankCount-7)<<5)-1:31;
+    poolSize=bankCount==64?2039:bankCount>8?((u16)(bankCount-7)<<5)-9:23;
     /* Discard the previous boot's mappings, including after a warm reset. */
     memset(MROOT,0,132);
     memset(cache,0,512);
     if(bankCount>8)for(page=0x10;page<0x1e;page+=2)
         auxblock(2,bankmap[8],page,cache);
+    auxblock(2,0,0x80,cache); /* new extended allocation directory */
     cache[0]=1; /* boot cleanup pending */
     auxblock(2,0,0x60,cache);
     if(!io(1,1,super)||WORD(super)!=1026||WORD(super+2)||memcmp(super+480,"B06!",4)||COUNT>50) return 0;
     end=WORD(super+4);
-    if(end<1094||end>65535u-SWAPBLOCKS-OVL_SIZE*OVL_COUNT-1346) return 0;
-    swapStart=end+OVL_SIZE*OVL_COUNT+1346;
+    if(end<1094||end>65535u-SWAPBLOCKS-OVL_SIZE*OVL_COUNT-(1346+XBLOCKS)) return 0;
+    swapStart=end+OVL_SIZE*OVL_COUNT+(1346+XBLOCKS);
     return readblk(2) && MODE(cache+64)==0x41ed;
 }
 #pragma code-name(pop)
@@ -215,7 +224,7 @@ static u16 tempSlot(u16 block,u8 op) {
     u16 i,start,*key;
     u8 group=255;
     if(op==2&&poolUsed==poolSize)return 0;
-    start=i=1+block%poolSize;
+    start=i=1+block%(bankCount==64?919:poolSize);
     do{
         if(group!=(i>>8)){
             group=i>>8;
@@ -224,6 +233,9 @@ static u16 tempSlot(u16 block,u8 op) {
         key=POOL+(u8)i;
         if(op==2){
             if(!*key||*key==65535u){
+                /* Keep the same hash modulus throughout a guest session.
+                 * Do not turn a free slot into a pointer into guest RAM. */
+                if(bankCount==64 && maxproc==35 && i>=920 && i<1816)return 0;
                 *key=block;poolUsed++;
                 directoryPage(2,group);
                 return i;
@@ -243,8 +255,9 @@ static u16 tempSlot(u16 block,u8 op) {
     return 0;
 }
 static void tempPage(u8 op,u16 i){
-    /* 31 pages in AUX0, 32 per bank 8..63, then 16 per bank 16..29.
+    /* 23 pages in AUX0, 32 per bank 8..63, then 16 per bank 16..29.
      * The last region is disjoint from the PCC spool in banks 5..15. */
+    if(i>=16)i+=8; /* AUX0 $8000..$8fff holds terminal drivers, xmalloc metadata and saved shell variables. */
     if(i<32)auxblock(op,0,0x60+2*i,cache);
     else if(i<1824)auxblock(op,bankmap[7+(i>>5)],0x20+2*(i&31),cache);
     else auxblock(op,bankmap[16+((i-1824)>>4)],0xa0+2*(i&15),cache);
@@ -280,7 +293,13 @@ static u16 transfer(u16 ino,u32 offset,void *data,u16 len,u8 put) {
             if(!slotNo&&node[51]==STRICT)break;
         }
         if(slotNo)tempPage(1,slotNo);
-        else if(!readblk(b))break;
+        /* MP1 retains the assembled page in RAMWorks. Stream interior
+         * blocks only. Keep partial boundary blocks and all metadata in
+         * the shared cache, including on the next sequential page. */
+        else if(n==streamSize){
+            cached=0;
+            if(!io(1,b,cache))break;
+        }else if(!readblk(b))break;
         if(put) {
             memcpy(cache+(offset&511),(u8*)data+total,n);
             if(slotNo)tempPage(2,slotNo);
@@ -414,7 +433,7 @@ static u16 finishWrite(u16 result){
     if(writing){
         writing=second=0;
         cached=0;first=1078;last=LAST;
-        end=swapStart-(OVL_SIZE*OVL_COUNT+1346);
+        end=swapStart-(OVL_SIZE*OVL_COUNT+(1346+XBLOCKS));
         if(!io(1,1,super)){readOnly=1;return 0;}
     }
     return result;
@@ -451,7 +470,8 @@ static u16 createLocal(u8 dir) {
     if(ino>last) return 0;
     memset(node,0,64);
     if(!writing)node[51]=attr(parent,50)>>8;
-    MODE(node)=dir?0x41ed:0x81a4;
+    MODE(node)=dir==2?0010644:dir?0x41ed:fileMode;
+    if(dir==2)dir=0;
     WORD(node+2)=dir?2:1;
     fsStage=4;
     if(!inode(ino,node,1)) return 0;
@@ -528,7 +548,7 @@ u16 storefile(char *name,void *data,u16 length,u8 append) {
     fsStage=2;
     if(length && ino<=LAST && FREE<length/512+4)return 0;
     if(!ino) ino=fs->create(name,0);
-    if(!ino||(fs->mode(ino)&DIR)) return 0;
+    if(!ino||(fs->mode(ino)&(DIR|0010000))) return 0;
 
     fsStage=7;
     if(!append&&!fs->truncate(ino)) return 0;
@@ -577,7 +597,7 @@ u8 markexec(u16 ino) {
 
 /* Le noyau refuse les fichiers bruts et les tableaux tronqués. */
 u8 executable(u16 ino,Exec *h){
-    if(fs->read(ino,0,h,sizeof(Exec))!=sizeof(Exec))return 0;
+    if(nodeRead(ino,0,h,sizeof(Exec))!=sizeof(Exec))return 0;
     return h->magic==OMAGIC&&h->entry==0x8000&&h->codeSize&&
-        sizeof(Exec)+(u32)h->codeSize+h->data+h->syms+h->reloc==fs->size(ino);
+        sizeof(Exec)+(u32)h->codeSize+h->data+(h->flags==1025?((u32)h->syms<<16):h->syms)+h->reloc==nodeSize(ino);
 }

@@ -1,0 +1,8 @@
+XMALLOC(1)    BSD65 0.22.3-alpa
+
+Include <xmem.h>. xmalloc(low,high) returns a handle or 0. xmalloc(0,2)
+reserves 128 KiB. xread and xwrite take
+(handle,buffer,count,offsetLow,offsetHigh) and return bytes transferred or
+-1. Both words are required. xram(handle) counts RAM extents of 8192 bytes.
+Overflow uses disk swap. xfree(handle) releases storage. Handles are private
+to the process. Invalid handles and user buffers set EFAULT.

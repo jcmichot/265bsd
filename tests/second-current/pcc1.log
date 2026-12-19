@@ -1,32 +1,32 @@
 SmartPort card
 reset
 ROM RESET => . Project: https://github.com/jcmichot/265bsd
-LR last index 7906 tree pages 124
-LR last index 7906 tree pages 124
+LR last index 7309 tree pages 115
+LR last index 7309 tree pages 115
 . Project: https://github.com/jcmichot/265bsd
 # cd /usr/src/pcc
 # cc -S -o /tmp/front.s front.c
 # _
-LR last index 7906 tree pages 124
+LR last index 7309 tree pages 115
 # ls -l /tmp/front.s
--rw-r--r--  1 root    162643 2024-03-01 00:35 /tmp/front.s
+-rw-r--r--  1 root    176149 2024-03-01 00:11 /tmp/front.s
 # _
-LR last index 7906 tree pages 124
-as -o /front.o /tmp/front.s => OBJECT BYTES 34265
-LR last index 7906 tree pages 124
-ls -l /front.o => -rw-r--r--  1 root     56841 2024-03-01 00:50 /front.o
-LR last index 7906 tree pages 124
-osplit /front.o /f => /f03.o 4092 bytes
-/front.o /f
-/f00.o 7806 bytes
-/f01.o 12254 bytes
-/f02.o 10113 bytes
-/f03.o 4092 bytes
+LR last index 7309 tree pages 115
+as -o /front.o /tmp/front.s => OBJECT BYTES 37230
+LR last index 7309 tree pages 115
+ls -l /front.o => -rw-r--r--  1 root     62256 2024-03-01 00:26 /front.o
+LR last index 7309 tree pages 115
+osplit /front.o /f 11200 => /f04.o 4125 bytes
+/front.o /f 11200
+/f00.o 8901 bytes
+/f01.o 6368 bytes
+/f02.o 8894 bytes
+/f03.o 8942 bytes
+/f04.o 4125 bytes
 # _
-LR last index 7906 tree pages 124
-bld -o front -g /usr/src/pcc/front.gl f00.o f01.o f02.o f03.o -lc => BANKS 4 RESIDENT 3725
-LR last index 7906 tree pages 124
-ls -l /front => -rwxr-xr-x  1 root     40976 2024-03-01 00:54 /front
+LR last index 7309 tree pages 115
+bld -o front -g /usr/src/pcc/front.gl f00.o f01.o f02.o f03.o f04.o -lc => BANKS 5 RESIDENT 4031
+ls -l /front => -rwxr-xr-x  1 root     43536 2024-03-01 00:29 /front
 cat /tmp/.pcc.i => NO FILE
 fsck => FSCK OK
 SPLIT PASS front

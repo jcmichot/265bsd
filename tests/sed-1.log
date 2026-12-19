@@ -1,0 +1,150 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+RUN sed -n '2p' rows
+OUT blue 22
+RUN sed -n '1,2p' rows
+OUT red 11
+blue 22
+RUN sed -n '/^red/p' rows
+OUT red 11
+red 33
+RUN sed -n '/blue/,$p' rows
+OUT blue 22
+red 33
+RUN sed -n '$=' rows
+OUT 3
+RUN sed -n '$p' rows rows
+OUT red 33
+RUN sed -n 's/^\([a-z]*\) \([0-9]*\)$/\2: \1/p' rows
+OUT 11: red
+22: blue
+33: red
+RUN sed -n 's/[0-9][0-9]*/<&>/p' rows
+OUT red <11>
+blue <22>
+red <33>
+RUN sed '1,2d' rows
+OUT red 33
+RUN sed -n '1h;3G;3p' rows
+OUT red 33
+red 11
+RUN sed -n '1h;2H;3x;3p' rows
+OUT red 11
+blue 22
+RUN sed -n 'N;P;D' rows
+OUT red 11
+blue 22
+RUN sed 'y/red/RED/' rows
+OUT RED 11
+bluE 22
+RED 33
+RUN sed -e 's/red/a b/' -e '2d' rows
+OUT a b 11
+a b 33
+RUN sed -n '2!p' rows
+OUT red 11
+red 33
+RUN sed -n '2{p;=;}' rows
+OUT blue 22
+2
+RUN sed -n '2p;q' rows
+OUT 
+RUN sed -f edits rows
+OUT first
+RED 11
+extra
+changed
+RED 33
+RUN sed -n -f branch rows
+OUT R 11
+R 33
+RUN sed -n '2w saved' rows
+OUT 
+RUN cat saved
+OUT blue 22
+RUN sed '1r saved' rows
+OUT red 11
+blue 22
+blue 22
+red 33
+RUN echo abab | sed s/a/Q/g
+OUT QbQb
+RUN sed -n '2p' rows | cat
+OUT blue 22
+RUN sed -n 's/red/RED/p' rows > redout
+OUT 
+RUN cat redout
+OUT RED 11
+RED 33
+RUN sed -n '$=' big
+OUT 5000
+RUN sed -n '4999,$p' big
+OUT 0123456789
+0123456789
+RUN sed -n 's/a*/ok/p' edge
+OUT ok
+RUN sed p over
+OUT sed: pattern space full
+RUN sed 's/[a/b/' rows
+OUT sed: command garbled
+RUN sed -n '/red/p' last
+OUT red
+RUN sed -n 's/\([0-9]\)\1/X/p' rows
+OUT red X
+blue X
+red X
+RUN sed -n 's/red/R/;t hit;b;:hit;p' rows
+OUT R 11
+R 33
+RUN sed -n '/red/{s//R/;p;};2p' rows
+OUT R 11
+blue 22
+R 33
+RUN sed -n '1,2w pair' rows
+OUT 
+RUN cat pair
+OUT red 11
+blue 22
+RUN sed -n '1N;s/\n/:/p' rows
+OUT red 11:blue 22
+RUN sed -n '3p' rows rows
+OUT red 33
+RUN sed '2q' rows
+OUT red 11
+blue 22
+RUN sed 's/ /_/g' rows
+OUT red_11
+blue_22
+red_33
+RUN sed -g 's/1/a/' rows
+OUT red aa
+blue 22
+red 33
+RUN sed -n 's/red/RED/w matches' rows
+OUT 
+RUN cat matches
+OUT RED 11
+RED 33
+RUN sed -n '1p' edge | wc -c
+OUT 1025
+RUN cat edge | sed -n 's/a*/ok/p'
+OUT ok
+RUN sed -n 's/z*/Q/gp' last
+OUT QrQeQd
+RUN sed -n 's/[^0-9]*//p' rows
+OUT 11
+22
+33
+RUN sed -n '1p' < rows
+OUT red 11
+RUN sed -n '1p' rows
+OUT red 11
+RUN bash
+OUT 
+RUN /bin/sed -n 's/red/dark red/p' rows
+OUT dark red 11
+dark red 33
+RUN exit
+OUT 
+fsck => FSCK OK

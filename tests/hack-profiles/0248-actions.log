@@ -1,0 +1,227 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+phase 0 9092039
+io 0 253 7
+phase 1 15882
+io 1 0 0
+srand 6798 19459034
+fixture 98 20 12 73 14 1
+Hello player, welcome to hack!
+
+
+
+
+
+
+
+
+
+
+
+
+                  .@
+                  d
+
+
+
+
+
+
+
+
+Level 1    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 2 37053833
+io 2 328 0
+fixture 106 20 12 73 14 1
+You hit the little dog!
+
+
+
+
+
+
+
+
+
+
+
+
+                  .@
+                  .d
+
+
+
+
+
+
+
+
+Level 1    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 4 4483237
+io 4 36 0
+fixture 62 20 12 73 14 1
+You hit the little dog.
+
+
+
+
+
+
+
+
+
+
+
+
+                  .@
+                  ..
+                    d
+
+
+
+
+
+
+
+Level 1    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 5 2270189
+io 5 0 0
+fixture 60 17 8 36 13 2
+) @
+
+              J  $
+             .
+
+
+
+
+
+
+
+
+
+
+Level 2    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 6 27733659
+io 6 233 60
+fixture 46 73 14 73 14 1
+%
+                  .<                                                [
+                  ..
+                    .                                                   @
+
+
+
+
+
+
+
+Level 1    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 7 17181232
+io 7 134 53
+fixture 81 73 14 73 14 1
+%
+                  .<                                                [
+                  ..
+                    .                                                   @
+
+
+
+
+
+
+
+Level 1    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 8 1061756
+io 8 0 0
+fixture 121 73 14 73 14 1
+Really quit?
+
+
+
+
+
+
+
+
+
+
+
+                                                                      %
+                  .<                                                [
+                  ..
+                    .                                                   @
+
+
+
+
+
+
+
+Level 1    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 9 859538
+io 9 5 0
+fixture 32 73 14 73 14 1
+Really quit?--More--
+
+
+
+
+
+
+
+
+
+
+
+                                                                      %
+                  .<                                                [
+                  ..
+                    .                                                   @
+
+
+
+
+
+
+
+Level 1    Hp  12(12)   Ac 3    Str 10      Exp  1
+phase 10 2822973
+io 10 39 21
+fixture 32 73 14 73 14 1
+Goodbye Knight player...
+
+You quit on dungeon level 1 with 100 points,
+and 0 pieces of gold, after 7 moves.
+You were level 1 with a maximum of 12 hit points when you quit.
+Rank  Points  Player    Role  Level
+  1      100  player     K     1
+# _
+phase 11 7671310
+io 11 87 12
+fixture 32 73 14 73 14 1
+Goodbye Knight player...
+
+You quit on dungeon level 1 with 100 points,
+and 0 pieces of gold, after 7 moves.
+You were level 1 with a maximum of 12 hit points when you quit.
+Rank  Points  Player    Role  Level
+  1      100  player     K     1
+#  _
+phase 12 1310
+io 12 0 0
+fixture 13 73 14 73 14 1
+Goodbye Knight player...
+
+You quit on dungeon level 1 with 100 points,
+and 0 pieces of gold, after 7 moves.
+You were level 1 with a maximum of 12 hit points when you quit.
+Rank  Points  Player    Role  Level
+  1      100  player     K     1
+#   _
+phase 13 1423
+io 13 0 0
+ROM RESET => #
+phase 15 986594
+io 15 17 0

@@ -31,6 +31,8 @@ u8 expired(u8);
 #define VIA_TEST REG(0x2f5)
 #define VIA_FIRST REG(0x2f6)
 #define VIA_PAIR REG(0x2f7)
+/* A verified pair without a base VIA uses native Phasor decoding. */
+#define PHASOR_MASK (VIA_PAIR & ~VIA_FIRST)
 #define IRQ_TEST REG(0x2f8)
 #define IRQ_PASS REG(0x2f9)
 #define IRQ_OTHER REG(0x2fa)
@@ -39,6 +41,6 @@ u8 expired(u8);
 #define PREFERRED REG(0x2fd)
 #define RAW_IRQ (*(volatile u32*)0x3ea)
 #define EVENT_SLOT (EVENT_KIND==4?MOUSE_SLOT:VIA_SLOT?VIA_SLOT:*k->clock)
-#define EVENT_NAME (EVENT_KIND==4?"AppleMouse II":EVENT_KIND==2?"Mockingboard":EVENT_KIND==3?"ThunderClock":"TimeMaster")
+#define EVENT_NAME (EVENT_KIND==4?"AppleMouse II":EVENT_KIND==2?((u8)(PHASOR_MASK & (1u<<VIA_SLOT))?"Phasor native":"Mockingboard/Phasor"):EVENT_KIND==3?"ThunderClock":"TimeMaster")
 #define EVENT_RATE (EVENT_KIND==4?MOUSE_RATE:EVENT_KIND==2?128:EVENT_KIND==3?64:1024)
 #endif

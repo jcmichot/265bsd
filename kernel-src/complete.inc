@@ -52,7 +52,16 @@ static u8 complete(u8 at,u8 n){
     prefixLen=strlen(prefix);matchCount=commonLen=0;
     if(p){*p=0;scanNames(p==TOKEN?"/":TOKEN,0);}
     else if(!start||strchr("|;&",line[start-1])){
-        scanNames("/bin",1);scanNames("/usr/bin",1);
+        /* Scan the same PATH as the loader without modifying vars. */
+        char dirs[48],*dir=dirs,*end;
+        strcpy(dirs,vars[23]+5);
+        while(*dir){
+            end=strchr(dir,':');
+            if(end)*end=0;
+            scanNames(*dir?dir:".",1);
+            if(!end)break;
+            dir=end+1;
+        }
         offer("cd",0);offer("history",0);offer("exit",0);
     }else scanNames(".",0);
     if(!matchCount)return at;

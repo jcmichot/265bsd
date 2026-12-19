@@ -14,6 +14,7 @@ typedef struct {
     char aliases[5][64];
 } BashFrame;
 extern BashFrame bash;
+extern char *bashPath, *bashVersion;
 void bashContext(u8 op);
 void reserveShell(u8 on);
 u8 bashParse(void);

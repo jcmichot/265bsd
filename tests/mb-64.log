@@ -1,0 +1,13 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+file /bin/mbtest => /bin/mbtest: BSD65 a.out 0407 65C02 RAMWorks executable
+mbtest => 241664 bytes multi-bank OK
+
+nested modules OK
+64K boundary OK
+241664 bytes multi-bank OK
+# _
+mbtest depth => depth rejected
+mbtest => 241664 bytes multi-bank OK
+fsck => FSCK OK

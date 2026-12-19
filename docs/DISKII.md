@@ -7,7 +7,7 @@ Aucune disquette n’est nécessaire au démarrage.
 
 ## Apple2js
 
-Charger une copie de 265bsd.po comme premier disque SmartPort, puis
+Charger une copie de 265bsd-025.po comme premier disque SmartPort, puis
 la disquette ProDOS .po originale de 143360 octets dans le lecteur 2.
 Le fichier boot/START.PO sert exclusivement au pont Lua de MAME.
 

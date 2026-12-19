@@ -1,10 +1,11 @@
 """Test an explicit fstab volume, a shared 2 KiB limit and V7 overflow."""
 import os,sys,subprocess,tempfile
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from installbin import Volume
 with tempfile.TemporaryDirectory() as tmp:
     path=Path(tmp)
-    data=bytearray(Path("265bsd.po").read_bytes())
+    data=bytearray(Path("265bsd-025.po").read_bytes())
     v=Volume(data)
     v.directory(2,'data')
     f=v.entries(11)['fstab']

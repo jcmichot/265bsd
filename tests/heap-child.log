@@ -1,0 +1,11 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cc -o child child.c => OBJECT BYTES 677
+child => parent passed
+PASS 64 aux banks
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+child => parent passed
+PASS 1 aux banks

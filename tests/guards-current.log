@@ -1,0 +1,81 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cc -o guards guards.c => OBJECT BYTES 2624
+console before disk: 2024-03-01 00:04:23 UTC pid 10 (guards): heap overflow $8BC0, 17 B, signal 6 status 134
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:04:34 UTC pid 13 (guards): heap underflow $8BC0, 17 B, signal 6 status 134
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:04:46 UTC pid 16 (guards): double free at $8BC0, signal 6 status 134
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:04:58 UTC pid 19 (guards): invalid free at $8BC1, signal 6 status 134
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:05:10 UTC pid 22 (guards): invalid realloc at $8BC1, signal 6 status 134
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:05:22 UTC pid 25 (guards): heap metadata corrupt $8BBA, signal 6 status 134
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:05:34 UTC pid 28 (guards): heap overflow $8BC0, 17 B, signal 6 status 134
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:05:47 UTC pid 31 (guards): memory leak, 2 blocks, 52 bytes status 0
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:05:58 UTC pid 34 (guards): stack overflow at $0100, signal 11 status 139
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: guards passed status 0
+sysctl vm.stack => vm.stack.peak: 36
+sysctl vm.heap => vm.heap.badhandle: 1
+sysctl kern.textcheck => kern.textcheck: 0
+produce | consume => STREAM OK
+echo $keep => retained
+ps -m => 42 9 WAIT 0 16 AUX1 sleep
+
+PID PPID STATE HEAP-B STACK-PEAK STORE CMD
+0 0 SYS - - MAIN kernel
+1 0 WAIT - - MAIN  init
+9 1 WAIT - - MAIN  sh
+42 9 WAIT 0 16 AUX1 sleep
+# _
+start sigwatch => # READY
+killall -USR1 sigwatch => # SIGUSR1 OK
+fsck => FSCK OK
+PASS persisted V7 records 9
+PASS 64 aux banks
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+console before disk: 2024-03-01 00:00:09 UTC pid 10 (guards): heap overflow $8BC0, 17 B, signal 6 status 134
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:00:21 UTC pid 13 (guards): heap underflow $8BC0, 17 B, signal 6 status 134
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:00:32 UTC pid 16 (guards): double free at $8BC0, signal 6 status 134
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:00:44 UTC pid 19 (guards): invalid free at $8BC1, signal 6 status 134
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:00:56 UTC pid 22 (guards): invalid realloc at $8BC1, signal 6 status 134
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:01:09 UTC pid 25 (guards): heap metadata corrupt $8BBA, signal 6 status 134
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:01:21 UTC pid 28 (guards): heap overflow $8BC0, 17 B, signal 6 status 134
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:01:34 UTC pid 31 (guards): memory leak, 2 blocks, 52 bytes status 0
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: 2024-03-01 00:01:45 UTC pid 34 (guards): stack overflow at $0100, signal 11 status 139
+ps -m => 9 1 WAIT - - MAIN  sh
+console before disk: guards passed status 0
+sysctl vm.stack => vm.stack.peak: 36
+sysctl vm.heap => vm.heap.badhandle: 1
+sysctl kern.textcheck => kern.textcheck: 0
+produce | consume => STREAM OK
+echo $keep => retained
+ps -m => 42 9 WAIT 0 16 D65279 sleep
+
+PID PPID STATE HEAP-B STACK-PEAK STORE CMD
+0 0 SYS - - MAIN kernel
+1 0 WAIT - - MAIN  init
+9 1 WAIT - - MAIN  sh
+42 9 WAIT 0 16 D65279 sleep
+# _
+start sigwatch => # READY
+killall -USR1 sigwatch => # SIGUSR1 OK
+fsck => FSCK OK
+PASS persisted V7 records 9
+PASS 1 aux banks

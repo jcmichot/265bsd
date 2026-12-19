@@ -1,7 +1,7 @@
 SmartPort card
 reset
 ROM RESET => . Project: https://github.com/jcmichot/265bsd
-BOOT 2.65BSD 0.17.4-alpa APPLE2E 65C02
+BOOT 2.65BSD 0.19.1-alpa APPLE2E 65C02
 Cards: last scan
 Boot controller: found slot 7
 Auxiliary RAM: 64 banks, total 4160 KiB
@@ -9,10 +9,10 @@ Super Serial Card (SSC) tested [1,2,3,4,5,6] not found
 TimeMaster II H.O. tested [1,2,3,4,5,6] found slot 4
 No-Slot Clock: not probed (slot clock active)
 AppleMouse II tested [1,2,3,4,5,6] not found
-VIA 6522 #1 tested [1,2,5] found slot 1
-Mockingboard (2 VIA) tested [1] found slot 1
+VIA 6522 at +00 tested [1,2,5] found slot 1
+Mockingboard/Phasor tested [1] found slot 1
 VIA T1 IRQ: verified
-Timer: Mockingboard slot 1 IRQ 128 Hz
+Timer: Mockingboard/Phasor slot 1 IRQ 128 Hz
 Quantum 62.5 ms
 Disk II tested [1,2,3,4,5,6] found slot 6
 Uthernet II W5100 tested [2,3,5] not found
@@ -31,10 +31,10 @@ Super Serial Card (SSC) tested [1,2,3,4,5,6] not found
 TimeMaster II H.O. tested [1,2,3,4,5,6] found slot 4
 No-Slot Clock: not probed (slot clock active)
 AppleMouse II tested [1,2,3,4,5,6] not found
-VIA 6522 #1 tested [1,2,5] found slot 1
-Mockingboard (2 VIA) tested [1] found slot 1
+VIA 6522 at +00 tested [1,2,5] found slot 1
+Mockingboard/Phasor tested [1] found slot 1
 VIA T1 IRQ: verified
-Timer: Mockingboard slot 1 IRQ 128 Hz
+Timer: Mockingboard/Phasor slot 1 IRQ 128 Hz
 Quantum 62.5 ms
 Disk II tested [1,2,3,4,5,6] found slot 6
 Uthernet II W5100 tested [2,3,5] not found
@@ -53,10 +53,10 @@ Super Serial Card (SSC) tested [1,2,3,4,5,6] not found
 TimeMaster II H.O. tested [1,2,3,4,5,6] found slot 4
 No-Slot Clock: not probed (slot clock active)
 AppleMouse II tested [1,2,3,4,5,6] not found
-VIA 6522 #1 tested [1,2,5] found slot 1
-Mockingboard (2 VIA) tested [1] found slot 1
+VIA 6522 at +00 tested [1,2,5] found slot 1
+Mockingboard/Phasor tested [1] found slot 1
 VIA T1 IRQ: verified
-Timer: Mockingboard slot 1 IRQ 128 Hz
+Timer: Mockingboard/Phasor slot 1 IRQ 128 Hz
 Quantum 62.5 ms
 Disk II tested [1,2,3,4,5,6] found slot 6
 Uthernet II W5100 tested [2,3,5] not found
@@ -84,9 +84,9 @@ STREAM OK
 total 67
 drwxr-xr-x 12 root       208                - .
 drwxr-xr-x 12 root       208                - ..
-drwxr-xr-x  2 root      2064                - bin
+drwxr-xr-x  2 root      2080                - bin
 dr-xr-xr-x  2 root        32                - dev
-drwxr-xr-x  2 root        80                - etc
+drwxr-xr-x  2 root        96                - etc
 drwxr-xr-x  2 root        32                - home
 drwxr-xr-x  2 root       256                - lib
 drwxr-xr-x  2 root        32                - lost+found
@@ -97,53 +97,53 @@ drwxr-xr-x  7 root       112                - usr
 drwxr-xr-x  3 root        48                - var
 # _
 SNAP # ls -FCa /bin
-./          cut*        hd*         netstat*    reboot*     tcp*
-../         date*       head*       newfs*      renice*     tee*
-append*     dd*         help*       nfs*        rev*        telnet*
-ar*         df*         ifconfig*   nice*       rm*         telnetd*
-as*         dhcp*       iostat*     nl*         rmdir*      test*
-basename*   dirname*    jobs*       nm*         save*       ticks*
-bash*       disk*       kill*       nslookup*   sed*        time*
-benchmark*  diskcheck*  killall*    od*         sh*         top*
-bld*        diskerr*    ld*         osplit*     sha1*       touch*
-c4*         dmesg*      less*       pcc*        sha256*     tr*
-cache*      dns*        let*        pcc1*       size*       udp*
-cards*      du*         listen*     pcc16*      sleep*      umount*
-cat*        echo*       ln*         pcc2*       sort*       uname*
-cc*         ed*         ls*         pccg16*     strip*      uniq*
-cc1*        expr*       make*       pccpack*    sum*        uptime*
-cgen*       file*       man*        pccw*       swap*       vi*
-cksum*      find*       mem*        pccx*       sync*       vmstat*
-clear*      free*       mkdir*      ping*       sysctl*     wc*
-clocktest*  fsck*       mkfile*     printf*     systat*     write*
-cmp*        ftp*        more*       ps*         tac*
-cp*         ftpd*       mount*      pwd*        tail*
-cpp*        grep*       mv*         ranlib*     tar*
+./          cut*        hd*         mv*         ranlib*     tar*
+../         date*       head*       netstat*    reboot*     tcp*
+append*     dd*         help*       newfs*      renice*     tee*
+ar*         df*         hostname*   nfs*        rev*        telnet*
+as*         dhcp*       ifconfig*   nice*       rm*         telnetd*
+basename*   dirname*    iostat*     nl*         rmdir*      test*
+bash*       disk*       jobs*       nm*         save*       ticks*
+benchmark*  diskcheck*  kill*       nslookup*   sed*        time*
+bld*        diskerr*    killall*    od*         sh*         top*
+c4*         dmesg*      ld*         osplit*     sha1*       touch*
+cache*      dns*        less*       pcc*        sha256*     tr*
+cards*      du*         let*        pcc1*       size*       udp*
+cat*        echo*       listen*     pcc16*      sleep*      umount*
+cc*         ed*         ln*         pcc2*       sort*       uname*
+cc1*        expr*       ls*         pccg16*     strip*      uniq*
+cgen*       file*       make*       pccpack*    sum*        uptime*
+cksum*      find*       man*        pccw*       swap*       vi*
+clear*      free*       mem*        pccx*       sync*       vmstat*
+clocktest*  fsck*       mkdir*      ping*       sysctl*     wc*
+cmp*        ftp*        mkfile*     printf*     systat*     write*
+cp*         ftpd*       more*       ps*         tac*
+cpp*        grep*       mount*      pwd*        tail*
 # _
-ls -l /usr/local/265BSD => -r--r--r--  1 root     25546                - TECH.TXT
-DOCS as*         dhcp*       iostat*     nl*         rmdir*      test*
-basename*   dirname*    jobs*       nm*         save*       ticks*
-bash*       disk*       kill*       nslookup*   sed*        time*
-benchmark*  diskcheck*  killall*    od*         sh*         top*
-bld*        diskerr*    ld*         osplit*     sha1*       touch*
-c4*         dmesg*      less*       pcc*        sha256*     tr*
-cache*      dns*        let*        pcc1*       size*       udp*
-cards*      du*         listen*     pcc16*      sleep*      umount*
-cat*        echo*       ln*         pcc2*       sort*       uname*
-cc*         ed*         ls*         pccg16*     strip*      uniq*
-cc1*        expr*       make*       pccpack*    sum*        uptime*
-cgen*       file*       man*        pccw*       swap*       vi*
-cksum*      find*       mem*        pccx*       sync*       vmstat*
-clear*      free*       mkdir*      ping*       sysctl*     wc*
-clocktest*  fsck*       mkfile*     printf*     systat*     write*
-cmp*        ftp*        more*       ps*         tac*
-cp*         ftpd*       mount*      pwd*        tail*
-cpp*        grep*       mv*         ranlib*     tar*
+ls -l /usr/local/265BSD => -r--r--r--  1 root     36750                - TECH.TXT
+DOCS as*         dhcp*       ifconfig*   nice*       rm*         telnetd*
+basename*   dirname*    iostat*     nl*         rmdir*      test*
+bash*       disk*       jobs*       nm*         save*       ticks*
+benchmark*  diskcheck*  kill*       nslookup*   sed*        time*
+bld*        diskerr*    killall*    od*         sh*         top*
+c4*         dmesg*      ld*         osplit*     sha1*       touch*
+cache*      dns*        less*       pcc*        sha256*     tr*
+cards*      du*         let*        pcc1*       size*       udp*
+cat*        echo*       listen*     pcc16*      sleep*      umount*
+cc*         ed*         ln*         pcc2*       sort*       uname*
+cc1*        expr*       ls*         pccg16*     strip*      uniq*
+cgen*       file*       make*       pccpack*    sum*        uptime*
+cksum*      find*       man*        pccw*       swap*       vi*
+clear*      free*       mem*        pccx*       sync*       vmstat*
+clocktest*  fsck*       mkdir*      ping*       sysctl*     wc*
+cmp*        ftp*        mkfile*     printf*     systat*     write*
+cp*         ftpd*       more*       ps*         tac*
+cpp*        grep*       mount*      pwd*        tail*
 # ls -l /usr/local/265BSD
-total 75
--r--r--r--  1 root      3838                - EMULATORS.TXT
--r--r--r--  1 root      8334                - README.TXT
--r--r--r--  1 root     25546                - TECH.TXT
+total 105
+-r--r--r--  1 root      4992                - EMULATORS.TXT
+-r--r--r--  1 root     11561                - README.TXT
+-r--r--r--  1 root     36750                - TECH.TXT
 # _
 newfs -F /dev/hd3 => NEWFS OK
 newfs -F /dev/hd4 => NEWFS OK
@@ -154,7 +154,7 @@ mount -t v7 -o rw /dev/hd4 /opt => /dev/hd4     v7      /opt   rw
 mount -t prodos /dev/hd2 /prodos => ProDOS /prodos RO
 mount -t v7 -o rw /dev/fds6d2 /floppy => /dev/fds6d2  v7      /floppy rw
 RESULT tmpfs        tmpfs   /tmp   rw
-AUX /ram + /tmp: 0/2047 pages (512 B), /tmp overflow on V7
+AUX /ram + /tmp: 0/2043 pages (512 B), /tmp overflow on V7
 /dev/hd3     v7      /home  rw
 /dev/hd4     v7      /opt   rw
 # mount -t prodos /dev/hd2 /prodos
@@ -163,17 +163,39 @@ ProDOS /prodos RO
 /dev/hd1     v7      /      rw
 ramfs        ramfs   /ram   rw
 tmpfs        tmpfs   /tmp   rw
-AUX /ram + /tmp: 0/2047 pages (512 B), /tmp overflow on V7
+AUX /ram + /tmp: 0/2043 pages (512 B), /tmp overflow on V7
 /dev/hd3     v7      /home  rw
 /dev/hd4     v7      /opt   rw
 /dev/hd2     prodos  /prodos ro
 /dev/fds6d2  v7      /floppy rw
 # df -hi
 Filesystem       Size     Used    Avail Use% Inodes IUsed IFree  IU% Mount
-/dev/hd1      31.1MiB   1.8MiB  29.3MiB   6%   8192   491  7701   6% /
-AUX /ram + /tmp: 0/2047 pages (512 B), /tmp overflow on V7
+/dev/hd1      30.1MiB   1.8MiB  28.3MiB   7%   8192   505  7687   7% /
 /dev/hd3      16.0MiB  65.5KiB  15.9MiB   1%   1016     3  1013   1% /home
 /dev/hd4       8.0MiB  65.5KiB   7.9MiB   1%   1016     3  1013   1% /opt
 /dev/hd2      32.0KiB   8.0KiB  24.0KiB  25%      -     -     -    - /prodos
 /dev/fds6d2  140.0KiB   4.5KiB 135.5KiB   4%     40     3    37   8% /floppy
+AUX /ram + /tmp: 0/2043 pages (512 B), /tmp overflow on V7
+# _
+df / /home Filesystem     Blocks     Used    Avail Use% Mount
+/dev/hd1        61696     3766    57930   7% /
+/dev/hd3        32768      131    32637   1% /home
+# _
+df -hi /prodos /floppy Filesystem       Size     Used    Avail Use% Inodes IUsed IFree  IU% Mount
+/dev/hd2      32.0KiB   8.0KiB  24.0KiB  25%      -     -     -    - /prodos
+/dev/fds6d2  140.0KiB   4.5KiB 135.5KiB   4%     40     3    37   8% /floppy
+# _
+df -i /etc/hostname /bin Filesystem   Inodes IUsed IFree  IU% Mount
+/dev/hd1       8192   505  7687   7% /
+# _
+df /tmp Filesystem     Blocks     Used    Avail Use% Mount
+/dev/hd1        61696     3766    57930   7% /
+AUX /ram + /tmp: 0/2043 pages (512 B), /tmp overflow on V7
+# _
+df /missing /opt df: /missing: not found
+Filesystem     Blocks     Used    Avail Use% Mount
+/dev/hd4        16384      131    16253   1% /opt
+# _
+df . Filesystem     Blocks     Used    Avail Use% Mount
+/dev/hd3        32768      131    32637   1% /home
 # _

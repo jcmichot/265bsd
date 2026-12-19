@@ -1,0 +1,5 @@
+IOCTL(1)    BSD65 0.22.3-alpa
+
+Include <sys/ioctl.h>. Declare struct winsize ws. ioctl(1,TIOCGWINSZ,&ws)
+returns 0 on success and -1 on error. Read ws.ws_row and ws.ws_col. Pixel
+sizes are zero. The console is shared by descriptors 0, 1 and 2.

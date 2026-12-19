@@ -1,0 +1,152 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cards => Uthernet CS8900A tested [2,3,5] not found
+Welcome to 2.65BSD
+Documentation is installed in /usr/local/265BSD.
+. The K&R C compiler (cc) for the 65C02 is based on PCC.
+. Up to 16 secondary volumes can be mounted.
+. Run /bin/cards to list detected hardware.
+. Project: https://github.com/jcmichot/265bsd
+# cards
+Cards: last scan
+Boot controller: found slot 7
+Auxiliary RAM: 1 bank, total 128 KiB
+Super Serial Card (SSC) tested [1,2,3,4,5,6] not found
+TimeMaster II H.O. tested [1,2,3,4,5,6] found slot 4
+No-Slot Clock: not probed (slot clock active)
+AppleMouse II tested [1,2,3,4,5,6] not found
+VIA 6522 at +00 tested [1,2,5] not found
+Mockingboard/Phasor not probed
+Phasor native tested [1,2,5] found slot 1
+VIA T1 IRQ: verified
+Timer: Phasor native slot 1 IRQ 128 Hz
+Quantum 62.5 ms
+Disk II tested [1,2,3,4,5,6] found slot 6
+Uthernet II W5100 tested [2,3,5] not found
+Uthernet CS8900A tested [2,3,5] not found
+# _
+produce | consume => STREAM OK
+systat -irq -1 => Clock slot 4  SSC absent  Boot 7
+dmesg => 2024-03-01 00:00:06 UTC W5100 absent, CS8900A absent
+Verified IRQ returns 2515
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cards => Uthernet CS8900A tested [2,3,5] not found
+Uthernet CS8900A tested [2,3,5] not found
+Welcome to 2.65BSD
+Documentation is installed in /usr/local/265BSD.
+. The K&R C compiler (cc) for the 65C02 is based on PCC.
+. Up to 16 secondary volumes can be mounted.
+. Run /bin/cards to list detected hardware.
+. Project: https://github.com/jcmichot/265bsd
+# cards
+Cards: last scan
+Boot controller: found slot 7
+Auxiliary RAM: 1 bank, total 128 KiB
+Super Serial Card (SSC) tested [1,2,3,4,5,6] not found
+TimeMaster II H.O. tested [1,2,3,4,5,6] found slot 4
+No-Slot Clock: not probed (slot clock active)
+AppleMouse II tested [1,2,3,4,5,6] not found
+VIA 6522 at +00 tested [1,2,5] found slot 1
+Mockingboard/Phasor tested [1] found slot 1
+VIA T1 IRQ: verified
+Timer: Mockingboard/Phasor slot 1 IRQ 128 Hz
+Quantum 62.5 ms
+Disk II tested [1,2,3,4,5,6] found slot 6
+Uthernet II W5100 tested [2,3,5] not found
+Uthernet CS8900A tested [2,3,5] not found
+# _
+produce | consume => STREAM OK
+systat -irq -1 => Clock slot 4  SSC absent  Boot 7
+dmesg => 2024-03-01 00:00:06 UTC W5100 absent, CS8900A absent
+Verified IRQ returns 2507
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cards => Uthernet CS8900A tested [1,2,3] not found
+Welcome to 2.65BSD
+Documentation is installed in /usr/local/265BSD.
+. The K&R C compiler (cc) for the 65C02 is based on PCC.
+. Up to 16 secondary volumes can be mounted.
+. Run /bin/cards to list detected hardware.
+. Project: https://github.com/jcmichot/265bsd
+# cards
+Cards: last scan
+Boot controller: found slot 7
+Auxiliary RAM: 64 banks, total 4160 KiB
+Super Serial Card (SSC) tested [1,2,3,4,5,6] not found
+TimeMaster II H.O. tested [1,2,3,4,5,6] found slot 4
+No-Slot Clock: not probed (slot clock active)
+AppleMouse II tested [1,2,3,4,5,6] not found
+VIA 6522 at +00 tested [1,2,5] not found
+Mockingboard/Phasor not probed
+Phasor native tested [1,2,5] found slot 5
+VIA T1 IRQ: verified
+Timer: Phasor native slot 5 IRQ 128 Hz
+Quantum 62.5 ms
+Disk II tested [1,2,3,4,5,6] found slot 6
+Uthernet II W5100 tested [1,2,3] not found
+Uthernet CS8900A tested [1,2,3] not found
+# _
+produce | consume => STREAM OK
+systat -irq -1 => Clock slot 4  SSC absent  Boot 7
+dmesg => 2024-03-01 00:00:07 UTC W5100 absent, CS8900A absent
+Verified IRQ returns 2747
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cards => Uthernet CS8900A tested [1,2,3] not found
+Uthernet CS8900A tested [1,2,3] not found
+Welcome to 2.65BSD
+Documentation is installed in /usr/local/265BSD.
+. The K&R C compiler (cc) for the 65C02 is based on PCC.
+. Up to 16 secondary volumes can be mounted.
+. Run /bin/cards to list detected hardware.
+. Project: https://github.com/jcmichot/265bsd
+# cards
+Cards: last scan
+Boot controller: found slot 7
+Auxiliary RAM: 1 bank, total 128 KiB
+Super Serial Card (SSC) tested [1,2,3,4,5,6] not found
+TimeMaster II H.O. tested [1,2,3,4,5,6] found slot 4
+No-Slot Clock: not probed (slot clock active)
+AppleMouse II tested [1,2,3,4,5,6] not found
+VIA 6522 at +00 tested [1,2,5] not found
+Mockingboard/Phasor not probed
+Phasor native tested [1,2,5] found slot 5
+VIA T1 IRQ: failed
+Timer: RTC polling, 1s resolution
+Disk II tested [1,2,3,4,5,6] found slot 6
+Uthernet II W5100 tested [1,2,3] not found
+Uthernet CS8900A tested [1,2,3] not found
+# _
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cards => Uthernet CS8900A tested [1,2,3,5] not found
+Disk II tested [1,2,3,4,5,6] found slot 6
+Uthernet II W5100 tested [1,2,3,5] not found
+Uthernet CS8900A tested [1,2,3,5] not found
+Welcome to 2.65BSD
+Documentation is installed in /usr/local/265BSD.
+. The K&R C compiler (cc) for the 65C02 is based on PCC.
+. Up to 16 secondary volumes can be mounted.
+. Run /bin/cards to list detected hardware.
+. Project: https://github.com/jcmichot/265bsd
+# cards
+Cards: last scan
+Boot controller: found slot 7
+Auxiliary RAM: 1 bank, total 128 KiB
+Super Serial Card (SSC) tested [1,2,3,4,5,6] not found
+TimeMaster II H.O. tested [1,2,3,4,5,6] found slot 4
+No-Slot Clock: not probed (slot clock active)
+AppleMouse II tested [1,2,3,4,5,6] not found
+VIA 6522 at +00 tested [1,2,5] not found
+Mockingboard/Phasor not probed
+Timer: RTC polling, 1s resolution
+Disk II tested [1,2,3,4,5,6] found slot 6
+Uthernet II W5100 tested [1,2,3,5] not found
+Uthernet CS8900A tested [1,2,3,5] not found
+# _

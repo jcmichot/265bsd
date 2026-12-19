@@ -40,7 +40,9 @@ int program(int argc,char **argv){
             base=strrchr(k->tasks[i].name,'/');
             if(strcmp(argv[a],base?base+1:k->tasks[i].name))continue;
 #else
-            if(publicPid[i]!=wanted)continue;
+            if(*argv[a]=='-'){
+                if(os->groups[i]!=numeric(argv[a]+1))continue;
+            }else if(publicPid[i]!=wanted)continue;
 #endif
             signalTargets[i]=sig+1;
             found=1;
