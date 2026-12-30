@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="tools/logo/2.65BSD-DHGR.png" alt="2.65BSD boot logo" width="420">
+</p>
+
 # 265BSD
 
 265BSD is a Unix-like operating system for the **Apple //e Enhanced**. Its name pays tribute to **2.11BSD**, which the project's author once ran on a PDP-11. The boot banner reads `2.65BSD`, a nod to the 6502 family.
@@ -160,12 +164,18 @@ Plain ASCII copies of all four documents are installed in `/usr/local/265BSD` as
 
 See [TECH.md](docs/TECH.md) for the architecture, hardware support and known compiler limitations.
 
+## Apple2js console
+
+[Apple2js](https://www.scullinsteel.com/apple//e) running 265BSD on an emulated
+Apple //e Enhanced with 128 KiB of RAM. The startup scan detects the boot
+controller in slot 7, Disk II in slot 6 and a ThunderClock in slot 5.
+
+![Apple2js showing hardware detection and the 265BSD login prompt above the virtual keyboard](docs/apple2js.webp)
+
 ## A session on 265BSD
 
-This Apple //e Enhanced boot in MAME uses RAMWorks, a Mockingboard in slot 1,
-a TimeMaster in slot 4, Uthernet in slot 5 and BOOTi in slot 7.
-
-![Hardware detection and login prompt on an Apple IIe Enhanced](docs/boot.png)
+The following commands were run on a separate RAMWorks system under MAME.
+The extra memory provides the RAM-backed `/tmp` and `/ram` shown by `df`.
 
 After login, `produce` sends 2,048 bytes through a pipe. `consume` checks each
 byte and prints `STREAM OK` when it reaches the end of the stream.
