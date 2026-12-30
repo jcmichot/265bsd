@@ -1,0 +1,16 @@
+#!/bin/sh
+# The private directory prevents reuse of an unfinished job.
+if [ "$#" -ne 2 ]; then echo 'usage: f77 source.f output'; exit 2; fi
+if [ -e "$2" ]; then echo 'f77: output exists'; exit 2; fi
+mkdir /tmp/f77job || exit 1
+/bin/f77lex "$1" /tmp/f77job/t && /bin/f77parse /tmp/f77job/t /f77.tbl /tmp/f77job/r && /bin/f77sem /tmp/f77job/t /tmp/f77job/r /tmp/f77job/s && /bin/f77gen /tmp/f77job/s /tmp/f77job/g.c && cc -c -o /tmp/f77job/g.o /tmp/f77job/g.c && cc -c -o /tmp/f77job/p.o /fprint.c && ld -X -o "$2" /tmp/f77job/g.o /tmp/f77job/p.o -lc
+status=$?
+rm /tmp/f77job/t
+rm /tmp/f77job/r
+rm /tmp/f77job/s
+rm /tmp/f77job/g.c
+rm /tmp/f77job/g.o
+rm /tmp/f77job/p.o
+rmdir /tmp/f77job
+if [ "$status" -eq 0 ]; then echo 'F77 DRIVER OK'; else echo 'f77: compilation failed'; fi
+exit "$status"

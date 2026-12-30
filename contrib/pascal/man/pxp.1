@@ -1,0 +1,14 @@
+PXP(1)                      2.65BSD
+
+pxp [-s] source.p
+
+Compile and run a Pascal program with statement counters. Each line
+of the form L6 5 reports five visits to source line 6. The profiler
+records up to 64 line numbers and saturates each count at 32767.
+
+  cd /usr/local/pascal
+  pxp profile.p
+
+The profiler requires the classic grammar. Use -s for compatible
+sources that would otherwise select numeric passes. The temporary
+output is /tmp/pxrun. See man pc and man pix.

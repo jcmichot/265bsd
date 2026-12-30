@@ -1,0 +1,5 @@
+[
+ {"cmd":"cp /nf /copy","proto":"cp-double","target":"copy","file":"big"},
+ {"cmd":"dd if=/nf of=/second bs=4096","proto":"dd-double","target":"second","file":"big"},
+ {"cmd":"fsck","expect":"FSCK OK"}
+]

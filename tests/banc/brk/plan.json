@@ -1,0 +1,12 @@
+[
+  {"cmd":"mkdir /smb"},
+  {"cmd":"mkdir /nfs"},
+  {"cmd":"mount -t smbxfs -o ro,guest //127.0.0.1/public /smb"},
+  {"cmd":"mount -t nfs -o ro 127.0.0.1:20048@export /nfs"},
+  {"cmd":"mount","expect":"smbxfs"},
+  {"cmd":"netprobe /smb/f16","expect":"BRK STAT OPEN FSTAT SEEK READ EOF CLOSE RO OK"},
+  {"cmd":"netprobe /nfs/f16","expect":"BRK STAT OPEN FSTAT SEEK READ EOF CLOSE RO OK"},
+  {"cmd":"umount /smb","expect":"unmounted"},
+  {"cmd":"umount /nfs","expect":"unmounted"},
+  {"cmd":"fsck","expect":"FSCK OK"}
+]

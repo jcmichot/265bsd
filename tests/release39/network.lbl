@@ -1,0 +1,14 @@
+al 0068B3 .__BSS_LOAD__
+al 0068B3 .__BSS_RUN__
+al 000000 .__BSS_SIZE__
+al 000800 .__STACKSIZE__
+al 008000 .__STACKSTART__
+al 000080 .__ZPSTART__
+al 000000 .__ZP_FILEOFFS__
+al 000080 .__ZP_LAST__
+al 00001F .__ZP_SIZE__
+al 000080 .__ZP_START__
+al 00687B .accessInode
+al 00686F .caseMode
+al 006890 .editorGuard
+al 006714 .routeBlock

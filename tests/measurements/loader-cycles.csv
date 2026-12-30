@@ -1,0 +1,733 @@
+version,total_KiB,probe,field,value
+0.27.6,128,/bin/echo HELLO,cycles,1441038
+0.27.6,128,/bin/echo HELLO,reads,102
+0.27.6,128,/bin/echo HELLO,writes,0
+0.27.6,128,/bin/echo HELLO,copies,23
+0.27.6,128,/bin/basename /foo/name,cycles,1376061
+0.27.6,128,/bin/basename /foo/name,reads,99
+0.27.6,128,/bin/basename /foo/name,writes,0
+0.27.6,128,/bin/basename /foo/name,copies,22
+0.27.6,128,/bin/expr 42 + 7,cycles,1460090
+0.27.6,128,/bin/expr 42 + 7,reads,100
+0.27.6,128,/bin/expr 42 + 7,writes,0
+0.27.6,128,/bin/expr 42 + 7,copies,26
+0.27.6,128,tiny,cycles,24152241
+0.27.6,128,tiny,reads,1393
+0.27.6,128,tiny,writes,1288
+0.27.6,128,tiny,copies,2562
+0.27.6,128,huge,cycles,56804375
+0.27.6,128,huge,reads,3368
+0.27.6,128,huge,writes,3128
+0.27.6,128,huge,copies,6284
+0.27.6,128,dyn,cycles,40183945
+0.27.6,128,dyn,reads,2338
+0.27.6,128,dyn,writes,2208
+0.27.6,128,dyn,copies,4409
+0.27.6,128,echo ONE TWO | wc,cycles,4762420
+0.27.6,128,echo ONE TWO | wc,reads,188
+0.27.6,128,echo ONE TWO | wc,writes,32
+0.27.6,128,echo ONE TWO | wc,copies,191
+0.27.6,128,/br8,switches,69
+0.27.6,128,/br8,switchMedian,391499
+0.27.6,128,/br8,overlayPair,0
+0.27.6,128,/br8,launch,1077797
+0.27.6,128,/br8,alloc16,609267
+0.27.6,128,/br8,loop,2887397
+0.27.6,128,/br8,yields20,351647
+0.27.6,128,/br8,forkFirst,272511
+0.27.6,128,/br8,forkThroughWait,30693203
+0.27.6,128,/br8,guestIRQs,316
+0.27.6,128,/br8,total,37207218
+0.27.6,128,br32,switches,15
+0.27.6,128,br32,switchMedian,3277577
+0.27.6,128,br32,overlayPair,0
+0.27.6,128,br32,launch,13443985
+0.27.6,128,br32,alloc16,59857
+0.27.6,128,br32,loop,29840656
+0.27.6,128,br32,yields20,61429625
+0.27.6,128,br32,forkFirst,7263550
+0.27.6,128,br32,forkThroughWait,75083600
+0.27.6,128,br32,guestIRQs,287
+0.27.6,128,br32,total,198387179
+0.27.6,128,br32ov,switches,15
+0.27.6,128,br32ov,switchMedian,3278088
+0.27.6,128,br32ov,overlayPair,27135438
+0.27.6,128,br32ov,launch,13478092
+0.27.6,128,br32ov,alloc16,60145
+0.27.6,128,br32ov,loop,29857888
+0.27.6,128,br32ov,yields20,61429336
+0.27.6,128,br32ov,forkFirst,7263552
+0.27.6,128,br32ov,forkThroughWait,88053899
+0.27.6,128,br32ov,guestIRQs,287
+0.27.6,128,br32ov,total,241642078
+0.27.6,256,/bin/echo HELLO,cycles,1506140
+0.27.6,256,/bin/echo HELLO,reads,38
+0.27.6,256,/bin/echo HELLO,writes,0
+0.27.6,256,/bin/echo HELLO,copies,87
+0.27.6,256,/bin/basename /foo/name,cycles,1448138
+0.27.6,256,/bin/basename /foo/name,reads,35
+0.27.6,256,/bin/basename /foo/name,writes,0
+0.27.6,256,/bin/basename /foo/name,copies,86
+0.27.6,256,/bin/expr 42 + 7,cycles,1546413
+0.27.6,256,/bin/expr 42 + 7,reads,36
+0.27.6,256,/bin/expr 42 + 7,writes,0
+0.27.6,256,/bin/expr 42 + 7,copies,90
+0.27.6,256,tiny,cycles,3559807
+0.27.6,256,tiny,reads,165
+0.27.6,256,tiny,writes,0
+0.27.6,256,tiny,copies,110
+0.27.6,256,huge,cycles,7614827
+0.27.6,256,huge,reads,346
+0.27.6,256,huge,writes,0
+0.27.6,256,huge,copies,248
+0.27.6,256,dyn,cycles,6321905
+0.27.6,256,dyn,reads,222
+0.27.6,256,dyn,writes,0
+0.27.6,256,dyn,copies,213
+0.27.6,256,echo ONE TWO | wc,cycles,7863186
+0.27.6,256,echo ONE TWO | wc,reads,154
+0.27.6,256,echo ONE TWO | wc,writes,0
+0.27.6,256,echo ONE TWO | wc,copies,479
+0.27.6,256,/br8,switches,67
+0.27.6,256,/br8,switchMedian,297097
+0.27.6,256,/br8,overlayPair,0
+0.27.6,256,/br8,launch,1113794
+0.27.6,256,/br8,alloc16,594779
+0.27.6,256,/br8,loop,2887555
+0.27.6,256,/br8,yields20,351787
+0.27.6,256,/br8,forkFirst,181147
+0.27.6,256,/br8,forkThroughWait,27767166
+0.27.6,256,/br8,guestIRQs,316
+0.27.6,256,/br8,total,34342984
+0.27.6,256,br32,switches,71
+0.27.6,256,br32,switchMedian,226881
+0.27.6,256,br32,overlayPair,0
+0.27.6,256,br32,launch,3548179
+0.27.6,256,br32,alloc16,77742
+0.27.6,256,br32,loop,2934764
+0.27.6,256,br32,yields20,372088
+0.27.6,256,br32,forkFirst,1203585
+0.27.6,256,br32,forkThroughWait,21994523
+0.27.6,256,br32,guestIRQs,321
+0.27.6,256,br32,total,30626460
+0.27.6,256,br32ov,switches,69
+0.27.6,256,br32ov,switchMedian,226902
+0.27.6,256,br32ov,overlayPair,2691173
+0.27.6,256,br32ov,launch,4565755
+0.27.6,256,br32ov,alloc16,77374
+0.27.6,256,br32ov,loop,2934975
+0.27.6,256,br32ov,yields20,372160
+0.27.6,256,br32ov,forkFirst,1412460
+0.27.6,256,br32ov,forkThroughWait,23396133
+0.27.6,256,br32ov,guestIRQs,321
+0.27.6,256,br32ov,total,36810991
+0.27.6,512,/bin/echo HELLO,cycles,1498870
+0.27.6,512,/bin/echo HELLO,reads,36
+0.27.6,512,/bin/echo HELLO,writes,0
+0.27.6,512,/bin/echo HELLO,copies,87
+0.27.6,512,/bin/basename /foo/name,cycles,1461778
+0.27.6,512,/bin/basename /foo/name,reads,35
+0.27.6,512,/bin/basename /foo/name,writes,0
+0.27.6,512,/bin/basename /foo/name,copies,86
+0.27.6,512,/bin/expr 42 + 7,cycles,1553004
+0.27.6,512,/bin/expr 42 + 7,reads,36
+0.27.6,512,/bin/expr 42 + 7,writes,0
+0.27.6,512,/bin/expr 42 + 7,copies,90
+0.27.6,512,tiny,cycles,3443224
+0.27.6,512,tiny,reads,98
+0.27.6,512,tiny,writes,0
+0.27.6,512,tiny,copies,125
+0.27.6,512,huge,cycles,6767772
+0.27.6,512,huge,reads,148
+0.27.6,512,huge,writes,0
+0.27.6,512,huge,copies,269
+0.27.6,512,dyn,cycles,5995142
+0.27.6,512,dyn,reads,111
+0.27.6,512,dyn,writes,0
+0.27.6,512,dyn,copies,229
+0.27.6,512,echo ONE TWO | wc,cycles,7727097
+0.27.6,512,echo ONE TWO | wc,reads,108
+0.27.6,512,echo ONE TWO | wc,writes,0
+0.27.6,512,echo ONE TWO | wc,copies,479
+0.27.6,512,/br8,switches,67
+0.27.6,512,/br8,switchMedian,299348
+0.27.6,512,/br8,overlayPair,0
+0.27.6,512,/br8,launch,1127168
+0.27.6,512,/br8,alloc16,594751
+0.27.6,512,/br8,loop,2890795
+0.27.6,512,/br8,yields20,351787
+0.27.6,512,/br8,forkFirst,183319
+0.27.6,512,/br8,forkThroughWait,27944913
+0.27.6,512,/br8,guestIRQs,317
+0.27.6,512,/br8,total,34509265
+0.27.6,512,br32,switches,71
+0.27.6,512,br32,switchMedian,227776
+0.27.6,512,br32,overlayPair,0
+0.27.6,512,br32,launch,3181815
+0.27.6,512,br32,alloc16,77728
+0.27.6,512,br32,loop,2938025
+0.27.6,512,br32,yields20,357782
+0.27.6,512,br32,forkFirst,1236333
+0.27.6,512,br32,forkThroughWait,22099582
+0.27.6,512,br32,guestIRQs,322
+0.27.6,512,br32,total,30325872
+0.27.6,512,br32ov,switches,69
+0.27.6,512,br32ov,switchMedian,228609
+0.27.6,512,br32ov,overlayPair,1788930
+0.27.6,512,br32ov,launch,4199004
+0.27.6,512,br32ov,alloc16,77380
+0.27.6,512,br32ov,loop,2938054
+0.27.6,512,br32ov,yields20,357966
+0.27.6,512,br32ov,forkFirst,1436640
+0.27.6,512,br32ov,forkThroughWait,23334381
+0.27.6,512,br32ov,guestIRQs,321
+0.27.6,512,br32ov,total,35476686
+0.27.6,1024,/bin/echo HELLO,cycles,1518815
+0.27.6,1024,/bin/echo HELLO,reads,36
+0.27.6,1024,/bin/echo HELLO,writes,0
+0.27.6,1024,/bin/echo HELLO,copies,87
+0.27.6,1024,/bin/basename /foo/name,cycles,1481675
+0.27.6,1024,/bin/basename /foo/name,reads,35
+0.27.6,1024,/bin/basename /foo/name,writes,0
+0.27.6,1024,/bin/basename /foo/name,copies,86
+0.27.6,1024,/bin/expr 42 + 7,cycles,1572970
+0.27.6,1024,/bin/expr 42 + 7,reads,36
+0.27.6,1024,/bin/expr 42 + 7,writes,0
+0.27.6,1024,/bin/expr 42 + 7,copies,90
+0.27.6,1024,tiny,cycles,3473333
+0.27.6,1024,tiny,reads,59
+0.27.6,1024,tiny,writes,0
+0.27.6,1024,tiny,copies,158
+0.27.6,1024,huge,cycles,4857728
+0.27.6,1024,huge,reads,75
+0.27.6,1024,huge,writes,0
+0.27.6,1024,huge,copies,206
+0.27.6,1024,dyn,cycles,4125829
+0.27.6,1024,dyn,reads,57
+0.27.6,1024,dyn,writes,0
+0.27.6,1024,dyn,copies,166
+0.27.6,1024,echo ONE TWO | wc,cycles,4758481
+0.27.6,1024,echo ONE TWO | wc,reads,53
+0.27.6,1024,echo ONE TWO | wc,writes,0
+0.27.6,1024,echo ONE TWO | wc,copies,351
+0.27.6,1024,/br8,switches,69
+0.27.6,1024,/br8,switchMedian,305490
+0.27.6,1024,/br8,overlayPair,0
+0.27.6,1024,/br8,launch,1132462
+0.27.6,1024,/br8,alloc16,594941
+0.27.6,1024,/br8,loop,2899188
+0.27.6,1024,/br8,yields20,351787
+0.27.6,1024,/br8,forkFirst,188821
+0.27.6,1024,/br8,forkThroughWait,28734657
+0.27.6,1024,/br8,guestIRQs,318
+0.27.6,1024,/br8,total,35326885
+0.27.6,1024,br32,switches,69
+0.27.6,1024,br32,switchMedian,185073
+0.27.6,1024,br32,overlayPair,0
+0.27.6,1024,br32,launch,3174083
+0.27.6,1024,br32,alloc16,77741
+0.27.6,1024,br32,loop,2946800
+0.27.6,1024,br32,yields20,357731
+0.27.6,1024,br32,forkFirst,1181840
+0.27.6,1024,br32,forkThroughWait,20850005
+0.27.6,1024,br32,guestIRQs,323
+0.27.6,1024,br32,total,29074371
+0.27.6,1024,br32ov,switches,69
+0.27.6,1024,br32ov,switchMedian,185081
+0.27.6,1024,br32ov,overlayPair,1772530
+0.27.6,1024,br32ov,launch,3197207
+0.27.6,1024,br32ov,alloc16,77384
+0.27.6,1024,br32ov,loop,2946769
+0.27.6,1024,br32ov,yields20,376159
+0.27.6,1024,br32ov,forkFirst,1382162
+0.27.6,1024,br32ov,forkThroughWait,22261499
+0.27.6,1024,br32ov,guestIRQs,322
+0.27.6,1024,br32ov,total,32397144
+0.27.6,2048,/bin/echo HELLO,cycles,1565554
+0.27.6,2048,/bin/echo HELLO,reads,36
+0.27.6,2048,/bin/echo HELLO,writes,0
+0.27.6,2048,/bin/echo HELLO,copies,87
+0.27.6,2048,/bin/basename /foo/name,cycles,1528430
+0.27.6,2048,/bin/basename /foo/name,reads,35
+0.27.6,2048,/bin/basename /foo/name,writes,0
+0.27.6,2048,/bin/basename /foo/name,copies,86
+0.27.6,2048,/bin/expr 42 + 7,cycles,1612708
+0.27.6,2048,/bin/expr 42 + 7,reads,36
+0.27.6,2048,/bin/expr 42 + 7,writes,0
+0.27.6,2048,/bin/expr 42 + 7,copies,90
+0.27.6,2048,tiny,cycles,3527956
+0.27.6,2048,tiny,reads,59
+0.27.6,2048,tiny,writes,0
+0.27.6,2048,tiny,copies,159
+0.27.6,2048,huge,cycles,4905713
+0.27.6,2048,huge,reads,75
+0.27.6,2048,huge,writes,0
+0.27.6,2048,huge,copies,207
+0.27.6,2048,dyn,cycles,4187452
+0.27.6,2048,dyn,reads,57
+0.27.6,2048,dyn,writes,0
+0.27.6,2048,dyn,copies,167
+0.27.6,2048,echo ONE TWO | wc,cycles,4879195
+0.27.6,2048,echo ONE TWO | wc,reads,53
+0.27.6,2048,echo ONE TWO | wc,writes,0
+0.27.6,2048,echo ONE TWO | wc,copies,351
+0.27.6,2048,/br8,switches,66
+0.27.6,2048,/br8,switchMedian,317772
+0.27.6,2048,/br8,overlayPair,0
+0.27.6,2048,/br8,launch,1143279
+0.27.6,2048,/br8,alloc16,594751
+0.27.6,2048,/br8,loop,2915836
+0.27.6,2048,/br8,yields20,351787
+0.27.6,2048,/br8,forkFirst,175248
+0.27.6,2048,/br8,forkThroughWait,28459028
+0.27.6,2048,/br8,guestIRQs,317
+0.27.6,2048,/br8,total,35140073
+0.27.6,2048,br32,switches,68
+0.27.6,2048,br32,switchMedian,197363
+0.27.6,2048,br32,overlayPair,0
+0.27.6,2048,br32,launch,3207983
+0.27.6,2048,br32,alloc16,77741
+0.27.6,2048,br32,loop,2963409
+0.27.6,2048,br32,yields20,357914
+0.27.6,2048,br32,forkFirst,1192242
+0.27.6,2048,br32,forkThroughWait,21222872
+0.27.6,2048,br32,guestIRQs,322
+0.27.6,2048,br32,total,29536431
+0.27.6,2048,br32ov,switches,66
+0.27.6,2048,br32ov,switchMedian,197363
+0.27.6,2048,br32ov,overlayPair,1804052
+0.27.6,2048,br32ov,launch,3224630
+0.27.6,2048,br32ov,alloc16,77705
+0.27.6,2048,br32ov,loop,2962995
+0.27.6,2048,br32ov,yields20,358114
+0.27.6,2048,br32ov,forkFirst,1424506
+0.27.6,2048,br32ov,forkThroughWait,22429848
+0.27.6,2048,br32ov,guestIRQs,322
+0.27.6,2048,br32ov,total,32662128
+0.27.6,4096,/bin/echo HELLO,cycles,1652009
+0.27.6,4096,/bin/echo HELLO,reads,36
+0.27.6,4096,/bin/echo HELLO,writes,0
+0.27.6,4096,/bin/echo HELLO,copies,87
+0.27.6,4096,/bin/basename /foo/name,cycles,1622093
+0.27.6,4096,/bin/basename /foo/name,reads,35
+0.27.6,4096,/bin/basename /foo/name,writes,0
+0.27.6,4096,/bin/basename /foo/name,copies,86
+0.27.6,4096,/bin/expr 42 + 7,cycles,1691964
+0.27.6,4096,/bin/expr 42 + 7,reads,36
+0.27.6,4096,/bin/expr 42 + 7,writes,0
+0.27.6,4096,/bin/expr 42 + 7,copies,90
+0.27.6,4096,tiny,cycles,3601205
+0.27.6,4096,tiny,reads,59
+0.27.6,4096,tiny,writes,0
+0.27.6,4096,tiny,copies,159
+0.27.6,4096,huge,cycles,5046089
+0.27.6,4096,huge,reads,75
+0.27.6,4096,huge,writes,0
+0.27.6,4096,huge,copies,207
+0.27.6,4096,dyn,cycles,4306624
+0.27.6,4096,dyn,reads,57
+0.27.6,4096,dyn,writes,0
+0.27.6,4096,dyn,copies,167
+0.27.6,4096,echo ONE TWO | wc,cycles,5085865
+0.27.6,4096,echo ONE TWO | wc,reads,53
+0.27.6,4096,echo ONE TWO | wc,writes,0
+0.27.6,4096,echo ONE TWO | wc,copies,351
+0.27.6,4096,/br8,switches,68
+0.27.6,4096,/br8,switchMedian,342220
+0.27.6,4096,/br8,overlayPair,0
+0.27.6,4096,/br8,launch,1164611
+0.27.6,4096,/br8,alloc16,594779
+0.27.6,4096,/br8,loop,2949294
+0.27.6,4096,/br8,yields20,387166
+0.27.6,4096,/br8,forkFirst,186042
+0.27.6,4096,/br8,forkThroughWait,30513972
+0.27.6,4096,/br8,guestIRQs,318
+0.27.6,4096,/br8,total,37339273
+0.27.6,4096,br32,switches,69
+0.27.6,4096,br32,switchMedian,210732
+0.27.6,4096,br32,overlayPair,0
+0.27.6,4096,br32,launch,3229418
+0.27.6,4096,br32,alloc16,77749
+0.27.6,4096,br32,loop,2997266
+0.27.6,4096,br32,yields20,357914
+0.27.6,4096,br32,forkFirst,1240417
+0.27.6,4096,br32,forkThroughWait,22614301
+0.27.6,4096,br32,guestIRQs,324
+0.27.6,4096,br32,total,31061396
+0.27.6,4096,br32ov,switches,68
+0.27.6,4096,br32ov,switchMedian,221802
+0.27.6,4096,br32ov,overlayPair,1830145
+0.27.6,4096,br32ov,launch,3263682
+0.27.6,4096,br32ov,alloc16,77710
+0.27.6,4096,br32ov,loop,2997156
+0.27.6,4096,br32ov,yields20,358106
+0.27.6,4096,br32ov,forkFirst,1409018
+0.27.6,4096,br32ov,forkThroughWait,24172851
+0.27.6,4096,br32ov,guestIRQs,323
+0.27.6,4096,br32ov,total,34575419
+0.27.7,128,/bin/echo HELLO,cycles,1303912
+0.27.7,128,/bin/echo HELLO,reads,101
+0.27.7,128,/bin/echo HELLO,writes,0
+0.27.7,128,/bin/echo HELLO,copies,23
+0.27.7,128,/bin/basename /foo/name,cycles,1204977
+0.27.7,128,/bin/basename /foo/name,reads,83
+0.27.7,128,/bin/basename /foo/name,writes,0
+0.27.7,128,/bin/basename /foo/name,copies,22
+0.27.7,128,/bin/expr 42 + 7,cycles,1233819
+0.27.7,128,/bin/expr 42 + 7,reads,84
+0.27.7,128,/bin/expr 42 + 7,writes,0
+0.27.7,128,/bin/expr 42 + 7,copies,26
+0.27.7,128,tiny,cycles,3850823
+0.27.7,128,tiny,reads,237
+0.27.7,128,tiny,writes,76
+0.27.7,128,tiny,copies,230
+0.27.7,128,huge,cycles,4064309
+0.27.7,128,huge,reads,241
+0.27.7,128,huge,writes,80
+0.27.7,128,huge,copies,237
+0.27.7,128,dyn,cycles,4417161
+0.27.7,128,dyn,reads,249
+0.27.7,128,dyn,writes,80
+0.27.7,128,dyn,copies,237
+0.27.7,128,echo ONE TWO | wc,cycles,4117744
+0.27.7,128,echo ONE TWO | wc,reads,173
+0.27.7,128,echo ONE TWO | wc,writes,32
+0.27.7,128,echo ONE TWO | wc,copies,191
+0.27.7,128,/br8,switches,63
+0.27.7,128,/br8,switchMedian,377357
+0.27.7,128,/br8,overlayPair,0
+0.27.7,128,/br8,launch,922244
+0.27.7,128,/br8,alloc16,399707
+0.27.7,128,/br8,loop,2571311
+0.27.7,128,/br8,yields20,235410
+0.27.7,128,/br8,forkFirst,259864
+0.27.7,128,/br8,forkThroughWait,27429047
+0.27.7,128,/br8,guestIRQs,285
+0.27.7,128,/br8,total,33027449
+0.27.7,128,br32,switches,15
+0.27.7,128,br32,switchMedian,2741313
+0.27.7,128,br32,overlayPair,0
+0.27.7,128,br32,launch,3336094
+0.27.7,128,br32,alloc16,59879
+0.27.7,128,br32,loop,2296216
+0.27.7,128,br32,yields20,197975
+0.27.7,128,br32,forkFirst,6064692
+0.27.7,128,br32,forkThroughWait,63421598
+0.27.7,128,br32,guestIRQs,284
+0.27.7,128,br32,total,71502194
+0.27.7,128,br32ov,switches,15
+0.27.7,128,br32ov,switchMedian,3267736
+0.27.7,128,br32ov,overlayPair,7682550
+0.27.7,128,br32ov,launch,3529197
+0.27.7,128,br32ov,alloc16,60153
+0.27.7,128,br32ov,loop,2295543
+0.27.7,128,br32ov,yields20,183544
+0.27.7,128,br32ov,forkFirst,7249750
+0.27.7,128,br32ov,forkThroughWait,77121859
+0.27.7,128,br32ov,guestIRQs,283
+0.27.7,128,br32ov,total,93233383
+0.27.7,256,/bin/echo HELLO,cycles,1342858
+0.27.7,256,/bin/echo HELLO,reads,37
+0.27.7,256,/bin/echo HELLO,writes,0
+0.27.7,256,/bin/echo HELLO,copies,87
+0.27.7,256,/bin/basename /foo/name,cycles,1205654
+0.27.7,256,/bin/basename /foo/name,reads,34
+0.27.7,256,/bin/basename /foo/name,writes,0
+0.27.7,256,/bin/basename /foo/name,copies,68
+0.27.7,256,/bin/expr 42 + 7,cycles,1218848
+0.27.7,256,/bin/expr 42 + 7,reads,35
+0.27.7,256,/bin/expr 42 + 7,writes,0
+0.27.7,256,/bin/expr 42 + 7,copies,72
+0.27.7,256,tiny,cycles,2583140
+0.27.7,256,tiny,reads,144
+0.27.7,256,tiny,writes,0
+0.27.7,256,tiny,copies,92
+0.27.7,256,huge,cycles,2743478
+0.27.7,256,huge,reads,161
+0.27.7,256,huge,writes,0
+0.27.7,256,huge,copies,85
+0.27.7,256,dyn,cycles,3150796
+0.27.7,256,dyn,reads,169
+0.27.7,256,dyn,writes,0
+0.27.7,256,dyn,copies,85
+0.27.7,256,echo ONE TWO | wc,cycles,4203772
+0.27.7,256,echo ONE TWO | wc,reads,141
+0.27.7,256,echo ONE TWO | wc,writes,0
+0.27.7,256,echo ONE TWO | wc,copies,287
+0.27.7,256,/br8,switches,63
+0.27.7,256,/br8,switchMedian,275948
+0.27.7,256,/br8,overlayPair,0
+0.27.7,256,/br8,launch,925772
+0.27.7,256,/br8,alloc16,385268
+0.27.7,256,/br8,loop,2572431
+0.27.7,256,/br8,yields20,221055
+0.27.7,256,/br8,forkFirst,152203
+0.27.7,256,/br8,forkThroughWait,24691460
+0.27.7,256,/br8,guestIRQs,285
+0.27.7,256,/br8,total,30293782
+0.27.7,256,br32,switches,67
+0.27.7,256,br32,switchMedian,215756
+0.27.7,256,br32,overlayPair,0
+0.27.7,256,br32,launch,2622354
+0.27.7,256,br32,alloc16,71313
+0.27.7,256,br32,loop,2615294
+0.27.7,256,br32,yields20,244468
+0.27.7,256,br32,forkFirst,1194279
+0.27.7,256,br32,forkThroughWait,20247973
+0.27.7,256,br32,guestIRQs,290
+0.27.7,256,br32,total,27360219
+0.27.7,256,br32ov,switches,65
+0.27.7,256,br32ov,switchMedian,215983
+0.27.7,256,br32ov,overlayPair,1519780
+0.27.7,256,br32ov,launch,2667511
+0.27.7,256,br32ov,alloc16,71280
+0.27.7,256,br32ov,loop,2629777
+0.27.7,256,br32ov,yields20,243948
+0.27.7,256,br32ov,forkFirst,1398933
+0.27.7,256,br32ov,forkThroughWait,21174623
+0.27.7,256,br32ov,guestIRQs,290
+0.27.7,256,br32ov,total,29934346
+0.27.7,512,/bin/echo HELLO,cycles,1327791
+0.27.7,512,/bin/echo HELLO,reads,35
+0.27.7,512,/bin/echo HELLO,writes,0
+0.27.7,512,/bin/echo HELLO,copies,87
+0.27.7,512,/bin/basename /foo/name,cycles,1211404
+0.27.7,512,/bin/basename /foo/name,reads,34
+0.27.7,512,/bin/basename /foo/name,writes,0
+0.27.7,512,/bin/basename /foo/name,copies,68
+0.27.7,512,/bin/expr 42 + 7,cycles,1232422
+0.27.7,512,/bin/expr 42 + 7,reads,35
+0.27.7,512,/bin/expr 42 + 7,writes,0
+0.27.7,512,/bin/expr 42 + 7,copies,72
+0.27.7,512,tiny,cycles,2592541
+0.27.7,512,tiny,reads,97
+0.27.7,512,tiny,writes,0
+0.27.7,512,tiny,copies,107
+0.27.7,512,huge,cycles,2755370
+0.27.7,512,huge,reads,112
+0.27.7,512,huge,writes,0
+0.27.7,512,huge,copies,101
+0.27.7,512,dyn,cycles,3149254
+0.27.7,512,dyn,reads,115
+0.27.7,512,dyn,writes,0
+0.27.7,512,dyn,copies,101
+0.27.7,512,echo ONE TWO | wc,cycles,4210157
+0.27.7,512,echo ONE TWO | wc,reads,139
+0.27.7,512,echo ONE TWO | wc,writes,0
+0.27.7,512,echo ONE TWO | wc,copies,287
+0.27.7,512,/br8,switches,61
+0.27.7,512,/br8,switchMedian,278167
+0.27.7,512,/br8,overlayPair,0
+0.27.7,512,/br8,launch,920429
+0.27.7,512,/br8,alloc16,385231
+0.27.7,512,/br8,loop,2574532
+0.27.7,512,/br8,yields20,236405
+0.27.7,512,/br8,forkFirst,153144
+0.27.7,512,/br8,forkThroughWait,24508867
+0.27.7,512,/br8,guestIRQs,283
+0.27.7,512,/br8,total,30095832
+0.27.7,512,br32,switches,65
+0.27.7,512,br32,switchMedian,218070
+0.27.7,512,br32,overlayPair,0
+0.27.7,512,br32,launch,2602456
+0.27.7,512,br32,alloc16,71247
+0.27.7,512,br32,loop,2631712
+0.27.7,512,br32,yields20,229625
+0.27.7,512,br32,forkFirst,1223731
+0.27.7,512,br32,forkThroughWait,20099716
+0.27.7,512,br32,guestIRQs,287
+0.27.7,512,br32,total,27195458
+0.27.7,512,br32ov,switches,65
+0.27.7,512,br32ov,switchMedian,215903
+0.27.7,512,br32ov,overlayPair,1560304
+0.27.7,512,br32ov,launch,2642602
+0.27.7,512,br32ov,alloc16,71142
+0.27.7,512,br32ov,loop,2616423
+0.27.7,512,br32ov,yields20,230133
+0.27.7,512,br32ov,forkFirst,1424226
+0.27.7,512,br32ov,forkThroughWait,21494950
+0.27.7,512,br32ov,guestIRQs,287
+0.27.7,512,br32ov,total,30242587
+0.27.7,1024,/bin/echo HELLO,cycles,1347350
+0.27.7,1024,/bin/echo HELLO,reads,35
+0.27.7,1024,/bin/echo HELLO,writes,0
+0.27.7,1024,/bin/echo HELLO,copies,87
+0.27.7,1024,/bin/basename /foo/name,cycles,1230947
+0.27.7,1024,/bin/basename /foo/name,reads,34
+0.27.7,1024,/bin/basename /foo/name,writes,0
+0.27.7,1024,/bin/basename /foo/name,copies,68
+0.27.7,1024,/bin/expr 42 + 7,cycles,1252083
+0.27.7,1024,/bin/expr 42 + 7,reads,35
+0.27.7,1024,/bin/expr 42 + 7,writes,0
+0.27.7,1024,/bin/expr 42 + 7,copies,72
+0.27.7,1024,tiny,cycles,2623032
+0.27.7,1024,tiny,reads,58
+0.27.7,1024,tiny,writes,0
+0.27.7,1024,tiny,copies,140
+0.27.7,1024,huge,cycles,2763923
+0.27.7,1024,huge,reads,55
+0.27.7,1024,huge,writes,0
+0.27.7,1024,huge,copies,148
+0.27.7,1024,dyn,cycles,3136510
+0.27.7,1024,dyn,reads,55
+0.27.7,1024,dyn,writes,0
+0.27.7,1024,dyn,copies,148
+0.27.7,1024,echo ONE TWO | wc,cycles,4028650
+0.27.7,1024,echo ONE TWO | wc,reads,56
+0.27.7,1024,echo ONE TWO | wc,writes,0
+0.27.7,1024,echo ONE TWO | wc,copies,333
+0.27.7,1024,/br8,switches,63
+0.27.7,1024,/br8,switchMedian,284195
+0.27.7,1024,/br8,overlayPair,0
+0.27.7,1024,/br8,launch,925783
+0.27.7,1024,/br8,alloc16,385638
+0.27.7,1024,/br8,loop,2580415
+0.27.7,1024,/br8,yields20,220911
+0.27.7,1024,/br8,forkFirst,155729
+0.27.7,1024,/br8,forkThroughWait,25095453
+0.27.7,1024,/br8,guestIRQs,284
+0.27.7,1024,/br8,total,30725810
+0.27.7,1024,br32,switches,64
+0.27.7,1024,br32,switchMedian,170374
+0.27.7,1024,br32,overlayPair,0
+0.27.7,1024,br32,launch,2625334
+0.27.7,1024,br32,alloc16,71262
+0.27.7,1024,br32,loop,2641371
+0.27.7,1024,br32,yields20,230081
+0.27.7,1024,br32,forkFirst,1168630
+0.27.7,1024,br32,forkThroughWait,19165818
+0.27.7,1024,br32,guestIRQs,289
+0.27.7,1024,br32,total,26252503
+0.27.7,1024,br32ov,switches,64
+0.27.7,1024,br32ov,switchMedian,170406
+0.27.7,1024,br32ov,overlayPair,1569493
+0.27.7,1024,br32ov,launch,2652060
+0.27.7,1024,br32ov,alloc16,71287
+0.27.7,1024,br32ov,loop,2622688
+0.27.7,1024,br32ov,yields20,230281
+0.27.7,1024,br32ov,forkFirst,1366827
+0.27.7,1024,br32ov,forkThroughWait,20323977
+0.27.7,1024,br32ov,guestIRQs,288
+0.27.7,1024,br32ov,total,29080502
+0.27.7,2048,/bin/echo HELLO,cycles,1393336
+0.27.7,2048,/bin/echo HELLO,reads,35
+0.27.7,2048,/bin/echo HELLO,writes,0
+0.27.7,2048,/bin/echo HELLO,copies,87
+0.27.7,2048,/bin/basename /foo/name,cycles,1269892
+0.27.7,2048,/bin/basename /foo/name,reads,34
+0.27.7,2048,/bin/basename /foo/name,writes,0
+0.27.7,2048,/bin/basename /foo/name,copies,68
+0.27.7,2048,/bin/expr 42 + 7,cycles,1312915
+0.27.7,2048,/bin/expr 42 + 7,reads,35
+0.27.7,2048,/bin/expr 42 + 7,writes,0
+0.27.7,2048,/bin/expr 42 + 7,copies,72
+0.27.7,2048,tiny,cycles,2669696
+0.27.7,2048,tiny,reads,58
+0.27.7,2048,tiny,writes,0
+0.27.7,2048,tiny,copies,141
+0.27.7,2048,huge,cycles,2811141
+0.27.7,2048,huge,reads,55
+0.27.7,2048,huge,writes,0
+0.27.7,2048,huge,copies,149
+0.27.7,2048,dyn,cycles,3190232
+0.27.7,2048,dyn,reads,55
+0.27.7,2048,dyn,writes,0
+0.27.7,2048,dyn,copies,149
+0.27.7,2048,echo ONE TWO | wc,cycles,4127130
+0.27.7,2048,echo ONE TWO | wc,reads,56
+0.27.7,2048,echo ONE TWO | wc,writes,0
+0.27.7,2048,echo ONE TWO | wc,copies,333
+0.27.7,2048,/br8,switches,61
+0.27.7,2048,/br8,switchMedian,296139
+0.27.7,2048,/br8,overlayPair,0
+0.27.7,2048,/br8,launch,948593
+0.27.7,2048,/br8,alloc16,385717
+0.27.7,2048,/br8,loop,2614458
+0.27.7,2048,/br8,yields20,221018
+0.27.7,2048,/br8,forkFirst,161014
+0.27.7,2048,/br8,forkThroughWait,25375491
+0.27.7,2048,/br8,guestIRQs,283
+0.27.7,2048,/br8,total,31063430
+0.27.7,2048,br32,switches,68
+0.27.7,2048,br32,switchMedian,182324
+0.27.7,2048,br32,overlayPair,0
+0.27.7,2048,br32,launch,2631811
+0.27.7,2048,br32,alloc16,70947
+0.27.7,2048,br32,loop,2657254
+0.27.7,2048,br32,yields20,230081
+0.27.7,2048,br32,forkFirst,1200067
+0.27.7,2048,br32,forkThroughWait,19947950
+0.27.7,2048,br32,guestIRQs,287
+0.27.7,2048,br32,total,27097079
+0.27.7,2048,br32ov,switches,68
+0.27.7,2048,br32ov,switchMedian,182341
+0.27.7,2048,br32ov,overlayPair,1588509
+0.27.7,2048,br32ov,launch,2689429
+0.27.7,2048,br32ov,alloc16,71287
+0.27.7,2048,br32ov,loop,2633607
+0.27.7,2048,br32ov,yields20,229775
+0.27.7,2048,br32ov,forkFirst,1377009
+0.27.7,2048,br32ov,forkThroughWait,21409646
+0.27.7,2048,br32ov,guestIRQs,288
+0.27.7,2048,br32ov,total,30265821
+0.27.7,4096,/bin/echo HELLO,cycles,1486101
+0.27.7,4096,/bin/echo HELLO,reads,35
+0.27.7,4096,/bin/echo HELLO,writes,0
+0.27.7,4096,/bin/echo HELLO,copies,87
+0.27.7,4096,/bin/basename /foo/name,cycles,1361882
+0.27.7,4096,/bin/basename /foo/name,reads,34
+0.27.7,4096,/bin/basename /foo/name,writes,0
+0.27.7,4096,/bin/basename /foo/name,copies,68
+0.27.7,4096,/bin/expr 42 + 7,cycles,1382996
+0.27.7,4096,/bin/expr 42 + 7,reads,35
+0.27.7,4096,/bin/expr 42 + 7,writes,0
+0.27.7,4096,/bin/expr 42 + 7,copies,72
+0.27.7,4096,tiny,cycles,2741634
+0.27.7,4096,tiny,reads,58
+0.27.7,4096,tiny,writes,0
+0.27.7,4096,tiny,copies,141
+0.27.7,4096,huge,cycles,2922143
+0.27.7,4096,huge,reads,55
+0.27.7,4096,huge,writes,0
+0.27.7,4096,huge,copies,149
+0.27.7,4096,dyn,cycles,3288177
+0.27.7,4096,dyn,reads,55
+0.27.7,4096,dyn,writes,0
+0.27.7,4096,dyn,copies,149
+0.27.7,4096,echo ONE TWO | wc,cycles,4317051
+0.27.7,4096,echo ONE TWO | wc,reads,56
+0.27.7,4096,echo ONE TWO | wc,writes,0
+0.27.7,4096,echo ONE TWO | wc,copies,333
+0.27.7,4096,/br8,switches,63
+0.27.7,4096,/br8,switchMedian,309506
+0.27.7,4096,/br8,overlayPair,0
+0.27.7,4096,/br8,launch,969603
+0.27.7,4096,/br8,alloc16,385425
+0.27.7,4096,/br8,loop,2647155
+0.27.7,4096,/br8,yields20,220948
+0.27.7,4096,/br8,forkFirst,171621
+0.27.7,4096,/br8,forkThroughWait,27056252
+0.27.7,4096,/br8,guestIRQs,284
+0.27.7,4096,/br8,total,32864923
+0.27.7,4096,br32,switches,69
+0.27.7,4096,br32,switchMedian,195582
+0.27.7,4096,br32,overlayPair,0
+0.27.7,4096,br32,launch,2677125
+0.27.7,4096,br32,alloc16,71190
+0.27.7,4096,br32,loop,2689977
+0.27.7,4096,br32,yields20,229583
+0.27.7,4096,br32,forkFirst,1221540
+0.27.7,4096,br32,forkThroughWait,21250595
+0.27.7,4096,br32,guestIRQs,288
+0.27.7,4096,br32,total,28549122
+0.27.7,4096,br32ov,switches,67
+0.27.7,4096,br32ov,switchMedian,195574
+0.27.7,4096,br32ov,overlayPair,1565228
+0.27.7,4096,br32ov,launch,2717615
+0.27.7,4096,br32ov,alloc16,71182
+0.27.7,4096,br32ov,loop,2690005
+0.27.7,4096,br32ov,yields20,230273
+0.27.7,4096,br32ov,forkFirst,1422090
+0.27.7,4096,br32ov,forkThroughWait,22437434
+0.27.7,4096,br32ov,guestIRQs,288
+0.27.7,4096,br32ov,total,31423015

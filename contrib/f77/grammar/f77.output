@@ -1,0 +1,7051 @@
+   0  $accept : program $end
+
+   1  program :
+   2          | program stat SEOS
+
+   3  stat : thislabel entry
+   4       | thislabel spec
+   5       | thislabel exec
+   6       | thislabel SINCLUDE filename
+   7       | thislabel SEND end_spec
+   8       | thislabel SUNKNOWN
+   9       | error
+
+  10  thislabel : SLABEL
+
+  11  entry : SPROGRAM new_proc progname
+  12        | SBLOCK new_proc progname
+  13        | SSUBROUTINE new_proc entryname arglist
+  14        | SFUNCTION new_proc entryname arglist
+  15        | type SFUNCTION new_proc entryname arglist
+  16        | SENTRY entryname arglist
+
+  17  new_proc :
+
+  18  entryname : name
+
+  19  name : SNAME
+
+  20  progname :
+  21           | entryname
+
+  22  arglist :
+  23          | SLPAR SRPAR
+  24          | SLPAR args SRPAR
+
+  25  args : arg
+  26       | args SCOMMA arg
+
+  27  arg : name
+  28      | SSTAR
+
+  29  filename : SHOLLERITH
+
+  30  spec : dcl
+  31       | common
+  32       | external
+  33       | intrinsic
+  34       | equivalence
+  35       | data
+  36       | implicit
+  37       | SSAVE
+  38       | SSAVE savelist
+  39       | SFORMAT
+  40       | SPARAM in_dcl SLPAR paramlist SRPAR
+
+  41  dcl : type name in_dcl lengspec dims
+  42      | dcl SCOMMA name lengspec dims
+
+  43  type : typespec lengspec
+
+  44  typespec : typename
+
+  45  typename : SINTEGER
+  46           | SREAL
+  47           | SCOMPLEX
+  48           | SDOUBLE
+  49           | SDCOMPLEX
+  50           | SLOGICAL
+  51           | SCHARACTER
+  52           | SUNDEFINED
+  53           | SDIMENSION
+  54           | SAUTOMATIC
+  55           | SSTATIC
+
+  56  lengspec :
+  57           | SSTAR expr
+  58           | SSTAR SLPAR SSTAR SRPAR
+
+  59  common : SCOMMON in_dcl var
+  60         | SCOMMON in_dcl comblock var
+  61         | common opt_comma comblock opt_comma var
+  62         | common SCOMMA var
+
+  63  comblock : SCONCAT
+  64           | SSLASH SNAME SSLASH
+
+  65  external : SEXTERNAL in_dcl name
+  66           | external SCOMMA name
+
+  67  intrinsic : SINTRINSIC in_dcl name
+  68            | intrinsic SCOMMA name
+
+  69  equivalence : SEQUIV in_dcl equivset
+  70              | equivalence SCOMMA equivset
+
+  71  equivset : SLPAR equivlist SRPAR
+
+  72  equivlist : lhs
+  73            | equivlist SCOMMA lhs
+
+  74  data : SDATA in_data datalist
+  75       | data opt_comma datalist
+
+  76  in_data :
+
+  77  datalist : datavarlist SSLASH vallist SSLASH
+
+  78  $$1 :
+
+  79  vallist : $$1 val
+  80          | vallist SCOMMA val
+
+  81  val : value
+  82      | simple SSTAR value
+
+  83  value : simple
+  84        | addop simple
+  85        | complex_const
+  86        | bit_const
+
+  87  savelist : saveitem
+  88           | savelist SCOMMA saveitem
+
+  89  saveitem : name
+  90           | comblock
+
+  91  paramlist : paramitem
+  92            | paramlist SCOMMA paramitem
+
+  93  paramitem : name SEQUALS expr
+
+  94  var : name dims
+
+  95  datavar : lhs
+  96          | SLPAR datavarlist SCOMMA dospec SRPAR
+
+  97  datavarlist : datavar
+  98              | datavarlist SCOMMA datavar
+
+  99  dims :
+ 100       | SLPAR dimlist SRPAR
+
+ 101  $$2 :
+
+ 102  dimlist : $$2 dim
+ 103          | dimlist SCOMMA dim
+
+ 104  dim : ubound
+ 105      | expr SCOLON ubound
+
+ 106  ubound : SSTAR
+ 107         | expr
+
+ 108  labellist : label
+ 109            | labellist SCOMMA label
+
+ 110  label : labelval
+
+ 111  labelval : SICON
+
+ 112  implicit : SIMPLICIT in_dcl implist
+ 113           | implicit SCOMMA implist
+
+ 114  implist : imptype SLPAR letgroups SRPAR
+
+ 115  $$3 :
+
+ 116  imptype : $$3 type
+
+ 117  letgroups : letgroup
+ 118            | letgroups SCOMMA letgroup
+
+ 119  letgroup : letter
+ 120           | letter SMINUS letter
+
+ 121  letter : SNAME
+
+ 122  in_dcl :
+
+ 123  funarglist :
+ 124             | funargs
+
+ 125  funargs : expr
+ 126          | funargs SCOMMA expr
+
+ 127  expr : uexpr
+ 128       | SLPAR expr SRPAR
+ 129       | complex_const
+
+ 130  uexpr : lhs
+ 131        | simple_const
+ 132        | expr addop expr
+ 133        | expr SSTAR expr
+ 134        | expr SSLASH expr
+ 135        | expr SPOWER expr
+ 136        | addop expr
+ 137        | expr relop expr
+ 138        | expr SEQV expr
+ 139        | expr SNEQV expr
+ 140        | expr SOR expr
+ 141        | expr SAND expr
+ 142        | SNOT expr
+ 143        | expr SCONCAT expr
+
+ 144  addop : SPLUS
+ 145        | SMINUS
+
+ 146  relop : SEQ
+ 147        | SGT
+ 148        | SLT
+ 149        | SGE
+ 150        | SLE
+ 151        | SNE
+
+ 152  lhs : name
+ 153      | name SLPAR opt_expr SCOLON opt_expr SRPAR
+ 154      | name SLPAR funarglist SRPAR
+ 155      | name SLPAR funarglist SRPAR SLPAR opt_expr SCOLON opt_expr SRPAR
+
+ 156  opt_expr :
+ 157           | expr
+
+ 158  simple : name
+ 159         | simple_const
+
+ 160  simple_const : STRUE
+ 161               | SFALSE
+ 162               | SHOLLERITH
+ 163               | SICON
+ 164               | SRCON
+ 165               | SDCON
+
+ 166  complex_const : SLPAR uexpr SCOMMA uexpr SRPAR
+
+ 167  bit_const : SHEXCON
+ 168            | SOCTCON
+ 169            | SBITCON
+
+ 170  fexpr : unpar_fexpr
+ 171        | SLPAR fexpr SRPAR
+
+ 172  unpar_fexpr : lhs
+ 173              | simple_const
+ 174              | fexpr addop fexpr
+ 175              | fexpr SSTAR fexpr
+ 176              | fexpr SSLASH fexpr
+ 177              | fexpr SPOWER fexpr
+ 178              | addop fexpr
+ 179              | fexpr SCONCAT fexpr
+
+ 180  exec : iffable
+ 181       | SDO end_spec label dospec
+ 182       | logif iffable
+ 183       | logif STHEN
+ 184       | SELSEIF end_spec SLPAR expr SRPAR STHEN
+ 185       | SELSE end_spec
+ 186       | SENDIF end_spec
+
+ 187  logif : SLOGIF end_spec SLPAR expr SRPAR
+
+ 188  dospec : name SEQUALS exprlist
+
+ 189  iffable : let lhs SEQUALS expr
+ 190          | SASSIGN end_spec labelval STO name
+ 191          | SCONTINUE end_spec
+ 192          | goto
+ 193          | io
+ 194          | SARITHIF end_spec SLPAR expr SRPAR label SCOMMA label SCOMMA label
+ 195          | call
+ 196          | call SLPAR SRPAR
+ 197          | call SLPAR callarglist SRPAR
+ 198          | SRETURN end_spec opt_expr
+ 199          | stop end_spec opt_expr
+
+ 200  let : SLET
+
+ 201  goto : SGOTO end_spec label
+ 202       | SASGOTO end_spec name
+ 203       | SASGOTO end_spec name opt_comma SLPAR labellist SRPAR
+ 204       | SCOMPGOTO end_spec SLPAR labellist SRPAR opt_comma expr
+
+ 205  opt_comma :
+ 206            | SCOMMA
+
+ 207  call : SCALL end_spec name
+
+ 208  callarglist : callarg
+ 209              | callarglist SCOMMA callarg
+
+ 210  callarg : expr
+ 211          | SSTAR label
+
+ 212  stop : SPAUSE
+ 213       | SSTOP
+
+ 214  exprlist : expr
+ 215           | exprlist SCOMMA expr
+
+ 216  end_spec :
+
+ 217  io : io1
+
+ 218  io1 : iofmove ioctl
+ 219      | iofmove unpar_fexpr
+ 220      | iofctl ioctl
+ 221      | read ioctl
+ 222      | read ioctl inlist
+ 223      | read infmt SCOMMA inlist
+ 224      | read ioctl SCOMMA inlist
+ 225      | write ioctl
+ 226      | write ioctl outlist
+ 227      | print
+ 228      | print SCOMMA outlist
+
+ 229  iofmove : fmkwd end_spec in_ioctl
+
+ 230  fmkwd : SBACKSPACE
+ 231        | SREWIND
+ 232        | SENDFILE
+
+ 233  iofctl : ctlkwd end_spec in_ioctl
+
+ 234  ctlkwd : SINQUIRE
+ 235         | SOPEN
+ 236         | SCLOSE
+
+ 237  infmt : unpar_fexpr
+ 238        | SSTAR
+
+ 239  ioctl : SLPAR fexpr SRPAR
+ 240        | SLPAR ctllist SRPAR
+
+ 241  ctllist : ioclause SCOMMA ioclause
+ 242          | ctllist SCOMMA ioclause
+
+ 243  ioclause : fexpr
+ 244           | SSTAR
+ 245           | nameeq expr
+ 246           | nameeq SSTAR
+
+ 247  nameeq : SNAMEEQ
+
+ 248  read : SREAD end_spec in_ioctl
+
+ 249  write : SWRITE end_spec in_ioctl
+
+ 250  print : SPRINT end_spec fexpr in_ioctl
+ 251        | SPRINT end_spec SSTAR in_ioctl
+
+ 252  inlist : inelt
+ 253         | inlist SCOMMA inelt
+
+ 254  inelt : lhs
+ 255        | SLPAR inlist SCOMMA dospec SRPAR
+
+ 256  outlist : uexpr
+ 257          | other
+ 258          | out2
+
+ 259  out2 : uexpr SCOMMA uexpr
+ 260       | uexpr SCOMMA other
+ 261       | other SCOMMA uexpr
+ 262       | other SCOMMA other
+ 263       | out2 SCOMMA uexpr
+ 264       | out2 SCOMMA other
+
+ 265  other : complex_const
+ 266        | SLPAR uexpr SCOMMA dospec SRPAR
+ 267        | SLPAR other SCOMMA dospec SRPAR
+ 268        | SLPAR out2 SCOMMA dospec SRPAR
+
+ 269  in_ioctl :
+
+state 0
+	$accept : . program $end  (0)
+	program : .  (1)
+
+	.  reduce 1
+
+	program  goto 1
+
+
+state 1
+	$accept : program . $end  (0)
+	program : program . stat SEOS  (2)
+
+	$end  accept
+	error  shift 2
+	SLABEL  shift 3
+	.  error
+
+	stat  goto 4
+	thislabel  goto 5
+
+
+state 2
+	stat : error .  (9)
+
+	.  reduce 9
+
+
+state 3
+	thislabel : SLABEL .  (10)
+
+	.  reduce 10
+
+
+state 4
+	program : program stat . SEOS  (2)
+
+	SEOS  shift 6
+	.  error
+
+
+state 5
+	stat : thislabel . entry  (3)
+	stat : thislabel . spec  (4)
+	stat : thislabel . exec  (5)
+	stat : thislabel . SINCLUDE filename  (6)
+	stat : thislabel . SEND end_spec  (7)
+	stat : thislabel . SUNKNOWN  (8)
+
+	SUNKNOWN  shift 7
+	SINCLUDE  shift 8
+	SLET  shift 9
+	SASSIGN  shift 10
+	SAUTOMATIC  shift 11
+	SBACKSPACE  shift 12
+	SBLOCK  shift 13
+	SCALL  shift 14
+	SCHARACTER  shift 15
+	SCLOSE  shift 16
+	SCOMMON  shift 17
+	SCOMPLEX  shift 18
+	SCONTINUE  shift 19
+	SDATA  shift 20
+	SDCOMPLEX  shift 21
+	SDIMENSION  shift 22
+	SDO  shift 23
+	SDOUBLE  shift 24
+	SELSE  shift 25
+	SELSEIF  shift 26
+	SEND  shift 27
+	SENDFILE  shift 28
+	SENDIF  shift 29
+	SENTRY  shift 30
+	SEQUIV  shift 31
+	SEXTERNAL  shift 32
+	SFORMAT  shift 33
+	SFUNCTION  shift 34
+	SGOTO  shift 35
+	SASGOTO  shift 36
+	SCOMPGOTO  shift 37
+	SARITHIF  shift 38
+	SLOGIF  shift 39
+	SIMPLICIT  shift 40
+	SINQUIRE  shift 41
+	SINTEGER  shift 42
+	SINTRINSIC  shift 43
+	SLOGICAL  shift 44
+	SOPEN  shift 45
+	SPARAM  shift 46
+	SPAUSE  shift 47
+	SPRINT  shift 48
+	SPROGRAM  shift 49
+	SREAD  shift 50
+	SREAL  shift 51
+	SRETURN  shift 52
+	SREWIND  shift 53
+	SSAVE  shift 54
+	SSTATIC  shift 55
+	SSTOP  shift 56
+	SSUBROUTINE  shift 57
+	SUNDEFINED  shift 58
+	SWRITE  shift 59
+	.  error
+
+	entry  goto 60
+	spec  goto 61
+	exec  goto 62
+	type  goto 63
+	dcl  goto 64
+	common  goto 65
+	external  goto 66
+	intrinsic  goto 67
+	equivalence  goto 68
+	data  goto 69
+	implicit  goto 70
+	typespec  goto 71
+	typename  goto 72
+	iffable  goto 73
+	logif  goto 74
+	let  goto 75
+	goto  goto 76
+	io  goto 77
+	call  goto 78
+	stop  goto 79
+	io1  goto 80
+	iofmove  goto 81
+	iofctl  goto 82
+	read  goto 83
+	write  goto 84
+	print  goto 85
+	fmkwd  goto 86
+	ctlkwd  goto 87
+
+
+state 6
+	program : program stat SEOS .  (2)
+
+	.  reduce 2
+
+
+state 7
+	stat : thislabel SUNKNOWN .  (8)
+
+	.  reduce 8
+
+
+state 8
+	stat : thislabel SINCLUDE . filename  (6)
+
+	SHOLLERITH  shift 88
+	.  error
+
+	filename  goto 89
+
+
+state 9
+	let : SLET .  (200)
+
+	.  reduce 200
+
+
+state 10
+	iffable : SASSIGN . end_spec labelval STO name  (190)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 90
+
+
+state 11
+	typename : SAUTOMATIC .  (54)
+
+	.  reduce 54
+
+
+state 12
+	fmkwd : SBACKSPACE .  (230)
+
+	.  reduce 230
+
+
+state 13
+	entry : SBLOCK . new_proc progname  (12)
+	new_proc : .  (17)
+
+	.  reduce 17
+
+	new_proc  goto 91
+
+
+state 14
+	call : SCALL . end_spec name  (207)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 92
+
+
+state 15
+	typename : SCHARACTER .  (51)
+
+	.  reduce 51
+
+
+state 16
+	ctlkwd : SCLOSE .  (236)
+
+	.  reduce 236
+
+
+state 17
+	common : SCOMMON . in_dcl var  (59)
+	common : SCOMMON . in_dcl comblock var  (60)
+	in_dcl : .  (122)
+
+	.  reduce 122
+
+	in_dcl  goto 93
+
+
+state 18
+	typename : SCOMPLEX .  (47)
+
+	.  reduce 47
+
+
+state 19
+	iffable : SCONTINUE . end_spec  (191)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 94
+
+
+state 20
+	data : SDATA . in_data datalist  (74)
+	in_data : .  (76)
+
+	.  reduce 76
+
+	in_data  goto 95
+
+
+state 21
+	typename : SDCOMPLEX .  (49)
+
+	.  reduce 49
+
+
+state 22
+	typename : SDIMENSION .  (53)
+
+	.  reduce 53
+
+
+state 23
+	exec : SDO . end_spec label dospec  (181)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 96
+
+
+state 24
+	typename : SDOUBLE .  (48)
+
+	.  reduce 48
+
+
+state 25
+	exec : SELSE . end_spec  (185)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 97
+
+
+state 26
+	exec : SELSEIF . end_spec SLPAR expr SRPAR STHEN  (184)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 98
+
+
+state 27
+	stat : thislabel SEND . end_spec  (7)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 99
+
+
+state 28
+	fmkwd : SENDFILE .  (232)
+
+	.  reduce 232
+
+
+state 29
+	exec : SENDIF . end_spec  (186)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 100
+
+
+state 30
+	entry : SENTRY . entryname arglist  (16)
+
+	SNAME  shift 101
+	.  error
+
+	entryname  goto 102
+	name  goto 103
+
+
+state 31
+	equivalence : SEQUIV . in_dcl equivset  (69)
+	in_dcl : .  (122)
+
+	.  reduce 122
+
+	in_dcl  goto 104
+
+
+state 32
+	external : SEXTERNAL . in_dcl name  (65)
+	in_dcl : .  (122)
+
+	.  reduce 122
+
+	in_dcl  goto 105
+
+
+state 33
+	spec : SFORMAT .  (39)
+
+	.  reduce 39
+
+
+state 34
+	entry : SFUNCTION . new_proc entryname arglist  (14)
+	new_proc : .  (17)
+
+	.  reduce 17
+
+	new_proc  goto 106
+
+
+state 35
+	goto : SGOTO . end_spec label  (201)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 107
+
+
+state 36
+	goto : SASGOTO . end_spec name  (202)
+	goto : SASGOTO . end_spec name opt_comma SLPAR labellist SRPAR  (203)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 108
+
+
+state 37
+	goto : SCOMPGOTO . end_spec SLPAR labellist SRPAR opt_comma expr  (204)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 109
+
+
+state 38
+	iffable : SARITHIF . end_spec SLPAR expr SRPAR label SCOMMA label SCOMMA label  (194)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 110
+
+
+state 39
+	logif : SLOGIF . end_spec SLPAR expr SRPAR  (187)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 111
+
+
+state 40
+	implicit : SIMPLICIT . in_dcl implist  (112)
+	in_dcl : .  (122)
+
+	.  reduce 122
+
+	in_dcl  goto 112
+
+
+state 41
+	ctlkwd : SINQUIRE .  (234)
+
+	.  reduce 234
+
+
+state 42
+	typename : SINTEGER .  (45)
+
+	.  reduce 45
+
+
+state 43
+	intrinsic : SINTRINSIC . in_dcl name  (67)
+	in_dcl : .  (122)
+
+	.  reduce 122
+
+	in_dcl  goto 113
+
+
+state 44
+	typename : SLOGICAL .  (50)
+
+	.  reduce 50
+
+
+state 45
+	ctlkwd : SOPEN .  (235)
+
+	.  reduce 235
+
+
+state 46
+	spec : SPARAM . in_dcl SLPAR paramlist SRPAR  (40)
+	in_dcl : .  (122)
+
+	.  reduce 122
+
+	in_dcl  goto 114
+
+
+state 47
+	stop : SPAUSE .  (212)
+
+	.  reduce 212
+
+
+state 48
+	print : SPRINT . end_spec fexpr in_ioctl  (250)
+	print : SPRINT . end_spec SSTAR in_ioctl  (251)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 115
+
+
+state 49
+	entry : SPROGRAM . new_proc progname  (11)
+	new_proc : .  (17)
+
+	.  reduce 17
+
+	new_proc  goto 116
+
+
+state 50
+	read : SREAD . end_spec in_ioctl  (248)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 117
+
+
+state 51
+	typename : SREAL .  (46)
+
+	.  reduce 46
+
+
+state 52
+	iffable : SRETURN . end_spec opt_expr  (198)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 118
+
+
+state 53
+	fmkwd : SREWIND .  (231)
+
+	.  reduce 231
+
+
+state 54
+	spec : SSAVE .  (37)
+	spec : SSAVE . savelist  (38)
+
+	SNAME  shift 101
+	SSLASH  shift 119
+	SCONCAT  shift 120
+	SEOS  reduce 37
+
+	name  goto 121
+	savelist  goto 122
+	comblock  goto 123
+	saveitem  goto 124
+
+
+state 55
+	typename : SSTATIC .  (55)
+
+	.  reduce 55
+
+
+state 56
+	stop : SSTOP .  (213)
+
+	.  reduce 213
+
+
+state 57
+	entry : SSUBROUTINE . new_proc entryname arglist  (13)
+	new_proc : .  (17)
+
+	.  reduce 17
+
+	new_proc  goto 125
+
+
+state 58
+	typename : SUNDEFINED .  (52)
+
+	.  reduce 52
+
+
+state 59
+	write : SWRITE . end_spec in_ioctl  (249)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 126
+
+
+state 60
+	stat : thislabel entry .  (3)
+
+	.  reduce 3
+
+
+state 61
+	stat : thislabel spec .  (4)
+
+	.  reduce 4
+
+
+state 62
+	stat : thislabel exec .  (5)
+
+	.  reduce 5
+
+
+state 63
+	entry : type . SFUNCTION new_proc entryname arglist  (15)
+	dcl : type . name in_dcl lengspec dims  (41)
+
+	SNAME  shift 101
+	SFUNCTION  shift 127
+	.  error
+
+	name  goto 128
+
+
+state 64
+	spec : dcl .  (30)
+	dcl : dcl . SCOMMA name lengspec dims  (42)
+
+	SCOMMA  shift 129
+	SEOS  reduce 30
+
+
+state 65
+	spec : common .  (31)
+	common : common . opt_comma comblock opt_comma var  (61)
+	common : common . SCOMMA var  (62)
+	opt_comma : .  (205)
+
+	SCOMMA  shift 130
+	SEOS  reduce 31
+	SSLASH  reduce 205
+	SCONCAT  reduce 205
+
+	opt_comma  goto 131
+
+
+state 66
+	spec : external .  (32)
+	external : external . SCOMMA name  (66)
+
+	SCOMMA  shift 132
+	SEOS  reduce 32
+
+
+state 67
+	spec : intrinsic .  (33)
+	intrinsic : intrinsic . SCOMMA name  (68)
+
+	SCOMMA  shift 133
+	SEOS  reduce 33
+
+
+state 68
+	spec : equivalence .  (34)
+	equivalence : equivalence . SCOMMA equivset  (70)
+
+	SCOMMA  shift 134
+	SEOS  reduce 34
+
+
+state 69
+	spec : data .  (35)
+	data : data . opt_comma datalist  (75)
+	opt_comma : .  (205)
+
+	SCOMMA  shift 135
+	SEOS  reduce 35
+	SNAME  reduce 205
+	SLPAR  reduce 205
+
+	opt_comma  goto 136
+
+
+state 70
+	spec : implicit .  (36)
+	implicit : implicit . SCOMMA implist  (113)
+
+	SCOMMA  shift 137
+	SEOS  reduce 36
+
+
+state 71
+	type : typespec . lengspec  (43)
+	lengspec : .  (56)
+
+	SSTAR  shift 138
+	SNAME  reduce 56
+	SFUNCTION  reduce 56
+	SLPAR  reduce 56
+
+	lengspec  goto 139
+
+
+state 72
+	typespec : typename .  (44)
+
+	.  reduce 44
+
+
+state 73
+	exec : iffable .  (180)
+
+	.  reduce 180
+
+
+state 74
+	exec : logif . iffable  (182)
+	exec : logif . STHEN  (183)
+
+	SLET  shift 9
+	SASSIGN  shift 10
+	SBACKSPACE  shift 12
+	SCALL  shift 14
+	SCLOSE  shift 16
+	SCONTINUE  shift 19
+	SENDFILE  shift 28
+	SGOTO  shift 35
+	SASGOTO  shift 36
+	SCOMPGOTO  shift 37
+	SARITHIF  shift 38
+	SINQUIRE  shift 41
+	SOPEN  shift 45
+	SPAUSE  shift 47
+	SPRINT  shift 48
+	SREAD  shift 50
+	SRETURN  shift 52
+	SREWIND  shift 53
+	SSTOP  shift 56
+	STHEN  shift 140
+	SWRITE  shift 59
+	.  error
+
+	iffable  goto 141
+	let  goto 75
+	goto  goto 76
+	io  goto 77
+	call  goto 78
+	stop  goto 79
+	io1  goto 80
+	iofmove  goto 81
+	iofctl  goto 82
+	read  goto 83
+	write  goto 84
+	print  goto 85
+	fmkwd  goto 86
+	ctlkwd  goto 87
+
+
+state 75
+	iffable : let . lhs SEQUALS expr  (189)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 142
+	lhs  goto 143
+
+
+state 76
+	iffable : goto .  (192)
+
+	.  reduce 192
+
+
+state 77
+	iffable : io .  (193)
+
+	.  reduce 193
+
+
+state 78
+	iffable : call .  (195)
+	iffable : call . SLPAR SRPAR  (196)
+	iffable : call . SLPAR callarglist SRPAR  (197)
+
+	SLPAR  shift 144
+	SEOS  reduce 195
+
+
+state 79
+	iffable : stop . end_spec opt_expr  (199)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 145
+
+
+state 80
+	io : io1 .  (217)
+
+	.  reduce 217
+
+
+state 81
+	io1 : iofmove . ioctl  (218)
+	io1 : iofmove . unpar_fexpr  (219)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 152
+	SPLUS  shift 153
+	SMINUS  shift 154
+	.  error
+
+	name  goto 142
+	lhs  goto 155
+	addop  goto 156
+	simple_const  goto 157
+	fexpr  goto 158
+	unpar_fexpr  goto 159
+	ioctl  goto 160
+
+
+state 82
+	io1 : iofctl . ioctl  (220)
+
+	SLPAR  shift 161
+	.  error
+
+	ioctl  goto 162
+
+
+state 83
+	io1 : read . ioctl  (221)
+	io1 : read . ioctl inlist  (222)
+	io1 : read . infmt SCOMMA inlist  (223)
+	io1 : read . ioctl SCOMMA inlist  (224)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 152
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 163
+	.  error
+
+	name  goto 142
+	lhs  goto 155
+	addop  goto 156
+	simple_const  goto 157
+	fexpr  goto 158
+	unpar_fexpr  goto 164
+	ioctl  goto 165
+	infmt  goto 166
+
+
+state 84
+	io1 : write . ioctl  (225)
+	io1 : write . ioctl outlist  (226)
+
+	SLPAR  shift 161
+	.  error
+
+	ioctl  goto 167
+
+
+state 85
+	io1 : print .  (227)
+	io1 : print . SCOMMA outlist  (228)
+
+	SCOMMA  shift 168
+	SEOS  reduce 227
+
+
+state 86
+	iofmove : fmkwd . end_spec in_ioctl  (229)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 169
+
+
+state 87
+	iofctl : ctlkwd . end_spec in_ioctl  (233)
+	end_spec : .  (216)
+
+	.  reduce 216
+
+	end_spec  goto 170
+
+
+state 88
+	filename : SHOLLERITH .  (29)
+
+	.  reduce 29
+
+
+state 89
+	stat : thislabel SINCLUDE filename .  (6)
+
+	.  reduce 6
+
+
+state 90
+	iffable : SASSIGN end_spec . labelval STO name  (190)
+
+	SICON  shift 171
+	.  error
+
+	labelval  goto 172
+
+
+state 91
+	entry : SBLOCK new_proc . progname  (12)
+	progname : .  (20)
+
+	SNAME  shift 101
+	SEOS  reduce 20
+
+	progname  goto 173
+	entryname  goto 174
+	name  goto 103
+
+
+state 92
+	call : SCALL end_spec . name  (207)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 175
+
+
+state 93
+	common : SCOMMON in_dcl . var  (59)
+	common : SCOMMON in_dcl . comblock var  (60)
+
+	SNAME  shift 101
+	SSLASH  shift 119
+	SCONCAT  shift 120
+	.  error
+
+	name  goto 176
+	var  goto 177
+	comblock  goto 178
+
+
+state 94
+	iffable : SCONTINUE end_spec .  (191)
+
+	.  reduce 191
+
+
+state 95
+	data : SDATA in_data . datalist  (74)
+
+	SNAME  shift 101
+	SLPAR  shift 179
+	.  error
+
+	name  goto 142
+	lhs  goto 180
+	datalist  goto 181
+	datavarlist  goto 182
+	datavar  goto 183
+
+
+state 96
+	exec : SDO end_spec . label dospec  (181)
+
+	SICON  shift 171
+	.  error
+
+	label  goto 184
+	labelval  goto 185
+
+
+state 97
+	exec : SELSE end_spec .  (185)
+
+	.  reduce 185
+
+
+state 98
+	exec : SELSEIF end_spec . SLPAR expr SRPAR STHEN  (184)
+
+	SLPAR  shift 186
+	.  error
+
+
+state 99
+	stat : thislabel SEND end_spec .  (7)
+
+	.  reduce 7
+
+
+state 100
+	exec : SENDIF end_spec .  (186)
+
+	.  reduce 186
+
+
+state 101
+	name : SNAME .  (19)
+
+	.  reduce 19
+
+
+state 102
+	entry : SENTRY entryname . arglist  (16)
+	arglist : .  (22)
+
+	SLPAR  shift 187
+	SEOS  reduce 22
+
+	arglist  goto 188
+
+
+state 103
+	entryname : name .  (18)
+
+	.  reduce 18
+
+
+state 104
+	equivalence : SEQUIV in_dcl . equivset  (69)
+
+	SLPAR  shift 189
+	.  error
+
+	equivset  goto 190
+
+
+state 105
+	external : SEXTERNAL in_dcl . name  (65)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 191
+
+
+state 106
+	entry : SFUNCTION new_proc . entryname arglist  (14)
+
+	SNAME  shift 101
+	.  error
+
+	entryname  goto 192
+	name  goto 103
+
+
+state 107
+	goto : SGOTO end_spec . label  (201)
+
+	SICON  shift 171
+	.  error
+
+	label  goto 193
+	labelval  goto 185
+
+
+state 108
+	goto : SASGOTO end_spec . name  (202)
+	goto : SASGOTO end_spec . name opt_comma SLPAR labellist SRPAR  (203)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 194
+
+
+state 109
+	goto : SCOMPGOTO end_spec . SLPAR labellist SRPAR opt_comma expr  (204)
+
+	SLPAR  shift 195
+	.  error
+
+
+state 110
+	iffable : SARITHIF end_spec . SLPAR expr SRPAR label SCOMMA label SCOMMA label  (194)
+
+	SLPAR  shift 196
+	.  error
+
+
+state 111
+	logif : SLOGIF end_spec . SLPAR expr SRPAR  (187)
+
+	SLPAR  shift 197
+	.  error
+
+
+state 112
+	implicit : SIMPLICIT in_dcl . implist  (112)
+	$$3 : .  (115)
+
+	.  reduce 115
+
+	implist  goto 198
+	imptype  goto 199
+	$$3  goto 200
+
+
+state 113
+	intrinsic : SINTRINSIC in_dcl . name  (67)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 201
+
+
+state 114
+	spec : SPARAM in_dcl . SLPAR paramlist SRPAR  (40)
+
+	SLPAR  shift 202
+	.  error
+
+
+state 115
+	print : SPRINT end_spec . fexpr in_ioctl  (250)
+	print : SPRINT end_spec . SSTAR in_ioctl  (251)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 203
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 204
+	.  error
+
+	name  goto 142
+	lhs  goto 155
+	addop  goto 156
+	simple_const  goto 157
+	fexpr  goto 205
+	unpar_fexpr  goto 206
+
+
+state 116
+	entry : SPROGRAM new_proc . progname  (11)
+	progname : .  (20)
+
+	SNAME  shift 101
+	SEOS  reduce 20
+
+	progname  goto 207
+	entryname  goto 174
+	name  goto 103
+
+
+state 117
+	read : SREAD end_spec . in_ioctl  (248)
+	in_ioctl : .  (269)
+
+	.  reduce 269
+
+	in_ioctl  goto 208
+
+
+state 118
+	iffable : SRETURN end_spec . opt_expr  (198)
+	opt_expr : .  (156)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	SEOS  reduce 156
+
+	name  goto 142
+	expr  goto 211
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+	opt_expr  goto 217
+
+
+state 119
+	comblock : SSLASH . SNAME SSLASH  (64)
+
+	SNAME  shift 218
+	.  error
+
+
+state 120
+	comblock : SCONCAT .  (63)
+
+	.  reduce 63
+
+
+state 121
+	saveitem : name .  (89)
+
+	.  reduce 89
+
+
+state 122
+	spec : SSAVE savelist .  (38)
+	savelist : savelist . SCOMMA saveitem  (88)
+
+	SCOMMA  shift 219
+	SEOS  reduce 38
+
+
+state 123
+	saveitem : comblock .  (90)
+
+	.  reduce 90
+
+
+state 124
+	savelist : saveitem .  (87)
+
+	.  reduce 87
+
+
+state 125
+	entry : SSUBROUTINE new_proc . entryname arglist  (13)
+
+	SNAME  shift 101
+	.  error
+
+	entryname  goto 220
+	name  goto 103
+
+
+state 126
+	write : SWRITE end_spec . in_ioctl  (249)
+	in_ioctl : .  (269)
+
+	.  reduce 269
+
+	in_ioctl  goto 221
+
+
+state 127
+	entry : type SFUNCTION . new_proc entryname arglist  (15)
+	new_proc : .  (17)
+
+	.  reduce 17
+
+	new_proc  goto 222
+
+
+state 128
+	dcl : type name . in_dcl lengspec dims  (41)
+	in_dcl : .  (122)
+
+	.  reduce 122
+
+	in_dcl  goto 223
+
+
+state 129
+	dcl : dcl SCOMMA . name lengspec dims  (42)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 224
+
+
+state 130
+	common : common SCOMMA . var  (62)
+	opt_comma : SCOMMA .  (206)
+
+	SNAME  shift 101
+	SSLASH  reduce 206
+	SCONCAT  reduce 206
+
+	name  goto 176
+	var  goto 225
+
+
+state 131
+	common : common opt_comma . comblock opt_comma var  (61)
+
+	SSLASH  shift 119
+	SCONCAT  shift 120
+	.  error
+
+	comblock  goto 226
+
+
+state 132
+	external : external SCOMMA . name  (66)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 227
+
+
+state 133
+	intrinsic : intrinsic SCOMMA . name  (68)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 228
+
+
+state 134
+	equivalence : equivalence SCOMMA . equivset  (70)
+
+	SLPAR  shift 189
+	.  error
+
+	equivset  goto 229
+
+
+state 135
+	opt_comma : SCOMMA .  (206)
+
+	.  reduce 206
+
+
+state 136
+	data : data opt_comma . datalist  (75)
+
+	SNAME  shift 101
+	SLPAR  shift 179
+	.  error
+
+	name  goto 142
+	lhs  goto 180
+	datalist  goto 230
+	datavarlist  goto 182
+	datavar  goto 183
+
+
+state 137
+	implicit : implicit SCOMMA . implist  (113)
+	$$3 : .  (115)
+
+	.  reduce 115
+
+	implist  goto 231
+	imptype  goto 199
+	$$3  goto 200
+
+
+state 138
+	lengspec : SSTAR . expr  (57)
+	lengspec : SSTAR . SLPAR SSTAR SRPAR  (58)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 232
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 233
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 139
+	type : typespec lengspec .  (43)
+
+	.  reduce 43
+
+
+state 140
+	exec : logif STHEN .  (183)
+
+	.  reduce 183
+
+
+state 141
+	exec : logif iffable .  (182)
+
+	.  reduce 182
+
+
+142: shift/reduce conflict (shift 234, reduce 152) on SLPAR
+state 142
+	lhs : name .  (152)
+	lhs : name . SLPAR opt_expr SCOLON opt_expr SRPAR  (153)
+	lhs : name . SLPAR funarglist SRPAR  (154)
+	lhs : name . SLPAR funarglist SRPAR SLPAR opt_expr SCOLON opt_expr SRPAR  (155)
+
+	SLPAR  shift 234
+	SEOS  reduce 152
+	SNAME  reduce 152
+	SFUNCTION  reduce 152
+	SRPAR  reduce 152
+	SEQUALS  reduce 152
+	SCOLON  reduce 152
+	SCOMMA  reduce 152
+	SPLUS  reduce 152
+	SMINUS  reduce 152
+	SSTAR  reduce 152
+	SSLASH  reduce 152
+	SPOWER  reduce 152
+	SCONCAT  reduce 152
+	SAND  reduce 152
+	SOR  reduce 152
+	SNEQV  reduce 152
+	SEQV  reduce 152
+	SEQ  reduce 152
+	SLT  reduce 152
+	SGT  reduce 152
+	SLE  reduce 152
+	SGE  reduce 152
+	SNE  reduce 152
+
+
+state 143
+	iffable : let lhs . SEQUALS expr  (189)
+
+	SEQUALS  shift 235
+	.  error
+
+
+state 144
+	iffable : call SLPAR . SRPAR  (196)
+	iffable : call SLPAR . callarglist SRPAR  (197)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SRPAR  shift 236
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 237
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 238
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+	callarglist  goto 239
+	callarg  goto 240
+
+
+state 145
+	iffable : stop end_spec . opt_expr  (199)
+	opt_expr : .  (156)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	SEOS  reduce 156
+
+	name  goto 142
+	expr  goto 211
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+	opt_expr  goto 241
+
+
+state 146
+	simple_const : SHOLLERITH .  (162)
+
+	.  reduce 162
+
+
+state 147
+	simple_const : SICON .  (163)
+
+	.  reduce 163
+
+
+state 148
+	simple_const : SRCON .  (164)
+
+	.  reduce 164
+
+
+state 149
+	simple_const : SDCON .  (165)
+
+	.  reduce 165
+
+
+state 150
+	simple_const : STRUE .  (160)
+
+	.  reduce 160
+
+
+state 151
+	simple_const : SFALSE .  (161)
+
+	.  reduce 161
+
+
+state 152
+	fexpr : SLPAR . fexpr SRPAR  (171)
+	ioctl : SLPAR . fexpr SRPAR  (239)
+	ioctl : SLPAR . ctllist SRPAR  (240)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SNAMEEQ  shift 242
+	SLPAR  shift 203
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 243
+	.  error
+
+	name  goto 142
+	lhs  goto 155
+	addop  goto 156
+	simple_const  goto 157
+	fexpr  goto 244
+	unpar_fexpr  goto 206
+	ctllist  goto 245
+	ioclause  goto 246
+	nameeq  goto 247
+
+
+state 153
+	addop : SPLUS .  (144)
+
+	.  reduce 144
+
+
+state 154
+	addop : SMINUS .  (145)
+
+	.  reduce 145
+
+
+state 155
+	unpar_fexpr : lhs .  (172)
+
+	.  reduce 172
+
+
+state 156
+	unpar_fexpr : addop . fexpr  (178)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 203
+	SPLUS  shift 153
+	SMINUS  shift 154
+	.  error
+
+	name  goto 142
+	lhs  goto 155
+	addop  goto 156
+	simple_const  goto 157
+	fexpr  goto 248
+	unpar_fexpr  goto 206
+
+
+state 157
+	unpar_fexpr : simple_const .  (173)
+
+	.  reduce 173
+
+
+state 158
+	unpar_fexpr : fexpr . addop fexpr  (174)
+	unpar_fexpr : fexpr . SSTAR fexpr  (175)
+	unpar_fexpr : fexpr . SSLASH fexpr  (176)
+	unpar_fexpr : fexpr . SPOWER fexpr  (177)
+	unpar_fexpr : fexpr . SCONCAT fexpr  (179)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 249
+	SSLASH  shift 250
+	SPOWER  shift 251
+	SCONCAT  shift 252
+	.  error
+
+	addop  goto 253
+
+
+state 159
+	fexpr : unpar_fexpr .  (170)
+	io1 : iofmove unpar_fexpr .  (219)
+
+	SEOS  reduce 219
+	SPLUS  reduce 170
+	SMINUS  reduce 170
+	SSTAR  reduce 170
+	SSLASH  reduce 170
+	SPOWER  reduce 170
+	SCONCAT  reduce 170
+
+
+state 160
+	io1 : iofmove ioctl .  (218)
+
+	.  reduce 218
+
+
+state 161
+	ioctl : SLPAR . fexpr SRPAR  (239)
+	ioctl : SLPAR . ctllist SRPAR  (240)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SNAMEEQ  shift 242
+	SLPAR  shift 203
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 243
+	.  error
+
+	name  goto 142
+	lhs  goto 155
+	addop  goto 156
+	simple_const  goto 157
+	fexpr  goto 254
+	unpar_fexpr  goto 206
+	ctllist  goto 245
+	ioclause  goto 246
+	nameeq  goto 247
+
+
+state 162
+	io1 : iofctl ioctl .  (220)
+
+	.  reduce 220
+
+
+state 163
+	infmt : SSTAR .  (238)
+
+	.  reduce 238
+
+
+state 164
+	fexpr : unpar_fexpr .  (170)
+	infmt : unpar_fexpr .  (237)
+
+	SCOMMA  reduce 237
+	SPLUS  reduce 170
+	SMINUS  reduce 170
+	SSTAR  reduce 170
+	SSLASH  reduce 170
+	SPOWER  reduce 170
+	SCONCAT  reduce 170
+
+
+state 165
+	io1 : read ioctl .  (221)
+	io1 : read ioctl . inlist  (222)
+	io1 : read ioctl . SCOMMA inlist  (224)
+
+	SNAME  shift 101
+	SLPAR  shift 255
+	SCOMMA  shift 256
+	SEOS  reduce 221
+
+	name  goto 142
+	lhs  goto 257
+	inlist  goto 258
+	inelt  goto 259
+
+
+state 166
+	io1 : read infmt . SCOMMA inlist  (223)
+
+	SCOMMA  shift 260
+	.  error
+
+
+state 167
+	io1 : write ioctl .  (225)
+	io1 : write ioctl . outlist  (226)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 261
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	SEOS  reduce 225
+
+	name  goto 142
+	expr  goto 262
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 263
+	uexpr  goto 264
+	simple_const  goto 216
+	outlist  goto 265
+	other  goto 266
+	out2  goto 267
+
+
+state 168
+	io1 : print SCOMMA . outlist  (228)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 261
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 262
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 263
+	uexpr  goto 264
+	simple_const  goto 216
+	outlist  goto 268
+	other  goto 266
+	out2  goto 267
+
+
+state 169
+	iofmove : fmkwd end_spec . in_ioctl  (229)
+	in_ioctl : .  (269)
+
+	.  reduce 269
+
+	in_ioctl  goto 269
+
+
+state 170
+	iofctl : ctlkwd end_spec . in_ioctl  (233)
+	in_ioctl : .  (269)
+
+	.  reduce 269
+
+	in_ioctl  goto 270
+
+
+state 171
+	labelval : SICON .  (111)
+
+	.  reduce 111
+
+
+state 172
+	iffable : SASSIGN end_spec labelval . STO name  (190)
+
+	STO  shift 271
+	.  error
+
+
+state 173
+	entry : SBLOCK new_proc progname .  (12)
+
+	.  reduce 12
+
+
+state 174
+	progname : entryname .  (21)
+
+	.  reduce 21
+
+
+state 175
+	call : SCALL end_spec name .  (207)
+
+	.  reduce 207
+
+
+state 176
+	var : name . dims  (94)
+	dims : .  (99)
+
+	SLPAR  shift 272
+	SEOS  reduce 99
+	SCOMMA  reduce 99
+	SSLASH  reduce 99
+	SCONCAT  reduce 99
+
+	dims  goto 273
+
+
+state 177
+	common : SCOMMON in_dcl var .  (59)
+
+	.  reduce 59
+
+
+state 178
+	common : SCOMMON in_dcl comblock . var  (60)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 176
+	var  goto 274
+
+
+state 179
+	datavar : SLPAR . datavarlist SCOMMA dospec SRPAR  (96)
+
+	SNAME  shift 101
+	SLPAR  shift 179
+	.  error
+
+	name  goto 142
+	lhs  goto 180
+	datavarlist  goto 275
+	datavar  goto 183
+
+
+state 180
+	datavar : lhs .  (95)
+
+	.  reduce 95
+
+
+state 181
+	data : SDATA in_data datalist .  (74)
+
+	.  reduce 74
+
+
+state 182
+	datalist : datavarlist . SSLASH vallist SSLASH  (77)
+	datavarlist : datavarlist . SCOMMA datavar  (98)
+
+	SCOMMA  shift 276
+	SSLASH  shift 277
+	.  error
+
+
+state 183
+	datavarlist : datavar .  (97)
+
+	.  reduce 97
+
+
+state 184
+	exec : SDO end_spec label . dospec  (181)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 278
+	dospec  goto 279
+
+
+state 185
+	label : labelval .  (110)
+
+	.  reduce 110
+
+
+state 186
+	exec : SELSEIF end_spec SLPAR . expr SRPAR STHEN  (184)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 280
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 187
+	arglist : SLPAR . SRPAR  (23)
+	arglist : SLPAR . args SRPAR  (24)
+
+	SNAME  shift 101
+	SRPAR  shift 281
+	SSTAR  shift 282
+	.  error
+
+	name  goto 283
+	args  goto 284
+	arg  goto 285
+
+
+state 188
+	entry : SENTRY entryname arglist .  (16)
+
+	.  reduce 16
+
+
+state 189
+	equivset : SLPAR . equivlist SRPAR  (71)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 142
+	equivlist  goto 286
+	lhs  goto 287
+
+
+state 190
+	equivalence : SEQUIV in_dcl equivset .  (69)
+
+	.  reduce 69
+
+
+state 191
+	external : SEXTERNAL in_dcl name .  (65)
+
+	.  reduce 65
+
+
+state 192
+	entry : SFUNCTION new_proc entryname . arglist  (14)
+	arglist : .  (22)
+
+	SLPAR  shift 187
+	SEOS  reduce 22
+
+	arglist  goto 288
+
+
+state 193
+	goto : SGOTO end_spec label .  (201)
+
+	.  reduce 201
+
+
+state 194
+	goto : SASGOTO end_spec name .  (202)
+	goto : SASGOTO end_spec name . opt_comma SLPAR labellist SRPAR  (203)
+	opt_comma : .  (205)
+
+	SCOMMA  shift 135
+	SEOS  reduce 202
+	SLPAR  reduce 205
+
+	opt_comma  goto 289
+
+
+state 195
+	goto : SCOMPGOTO end_spec SLPAR . labellist SRPAR opt_comma expr  (204)
+
+	SICON  shift 171
+	.  error
+
+	labellist  goto 290
+	label  goto 291
+	labelval  goto 185
+
+
+state 196
+	iffable : SARITHIF end_spec SLPAR . expr SRPAR label SCOMMA label SCOMMA label  (194)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 292
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 197
+	logif : SLOGIF end_spec SLPAR . expr SRPAR  (187)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 293
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 198
+	implicit : SIMPLICIT in_dcl implist .  (112)
+
+	.  reduce 112
+
+
+state 199
+	implist : imptype . SLPAR letgroups SRPAR  (114)
+
+	SLPAR  shift 294
+	.  error
+
+
+state 200
+	imptype : $$3 . type  (116)
+
+	SAUTOMATIC  shift 11
+	SCHARACTER  shift 15
+	SCOMPLEX  shift 18
+	SDCOMPLEX  shift 21
+	SDIMENSION  shift 22
+	SDOUBLE  shift 24
+	SINTEGER  shift 42
+	SLOGICAL  shift 44
+	SREAL  shift 51
+	SSTATIC  shift 55
+	SUNDEFINED  shift 58
+	.  error
+
+	type  goto 295
+	typespec  goto 71
+	typename  goto 72
+
+
+state 201
+	intrinsic : SINTRINSIC in_dcl name .  (67)
+
+	.  reduce 67
+
+
+state 202
+	spec : SPARAM in_dcl SLPAR . paramlist SRPAR  (40)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 296
+	paramlist  goto 297
+	paramitem  goto 298
+
+
+state 203
+	fexpr : SLPAR . fexpr SRPAR  (171)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 203
+	SPLUS  shift 153
+	SMINUS  shift 154
+	.  error
+
+	name  goto 142
+	lhs  goto 155
+	addop  goto 156
+	simple_const  goto 157
+	fexpr  goto 299
+	unpar_fexpr  goto 206
+
+
+state 204
+	print : SPRINT end_spec SSTAR . in_ioctl  (251)
+	in_ioctl : .  (269)
+
+	.  reduce 269
+
+	in_ioctl  goto 300
+
+
+state 205
+	unpar_fexpr : fexpr . addop fexpr  (174)
+	unpar_fexpr : fexpr . SSTAR fexpr  (175)
+	unpar_fexpr : fexpr . SSLASH fexpr  (176)
+	unpar_fexpr : fexpr . SPOWER fexpr  (177)
+	unpar_fexpr : fexpr . SCONCAT fexpr  (179)
+	print : SPRINT end_spec fexpr . in_ioctl  (250)
+	in_ioctl : .  (269)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 249
+	SSLASH  shift 250
+	SPOWER  shift 251
+	SCONCAT  shift 252
+	SEOS  reduce 269
+	SCOMMA  reduce 269
+
+	addop  goto 253
+	in_ioctl  goto 301
+
+
+state 206
+	fexpr : unpar_fexpr .  (170)
+
+	.  reduce 170
+
+
+state 207
+	entry : SPROGRAM new_proc progname .  (11)
+
+	.  reduce 11
+
+
+state 208
+	read : SREAD end_spec in_ioctl .  (248)
+
+	.  reduce 248
+
+
+state 209
+	expr : SLPAR . expr SRPAR  (128)
+	complex_const : SLPAR . uexpr SCOMMA uexpr SRPAR  (166)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 302
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 303
+	simple_const  goto 216
+
+
+state 210
+	uexpr : SNOT . expr  (142)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 304
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 211
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+	opt_expr : expr .  (157)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SEOS  reduce 157
+	SRPAR  reduce 157
+	SCOLON  reduce 157
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 212
+	uexpr : lhs .  (130)
+
+	.  reduce 130
+
+
+state 213
+	uexpr : addop . expr  (136)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 321
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 214
+	expr : complex_const .  (129)
+
+	.  reduce 129
+
+
+state 215
+	expr : uexpr .  (127)
+
+	.  reduce 127
+
+
+state 216
+	uexpr : simple_const .  (131)
+
+	.  reduce 131
+
+
+state 217
+	iffable : SRETURN end_spec opt_expr .  (198)
+
+	.  reduce 198
+
+
+state 218
+	comblock : SSLASH SNAME . SSLASH  (64)
+
+	SSLASH  shift 322
+	.  error
+
+
+state 219
+	savelist : savelist SCOMMA . saveitem  (88)
+
+	SNAME  shift 101
+	SSLASH  shift 119
+	SCONCAT  shift 120
+	.  error
+
+	name  goto 121
+	comblock  goto 123
+	saveitem  goto 323
+
+
+state 220
+	entry : SSUBROUTINE new_proc entryname . arglist  (13)
+	arglist : .  (22)
+
+	SLPAR  shift 187
+	SEOS  reduce 22
+
+	arglist  goto 324
+
+
+state 221
+	write : SWRITE end_spec in_ioctl .  (249)
+
+	.  reduce 249
+
+
+state 222
+	entry : type SFUNCTION new_proc . entryname arglist  (15)
+
+	SNAME  shift 101
+	.  error
+
+	entryname  goto 325
+	name  goto 103
+
+
+state 223
+	dcl : type name in_dcl . lengspec dims  (41)
+	lengspec : .  (56)
+
+	SSTAR  shift 138
+	SEOS  reduce 56
+	SLPAR  reduce 56
+	SCOMMA  reduce 56
+
+	lengspec  goto 326
+
+
+state 224
+	dcl : dcl SCOMMA name . lengspec dims  (42)
+	lengspec : .  (56)
+
+	SSTAR  shift 138
+	SEOS  reduce 56
+	SLPAR  reduce 56
+	SCOMMA  reduce 56
+
+	lengspec  goto 327
+
+
+state 225
+	common : common SCOMMA var .  (62)
+
+	.  reduce 62
+
+
+state 226
+	common : common opt_comma comblock . opt_comma var  (61)
+	opt_comma : .  (205)
+
+	SCOMMA  shift 135
+	SNAME  reduce 205
+
+	opt_comma  goto 328
+
+
+state 227
+	external : external SCOMMA name .  (66)
+
+	.  reduce 66
+
+
+state 228
+	intrinsic : intrinsic SCOMMA name .  (68)
+
+	.  reduce 68
+
+
+state 229
+	equivalence : equivalence SCOMMA equivset .  (70)
+
+	.  reduce 70
+
+
+state 230
+	data : data opt_comma datalist .  (75)
+
+	.  reduce 75
+
+
+state 231
+	implicit : implicit SCOMMA implist .  (113)
+
+	.  reduce 113
+
+
+state 232
+	lengspec : SSTAR SLPAR . SSTAR SRPAR  (58)
+	expr : SLPAR . expr SRPAR  (128)
+	complex_const : SLPAR . uexpr SCOMMA uexpr SRPAR  (166)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 329
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 302
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 303
+	simple_const  goto 216
+
+
+state 233
+	lengspec : SSTAR expr .  (57)
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SEOS  reduce 57
+	SNAME  reduce 57
+	SFUNCTION  reduce 57
+	SLPAR  reduce 57
+	SCOMMA  reduce 57
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 234
+	lhs : name SLPAR . opt_expr SCOLON opt_expr SRPAR  (153)
+	lhs : name SLPAR . funarglist SRPAR  (154)
+	lhs : name SLPAR . funarglist SRPAR SLPAR opt_expr SCOLON opt_expr SRPAR  (155)
+	funarglist : .  (123)
+	opt_expr : .  (156)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	SRPAR  reduce 123
+	SCOLON  reduce 156
+
+	name  goto 142
+	expr  goto 330
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	funarglist  goto 331
+	funargs  goto 332
+	uexpr  goto 215
+	simple_const  goto 216
+	opt_expr  goto 333
+
+
+state 235
+	iffable : let lhs SEQUALS . expr  (189)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 334
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 236
+	iffable : call SLPAR SRPAR .  (196)
+
+	.  reduce 196
+
+
+state 237
+	callarg : SSTAR . label  (211)
+
+	SICON  shift 171
+	.  error
+
+	label  goto 335
+	labelval  goto 185
+
+
+state 238
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+	callarg : expr .  (210)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SRPAR  reduce 210
+	SCOMMA  reduce 210
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 239
+	iffable : call SLPAR callarglist . SRPAR  (197)
+	callarglist : callarglist . SCOMMA callarg  (209)
+
+	SRPAR  shift 336
+	SCOMMA  shift 337
+	.  error
+
+
+state 240
+	callarglist : callarg .  (208)
+
+	.  reduce 208
+
+
+state 241
+	iffable : stop end_spec opt_expr .  (199)
+
+	.  reduce 199
+
+
+state 242
+	nameeq : SNAMEEQ .  (247)
+
+	.  reduce 247
+
+
+state 243
+	ioclause : SSTAR .  (244)
+
+	.  reduce 244
+
+
+state 244
+	fexpr : SLPAR fexpr . SRPAR  (171)
+	unpar_fexpr : fexpr . addop fexpr  (174)
+	unpar_fexpr : fexpr . SSTAR fexpr  (175)
+	unpar_fexpr : fexpr . SSLASH fexpr  (176)
+	unpar_fexpr : fexpr . SPOWER fexpr  (177)
+	unpar_fexpr : fexpr . SCONCAT fexpr  (179)
+	ioctl : SLPAR fexpr . SRPAR  (239)
+	ioclause : fexpr .  (243)
+
+	SRPAR  shift 338
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 249
+	SSLASH  shift 250
+	SPOWER  shift 251
+	SCONCAT  shift 252
+	SCOMMA  reduce 243
+
+	addop  goto 253
+
+
+state 245
+	ioctl : SLPAR ctllist . SRPAR  (240)
+	ctllist : ctllist . SCOMMA ioclause  (242)
+
+	SRPAR  shift 339
+	SCOMMA  shift 340
+	.  error
+
+
+state 246
+	ctllist : ioclause . SCOMMA ioclause  (241)
+
+	SCOMMA  shift 341
+	.  error
+
+
+state 247
+	ioclause : nameeq . expr  (245)
+	ioclause : nameeq . SSTAR  (246)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 342
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 343
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 248
+	unpar_fexpr : fexpr . addop fexpr  (174)
+	unpar_fexpr : fexpr . SSTAR fexpr  (175)
+	unpar_fexpr : fexpr . SSLASH fexpr  (176)
+	unpar_fexpr : fexpr . SPOWER fexpr  (177)
+	unpar_fexpr : addop fexpr .  (178)
+	unpar_fexpr : fexpr . SCONCAT fexpr  (179)
+
+	SPOWER  shift 251
+	SEOS  reduce 178
+	SRPAR  reduce 178
+	SCOMMA  reduce 178
+	SPLUS  reduce 178
+	SMINUS  reduce 178
+	SSTAR  reduce 178
+	SSLASH  reduce 178
+	SCONCAT  reduce 178
+
+	addop  goto 253
+
+
+state 249
+	unpar_fexpr : fexpr SSTAR . fexpr  (175)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 203
+	SPLUS  shift 153
+	SMINUS  shift 154
+	.  error
+
+	name  goto 142
+	lhs  goto 155
+	addop  goto 156
+	simple_const  goto 157
+	fexpr  goto 344
+	unpar_fexpr  goto 206
+
+
+state 250
+	unpar_fexpr : fexpr SSLASH . fexpr  (176)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 203
+	SPLUS  shift 153
+	SMINUS  shift 154
+	.  error
+
+	name  goto 142
+	lhs  goto 155
+	addop  goto 156
+	simple_const  goto 157
+	fexpr  goto 345
+	unpar_fexpr  goto 206
+
+
+state 251
+	unpar_fexpr : fexpr SPOWER . fexpr  (177)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 203
+	SPLUS  shift 153
+	SMINUS  shift 154
+	.  error
+
+	name  goto 142
+	lhs  goto 155
+	addop  goto 156
+	simple_const  goto 157
+	fexpr  goto 346
+	unpar_fexpr  goto 206
+
+
+state 252
+	unpar_fexpr : fexpr SCONCAT . fexpr  (179)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 203
+	SPLUS  shift 153
+	SMINUS  shift 154
+	.  error
+
+	name  goto 142
+	lhs  goto 155
+	addop  goto 156
+	simple_const  goto 157
+	fexpr  goto 347
+	unpar_fexpr  goto 206
+
+
+state 253
+	unpar_fexpr : fexpr addop . fexpr  (174)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 203
+	SPLUS  shift 153
+	SMINUS  shift 154
+	.  error
+
+	name  goto 142
+	lhs  goto 155
+	addop  goto 156
+	simple_const  goto 157
+	fexpr  goto 348
+	unpar_fexpr  goto 206
+
+
+state 254
+	unpar_fexpr : fexpr . addop fexpr  (174)
+	unpar_fexpr : fexpr . SSTAR fexpr  (175)
+	unpar_fexpr : fexpr . SSLASH fexpr  (176)
+	unpar_fexpr : fexpr . SPOWER fexpr  (177)
+	unpar_fexpr : fexpr . SCONCAT fexpr  (179)
+	ioctl : SLPAR fexpr . SRPAR  (239)
+	ioclause : fexpr .  (243)
+
+	SRPAR  shift 349
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 249
+	SSLASH  shift 250
+	SPOWER  shift 251
+	SCONCAT  shift 252
+	SCOMMA  reduce 243
+
+	addop  goto 253
+
+
+state 255
+	inelt : SLPAR . inlist SCOMMA dospec SRPAR  (255)
+
+	SNAME  shift 101
+	SLPAR  shift 255
+	.  error
+
+	name  goto 142
+	lhs  goto 257
+	inlist  goto 350
+	inelt  goto 259
+
+
+state 256
+	io1 : read ioctl SCOMMA . inlist  (224)
+
+	SNAME  shift 101
+	SLPAR  shift 255
+	.  error
+
+	name  goto 142
+	lhs  goto 257
+	inlist  goto 351
+	inelt  goto 259
+
+
+state 257
+	inelt : lhs .  (254)
+
+	.  reduce 254
+
+
+state 258
+	io1 : read ioctl inlist .  (222)
+	inlist : inlist . SCOMMA inelt  (253)
+
+	SCOMMA  shift 352
+	SEOS  reduce 222
+
+
+state 259
+	inlist : inelt .  (252)
+
+	.  reduce 252
+
+
+state 260
+	io1 : read infmt SCOMMA . inlist  (223)
+
+	SNAME  shift 101
+	SLPAR  shift 255
+	.  error
+
+	name  goto 142
+	lhs  goto 257
+	inlist  goto 353
+	inelt  goto 259
+
+
+state 261
+	expr : SLPAR . expr SRPAR  (128)
+	complex_const : SLPAR . uexpr SCOMMA uexpr SRPAR  (166)
+	other : SLPAR . uexpr SCOMMA dospec SRPAR  (266)
+	other : SLPAR . other SCOMMA dospec SRPAR  (267)
+	other : SLPAR . out2 SCOMMA dospec SRPAR  (268)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 261
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 302
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 263
+	uexpr  goto 354
+	simple_const  goto 216
+	other  goto 355
+	out2  goto 356
+
+
+state 262
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	.  error
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 263
+	expr : complex_const .  (129)
+	other : complex_const .  (265)
+
+	SEOS  reduce 265
+	SRPAR  reduce 129
+	SCOMMA  reduce 265
+	SPLUS  reduce 129
+	SMINUS  reduce 129
+	SSTAR  reduce 129
+	SSLASH  reduce 129
+	SPOWER  reduce 129
+	SCONCAT  reduce 129
+	SAND  reduce 129
+	SOR  reduce 129
+	SNEQV  reduce 129
+	SEQV  reduce 129
+	SEQ  reduce 129
+	SLT  reduce 129
+	SGT  reduce 129
+	SLE  reduce 129
+	SGE  reduce 129
+	SNE  reduce 129
+
+
+state 264
+	expr : uexpr .  (127)
+	outlist : uexpr .  (256)
+	out2 : uexpr . SCOMMA uexpr  (259)
+	out2 : uexpr . SCOMMA other  (260)
+
+	SCOMMA  shift 357
+	SEOS  reduce 256
+	SPLUS  reduce 127
+	SMINUS  reduce 127
+	SSTAR  reduce 127
+	SSLASH  reduce 127
+	SPOWER  reduce 127
+	SCONCAT  reduce 127
+	SAND  reduce 127
+	SOR  reduce 127
+	SNEQV  reduce 127
+	SEQV  reduce 127
+	SEQ  reduce 127
+	SLT  reduce 127
+	SGT  reduce 127
+	SLE  reduce 127
+	SGE  reduce 127
+	SNE  reduce 127
+
+
+state 265
+	io1 : write ioctl outlist .  (226)
+
+	.  reduce 226
+
+
+state 266
+	outlist : other .  (257)
+	out2 : other . SCOMMA uexpr  (261)
+	out2 : other . SCOMMA other  (262)
+
+	SCOMMA  shift 358
+	SEOS  reduce 257
+
+
+state 267
+	outlist : out2 .  (258)
+	out2 : out2 . SCOMMA uexpr  (263)
+	out2 : out2 . SCOMMA other  (264)
+
+	SCOMMA  shift 359
+	SEOS  reduce 258
+
+
+state 268
+	io1 : print SCOMMA outlist .  (228)
+
+	.  reduce 228
+
+
+state 269
+	iofmove : fmkwd end_spec in_ioctl .  (229)
+
+	.  reduce 229
+
+
+state 270
+	iofctl : ctlkwd end_spec in_ioctl .  (233)
+
+	.  reduce 233
+
+
+state 271
+	iffable : SASSIGN end_spec labelval STO . name  (190)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 360
+
+
+state 272
+	dims : SLPAR . dimlist SRPAR  (100)
+	$$2 : .  (101)
+
+	.  reduce 101
+
+	dimlist  goto 361
+	$$2  goto 362
+
+
+state 273
+	var : name dims .  (94)
+
+	.  reduce 94
+
+
+state 274
+	common : SCOMMON in_dcl comblock var .  (60)
+
+	.  reduce 60
+
+
+state 275
+	datavar : SLPAR datavarlist . SCOMMA dospec SRPAR  (96)
+	datavarlist : datavarlist . SCOMMA datavar  (98)
+
+	SCOMMA  shift 363
+	.  error
+
+
+state 276
+	datavarlist : datavarlist SCOMMA . datavar  (98)
+
+	SNAME  shift 101
+	SLPAR  shift 179
+	.  error
+
+	name  goto 142
+	lhs  goto 180
+	datavar  goto 364
+
+
+state 277
+	datalist : datavarlist SSLASH . vallist SSLASH  (77)
+	$$1 : .  (78)
+
+	.  reduce 78
+
+	vallist  goto 365
+	$$1  goto 366
+
+
+state 278
+	dospec : name . SEQUALS exprlist  (188)
+
+	SEQUALS  shift 367
+	.  error
+
+
+state 279
+	exec : SDO end_spec label dospec .  (181)
+
+	.  reduce 181
+
+
+state 280
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+	exec : SELSEIF end_spec SLPAR expr . SRPAR STHEN  (184)
+
+	SRPAR  shift 368
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	.  error
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 281
+	arglist : SLPAR SRPAR .  (23)
+
+	.  reduce 23
+
+
+state 282
+	arg : SSTAR .  (28)
+
+	.  reduce 28
+
+
+state 283
+	arg : name .  (27)
+
+	.  reduce 27
+
+
+state 284
+	arglist : SLPAR args . SRPAR  (24)
+	args : args . SCOMMA arg  (26)
+
+	SRPAR  shift 369
+	SCOMMA  shift 370
+	.  error
+
+
+state 285
+	args : arg .  (25)
+
+	.  reduce 25
+
+
+state 286
+	equivset : SLPAR equivlist . SRPAR  (71)
+	equivlist : equivlist . SCOMMA lhs  (73)
+
+	SRPAR  shift 371
+	SCOMMA  shift 372
+	.  error
+
+
+state 287
+	equivlist : lhs .  (72)
+
+	.  reduce 72
+
+
+state 288
+	entry : SFUNCTION new_proc entryname arglist .  (14)
+
+	.  reduce 14
+
+
+state 289
+	goto : SASGOTO end_spec name opt_comma . SLPAR labellist SRPAR  (203)
+
+	SLPAR  shift 373
+	.  error
+
+
+state 290
+	labellist : labellist . SCOMMA label  (109)
+	goto : SCOMPGOTO end_spec SLPAR labellist . SRPAR opt_comma expr  (204)
+
+	SRPAR  shift 374
+	SCOMMA  shift 375
+	.  error
+
+
+state 291
+	labellist : label .  (108)
+
+	.  reduce 108
+
+
+state 292
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+	iffable : SARITHIF end_spec SLPAR expr . SRPAR label SCOMMA label SCOMMA label  (194)
+
+	SRPAR  shift 376
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	.  error
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 293
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+	logif : SLOGIF end_spec SLPAR expr . SRPAR  (187)
+
+	SRPAR  shift 377
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	.  error
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 294
+	implist : imptype SLPAR . letgroups SRPAR  (114)
+
+	SNAME  shift 378
+	.  error
+
+	letgroups  goto 379
+	letgroup  goto 380
+	letter  goto 381
+
+
+state 295
+	imptype : $$3 type .  (116)
+
+	.  reduce 116
+
+
+state 296
+	paramitem : name . SEQUALS expr  (93)
+
+	SEQUALS  shift 382
+	.  error
+
+
+state 297
+	spec : SPARAM in_dcl SLPAR paramlist . SRPAR  (40)
+	paramlist : paramlist . SCOMMA paramitem  (92)
+
+	SRPAR  shift 383
+	SCOMMA  shift 384
+	.  error
+
+
+state 298
+	paramlist : paramitem .  (91)
+
+	.  reduce 91
+
+
+state 299
+	fexpr : SLPAR fexpr . SRPAR  (171)
+	unpar_fexpr : fexpr . addop fexpr  (174)
+	unpar_fexpr : fexpr . SSTAR fexpr  (175)
+	unpar_fexpr : fexpr . SSLASH fexpr  (176)
+	unpar_fexpr : fexpr . SPOWER fexpr  (177)
+	unpar_fexpr : fexpr . SCONCAT fexpr  (179)
+
+	SRPAR  shift 385
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 249
+	SSLASH  shift 250
+	SPOWER  shift 251
+	SCONCAT  shift 252
+	.  error
+
+	addop  goto 253
+
+
+state 300
+	print : SPRINT end_spec SSTAR in_ioctl .  (251)
+
+	.  reduce 251
+
+
+state 301
+	print : SPRINT end_spec fexpr in_ioctl .  (250)
+
+	.  reduce 250
+
+
+state 302
+	expr : SLPAR expr . SRPAR  (128)
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SRPAR  shift 386
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	.  error
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 303
+	expr : uexpr .  (127)
+	complex_const : SLPAR uexpr . SCOMMA uexpr SRPAR  (166)
+
+	SCOMMA  shift 387
+	SRPAR  reduce 127
+	SPLUS  reduce 127
+	SMINUS  reduce 127
+	SSTAR  reduce 127
+	SSLASH  reduce 127
+	SPOWER  reduce 127
+	SCONCAT  reduce 127
+	SAND  reduce 127
+	SOR  reduce 127
+	SNEQV  reduce 127
+	SEQV  reduce 127
+	SEQ  reduce 127
+	SLT  reduce 127
+	SGT  reduce 127
+	SLE  reduce 127
+	SGE  reduce 127
+	SNE  reduce 127
+
+
+state 304
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : SNOT expr .  (142)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SEOS  reduce 142
+	SNAME  reduce 142
+	SFUNCTION  reduce 142
+	SLPAR  reduce 142
+	SRPAR  reduce 142
+	SCOLON  reduce 142
+	SCOMMA  reduce 142
+	SAND  reduce 142
+	SOR  reduce 142
+	SNEQV  reduce 142
+	SEQV  reduce 142
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 305
+	uexpr : expr SSTAR . expr  (133)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 388
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 306
+	uexpr : expr SSLASH . expr  (134)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 389
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 307
+	uexpr : expr SPOWER . expr  (135)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 390
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 308
+	uexpr : expr SCONCAT . expr  (143)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 391
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 309
+	uexpr : expr SAND . expr  (141)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 392
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 310
+	uexpr : expr SOR . expr  (140)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 393
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 311
+	uexpr : expr SNEQV . expr  (139)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 394
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 312
+	uexpr : expr SEQV . expr  (138)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 395
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 313
+	relop : SEQ .  (146)
+
+	.  reduce 146
+
+
+state 314
+	relop : SLT .  (148)
+
+	.  reduce 148
+
+
+state 315
+	relop : SGT .  (147)
+
+	.  reduce 147
+
+
+state 316
+	relop : SLE .  (150)
+
+	.  reduce 150
+
+
+state 317
+	relop : SGE .  (149)
+
+	.  reduce 149
+
+
+state 318
+	relop : SNE .  (151)
+
+	.  reduce 151
+
+
+state 319
+	uexpr : expr addop . expr  (132)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 396
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 320
+	uexpr : expr relop . expr  (137)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 397
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 321
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : addop expr .  (136)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SPOWER  shift 307
+	SEOS  reduce 136
+	SNAME  reduce 136
+	SFUNCTION  reduce 136
+	SLPAR  reduce 136
+	SRPAR  reduce 136
+	SCOLON  reduce 136
+	SCOMMA  reduce 136
+	SPLUS  reduce 136
+	SMINUS  reduce 136
+	SSTAR  reduce 136
+	SSLASH  reduce 136
+	SCONCAT  reduce 136
+	SAND  reduce 136
+	SOR  reduce 136
+	SNEQV  reduce 136
+	SEQV  reduce 136
+	SEQ  reduce 136
+	SLT  reduce 136
+	SGT  reduce 136
+	SLE  reduce 136
+	SGE  reduce 136
+	SNE  reduce 136
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 322
+	comblock : SSLASH SNAME SSLASH .  (64)
+
+	.  reduce 64
+
+
+state 323
+	savelist : savelist SCOMMA saveitem .  (88)
+
+	.  reduce 88
+
+
+state 324
+	entry : SSUBROUTINE new_proc entryname arglist .  (13)
+
+	.  reduce 13
+
+
+state 325
+	entry : type SFUNCTION new_proc entryname . arglist  (15)
+	arglist : .  (22)
+
+	SLPAR  shift 187
+	SEOS  reduce 22
+
+	arglist  goto 398
+
+
+state 326
+	dcl : type name in_dcl lengspec . dims  (41)
+	dims : .  (99)
+
+	SLPAR  shift 272
+	SEOS  reduce 99
+	SCOMMA  reduce 99
+
+	dims  goto 399
+
+
+state 327
+	dcl : dcl SCOMMA name lengspec . dims  (42)
+	dims : .  (99)
+
+	SLPAR  shift 272
+	SEOS  reduce 99
+	SCOMMA  reduce 99
+
+	dims  goto 400
+
+
+state 328
+	common : common opt_comma comblock opt_comma . var  (61)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 176
+	var  goto 401
+
+
+state 329
+	lengspec : SSTAR SLPAR SSTAR . SRPAR  (58)
+
+	SRPAR  shift 402
+	.  error
+
+
+state 330
+	funargs : expr .  (125)
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+	opt_expr : expr .  (157)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SRPAR  reduce 125
+	SCOLON  reduce 157
+	SCOMMA  reduce 125
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 331
+	lhs : name SLPAR funarglist . SRPAR  (154)
+	lhs : name SLPAR funarglist . SRPAR SLPAR opt_expr SCOLON opt_expr SRPAR  (155)
+
+	SRPAR  shift 403
+	.  error
+
+
+state 332
+	funarglist : funargs .  (124)
+	funargs : funargs . SCOMMA expr  (126)
+
+	SCOMMA  shift 404
+	SRPAR  reduce 124
+
+
+state 333
+	lhs : name SLPAR opt_expr . SCOLON opt_expr SRPAR  (153)
+
+	SCOLON  shift 405
+	.  error
+
+
+state 334
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+	iffable : let lhs SEQUALS expr .  (189)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SEOS  reduce 189
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 335
+	callarg : SSTAR label .  (211)
+
+	.  reduce 211
+
+
+state 336
+	iffable : call SLPAR callarglist SRPAR .  (197)
+
+	.  reduce 197
+
+
+state 337
+	callarglist : callarglist SCOMMA . callarg  (209)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 237
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 238
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+	callarg  goto 406
+
+
+state 338
+	fexpr : SLPAR fexpr SRPAR .  (171)
+	ioctl : SLPAR fexpr SRPAR .  (239)
+
+	SEOS  reduce 239
+	SNAME  reduce 239
+	SLPAR  reduce 239
+	SCOMMA  reduce 239
+	SPLUS  reduce 171
+	SMINUS  reduce 171
+	SSTAR  reduce 171
+	SSLASH  reduce 171
+	SPOWER  reduce 171
+	SCONCAT  reduce 171
+
+
+state 339
+	ioctl : SLPAR ctllist SRPAR .  (240)
+
+	.  reduce 240
+
+
+state 340
+	ctllist : ctllist SCOMMA . ioclause  (242)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SNAMEEQ  shift 242
+	SLPAR  shift 203
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 243
+	.  error
+
+	name  goto 142
+	lhs  goto 155
+	addop  goto 156
+	simple_const  goto 157
+	fexpr  goto 407
+	unpar_fexpr  goto 206
+	ioclause  goto 408
+	nameeq  goto 247
+
+
+state 341
+	ctllist : ioclause SCOMMA . ioclause  (241)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SNAMEEQ  shift 242
+	SLPAR  shift 203
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 243
+	.  error
+
+	name  goto 142
+	lhs  goto 155
+	addop  goto 156
+	simple_const  goto 157
+	fexpr  goto 407
+	unpar_fexpr  goto 206
+	ioclause  goto 409
+	nameeq  goto 247
+
+
+state 342
+	ioclause : nameeq SSTAR .  (246)
+
+	.  reduce 246
+
+
+state 343
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+	ioclause : nameeq expr .  (245)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SRPAR  reduce 245
+	SCOMMA  reduce 245
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 344
+	unpar_fexpr : fexpr . addop fexpr  (174)
+	unpar_fexpr : fexpr . SSTAR fexpr  (175)
+	unpar_fexpr : fexpr SSTAR fexpr .  (175)
+	unpar_fexpr : fexpr . SSLASH fexpr  (176)
+	unpar_fexpr : fexpr . SPOWER fexpr  (177)
+	unpar_fexpr : fexpr . SCONCAT fexpr  (179)
+
+	SPOWER  shift 251
+	SEOS  reduce 175
+	SRPAR  reduce 175
+	SCOMMA  reduce 175
+	SPLUS  reduce 175
+	SMINUS  reduce 175
+	SSTAR  reduce 175
+	SSLASH  reduce 175
+	SCONCAT  reduce 175
+
+	addop  goto 253
+
+
+state 345
+	unpar_fexpr : fexpr . addop fexpr  (174)
+	unpar_fexpr : fexpr . SSTAR fexpr  (175)
+	unpar_fexpr : fexpr . SSLASH fexpr  (176)
+	unpar_fexpr : fexpr SSLASH fexpr .  (176)
+	unpar_fexpr : fexpr . SPOWER fexpr  (177)
+	unpar_fexpr : fexpr . SCONCAT fexpr  (179)
+
+	SPOWER  shift 251
+	SEOS  reduce 176
+	SRPAR  reduce 176
+	SCOMMA  reduce 176
+	SPLUS  reduce 176
+	SMINUS  reduce 176
+	SSTAR  reduce 176
+	SSLASH  reduce 176
+	SCONCAT  reduce 176
+
+	addop  goto 253
+
+
+state 346
+	unpar_fexpr : fexpr . addop fexpr  (174)
+	unpar_fexpr : fexpr . SSTAR fexpr  (175)
+	unpar_fexpr : fexpr . SSLASH fexpr  (176)
+	unpar_fexpr : fexpr . SPOWER fexpr  (177)
+	unpar_fexpr : fexpr SPOWER fexpr .  (177)
+	unpar_fexpr : fexpr . SCONCAT fexpr  (179)
+
+	SPOWER  shift 251
+	SEOS  reduce 177
+	SRPAR  reduce 177
+	SCOMMA  reduce 177
+	SPLUS  reduce 177
+	SMINUS  reduce 177
+	SSTAR  reduce 177
+	SSLASH  reduce 177
+	SCONCAT  reduce 177
+
+	addop  goto 253
+
+
+state 347
+	unpar_fexpr : fexpr . addop fexpr  (174)
+	unpar_fexpr : fexpr . SSTAR fexpr  (175)
+	unpar_fexpr : fexpr . SSLASH fexpr  (176)
+	unpar_fexpr : fexpr . SPOWER fexpr  (177)
+	unpar_fexpr : fexpr . SCONCAT fexpr  (179)
+	unpar_fexpr : fexpr SCONCAT fexpr .  (179)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 249
+	SSLASH  shift 250
+	SPOWER  shift 251
+	SEOS  reduce 179
+	SRPAR  reduce 179
+	SCOMMA  reduce 179
+	SCONCAT  reduce 179
+
+	addop  goto 253
+
+
+state 348
+	unpar_fexpr : fexpr . addop fexpr  (174)
+	unpar_fexpr : fexpr addop fexpr .  (174)
+	unpar_fexpr : fexpr . SSTAR fexpr  (175)
+	unpar_fexpr : fexpr . SSLASH fexpr  (176)
+	unpar_fexpr : fexpr . SPOWER fexpr  (177)
+	unpar_fexpr : fexpr . SCONCAT fexpr  (179)
+
+	SSTAR  shift 249
+	SSLASH  shift 250
+	SPOWER  shift 251
+	SEOS  reduce 174
+	SRPAR  reduce 174
+	SCOMMA  reduce 174
+	SPLUS  reduce 174
+	SMINUS  reduce 174
+	SCONCAT  reduce 174
+
+	addop  goto 253
+
+
+state 349
+	ioctl : SLPAR fexpr SRPAR .  (239)
+
+	.  reduce 239
+
+
+state 350
+	inlist : inlist . SCOMMA inelt  (253)
+	inelt : SLPAR inlist . SCOMMA dospec SRPAR  (255)
+
+	SCOMMA  shift 410
+	.  error
+
+
+state 351
+	io1 : read ioctl SCOMMA inlist .  (224)
+	inlist : inlist . SCOMMA inelt  (253)
+
+	SCOMMA  shift 352
+	SEOS  reduce 224
+
+
+state 352
+	inlist : inlist SCOMMA . inelt  (253)
+
+	SNAME  shift 101
+	SLPAR  shift 255
+	.  error
+
+	name  goto 142
+	lhs  goto 257
+	inelt  goto 411
+
+
+state 353
+	io1 : read infmt SCOMMA inlist .  (223)
+	inlist : inlist . SCOMMA inelt  (253)
+
+	SCOMMA  shift 352
+	SEOS  reduce 223
+
+
+state 354
+	expr : uexpr .  (127)
+	complex_const : SLPAR uexpr . SCOMMA uexpr SRPAR  (166)
+	out2 : uexpr . SCOMMA uexpr  (259)
+	out2 : uexpr . SCOMMA other  (260)
+	other : SLPAR uexpr . SCOMMA dospec SRPAR  (266)
+
+	SCOMMA  shift 412
+	SRPAR  reduce 127
+	SPLUS  reduce 127
+	SMINUS  reduce 127
+	SSTAR  reduce 127
+	SSLASH  reduce 127
+	SPOWER  reduce 127
+	SCONCAT  reduce 127
+	SAND  reduce 127
+	SOR  reduce 127
+	SNEQV  reduce 127
+	SEQV  reduce 127
+	SEQ  reduce 127
+	SLT  reduce 127
+	SGT  reduce 127
+	SLE  reduce 127
+	SGE  reduce 127
+	SNE  reduce 127
+
+
+state 355
+	out2 : other . SCOMMA uexpr  (261)
+	out2 : other . SCOMMA other  (262)
+	other : SLPAR other . SCOMMA dospec SRPAR  (267)
+
+	SCOMMA  shift 413
+	.  error
+
+
+state 356
+	out2 : out2 . SCOMMA uexpr  (263)
+	out2 : out2 . SCOMMA other  (264)
+	other : SLPAR out2 . SCOMMA dospec SRPAR  (268)
+
+	SCOMMA  shift 414
+	.  error
+
+
+state 357
+	out2 : uexpr SCOMMA . uexpr  (259)
+	out2 : uexpr SCOMMA . other  (260)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 261
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 262
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 263
+	uexpr  goto 415
+	simple_const  goto 216
+	other  goto 416
+
+
+state 358
+	out2 : other SCOMMA . uexpr  (261)
+	out2 : other SCOMMA . other  (262)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 261
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 262
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 263
+	uexpr  goto 417
+	simple_const  goto 216
+	other  goto 418
+
+
+state 359
+	out2 : out2 SCOMMA . uexpr  (263)
+	out2 : out2 SCOMMA . other  (264)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 261
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 262
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 263
+	uexpr  goto 419
+	simple_const  goto 216
+	other  goto 420
+
+
+state 360
+	iffable : SASSIGN end_spec labelval STO name .  (190)
+
+	.  reduce 190
+
+
+state 361
+	dims : SLPAR dimlist . SRPAR  (100)
+	dimlist : dimlist . SCOMMA dim  (103)
+
+	SRPAR  shift 421
+	SCOMMA  shift 422
+	.  error
+
+
+state 362
+	dimlist : $$2 . dim  (102)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 423
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 424
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	dim  goto 425
+	ubound  goto 426
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 363
+	datavar : SLPAR datavarlist SCOMMA . dospec SRPAR  (96)
+	datavarlist : datavarlist SCOMMA . datavar  (98)
+
+	SNAME  shift 101
+	SLPAR  shift 179
+	.  error
+
+	name  goto 427
+	lhs  goto 180
+	datavar  goto 364
+	dospec  goto 428
+
+
+state 364
+	datavarlist : datavarlist SCOMMA datavar .  (98)
+
+	.  reduce 98
+
+
+state 365
+	datalist : datavarlist SSLASH vallist . SSLASH  (77)
+	vallist : vallist . SCOMMA val  (80)
+
+	SCOMMA  shift 429
+	SSLASH  shift 430
+	.  error
+
+
+state 366
+	vallist : $$1 . val  (79)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	SBITCON  shift 431
+	SOCTCON  shift 432
+	SHEXCON  shift 433
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 434
+	SPLUS  shift 153
+	SMINUS  shift 154
+	.  error
+
+	name  goto 435
+	val  goto 436
+	value  goto 437
+	simple  goto 438
+	addop  goto 439
+	complex_const  goto 440
+	bit_const  goto 441
+	simple_const  goto 442
+
+
+state 367
+	dospec : name SEQUALS . exprlist  (188)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 443
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+	exprlist  goto 444
+
+
+state 368
+	exec : SELSEIF end_spec SLPAR expr SRPAR . STHEN  (184)
+
+	STHEN  shift 445
+	.  error
+
+
+state 369
+	arglist : SLPAR args SRPAR .  (24)
+
+	.  reduce 24
+
+
+state 370
+	args : args SCOMMA . arg  (26)
+
+	SNAME  shift 101
+	SSTAR  shift 282
+	.  error
+
+	name  goto 283
+	arg  goto 446
+
+
+state 371
+	equivset : SLPAR equivlist SRPAR .  (71)
+
+	.  reduce 71
+
+
+state 372
+	equivlist : equivlist SCOMMA . lhs  (73)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 142
+	lhs  goto 447
+
+
+state 373
+	goto : SASGOTO end_spec name opt_comma SLPAR . labellist SRPAR  (203)
+
+	SICON  shift 171
+	.  error
+
+	labellist  goto 448
+	label  goto 291
+	labelval  goto 185
+
+
+state 374
+	goto : SCOMPGOTO end_spec SLPAR labellist SRPAR . opt_comma expr  (204)
+	opt_comma : .  (205)
+
+	SCOMMA  shift 135
+	SHOLLERITH  reduce 205
+	SICON  reduce 205
+	SRCON  reduce 205
+	SDCON  reduce 205
+	STRUE  reduce 205
+	SFALSE  reduce 205
+	SNAME  reduce 205
+	SLPAR  reduce 205
+	SPLUS  reduce 205
+	SMINUS  reduce 205
+	SNOT  reduce 205
+
+	opt_comma  goto 449
+
+
+state 375
+	labellist : labellist SCOMMA . label  (109)
+
+	SICON  shift 171
+	.  error
+
+	label  goto 450
+	labelval  goto 185
+
+
+state 376
+	iffable : SARITHIF end_spec SLPAR expr SRPAR . label SCOMMA label SCOMMA label  (194)
+
+	SICON  shift 171
+	.  error
+
+	label  goto 451
+	labelval  goto 185
+
+
+state 377
+	logif : SLOGIF end_spec SLPAR expr SRPAR .  (187)
+
+	.  reduce 187
+
+
+state 378
+	letter : SNAME .  (121)
+
+	.  reduce 121
+
+
+state 379
+	implist : imptype SLPAR letgroups . SRPAR  (114)
+	letgroups : letgroups . SCOMMA letgroup  (118)
+
+	SRPAR  shift 452
+	SCOMMA  shift 453
+	.  error
+
+
+state 380
+	letgroups : letgroup .  (117)
+
+	.  reduce 117
+
+
+state 381
+	letgroup : letter .  (119)
+	letgroup : letter . SMINUS letter  (120)
+
+	SMINUS  shift 454
+	SRPAR  reduce 119
+	SCOMMA  reduce 119
+
+
+state 382
+	paramitem : name SEQUALS . expr  (93)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 455
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 383
+	spec : SPARAM in_dcl SLPAR paramlist SRPAR .  (40)
+
+	.  reduce 40
+
+
+state 384
+	paramlist : paramlist SCOMMA . paramitem  (92)
+
+	SNAME  shift 101
+	.  error
+
+	name  goto 296
+	paramitem  goto 456
+
+
+state 385
+	fexpr : SLPAR fexpr SRPAR .  (171)
+
+	.  reduce 171
+
+
+state 386
+	expr : SLPAR expr SRPAR .  (128)
+
+	.  reduce 128
+
+
+state 387
+	complex_const : SLPAR uexpr SCOMMA . uexpr SRPAR  (166)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 262
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 457
+	simple_const  goto 216
+
+
+state 388
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr SSTAR expr .  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SPOWER  shift 307
+	SEOS  reduce 133
+	SNAME  reduce 133
+	SFUNCTION  reduce 133
+	SLPAR  reduce 133
+	SRPAR  reduce 133
+	SCOLON  reduce 133
+	SCOMMA  reduce 133
+	SPLUS  reduce 133
+	SMINUS  reduce 133
+	SSTAR  reduce 133
+	SSLASH  reduce 133
+	SCONCAT  reduce 133
+	SAND  reduce 133
+	SOR  reduce 133
+	SNEQV  reduce 133
+	SEQV  reduce 133
+	SEQ  reduce 133
+	SLT  reduce 133
+	SGT  reduce 133
+	SLE  reduce 133
+	SGE  reduce 133
+	SNE  reduce 133
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 389
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr SSLASH expr .  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SPOWER  shift 307
+	SEOS  reduce 134
+	SNAME  reduce 134
+	SFUNCTION  reduce 134
+	SLPAR  reduce 134
+	SRPAR  reduce 134
+	SCOLON  reduce 134
+	SCOMMA  reduce 134
+	SPLUS  reduce 134
+	SMINUS  reduce 134
+	SSTAR  reduce 134
+	SSLASH  reduce 134
+	SCONCAT  reduce 134
+	SAND  reduce 134
+	SOR  reduce 134
+	SNEQV  reduce 134
+	SEQV  reduce 134
+	SEQ  reduce 134
+	SLT  reduce 134
+	SGT  reduce 134
+	SLE  reduce 134
+	SGE  reduce 134
+	SNE  reduce 134
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 390
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr SPOWER expr .  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SPOWER  shift 307
+	SEOS  reduce 135
+	SNAME  reduce 135
+	SFUNCTION  reduce 135
+	SLPAR  reduce 135
+	SRPAR  reduce 135
+	SCOLON  reduce 135
+	SCOMMA  reduce 135
+	SPLUS  reduce 135
+	SMINUS  reduce 135
+	SSTAR  reduce 135
+	SSLASH  reduce 135
+	SCONCAT  reduce 135
+	SAND  reduce 135
+	SOR  reduce 135
+	SNEQV  reduce 135
+	SEQV  reduce 135
+	SEQ  reduce 135
+	SLT  reduce 135
+	SGT  reduce 135
+	SLE  reduce 135
+	SGE  reduce 135
+	SNE  reduce 135
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 391
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+	uexpr : expr SCONCAT expr .  (143)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SEOS  reduce 143
+	SNAME  reduce 143
+	SFUNCTION  reduce 143
+	SLPAR  reduce 143
+	SRPAR  reduce 143
+	SCOLON  reduce 143
+	SCOMMA  reduce 143
+	SCONCAT  reduce 143
+	SAND  reduce 143
+	SOR  reduce 143
+	SNEQV  reduce 143
+	SEQV  reduce 143
+	SEQ  reduce 143
+	SLT  reduce 143
+	SGT  reduce 143
+	SLE  reduce 143
+	SGE  reduce 143
+	SNE  reduce 143
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 392
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr SAND expr .  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SEOS  reduce 141
+	SNAME  reduce 141
+	SFUNCTION  reduce 141
+	SLPAR  reduce 141
+	SRPAR  reduce 141
+	SCOLON  reduce 141
+	SCOMMA  reduce 141
+	SAND  reduce 141
+	SOR  reduce 141
+	SNEQV  reduce 141
+	SEQV  reduce 141
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 393
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr SOR expr .  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SEOS  reduce 140
+	SNAME  reduce 140
+	SFUNCTION  reduce 140
+	SLPAR  reduce 140
+	SRPAR  reduce 140
+	SCOLON  reduce 140
+	SCOMMA  reduce 140
+	SOR  reduce 140
+	SNEQV  reduce 140
+	SEQV  reduce 140
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 394
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr SNEQV expr .  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SEOS  reduce 139
+	SNAME  reduce 139
+	SFUNCTION  reduce 139
+	SLPAR  reduce 139
+	SRPAR  reduce 139
+	SCOLON  reduce 139
+	SCOMMA  reduce 139
+	SNEQV  reduce 139
+	SEQV  reduce 139
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 395
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr SEQV expr .  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SEOS  reduce 138
+	SNAME  reduce 138
+	SFUNCTION  reduce 138
+	SLPAR  reduce 138
+	SRPAR  reduce 138
+	SCOLON  reduce 138
+	SCOMMA  reduce 138
+	SNEQV  reduce 138
+	SEQV  reduce 138
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 396
+	uexpr : expr . addop expr  (132)
+	uexpr : expr addop expr .  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SEOS  reduce 132
+	SNAME  reduce 132
+	SFUNCTION  reduce 132
+	SLPAR  reduce 132
+	SRPAR  reduce 132
+	SCOLON  reduce 132
+	SCOMMA  reduce 132
+	SPLUS  reduce 132
+	SMINUS  reduce 132
+	SCONCAT  reduce 132
+	SAND  reduce 132
+	SOR  reduce 132
+	SNEQV  reduce 132
+	SEQV  reduce 132
+	SEQ  reduce 132
+	SLT  reduce 132
+	SGT  reduce 132
+	SLE  reduce 132
+	SGE  reduce 132
+	SNE  reduce 132
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 397
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr relop expr .  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SEOS  reduce 137
+	SNAME  reduce 137
+	SFUNCTION  reduce 137
+	SLPAR  reduce 137
+	SRPAR  reduce 137
+	SCOLON  reduce 137
+	SCOMMA  reduce 137
+	SAND  reduce 137
+	SOR  reduce 137
+	SNEQV  reduce 137
+	SEQV  reduce 137
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 398
+	entry : type SFUNCTION new_proc entryname arglist .  (15)
+
+	.  reduce 15
+
+
+state 399
+	dcl : type name in_dcl lengspec dims .  (41)
+
+	.  reduce 41
+
+
+state 400
+	dcl : dcl SCOMMA name lengspec dims .  (42)
+
+	.  reduce 42
+
+
+state 401
+	common : common opt_comma comblock opt_comma var .  (61)
+
+	.  reduce 61
+
+
+state 402
+	lengspec : SSTAR SLPAR SSTAR SRPAR .  (58)
+
+	.  reduce 58
+
+
+403: shift/reduce conflict (shift 458, reduce 154) on SLPAR
+state 403
+	lhs : name SLPAR funarglist SRPAR .  (154)
+	lhs : name SLPAR funarglist SRPAR . SLPAR opt_expr SCOLON opt_expr SRPAR  (155)
+
+	SLPAR  shift 458
+	SEOS  reduce 154
+	SNAME  reduce 154
+	SFUNCTION  reduce 154
+	SRPAR  reduce 154
+	SEQUALS  reduce 154
+	SCOLON  reduce 154
+	SCOMMA  reduce 154
+	SPLUS  reduce 154
+	SMINUS  reduce 154
+	SSTAR  reduce 154
+	SSLASH  reduce 154
+	SPOWER  reduce 154
+	SCONCAT  reduce 154
+	SAND  reduce 154
+	SOR  reduce 154
+	SNEQV  reduce 154
+	SEQV  reduce 154
+	SEQ  reduce 154
+	SLT  reduce 154
+	SGT  reduce 154
+	SLE  reduce 154
+	SGE  reduce 154
+	SNE  reduce 154
+
+
+state 404
+	funargs : funargs SCOMMA . expr  (126)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 459
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 405
+	lhs : name SLPAR opt_expr SCOLON . opt_expr SRPAR  (153)
+	opt_expr : .  (156)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	SRPAR  reduce 156
+
+	name  goto 142
+	expr  goto 211
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+	opt_expr  goto 460
+
+
+state 406
+	callarglist : callarglist SCOMMA callarg .  (209)
+
+	.  reduce 209
+
+
+state 407
+	unpar_fexpr : fexpr . addop fexpr  (174)
+	unpar_fexpr : fexpr . SSTAR fexpr  (175)
+	unpar_fexpr : fexpr . SSLASH fexpr  (176)
+	unpar_fexpr : fexpr . SPOWER fexpr  (177)
+	unpar_fexpr : fexpr . SCONCAT fexpr  (179)
+	ioclause : fexpr .  (243)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 249
+	SSLASH  shift 250
+	SPOWER  shift 251
+	SCONCAT  shift 252
+	SRPAR  reduce 243
+	SCOMMA  reduce 243
+
+	addop  goto 253
+
+
+state 408
+	ctllist : ctllist SCOMMA ioclause .  (242)
+
+	.  reduce 242
+
+
+state 409
+	ctllist : ioclause SCOMMA ioclause .  (241)
+
+	.  reduce 241
+
+
+state 410
+	inlist : inlist SCOMMA . inelt  (253)
+	inelt : SLPAR inlist SCOMMA . dospec SRPAR  (255)
+
+	SNAME  shift 101
+	SLPAR  shift 255
+	.  error
+
+	name  goto 427
+	lhs  goto 257
+	dospec  goto 461
+	inelt  goto 411
+
+
+state 411
+	inlist : inlist SCOMMA inelt .  (253)
+
+	.  reduce 253
+
+
+state 412
+	complex_const : SLPAR uexpr SCOMMA . uexpr SRPAR  (166)
+	out2 : uexpr SCOMMA . uexpr  (259)
+	out2 : uexpr SCOMMA . other  (260)
+	other : SLPAR uexpr SCOMMA . dospec SRPAR  (266)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 261
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 427
+	expr  goto 262
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 263
+	dospec  goto 462
+	uexpr  goto 463
+	simple_const  goto 216
+	other  goto 416
+
+
+state 413
+	out2 : other SCOMMA . uexpr  (261)
+	out2 : other SCOMMA . other  (262)
+	other : SLPAR other SCOMMA . dospec SRPAR  (267)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 261
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 427
+	expr  goto 262
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 263
+	dospec  goto 464
+	uexpr  goto 417
+	simple_const  goto 216
+	other  goto 418
+
+
+state 414
+	out2 : out2 SCOMMA . uexpr  (263)
+	out2 : out2 SCOMMA . other  (264)
+	other : SLPAR out2 SCOMMA . dospec SRPAR  (268)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 261
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 427
+	expr  goto 262
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 263
+	dospec  goto 465
+	uexpr  goto 419
+	simple_const  goto 216
+	other  goto 420
+
+
+state 415
+	expr : uexpr .  (127)
+	out2 : uexpr SCOMMA uexpr .  (259)
+
+	SEOS  reduce 259
+	SCOMMA  reduce 259
+	SPLUS  reduce 127
+	SMINUS  reduce 127
+	SSTAR  reduce 127
+	SSLASH  reduce 127
+	SPOWER  reduce 127
+	SCONCAT  reduce 127
+	SAND  reduce 127
+	SOR  reduce 127
+	SNEQV  reduce 127
+	SEQV  reduce 127
+	SEQ  reduce 127
+	SLT  reduce 127
+	SGT  reduce 127
+	SLE  reduce 127
+	SGE  reduce 127
+	SNE  reduce 127
+
+
+state 416
+	out2 : uexpr SCOMMA other .  (260)
+
+	.  reduce 260
+
+
+state 417
+	expr : uexpr .  (127)
+	out2 : other SCOMMA uexpr .  (261)
+
+	SEOS  reduce 261
+	SCOMMA  reduce 261
+	SPLUS  reduce 127
+	SMINUS  reduce 127
+	SSTAR  reduce 127
+	SSLASH  reduce 127
+	SPOWER  reduce 127
+	SCONCAT  reduce 127
+	SAND  reduce 127
+	SOR  reduce 127
+	SNEQV  reduce 127
+	SEQV  reduce 127
+	SEQ  reduce 127
+	SLT  reduce 127
+	SGT  reduce 127
+	SLE  reduce 127
+	SGE  reduce 127
+	SNE  reduce 127
+
+
+state 418
+	out2 : other SCOMMA other .  (262)
+
+	.  reduce 262
+
+
+state 419
+	expr : uexpr .  (127)
+	out2 : out2 SCOMMA uexpr .  (263)
+
+	SEOS  reduce 263
+	SCOMMA  reduce 263
+	SPLUS  reduce 127
+	SMINUS  reduce 127
+	SSTAR  reduce 127
+	SSLASH  reduce 127
+	SPOWER  reduce 127
+	SCONCAT  reduce 127
+	SAND  reduce 127
+	SOR  reduce 127
+	SNEQV  reduce 127
+	SEQV  reduce 127
+	SEQ  reduce 127
+	SLT  reduce 127
+	SGT  reduce 127
+	SLE  reduce 127
+	SGE  reduce 127
+	SNE  reduce 127
+
+
+state 420
+	out2 : out2 SCOMMA other .  (264)
+
+	.  reduce 264
+
+
+state 421
+	dims : SLPAR dimlist SRPAR .  (100)
+
+	.  reduce 100
+
+
+state 422
+	dimlist : dimlist SCOMMA . dim  (103)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 423
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 424
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	dim  goto 466
+	ubound  goto 426
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 423
+	ubound : SSTAR .  (106)
+
+	.  reduce 106
+
+
+state 424
+	dim : expr . SCOLON ubound  (105)
+	ubound : expr .  (107)
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SCOLON  shift 467
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SRPAR  reduce 107
+	SCOMMA  reduce 107
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 425
+	dimlist : $$2 dim .  (102)
+
+	.  reduce 102
+
+
+state 426
+	dim : ubound .  (104)
+
+	.  reduce 104
+
+
+state 427
+	lhs : name .  (152)
+	lhs : name . SLPAR opt_expr SCOLON opt_expr SRPAR  (153)
+	lhs : name . SLPAR funarglist SRPAR  (154)
+	lhs : name . SLPAR funarglist SRPAR SLPAR opt_expr SCOLON opt_expr SRPAR  (155)
+	dospec : name . SEQUALS exprlist  (188)
+
+	SLPAR  shift 234
+	SEQUALS  shift 367
+	SRPAR  reduce 152
+	SCOMMA  reduce 152
+	SPLUS  reduce 152
+	SMINUS  reduce 152
+	SSTAR  reduce 152
+	SSLASH  reduce 152
+	SPOWER  reduce 152
+	SCONCAT  reduce 152
+	SAND  reduce 152
+	SOR  reduce 152
+	SNEQV  reduce 152
+	SEQV  reduce 152
+	SEQ  reduce 152
+	SLT  reduce 152
+	SGT  reduce 152
+	SLE  reduce 152
+	SGE  reduce 152
+	SNE  reduce 152
+
+
+state 428
+	datavar : SLPAR datavarlist SCOMMA dospec . SRPAR  (96)
+
+	SRPAR  shift 468
+	.  error
+
+
+state 429
+	vallist : vallist SCOMMA . val  (80)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	SBITCON  shift 431
+	SOCTCON  shift 432
+	SHEXCON  shift 433
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 434
+	SPLUS  shift 153
+	SMINUS  shift 154
+	.  error
+
+	name  goto 435
+	val  goto 469
+	value  goto 437
+	simple  goto 438
+	addop  goto 439
+	complex_const  goto 440
+	bit_const  goto 441
+	simple_const  goto 442
+
+
+state 430
+	datalist : datavarlist SSLASH vallist SSLASH .  (77)
+
+	.  reduce 77
+
+
+state 431
+	bit_const : SBITCON .  (169)
+
+	.  reduce 169
+
+
+state 432
+	bit_const : SOCTCON .  (168)
+
+	.  reduce 168
+
+
+state 433
+	bit_const : SHEXCON .  (167)
+
+	.  reduce 167
+
+
+state 434
+	complex_const : SLPAR . uexpr SCOMMA uexpr SRPAR  (166)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 262
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 303
+	simple_const  goto 216
+
+
+state 435
+	simple : name .  (158)
+
+	.  reduce 158
+
+
+state 436
+	vallist : $$1 val .  (79)
+
+	.  reduce 79
+
+
+state 437
+	val : value .  (81)
+
+	.  reduce 81
+
+
+state 438
+	val : simple . SSTAR value  (82)
+	value : simple .  (83)
+
+	SSTAR  shift 470
+	SCOMMA  reduce 83
+	SSLASH  reduce 83
+
+
+state 439
+	value : addop . simple  (84)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	.  error
+
+	name  goto 435
+	simple  goto 471
+	simple_const  goto 442
+
+
+state 440
+	value : complex_const .  (85)
+
+	.  reduce 85
+
+
+state 441
+	value : bit_const .  (86)
+
+	.  reduce 86
+
+
+state 442
+	simple : simple_const .  (159)
+
+	.  reduce 159
+
+
+state 443
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+	exprlist : expr .  (214)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SEOS  reduce 214
+	SRPAR  reduce 214
+	SCOMMA  reduce 214
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 444
+	dospec : name SEQUALS exprlist .  (188)
+	exprlist : exprlist . SCOMMA expr  (215)
+
+	SCOMMA  shift 472
+	SEOS  reduce 188
+	SRPAR  reduce 188
+
+
+state 445
+	exec : SELSEIF end_spec SLPAR expr SRPAR STHEN .  (184)
+
+	.  reduce 184
+
+
+state 446
+	args : args SCOMMA arg .  (26)
+
+	.  reduce 26
+
+
+state 447
+	equivlist : equivlist SCOMMA lhs .  (73)
+
+	.  reduce 73
+
+
+state 448
+	labellist : labellist . SCOMMA label  (109)
+	goto : SASGOTO end_spec name opt_comma SLPAR labellist . SRPAR  (203)
+
+	SRPAR  shift 473
+	SCOMMA  shift 375
+	.  error
+
+
+state 449
+	goto : SCOMPGOTO end_spec SLPAR labellist SRPAR opt_comma . expr  (204)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 474
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 450
+	labellist : labellist SCOMMA label .  (109)
+
+	.  reduce 109
+
+
+state 451
+	iffable : SARITHIF end_spec SLPAR expr SRPAR label . SCOMMA label SCOMMA label  (194)
+
+	SCOMMA  shift 475
+	.  error
+
+
+state 452
+	implist : imptype SLPAR letgroups SRPAR .  (114)
+
+	.  reduce 114
+
+
+state 453
+	letgroups : letgroups SCOMMA . letgroup  (118)
+
+	SNAME  shift 378
+	.  error
+
+	letgroup  goto 476
+	letter  goto 381
+
+
+state 454
+	letgroup : letter SMINUS . letter  (120)
+
+	SNAME  shift 378
+	.  error
+
+	letter  goto 477
+
+
+state 455
+	paramitem : name SEQUALS expr .  (93)
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SRPAR  reduce 93
+	SCOMMA  reduce 93
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 456
+	paramlist : paramlist SCOMMA paramitem .  (92)
+
+	.  reduce 92
+
+
+state 457
+	expr : uexpr .  (127)
+	complex_const : SLPAR uexpr SCOMMA uexpr . SRPAR  (166)
+
+	SRPAR  shift 478
+	SPLUS  reduce 127
+	SMINUS  reduce 127
+	SSTAR  reduce 127
+	SSLASH  reduce 127
+	SPOWER  reduce 127
+	SCONCAT  reduce 127
+	SAND  reduce 127
+	SOR  reduce 127
+	SNEQV  reduce 127
+	SEQV  reduce 127
+	SEQ  reduce 127
+	SLT  reduce 127
+	SGT  reduce 127
+	SLE  reduce 127
+	SGE  reduce 127
+	SNE  reduce 127
+
+
+state 458
+	lhs : name SLPAR funarglist SRPAR SLPAR . opt_expr SCOLON opt_expr SRPAR  (155)
+	opt_expr : .  (156)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	SCOLON  reduce 156
+
+	name  goto 142
+	expr  goto 211
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+	opt_expr  goto 479
+
+
+state 459
+	funargs : funargs SCOMMA expr .  (126)
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SRPAR  reduce 126
+	SCOMMA  reduce 126
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 460
+	lhs : name SLPAR opt_expr SCOLON opt_expr . SRPAR  (153)
+
+	SRPAR  shift 480
+	.  error
+
+
+state 461
+	inelt : SLPAR inlist SCOMMA dospec . SRPAR  (255)
+
+	SRPAR  shift 481
+	.  error
+
+
+state 462
+	other : SLPAR uexpr SCOMMA dospec . SRPAR  (266)
+
+	SRPAR  shift 482
+	.  error
+
+
+state 463
+	expr : uexpr .  (127)
+	complex_const : SLPAR uexpr SCOMMA uexpr . SRPAR  (166)
+	out2 : uexpr SCOMMA uexpr .  (259)
+
+	SRPAR  shift 478
+	SCOMMA  reduce 259
+	SPLUS  reduce 127
+	SMINUS  reduce 127
+	SSTAR  reduce 127
+	SSLASH  reduce 127
+	SPOWER  reduce 127
+	SCONCAT  reduce 127
+	SAND  reduce 127
+	SOR  reduce 127
+	SNEQV  reduce 127
+	SEQV  reduce 127
+	SEQ  reduce 127
+	SLT  reduce 127
+	SGT  reduce 127
+	SLE  reduce 127
+	SGE  reduce 127
+	SNE  reduce 127
+
+
+state 464
+	other : SLPAR other SCOMMA dospec . SRPAR  (267)
+
+	SRPAR  shift 483
+	.  error
+
+
+state 465
+	other : SLPAR out2 SCOMMA dospec . SRPAR  (268)
+
+	SRPAR  shift 484
+	.  error
+
+
+state 466
+	dimlist : dimlist SCOMMA dim .  (103)
+
+	.  reduce 103
+
+
+state 467
+	dim : expr SCOLON . ubound  (105)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 423
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 485
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	ubound  goto 486
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 468
+	datavar : SLPAR datavarlist SCOMMA dospec SRPAR .  (96)
+
+	.  reduce 96
+
+
+state 469
+	vallist : vallist SCOMMA val .  (80)
+
+	.  reduce 80
+
+
+state 470
+	val : simple SSTAR . value  (82)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	SBITCON  shift 431
+	SOCTCON  shift 432
+	SHEXCON  shift 433
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 434
+	SPLUS  shift 153
+	SMINUS  shift 154
+	.  error
+
+	name  goto 435
+	value  goto 487
+	simple  goto 488
+	addop  goto 439
+	complex_const  goto 440
+	bit_const  goto 441
+	simple_const  goto 442
+
+
+state 471
+	value : addop simple .  (84)
+
+	.  reduce 84
+
+
+state 472
+	exprlist : exprlist SCOMMA . expr  (215)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	.  error
+
+	name  goto 142
+	expr  goto 489
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+
+
+state 473
+	goto : SASGOTO end_spec name opt_comma SLPAR labellist SRPAR .  (203)
+
+	.  reduce 203
+
+
+state 474
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+	goto : SCOMPGOTO end_spec SLPAR labellist SRPAR opt_comma expr .  (204)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SEOS  reduce 204
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 475
+	iffable : SARITHIF end_spec SLPAR expr SRPAR label SCOMMA . label SCOMMA label  (194)
+
+	SICON  shift 171
+	.  error
+
+	label  goto 490
+	labelval  goto 185
+
+
+state 476
+	letgroups : letgroups SCOMMA letgroup .  (118)
+
+	.  reduce 118
+
+
+state 477
+	letgroup : letter SMINUS letter .  (120)
+
+	.  reduce 120
+
+
+state 478
+	complex_const : SLPAR uexpr SCOMMA uexpr SRPAR .  (166)
+
+	.  reduce 166
+
+
+state 479
+	lhs : name SLPAR funarglist SRPAR SLPAR opt_expr . SCOLON opt_expr SRPAR  (155)
+
+	SCOLON  shift 491
+	.  error
+
+
+state 480
+	lhs : name SLPAR opt_expr SCOLON opt_expr SRPAR .  (153)
+
+	.  reduce 153
+
+
+state 481
+	inelt : SLPAR inlist SCOMMA dospec SRPAR .  (255)
+
+	.  reduce 255
+
+
+state 482
+	other : SLPAR uexpr SCOMMA dospec SRPAR .  (266)
+
+	.  reduce 266
+
+
+state 483
+	other : SLPAR other SCOMMA dospec SRPAR .  (267)
+
+	.  reduce 267
+
+
+state 484
+	other : SLPAR out2 SCOMMA dospec SRPAR .  (268)
+
+	.  reduce 268
+
+
+state 485
+	ubound : expr .  (107)
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SRPAR  reduce 107
+	SCOMMA  reduce 107
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 486
+	dim : expr SCOLON ubound .  (105)
+
+	.  reduce 105
+
+
+state 487
+	val : simple SSTAR value .  (82)
+
+	.  reduce 82
+
+
+state 488
+	value : simple .  (83)
+
+	.  reduce 83
+
+
+state 489
+	uexpr : expr . addop expr  (132)
+	uexpr : expr . SSTAR expr  (133)
+	uexpr : expr . SSLASH expr  (134)
+	uexpr : expr . SPOWER expr  (135)
+	uexpr : expr . relop expr  (137)
+	uexpr : expr . SEQV expr  (138)
+	uexpr : expr . SNEQV expr  (139)
+	uexpr : expr . SOR expr  (140)
+	uexpr : expr . SAND expr  (141)
+	uexpr : expr . SCONCAT expr  (143)
+	exprlist : exprlist SCOMMA expr .  (215)
+
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SSTAR  shift 305
+	SSLASH  shift 306
+	SPOWER  shift 307
+	SCONCAT  shift 308
+	SAND  shift 309
+	SOR  shift 310
+	SNEQV  shift 311
+	SEQV  shift 312
+	SEQ  shift 313
+	SLT  shift 314
+	SGT  shift 315
+	SLE  shift 316
+	SGE  shift 317
+	SNE  shift 318
+	SEOS  reduce 215
+	SRPAR  reduce 215
+	SCOMMA  reduce 215
+
+	addop  goto 319
+	relop  goto 320
+
+
+state 490
+	iffable : SARITHIF end_spec SLPAR expr SRPAR label SCOMMA label . SCOMMA label  (194)
+
+	SCOMMA  shift 492
+	.  error
+
+
+state 491
+	lhs : name SLPAR funarglist SRPAR SLPAR opt_expr SCOLON . opt_expr SRPAR  (155)
+	opt_expr : .  (156)
+
+	SHOLLERITH  shift 146
+	SICON  shift 147
+	SRCON  shift 148
+	SDCON  shift 149
+	STRUE  shift 150
+	SFALSE  shift 151
+	SNAME  shift 101
+	SLPAR  shift 209
+	SPLUS  shift 153
+	SMINUS  shift 154
+	SNOT  shift 210
+	SRPAR  reduce 156
+
+	name  goto 142
+	expr  goto 211
+	lhs  goto 212
+	addop  goto 213
+	complex_const  goto 214
+	uexpr  goto 215
+	simple_const  goto 216
+	opt_expr  goto 493
+
+
+state 492
+	iffable : SARITHIF end_spec SLPAR expr SRPAR label SCOMMA label SCOMMA . label  (194)
+
+	SICON  shift 171
+	.  error
+
+	label  goto 494
+	labelval  goto 185
+
+
+state 493
+	lhs : name SLPAR funarglist SRPAR SLPAR opt_expr SCOLON opt_expr . SRPAR  (155)
+
+	SRPAR  shift 495
+	.  error
+
+
+state 494
+	iffable : SARITHIF end_spec SLPAR expr SRPAR label SCOMMA label SCOMMA label .  (194)
+
+	.  reduce 194
+
+
+state 495
+	lhs : name SLPAR funarglist SRPAR SLPAR opt_expr SCOLON opt_expr SRPAR .  (155)
+
+	.  reduce 155
+
+
+State 142 contains 1 shift/reduce conflict.
+State 403 contains 1 shift/reduce conflict.
+
+
+97 terminals, 103 nonterminals
+270 grammar rules, 496 states
+
+grammar parser grammar
+symbol# value# symbol
+     0      0  $end
+     1    256  error
+     2      1  SEOS
+     3      2  SCOMMENT
+     4      3  SLABEL
+     5      4  SUNKNOWN
+     6      5  SHOLLERITH
+     7      6  SICON
+     8      7  SRCON
+     9      8  SDCON
+    10      9  SBITCON
+    11     10  SOCTCON
+    12     11  SHEXCON
+    13     12  STRUE
+    14     13  SFALSE
+    15     14  SNAME
+    16     15  SNAMEEQ
+    17     16  SFIELD
+    18     17  SSCALE
+    19     18  SINCLUDE
+    20     19  SLET
+    21     20  SASSIGN
+    22     21  SAUTOMATIC
+    23     22  SBACKSPACE
+    24     23  SBLOCK
+    25     24  SCALL
+    26     25  SCHARACTER
+    27     26  SCLOSE
+    28     27  SCOMMON
+    29     28  SCOMPLEX
+    30     29  SCONTINUE
+    31     30  SDATA
+    32     31  SDCOMPLEX
+    33     32  SDIMENSION
+    34     33  SDO
+    35     34  SDOUBLE
+    36     35  SELSE
+    37     36  SELSEIF
+    38     37  SEND
+    39     38  SENDFILE
+    40     39  SENDIF
+    41     40  SENTRY
+    42     41  SEQUIV
+    43     42  SEXTERNAL
+    44     43  SFORMAT
+    45     44  SFUNCTION
+    46     45  SGOTO
+    47     46  SASGOTO
+    48     47  SCOMPGOTO
+    49     48  SARITHIF
+    50     49  SLOGIF
+    51     50  SIMPLICIT
+    52     51  SINQUIRE
+    53     52  SINTEGER
+    54     53  SINTRINSIC
+    55     54  SLOGICAL
+    56     55  SOPEN
+    57     56  SPARAM
+    58     57  SPAUSE
+    59     58  SPRINT
+    60     59  SPROGRAM
+    61     60  SPUNCH
+    62     61  SREAD
+    63     62  SREAL
+    64     63  SRETURN
+    65     64  SREWIND
+    66     65  SSAVE
+    67     66  SSTATIC
+    68     67  SSTOP
+    69     68  SSUBROUTINE
+    70     69  STHEN
+    71     70  STO
+    72     71  SUNDEFINED
+    73     72  SWRITE
+    74     73  SLPAR
+    75     74  SRPAR
+    76     75  SEQUALS
+    77     76  SCOLON
+    78     77  SCOMMA
+    79     78  SCURRENCY
+    80     79  SPLUS
+    81     80  SMINUS
+    82     81  SSTAR
+    83     82  SSLASH
+    84     83  SPOWER
+    85     84  SCONCAT
+    86     85  SAND
+    87     86  SOR
+    88     87  SNEQV
+    89     88  SEQV
+    90     89  SNOT
+    91     90  SEQ
+    92     91  SLT
+    93     92  SGT
+    94     93  SLE
+    95     94  SGE
+    96     95  SNE
+    97    257  $accept
+    98    258  program
+    99    259  stat
+   100    260  thislabel
+   101    261  entry
+   102    262  spec
+   103    263  exec
+   104    264  filename
+   105    265  end_spec
+   106    266  new_proc
+   107    267  progname
+   108    268  entryname
+   109    269  arglist
+   110    270  type
+   111    271  name
+   112    272  args
+   113    273  arg
+   114    274  dcl
+   115    275  common
+   116    276  external
+   117    277  intrinsic
+   118    278  equivalence
+   119    279  data
+   120    280  implicit
+   121    281  savelist
+   122    282  in_dcl
+   123    283  paramlist
+   124    284  lengspec
+   125    285  dims
+   126    286  typespec
+   127    287  typename
+   128    288  expr
+   129    289  var
+   130    290  comblock
+   131    291  opt_comma
+   132    292  equivset
+   133    293  equivlist
+   134    294  lhs
+   135    295  in_data
+   136    296  datalist
+   137    297  datavarlist
+   138    298  vallist
+   139    299  val
+   140    300  $$1
+   141    301  value
+   142    302  simple
+   143    303  addop
+   144    304  complex_const
+   145    305  bit_const
+   146    306  saveitem
+   147    307  paramitem
+   148    308  datavar
+   149    309  dospec
+   150    310  dimlist
+   151    311  dim
+   152    312  $$2
+   153    313  ubound
+   154    314  labellist
+   155    315  label
+   156    316  labelval
+   157    317  implist
+   158    318  imptype
+   159    319  letgroups
+   160    320  $$3
+   161    321  letgroup
+   162    322  letter
+   163    323  funarglist
+   164    324  funargs
+   165    325  uexpr
+   166    326  simple_const
+   167    327  relop
+   168    328  opt_expr
+   169    329  fexpr
+   170    330  unpar_fexpr
+   171    331  iffable
+   172    332  logif
+   173    333  exprlist
+   174    334  let
+   175    335  goto
+   176    336  io
+   177    337  call
+   178    338  callarglist
+   179    339  stop
+   180    340  callarg
+   181    341  io1
+   182    342  iofmove
+   183    343  ioctl
+   184    344  iofctl
+   185    345  read
+   186    346  inlist
+   187    347  infmt
+   188    348  write
+   189    349  outlist
+   190    350  print
+   191    351  fmkwd
+   192    352  in_ioctl
+   193    353  ctlkwd
+   194    354  ctllist
+   195    355  ioclause
+   196    356  nameeq
+   197    357  inelt
+   198    358  other
+   199    359  out2

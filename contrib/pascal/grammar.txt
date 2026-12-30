@@ -1,0 +1,42 @@
+goal: prog_hedr decls procs block DOT
+prog_hedr: YPROG YID LP id_list RP SEMI
+block: YBEGIN stat_list YEND
+decls: decls decl | 
+decl: var_decl | constants | aliases
+var_decl: YVAR id_list COLON type SEMI | var_decl id_list COLON type SEMI
+type_id: YID
+phead: porf YID params ftype SEMI
+pheadres: phead
+struct_type: YARRAY LB simple_type_list RB YOF type
+array_id: YID
+qual_var: array_id LB expr_list RB
+func_id: YID
+stat_lsth: stat_list SEMI
+proc_id: YID
+assign: variable COLON EQ expr
+wexpr: expr
+simple_type_list: simple_type | simple_type_list COMMA simple_type
+expr_list: expr | expr_list COMMA expr
+stat_list: stat | stat_lsth stat
+id_list: YID | id_list COMMA YID
+wexpr_list: wexpr | wexpr_list COMMA wexpr
+addop: PLUS | MINUS | YOR
+variable: YID | qual_var
+procs:  | procs proc
+params: LP param_list RP | 
+param_list: param | param_list SEMI param
+porf: YPROCEDURE | YFUNCTION
+ftype: COLON type | 
+stat:  | proc_id | proc_id LP wexpr_list RP | assign | YBEGIN stat_list YEND | YWHILE expr YDO stat | YREPEAT stat_list YUNTIL expr | YFOR assign YTO expr YDO stat | YFOR assign YDOWNTO expr YDO stat | YIF expr YTHEN stat | YIF expr YTHEN stat YELSE stat
+proc: pheadres decls procs block SEMI | phead YFORWARD SEMI
+param: id_list COLON type | YVAR id_list COLON type_id
+type: simple_type | struct_type
+simple_type: type_id | const YDOTDOT const
+const: number | YID | YSTRING | MINUS YINT | PLUS YINT
+number: YINT
+relop: EQ | LT | GT | LT GT | LT EQ | GT EQ
+expr: expr relop expr | PLUS expr | MINUS expr | expr addop expr | expr divop expr | YSTRING | YINT | variable | func_id LP wexpr_list RP | LP expr RP | YNOT expr
+divop: STAR | YDIV | YMOD | YAND
+constants: YCONST YID EQ const SEMI | constants YID EQ const SEMI
+aliases: YTYPE YID EQ type SEMI | aliases YID EQ type SEMI
+196 63

@@ -1,5 +1,20 @@
-NFS(1)    BSD65 0.22.3-alpa
+NFS(1)    2.65BSD 0.27.40
 
-nfs ip port_mountd /export, nfs umount
-Monte un export en lecture seule sous /net ou le detache. Exemple avec nfs
-192.0.2.1 20048 /export. Acces limite par ls /net et cat /net/nom.
+nfs 192.0.2.11 892 /export, nfs umount
+Active ou desactive le client historique NFSv3 sur UDP 2049. Remplacer 892
+par le port de mountd. Le chemin /net sert a ls, cat et nfs get. Pour les
+autres commandes, utiliser mount -t nfs avec un repertoire V7.
+
+nfs get /net/note /copie2
+Copie vers un nouveau fichier V7 par lectures de 1 024 octets au maximum.
+Cette commande ignore le cache des montages reseau.
+
+Pour les chemins V7, creer /nfs puis monter l'export.
+mount -t nfs -o ro 192.0.2.11:892/export /nfs
+ls -la /nfs
+cp /nfs/note /copie
+umount /nfs
+Les formes IP:892/export et IP:892:/export indiquent le port UDP de mountd.
+IP:/export selectionne le port 20048. NFSv3 sur UDP 2049, port source 900,
+AUTH_SYS avec UID et GID 65534. Pas de retransmission automatique. Utiliser
+un reseau de confiance. Voir man mount.

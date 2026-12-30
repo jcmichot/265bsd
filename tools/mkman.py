@@ -38,16 +38,39 @@ mount -t prodos /dev/fds6d2 /prodos
 df -h
 umount /prodos
 fds6d2 designe le lecteur 2 du slot 6. Deux noms par controleur detecte, meme sans disquette. Pour SmartPort, utiliser /dev/hd2.
-16 volumes secondaires V7 ou ProDOS. V7 rw avec -o rw sur support inscriptible (1016 inodes maximum). Quitter son repertoire et le demonter avant de changer de support.""")
-pages["umount"].append("Exemple : cd / puis umount /prodos. Voir man mount.")
+16 emplacements partages entre disques locaux et montages reseau. V7 rw avec -o rw sur support inscriptible (1016 inodes maximum). Quitter son repertoire et le demonter avant de changer de support.""")
+pages["mount"].append("""Montages W5100 en lecture seule
+Configurer IPv4 et creer un repertoire distinct par montage sur le disque V7 inscriptible. Sortir de ce repertoire avant de monter ou de demonter. Utiliser uniquement des fichiers publics sur un reseau de confiance.
+Le montage indexe 117 entrees au plus. Limites en octets ASCII imprimables, 14 pour un nom, 57 pour le chemin relatif et 45 pour le point de montage. Eviter les espaces. La limite de 6 Mio par fichier depend aussi de la place dans les tables V7.
+Chaque montage garde une fenetre de 64 Kio sur disque. Un autre fichier ou une nouvelle fenetre la remplace. Ne pas modifier le partage pendant son utilisation. Pour rafraichir le contenu, demonter et remonter.""")
+pages["umount"].append("Exemple avec cd / puis umount /prodos. Pour /net, utiliser nfs umount. Voir man mount.")
+pages["smb"].append("""Pour les chemins V7, creer /smb puis monter le partage.
+mount -t smbxfs -o ro,guest //192.0.2.10/public /smb
+ls -la /smb
+cp /smb/note /copie
+umount /smb
+Le W5100 utilise TCP 445 pour SMB 2.0.2 ou 2.1. NTLMSSP anonyme, sans SPNEGO. Le serveur doit accepter les sessions invitees ou anonymes. La signature obligatoire et le chiffrement ne sont pas pris en charge. Reserver les partages aux donnees publiques sur reseau de confiance. Voir man smbprobe et man mount.""")
+pages["smbprobe"].append("Le test ouvre puis ferme le partage. Pour lire un fichier, voir man smb. Pour un point de montage V7, voir man mount.")
+pages["nfs"].append("""Pour les chemins V7, creer /nfs puis monter l'export.
+mount -t nfs -o ro 192.0.2.11:892/export /nfs
+ls -la /nfs
+cp /nfs/note /copie
+umount /nfs
+Les formes IP:892/export et IP:892:/export indiquent le port UDP de mountd. IP:/export selectionne le port 20048. NFSv3 sur UDP 2049, port source 900, AUTH_SYS avec UID et GID 65534. Pas de retransmission automatique. Utiliser un reseau de confiance. Voir man mount.""")
+pages["smbmount"]=["Auxiliaire interne de mount -t smbxfs. Voir man mount et man smb."]
+pages["nfsmount"]=["Auxiliaire interne de mount -t nfs. Voir man mount et man nfs."]
+pages["netindex"]=["Construit les repertoires et les inodes V7 des montages SMB2 et NFSv3. Appel interne. Voir man mount."]
 pages["prodos"]=["Voir man mount. Exemple : mount -t prodos /dev/fds6d2 /pro"]
-pages["df"]=["df [-hi] [path ...]\nReport each selected filesystem once. Files and directories may be relative. -h uses binary units. -i includes inodes. AUX appears last for an unfiltered list or temporary storage. Example: df -hi / /home"]
+pages["df"]=["df [-hi] [path ...]\nReport each selected filesystem once. Files and directories may be relative. -h uses binary units. -i includes inodes. AUX appears last for an unfiltered list or temporary storage. Example: df -hi / /home", "SMB2 and NFSv3 mounts display dashes for unknown server capacity and inode counts."]
 pages["uname"]=["uname [-amnrsv]\n-s system (default), -n hostname, -r release, -v kernel version, -m machine, -a all five in that order. Flags may be combined."]
 pages["hostname"]=["hostname | hostname -s | hostname name\nRead /etc/hostname, show the short name or set a persistent name of up to 63 characters. Default: 265bsd.domain.tld."]
 pages["dmesg"]=["dmesg\nAffiche /var/log/messages. ***BOOT*** repere chaque demarrage avec la date UTC et la version du noyau si une horloge est disponible.\ndmesg | more"]
 pages['ping']=["ping adresse_IP\nTeste la connectivite ICMP du pilote CS8900A. Exemple : ping 192.168.65.1"]
 pages["pccx"]=["Passe interne PCC pour etiquettes et tableaux locaux. Voir man pcc."]
 pages["pccw"]=["Passe interne PCC pour les calculs sur 32 et 64 bits. Lancer pcc, voir man pcc."]
+pages["pcctypes"]=["Internal PCC pass for long names, typedefs and enum constants."]
+pages["pccrec"]=["Internal PCC pass for extended struct and union layouts."]
+pages["pccframe"]=["Internal PCC pass for large automatic frames on the 65C02."]
 pages["pcc16"]=["Passe interne PCC. Indices 16 bits, pages de 512 octets sur RAMWorks puis V7."]
 pages["pccg16"]=["Generateur 65C02 sur arbres pagines 16 bits. Appel interne par pcc."]
 pages["pccpack"]=["Passe interne PCC. Prepare les fenetres du generateur 65C02. Voir man pcc."]
@@ -55,6 +78,7 @@ pages["fstab"]=["/etc/fstab : device directory type options dump pass",
     "Exemple : /dev/hd2 /pro prodos ro 0 0",
     "16 volumes secondaires maximum. Types prodos (ro ou rw), v7 (ro ou rw). noauto desactive le rappel. Le repertoire doit exister. Sans entree, mount -a reprend /etc/mtab, ecrit apres montage et efface par umount.",
     "tmpfs /tmp tmpfs rw,size=auto 0 0. Remplacer auto par 8k ou 256k pour plafonner la memoire commune au demarrage."]
+pages["fstab"].append("Les montages SMB2 et NFSv3 sont temporaires. Apres configuration du W5100, les activer avec mount. Voir man mount.")
 pages["tmpfs"]=["/tmp et /ram partagent des pages de 512 octets. /tmp deborde sur V7. /ram refuse une page si le pool est plein. Les inodes et la reservation des blocs utilisent V7. Les fichiers sont effaces au prochain demarrage. df -h indique les pages occupees. Voir man fstab."]
 pages["ramfs"]=pages["tmpfs"]
 pages["mount"].append("16 volumes secondaires maximum. Un repertoire V7 distinct par volume. Inodes secondaires 1 a 1023. Voir man fstab et man tmpfs.")
@@ -71,8 +95,8 @@ pages["mbtest"]=["mbtest [depth] - Test RAMWorks multi-bank programs. Requires e
 pages["xmallocram"]=["Include <xmem.h>. xmallocram(low,high) returns a RAM-only process handle or zero. Use xread, xwrite, xram and xfree as for xmalloc. No disk extent is allocated."]
 pages["head"]=["head [-N | -n N] [file] - Print the first N lines. Default 10."]
 pages["tail"]=["tail [-N | -n N | +N] [file] - Print up to 10 final lines (511 bytes each), or stream from line N with +N (1..255)."]
-pages["lex"]=['lex [-t] file.l - Generate lex.yy.c for PCC. -t writes to stdout. Remove old output first. Use cat file | scanner for standard input.', 'Definitions, literal strings, character classes, dot and greedy *, + and ? are available. The longest candidate wins, with ties in source order. No backtracking within a rule, groups, alternation or start conditions. Input is split at LF or 128 bytes. Up to 16 definitions, 24 rules and 2048 source bytes.', 'Example from /usr/src/lang: lex scan.l then cc -o scanner lex.yy.c then cat input | scanner.']
-pages["yacc"]=['yacc [-d] file.y - Generate y.tab.c and optionally y.tab.h. Remove old outputs first. SLR(1) with integer values, %token, %start, %left, %right, %nonassoc and %prec. End each production group with a semicolon. Use final actions with $$ and $1 through $9. Supply yylex, yyerror and main.', 'Limits: 2048 source bytes, 15 terminals, 30 user symbols, 23 productions, 94 item positions, 39 states and 46 parser stack entries. Symbols must be at most 13 bytes. No error recovery, typed values or mid-rule actions.', 'Example from /usr/src/lang: lex math.l then yacc -d math.y then cc -o math y.tab.c then cat formula | math. Expected answer 14.']
+pages["lex"]=['lex [-t] [file.l | -] - Omit the file or use - to read a pipe. Generate lex.yy.c for PCC. -t writes to stdout. Remove old output first. Use cat file | scanner for standard input.', 'Definitions, literal strings, character classes, dot and greedy *, + and ? are available. The longest candidate wins, with ties in source order. No backtracking within a rule, groups, alternation or start conditions. Input is split at LF or 128 bytes. Up to 16 definitions, 24 rules and 6144 source bytes.', 'Example from /usr/src/lang: lex scan.l then cc -o scanner lex.yy.c then cat input | scanner.']
+pages["yacc"]=['yacc [-d] [file.y | -] - Omit the file or use - to read a pipe. Generate y.tab.c and optionally y.tab.h. Remove old outputs first. SLR(1) with integer values, %token, %start, %left, %right, %nonassoc and %prec. End each production group with a semicolon. Use final actions with $$ and $1 through $9. Supply yylex, yyerror and main.', 'Limits: 6144 source bytes, 15 terminals, 30 user symbols, 23 productions, 94 item positions, 39 states and 46 parser stack entries. Symbols must be at most 13 bytes. No error recovery, typed values or mid-rule actions.', 'Example from /usr/src/lang: lex math.l then yacc -d math.y then cc -o math y.tab.c then cat formula | math. Expected answer 14.']
 pages["awk"]=["awk [-Fc] 'pattern { action }' [file ...] or awk [-Fc] -f script [file ...]. Use a pipe for stdin. Default separator is whitespace. -F sets one delimiter byte.", 'BEGIN, END, NR, NF, $0, $1 to $32, $NF, FS, OFS, length(), print, printf (%s and %d), next, exit, assignments, +=, -=, ++, integer arithmetic and comparisons. Patterns support /text/, ~, !~, V7 extended regular expressions. Use for (k in a) print k,a[k] to iterate keys.', 'Limits: 16 rules, 1024 script bytes, 383 bytes per record, 24 variables including array entries, 47 bytes per value, 16-bit integers. No floating point, nested control blocks.', 'Example: awk -f /usr/src/lang/bykey.awk /usr/src/lang/rows']
 pages["join"]=["join [-a[12]] [-j[12] n] [-tc] [-e value] [-o 1.2 2.3 ...] file1 file2 - Merge two sorted inputs. File2 must be seekable. Maximum 20 fields and 383 bytes per line."]
 pages["checkeq"]=["checkeq [-dx] [file ...] - Check equation delimiters, .EQ and .EN."]
@@ -132,21 +156,93 @@ pages["printenv"]=["printenv [name ...] - Print exported values. Returns 1 if an
 pages["bash"]=["bash - Start the 2.65BSD shell with Bash extensions. The partial Bash 1.14.7 port is also available as /bin/bash-1.14.7.", "Use set for shell variables, export NAME=value to pass a value to children, env to list exported values and unset NAME to remove a variable."]
 pages["jobs"]=["jobs - Show scheduled tasks and process groups. Use fg PID, bg PID or wait PID to select a job."]
 pages["mkfifo"].append("Example: mkfifo /tmp/f, then consume < /tmp/f & in the background, produce > /tmp/f and wait.")
-pages["bash-2.05b"]=["bash-2.05b [--version | --norc -i | -c command | script] - GNU Bash for 4 MiB RAMWorks. Readline uses apple80 control keys. The shell shares four guest slots with its children. See TECH.TXT for limits. /bin/bash remains 1.14.7."]
+pages["bash-2.05b"]=["bash-2.05b [--version | --norc -i | -c command | script] - GNU Bash 2.05b WIP8 requires 4 MiB RAMWorks with 28 free high banks. Run bash-2.05b -i to start and exit to return. Readline uses apple80 control keys. The shell shares four guest slots with its children. /bin/bash remains 1.14.7."]
 pages["bash-1.14.7"]=pages["bash"]
+pages["passwd"]=["passwd [name] - Defaults to your own account. Only root may name another user. Verify the current target password and enter the new password twice."]
+pages["su"]=["su [name] - Verify the target password. Default root. Exit restores the previous identity."]
+pages["login"]=["login name - Verify a local account with /bin/sh. Exit to log out."]
+pages["getty"]=["getty - Prompt for the console user after rc or logout."]
+pages["id"]=["id - Show uid, primary gid, login name and up to four supplementary gids prefixed by +."]
+pages["chmod"]=["chmod mode path - Owner or root. Octal rwx bits and root-only 4000 (setuid) and 2000 (setgid) on the primary disk. 1000 is reserved."]
+pages["chown"]=["chown uid path - Set numeric owner on primary disk as root."]
+pages["chgrp"]=["chgrp gid path - Set numeric group on primary disk as root."]
+pages["br32"]=["br32 | br32ov","Exercise the 32 KiB AUX arena on 128 KiB with disk swap or on 256 KiB and above with RAMWorks. Both tests allocate 24 KiB, run CPU loops, yield, fork, check independent writes and execute mpcheck in the child. br32ov also replaces an 8 KiB code window twice. The final message is FORK EXEC OK.","A busy or unavailable guest lease prevents launch. See TECH.TXT."]
+pages["br32ov"]=pages["br32"]
 pages["mpcheck"]=["mpcheck - Check scheduled bank switching, fork isolation, execve and wait on the 65C02."]
 pages["b2e"]=["b2e expression - Numeric evaluator for Bash 2.05b. Use decimal integers and parentheses. The code banks implement GNU expr.c operations including **, shifts, comparisons and ?: with 32-bit values."]
 pages["hack"]=Path("rootfs/usr/man/man1/hack.1").read_text().split("\n\n")[1:]
+pages["dos33"]=["mount -t dos33 [-o rw] device directory - Mount a standard 35-track DOS 3.3 disk. Default ro. On writable images use write or append for text, cp for a new binary or Applesoft SAVE for type A. Locked files cannot be replaced."]
+pages["mount"].extend(pages["dos33"])
+pages["file"].append("On DOS 3.3 and ProDOS, file reports Applesoft BASIC and Integer BASIC using the catalog type.")
+pages["applesoft"]=["applesoft [file] - Enter the ROM prompt or run a tokenized $0801 program. Local console only. EXIT returns normally to the shell. Ctrl-C interrupts the session. Example: applesoft /dos/HELLO","PR#3 selects 80 columns with the block cursor. PR#0 restores 40. Both clear the text window. IN#3 enables the local 80-column keyboard cursor. IN#0 selects plain keyboard input. Other slots are blocked.","At the prompt: CAT or CATALOG [directory], PREFIX [directory], LOAD file, SAVE file, RUN file. NEW clears the program. SAVE atomically replaces a V7 program. Writable DOS 3.3 and ProDOS also support SAVE. Try PREFIX /usr/local/applesoft then CAT and RUN CURVE.BAS. RUN alone starts the program in memory. Use mounted paths. Only tokenized programs linked at $0801 can be loaded.",'PRINT CHR$(4);"command" accepts CAT, CATALOG, PREFIX, LOAD, SAVE, RUN, BLOAD, BSAVE, OPEN, CLOSE, READ, WRITE, APPEND, DELETE and RENAME. Text streams use INPUT, GET and PRINT. ProDOS and DOS 3.3 text writes require -o rw. Close before DELETE or same-directory RENAME. WRITE truncates. CLOSE resets console I/O. End with a carriage return. LOAD replaces the program and stops execution. RUN chains to the target. See /usr/local/265BSD/APPLESOFT.TXT.',"BLOAD file,Aaddr[,Lbytes][,Bbank] and BSAVE file,Aaddr,Lbytes[,Bbank] work directly or after PRINT CHR$(4);. Decimal or $hex. B0 MAIN $400-$BFF or $2000-$5FFF. B1 AUX $400-$7FF only. Keep clear of the BASIC program. Example: BSAVE /tmp/pic,A$2000,L8192.","Allowed monitor CALLs: -936 HOME, -868 CLREOL, -626 CROUT, -198 BELL, -1223 TEXT, -1216 GR. Use trusted code. HGR and HGR2 overwrite their normal MAIN pages. See TECH.TXT."]
+pages["video"]=["video - Show the local display lease."]
+pages["applesoft"].append("OPEN name,L128 selects 128-byte records. READ name,R2 and WRITE name,R2 select record 2 (zero based). POSITION name,R2 seeks without redirecting. In sequential mode it skips two lines.")
+pages["strings"]=["strings [-a] [-f] [-n count] [-t d|o|x] [-o] [file ...]","Scan whole files or a pipe for runs of printable ASCII and tabs. Default 4 bytes, range 1..512. -a is implicit. -f prints filenames. -t displays decimal, octal or hex offsets. -o means -t o. Example: strings /bin/date"]
+pages["date"]=["date [-u] [[[[cc]yy]mm]dd]HHMM[.ss] or date +%s","Read or set UTC. Example: date 202612201530.00. Use date -s mmddHHMM[yy[yy]][.ss] for month-first input. Supply a year if the clock is unset. Years 1970..2069. Zero epoch is reserved.","The setting lasts until reboot. No RTC chip is written. Without a timer or calendar the set value is fixed. V7 writes use the new time."]
+pages["applesoft"].append("basic is a hard link to applesoft. A program argument sets the initial PREFIX to its parent directory.")
+pages["basic"]=pages["applesoft"]
+commands.add("basic")
+pages['mystery'] = [
+    "mystery",
+    "Mystery House (Hi-Res Adventure #1) is a 1980 Apple II graphical adventure from On-Line Systems. Roberta Williams designed the game and Ken Williams programmed it.",
+    "You and seven strangers are inside a Victorian mansion. Search for treasure and discover who is killing the guests. The story draws on Agatha Christie's And Then There Were None and the text adventure Colossal Cave Adventure.",
+    "Press a key after the introduction. Enter one or two English words at the > prompt and press Return. Try LOOK, UP, DOWN, HERE or INVENTORY.",
+    "SAVE GAME writes one position in the game directory. RESTORE GAME returns to that position. Use a writable disk. Ctrl-C returns to the shell without saving.",
+    "Files under /usr/local/applesoft/mystery include the original STARTUP, MYSTERY, WORLD, WORDS, HGR pictures and the relocated LAUNCH.BAS. Use mystery to select the high-memory Applesoft layout."
+]
+pages["cc"]=pages["pcc"]=[
+    "cc [-kr|-ansi] [-O|-O0] [-mauto|-mx80|-mbrk|-mbrk32] [-V page.o ...] [-E|-S|-c] [-Dname=value] [-o output] file.c",
+    "cc [options] [-o output] main.o [more.o | library.a ...]",
+    "cc -help or pcc -help prints the option summary. -Dname defines name as 1. -Dname=value sets its replacement. -o path names the output. Use -lcurses with object inputs to link curses. The driver selects the C runtime automatically.",
+    "cc and pcc share one inode. K&R is the default. -ansi selects the experimental PCC ANSI 0.9 front end. Use -std=kr for K&R or -std=c89 and -std=c90 for ANSI. Model aliases include -X and -x80 for X80, -brk for BRK and -brk32 for BRK32. -overlay is an alias for -V. The ANSI dialect is a subset of C89.",
+    "Native K&R PCC runs /lib/c2 then /lib/c2b by default. -O enables the same optimization. -O0 keeps the original instructions and still links the installed runtime. -S shows the selected assembly. These rules do not apply to handwritten assembly or the ANSI compiler.",
+    "-E preprocesses. -S writes assembly. -c creates a relocatable object. Compile each C file separately. Use fresh output names. The default executable is a.out.",
+    "-mauto defaults to classic BRK and promotes large programs to BRK32. -mbrk forces classic BRK. -mbrk32 or -32 selects a 32 KiB AUX arena. -mx80 selects the foreground ABI with a reduced libc. No malloc, fork or file descriptors in X80.",
+    "-V page.o selects one overlay per object. Default model with -V is BRK32. From resident code, call overlay(0) for the first page. Check for zero before calling the loaded function. A new page replaces the old code and data. Keep persistent state resident.",
+    "BRK and X80 overlays require the companion output.ov at the absolute link-time path. BRK32 embeds the pages. A source build has 47 bytes for its link plan. Use cc -c and link the .o files separately for longer names.",
+    "cc -ansi -c extra.c\ncc -mx80 -o demo main.c -V extra.o\ncc -kr -mbrk -o sample sample.c\ncc -ansi -mbrk32 -o demo32 main.c -V extra.o",
+]
+pages["ld32"]=["ld32 -o prog main.o [-V page.o ...] -lc",
+    "Link native PCC objects in BRK32. The 32 KiB AUX arena includes startup, code, DATA, BSS and heap. Each optional overlay shares an 8 KiB window at $A000. Select it from resident code with overlay(index), starting at zero. See man cc."]
+pages["ld"].append("Use cc -mx80 for the foreground runtime or cc -mbrk for a strictly classic link. Use cc -mbrk32 to force BRK32. See man cc for -V overlays.")
 assert not commands-pages.keys(),commands-pages.keys()
 pages['curses']=["Single screen, immediate output. Include <curses.h>. Compile with cc -c demo.c then cc -o demo demo.o -lcurses. Use initscr(), move(row,col), addch(c), addstr(s), refresh(), getch(), clear(), erase(), endwin(). Coordinates start at zero. LINES and COLS query the active console. No windows or colors."]
 pages['ioctl']=["Include <sys/ioctl.h>. Declare struct winsize ws. ioctl(1,TIOCGWINSZ,&ws) returns 0 on success and -1 on error. Read ws.ws_row and ws.ws_col. Pixel sizes are zero. The console is shared by descriptors 0, 1 and 2."]
+# Keep the original editor's description available under its new name.
+pages['vi0']=['vi0 file - historical vi, 64 KiB, single line register (159 bytes).']+pages['vi']
+pages['vi']=['vi file - X80, 80x24, 256 KiB. Esc returns to normal mode.',
+ 'h j k l move. i a I A o O insert. x r D C J edit. u undoes one simple change. gg G 42G :42 move to a line. /pattern and n search.',
+ 'v characters, V lines, Ctrl-V rectangle. Move, then y copy or d cut. p P paste after or before. 3yy copies three lines, 2dd deletes two.',
+ ':w save, :w name copy to new file, :q quit, :q! discard, :wq :x ZZ write and quit.',
+ ':10,20 s/tag/sub/g substitutes on lines 10 to 20. :%s/tag/sub/g applies to all lines. Without g only the first match per line changes.',
+ 'Keep /lib/viex, /lib/vire and /lib/viblock with this build. See /usr/local/265BSD/EDITOR.TXT.']
+pages['ee']=pages['ue']=['ee file or ue file - MicroEMACS 3.6. Ctrl-X s saves, Ctrl-X q quits.',
+ 'Ctrl-A/E line edges. Ctrl-B/F left/right. Ctrl-P/N up/down. Ctrl-S/R search. Esc . sets mark, Esc w copies, Ctrl-W cuts, Ctrl-Y pastes.',
+ 'See /usr/local/265BSD/EDITOR.TXT.']
+pages['nano']=['nano [file] - GNU nano 1.0.9 tiny port. Ctrl-O saves, Ctrl-X exits.',
+ 'Ctrl-R inserts a file. Ctrl-W searches. Esc r replaces. Esc a sets mark. Ctrl-K cuts, Ctrl-U pastes. Hard wrap at 72 columns on short typed lines.',
+ 'See /usr/local/265BSD/EDITOR.TXT.']
+pages['vi'].append("Mounted SMB and NFS files are read-only. Use :w /copy to write a new local copy. The current buffer keeps its original name.")
+pages['ee'].append("For a mounted read-only file, first use cp /smb/note /copy and then ee /copy to edit the local copy.")
+pages['nano'].append("Mounted SMB and NFS files are read-only. Press Ctrl-O and give a new local path to save your changes.")
+topics=sorted(set(pages) | {'pc','pix','pxp','rsync'})
 pages['index']=["man commande  |  Espace : suite  |  q : quitter","\n".join(
-    "".join(f"{n:<12}" for n in sorted(pages)[i:i+6]).rstrip()
-    for i in range(0,len(pages),6))]
+    "".join(f"{n:<12}" for n in topics[i:i+6]).rstrip()
+    for i in range(0,len(topics),6))]
+pages["ftp"] = [
+    "ftp [-i] [host [port]]\nftp host get|put file",
+    "Open an interactive session on port 21. Use open host [port] at ftp>. Press Return at Name for anonymous login. Password input is hidden. FTP is unencrypted. Use a trusted network.",
+    "? or help lists commands. status shows the transfer mode. user name retries login. close disconnects. bye exits.",
+    "pwd, cd path, cdup, ls, dir, nlist, mkdir, rmdir, delete, rename old new, size, modtime, system and quote command operate on the server.",
+    "lpwd, lcd path and lls operate on the local V7 disk. Local filenames have at most 14 characters. Use lcd to change directory.",
+    "get remote [local] refuses an existing file. reget remote [local] resumes an existing binary file using REST. Check the prefix first. put local [remote] may replace a remote file. append adds to a remote file.",
+    "mget, mput, mdelete take a list or one pattern. Use * and ?. Keep batches under 959 bytes of names. Answer y to confirm each file. prompt toggles confirmation. -i starts without prompts.",
+    "binary is the default. ascii converts text line endings. passive toggles between EPSV with PASV fallback and active PORT. hash, bell and verbose toggle feedback."
+]
 dest=Path("rootfs/usr/man/man1")
 dest.mkdir(parents=True,exist_ok=True)
 for topic,items in pages.items():
-    lines=[topic.upper()+"(1)    BSD65 0.25",""]
+    lines=[topic.upper()+"(1)    2.65BSD 0.27.39",""]
     for entry in items:
         entry=html.unescape(entry).replace("**","").replace("`","").replace("’","'").replace("œ","oe").replace("—","-").replace("…","...")
         for line in unicodedata.normalize("NFKD",entry).encode("ascii","ignore").decode().splitlines():

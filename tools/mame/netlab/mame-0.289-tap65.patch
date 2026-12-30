@@ -1,0 +1,46 @@
+--- a/src/osd/modules/netdev/taptun.cpp
++++ b/src/osd/modules/netdev/taptun.cpp
+@@ -24,6 +24,7 @@
+ #include <unistd.h>
+ #include <fcntl.h>
+ #include <sys/ioctl.h>
++#include <sys/socket.h>
+ #include <net/if.h>
+ #include <cerrno>
+ #endif
+@@ -102,8 +103,17 @@
+ netdev_tap::netdev_tap(const char *name, network_handler &handler)
+ 	: network_device_base(handler)
+ {
+-#if defined(__linux__)
+-	m_fd = -1;
++#if defined(__FreeBSD__)
++    // BSD65: dedicated L2 endpoint, no automatic bridge to a physical NIC.
++    m_fd = open("/dev/tap65", O_RDWR | O_NONBLOCK | O_CLOEXEC);
++    if (m_fd < 0)
++    {
++        osd_printf_verbose("tap: open /dev/tap65 failed, errno %d\n", errno);
++        return;
++    }
++    osd_printf_verbose("tap: /dev/tap65 open\n");
++#elif defined(__linux__)
++    m_fd = -1;
+ 	if((m_fd = open("/dev/net/tun", O_RDWR)) == -1) {
+ 		osd_printf_verbose("tap: open failed %d\n", errno);
+ 		return;
+@@ -347,7 +357,14 @@
+ 	if (0 > m_fd)
+ 		return 0;
+ 
+-	int len = read(m_fd, m_buf, sizeof(m_buf));
++	// Keep space for FCS and for the final byte of a 16-bit CS8900A word.
++#if defined(__FreeBSD__)
++    int len = read(m_fd, m_buf, sizeof(m_buf) - 5);
++    if (len > 0 && (len & 1))
++        m_buf[len++] = 0;
++#else
++    int len = read(m_fd, m_buf, sizeof(m_buf));
++#endif
+ 
+ 	if (len > 0)
+ 		len = finalise_frame(m_buf, len);

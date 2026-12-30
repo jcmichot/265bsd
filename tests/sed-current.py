@@ -91,7 +91,7 @@ probe=r"""
 with tempfile.TemporaryDirectory() as work:
     folder=Path(work)
     (folder/'deps').symlink_to(Path(sys.argv[1]).resolve())
-    v=Volume(bytearray(Path('265bsd-025.po').read_bytes()))
+    v=Volume(bytearray(Path('265bsd-02716.po').read_bytes()))
     fixtures={'rows':b'red 11\nblue 22\nred 33\n','big':b'0123456789\n'*5000,
               'last':b'red','edge':b'a'*1024+b'\n','over':b'a'*1025+b'\n',
               'edits':b'1i\\\nfirst\n1a\\\nextra\n2c\\\nchanged\ns/red/RED/\n',

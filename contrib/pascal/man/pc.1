@@ -1,0 +1,18 @@
+PC(1)                       2.65BSD
+
+pc [-s|-w] [-o output] source.p
+pc [-s|-w] source.p [output]
+
+Compile Pascal into a 65C02 X80 executable. The default name is a.out.
+Use a fresh output name. pc chooses a model from the declarations.
+-s selects the classic grammar and 16-bit integers.
+-w selects numeric passes with 32-bit integers and 64-bit REAL.
+Keep the same model for programs sharing typed files.
+
+  cd /usr/local/pascal
+  pc -o /tmp/demo xmix.p
+  /tmp/demo
+
+Expect 70009. Only one compiler job can use /tmp/pcjob at a time.
+An unsuccessful job keeps its files there for inspection.
+See /usr/local/pascal/README, man pix, man pxp and man ld.

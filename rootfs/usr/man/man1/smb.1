@@ -1,0 +1,23 @@
+SMB(1)    2.65BSD 0.27.40
+
+smb ls 192.0.2.10 public [dossier]
+Liste un repertoire du partage. Utiliser une adresse IPv4 et un chemin
+relatif.
+
+smb cat 192.0.2.10 public note
+Affiche le fichier distant.
+
+smb get 192.0.2.10 public note /copie1
+Copie directement un fichier vers un nouveau chemin V7. Chaque commande
+ouvre sa propre session SMB2, sans mot de passe, signature ni chiffrement.
+
+Pour les chemins V7, creer /smb puis monter le partage.
+mount -t smbxfs -o ro,guest //192.0.2.10/public /smb
+ls -la /smb
+cp /smb/note /copie
+umount /smb
+Le W5100 utilise TCP 445 pour SMB 2.0.2 ou 2.1. NTLMSSP anonyme, sans
+SPNEGO. Le serveur doit accepter les sessions invitees ou anonymes. La
+signature obligatoire et le chiffrement ne sont pas pris en charge. Reserver
+les partages aux donnees publiques sur reseau de confiance. Voir man
+smbprobe et man mount.

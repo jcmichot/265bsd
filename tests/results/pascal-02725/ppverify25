@@ -1,0 +1,8 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+cc -kr -O -c -o poutput.o poutput.c => OBJECT BYTES 480
+cc -kr -O -c -o pprof.o pprof.c => OBJECT BYTES 1266
+fsck => FSCK OK
+poutput 1014 bytes
+pprof 2468 bytes

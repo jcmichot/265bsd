@@ -1,0 +1,64 @@
+SmartPort card
+reset
+PASS cards 4473615
+PASS mount 6606111
+PASS dmesg 8093549
+PASS getty 9159612
+PASS login 9693942
+ROM RESET => Welcome to 2.65BSD
+PASS pc 13061501
+PASS make 13858909
+PASS make 16291047
+PASS pascalc 17118556
+PASS pasio 18686656
+PASS pasflow 19765711
+PASS pasparse 20935328
+PASS pasbind 22418877
+PASS pasgen 23597151
+PASS paspost 24847316
+PASS make 26249045
+PASS pcc|cc 26856771
+PASS pccframe 28457251
+PASS pcc1 29586990
+PASS pccw 33984389
+PASS pcc2 35148764
+PASS c2 42182098
+PASS c2b 48093495
+PASS as 53753605
+PASS make 59408734
+PASS pasrt 59859014
+PASS ld 60696198
+PASS make 71641579
+PASS pasclean 71955713
+PASS make 73383453
+PASS make 75488126
+PASS make 76654385
+VIA T1 IRQ: verified
+Timer: Mockingboard/Phasor slot 1 IRQ 128 Hz
+Quantum 62.5 ms
+Disk II tested [1,2,3,4,5,6] found slot 6
+Uthernet II W5100 tested [2,3,5] not found
+Uthernet CS8900A tested [2,3,5] not found
+W5100 ABSENT
+login: root
+Password:
+Welcome to 2.65BSD
+# pc -o trial hello.p
+mkdir /tmp/pcjob
+/lib/pascalc hello.p a io i layout l data d flow f parse t bind b gen raw post g
+.c
+cc -c -o /tmp/pcjob/g.o /tmp/pcjob/g.c
+/lib/pasrt -link trial /lib/poutput.o
+/lib/pasclean
+rmdir /tmp/pcjob
+echo PC DRIVER OK
+SYMBOLS near 2 aux 0 v7 0
+POST OK
+OBJECT BYTES 831
+PC DRIVER OK
+# _
+Hello from Berkeley Pascal
+Result = 42
+# _
+RESULT 65236287 1678445
+OUTPUT 7261 aa84495c63a46c3278407d9ef18aad99e1d18766522c1db1195c9180746a59b2

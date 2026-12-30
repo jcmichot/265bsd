@@ -1,0 +1,122 @@
+[
+  {
+    "cmd": "mkdir /one"
+  },
+  {
+    "cmd": "mkdir /two"
+  },
+  {
+    "cmd": "mount -t smbxfs -o rw //127.0.0.1/public /one",
+    "expect": "invalid"
+  },
+  {
+    "cmd": "mount -t smbxfs //127.0.0.1/public /one",
+    "expect": "mounted ro"
+  },
+  {
+    "cmd": "mount -t nfs 127.0.0.1:20048@export /two",
+    "expect": "mounted ro"
+  },
+  {
+    "cmd": "mount -t nfs 127.0.0.1:20048@export /one",
+    "expect": "invalid"
+  },
+  {
+    "cmd": "ls -la /one",
+    "expect": "16384"
+  },
+  {
+    "cmd": "ls -la /two",
+    "expect": "32768"
+  },
+  {
+    "cmd": "cd /two/sub"
+  },
+  {
+    "cmd": "umount /two",
+    "expect": "busy"
+  },
+  {
+    "cmd": "cd .."
+  },
+  {
+    "cmd": "pwd",
+    "expect": "/two"
+  },
+  {
+    "cmd": "cd .."
+  },
+  {
+    "cmd": "pwd"
+  },
+  {
+    "cmd": "wc -c /one/f16",
+    "expect": "16384"
+  },
+  {
+    "cmd": "wc -c /two/f16",
+    "expect": "16384"
+  },
+  {
+    "cmd": "cat /one/sub/../note",
+    "expect": "WIP3 NOTE"
+  },
+  {
+    "cmd": "cat /two/sub/../note",
+    "expect": "WIP3 NOTE"
+  },
+  {
+    "cmd": "cp /etc/motd /one/bad",
+    "expect": "FILE ERROR"
+  },
+  {
+    "cmd": "cp /etc/motd /two/bad",
+    "expect": "FILE ERROR"
+  },
+  {
+    "cmd": "rm /one/note",
+    "expect": "READ ONLY"
+  },
+  {
+    "cmd": "rm /two/note",
+    "expect": "READ ONLY"
+  },
+  {
+    "cmd": "ls /one",
+    "absent": "bad",
+    "expect": "note"
+  },
+  {
+    "cmd": "ls /two",
+    "absent": "bad",
+    "expect": "note"
+  },
+  {
+    "cmd": "smb get 127.0.0.1 public f16 /etc/motd",
+    "absent": "SMB GET OK"
+  },
+  {
+    "cmd": "umount /one",
+    "expect": "unmounted"
+  },
+  {
+    "cmd": "mount -t nfs 127.0.0.1:20048@export /one",
+    "expect": "mounted ro"
+  },
+  {
+    "cmd": "cat /one/sub/hello",
+    "expect": "NESTED OK"
+  },
+  {
+    "cmd": "umount /one",
+    "expect": "unmounted"
+  },
+  {
+    "cmd": "umount /two",
+    "expect": "unmounted"
+  },
+  {
+    "cmd": "fsck",
+    "expect": "FSCK OK"
+  }
+]

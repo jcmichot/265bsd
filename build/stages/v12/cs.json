@@ -1,0 +1,49 @@
+[
+  {
+    "cmd": "nfs get 127.0.0.1 @export f32 nf",
+    "proto": "nfs",
+    "target": "nf",
+    "file": "f32",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "smb get 127.0.0.1 public f32 sm",
+    "proto": "smb",
+    "target": "sm",
+    "file": "f32",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "wget -O wg http://127.0.0.1/f32",
+    "proto": "wget",
+    "target": "wg",
+    "file": "f32",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "ftp 127.0.0.1 get f32 ft",
+    "proto": "ftp",
+    "target": "ft",
+    "file": "f32",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "ftp 127.0.0.1 put ft uploaded",
+    "proto": "ftp-put",
+    "target": "ft",
+    "file": "f32",
+    "upload": "uploaded",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "wget -O wf ftp://127.0.0.1/f32",
+    "proto": "wf",
+    "target": "wf",
+    "file": "f32",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "fsck",
+    "expect": "FSCK OK"
+  }
+]

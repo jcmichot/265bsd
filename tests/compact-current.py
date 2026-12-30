@@ -9,7 +9,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('deps',type=Path)
 parser.add_argument('unit',choices=['front','back'])
 parser.add_argument('output',type=Path)
-parser.add_argument('--boot',type=Path,default=Path('265bsd-025.po'))
+parser.add_argument('--boot',type=Path,default=Path('265bsd-02716.po'))
 args = parser.parse_args()
 if args.output.exists():
     parser.error('output exists')

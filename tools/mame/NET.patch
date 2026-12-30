@@ -1,0 +1,158 @@
+--- a/kernel-src/u2.s
++++ b/kernel-src/u2.s
+@@ -34,3 +34,89 @@
+ port _high,_sethigh
+ port _low,_setlow
+ port _dataread,_datawrite
++
++; WIP3. Shared 65C02 code in the gap after the network descriptor.
++; Arguments: absolute W5100 ring address, CPU buffer, nonzero length.
++; The card increments DATA automatically, but does not wrap at 2 KiB.
++; Use absolute accesses to DATA so that no indexed dummy read advances it.
++.segment "BURST"
++.import popax, _counters
++.importzp ptr1
++.export _rxBurst, _txBurst
++_rxBurst:
++        ldy #20                 ; offsetof(Metrics, netRx)
++        bra begin
++_txBurst:
++        ldy #24                 ; offsetof(Metrics, netTx)
++begin:  sta left
++        stx left+1
++        sty direction
++        clc
++        adc _counters,y
++        sta _counters,y
++        txa
++        adc _counters+1,y
++        sta _counters+1,y
++        bcc counted
++        lda _counters+2,y
++        adc #0
++        sta _counters+2,y
++        lda _counters+3,y
++        adc #0
++        sta _counters+3,y
++counted:
++        lda left
++        beq aligned
++        inc left+1
++aligned:
++        jsr popax
++        sta ptr1
++        stx ptr1+1
++        jsr popax
++        pha
++        stx page
++        txa
++        jsr _sethigh
++        pla
++        pha
++        jsr _setlow
++        pla
++        tax
++        lda _dataread+1         ; absolute port patched by bindslot()
++        sta get+1
++        sta put+1
++        ldy #0
++loop:   lda direction
++        cmp #20
++        bne write
++get:    lda $c000
++        sta (ptr1),y
++        bra advance
++write:  lda (ptr1),y
++put:    sta $c000
++advance:
++        dec left
++        bne more
++        dec left+1
++        beq done
++more:   iny
++        bne next
++        inc ptr1+1
++next:   inx
++        bne loop
++        inc page
++        lda page
++        and #7
++        bne loop
++        lda page
++        sec
++        sbc #8
++        sta page
++        jsr _sethigh
++        lda #0
++        jsr _setlow
++        bra loop
++done:   rts
++direction: .byte 0
++left:   .word 0
++page:   .byte 0
+--- a/kernel-src/socket.h
++++ b/kernel-src/socket.h
+@@ -31,6 +31,8 @@
+ static void target(u16 s,u8 *peer,u16 port) {
+     block(s+12,peer,4);putword(s+16,port);
+ }
++void rxBurst(u16 address,void *buffer,u16 length);
++void txBurst(u16 address,const void *buffer,u16 length);
+ static u8 sendbuf(u16 s,const void *data,u16 n) {
+     const u8 *p=data;
+     u16 addr=0x4000+(s-CTRL)*8,ptr,t=POLLS;
+@@ -38,7 +40,7 @@
+     if(!n||n>2048) return 0;
+     while(stable(s+32)<n) if(!--t)return 0;
+     ptr=word(s+36);
+-    while(n--) {wr(addr+(ptr&2047),*p++);ptr++;}
++    txBurst(addr+(ptr&2047),p,n);ptr+=n;
+     putword(s+36,ptr);wr(s+2,24);
+     if(!op(s,32)) return 0;
+     t=POLLS;
+@@ -51,11 +53,11 @@
+ }
+ static u16 recvbuf(u16 s,void *data,u16 cap) {
+     u8 *p=data;
+-    u16 addr=0x6000+(s-CTRL)*8,ptr,n=stable(s+38),i;
++    u16 addr=0x6000+(s-CTRL)*8,ptr,n=stable(s+38);
+     if(n>cap)n=cap;
+     if(!n)return 0;
+     ptr=word(s+40);
+-    for(i=0;i<n;i++) {p[i]=rd(addr+(ptr&2047));ptr++;}
++    rxBurst(addr+(ptr&2047),p,n);ptr+=n;
+     putword(s+40,ptr);
+     return op(s,64)?n:0;
+ }
+--- a/kernel-src/bsd.cfg
++++ b/kernel-src/bsd.cfg
+@@ -31,6 +31,7 @@
+     MSTART: file="out/EARLY",start=$8000,size=$C00;
+     XM: file="",start=$E3D2,size=$2E;
+     PROBE: file="out/PROBE",start=$8600,size=$1000;
++    BUR: file="out/BURST",start=$8520,size=$E0;
+     NS: file="out/NETSTART",start=$8000,size=$0600;
+     NC: file="out/NETLIB",start=$A800,size=$0800;
+     MDIAG: file="out/DIAG",start=$FA00,size=$05E0;
+@@ -86,6 +87,7 @@
+     EXT: load=XM,type=bss;
+     PROBER: load=PROBE,type=ro;
+     PROBE: load=PROBE,type=ro;
++    BURST: load=BUR,type=ro;
+     NETSTART: load=NS,type=ro;
+     NETLIB: load=NC,type=ro;
+     DIAG: load=MDIAG,type=ro;
+--- a/tools/aout.py
++++ b/tools/aout.py
+@@ -71,7 +71,10 @@
+         assert len(code)<=0x2200
+         for cmd in commands.split():
+             descriptor=pack('<H',labels['._'+module.lower()+'cmd'])+cmd.encode()+b'\0'
+-            raw=(entry.ljust(0x500,b'\0')+descriptor).ljust(0x600,b'\0')+code
++            burst=(OUT/"BURST").read_bytes()
++            assert len(descriptor)<=32 and len(burst)<=224
++            raw=entry.ljust(0x500,bytes(1))+descriptor.ljust(32,bytes(1))+burst
++            raw=raw.ljust(0x600,bytes(1))+code
+             raw=raw.ljust(0x2800,b'\0')+common
+             if module=='FTP':
+                 assert len(entry)<=0x140 and len(common)<=0x560

@@ -331,6 +331,9 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
     const seen=new Set();
     async function until(cmd,expected) {
         reads=0;
+        // Supply credentials only to the emulated console on private images.
+        // Never queue keystrokes while the Apple ROM is still probing slots.
+        let attempted=false;
         if(cmd) keys.push(...Buffer.from(cmd+'\r'));
         for(let chunk=0;chunk<(process.env.SELF_TEST?1200000:process.env.INIT_TEST?300000:80000);chunk++){
             for(let i=0;i<2000;i++){
@@ -338,6 +341,13 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
                 if([0xc000+256*drive,0x801,0x1000].includes(pc)) seen.add(pc);
                 if(pc===0x1000) active=true;
                 step();
+                if(i===1999 && active && !attempted && !keys.length && reads>3 &&
+                   screen().endsWith('login:') && process.env.NO_AUTOLOGIN!=='1'){
+                    keys.push(...Buffer.from('root\rroot\r'));
+                    attempted=true;
+                    if(expected==='Cards: last scan')expected='Welcome to 2.65BSD';
+                    reads=0;
+                }
                 if(reads>3 && keys.length===0 && !serialKeys.length && active && i===1999 && (screen().endsWith("# _")||screen().endsWith("bash$ _"))) {
                     const s=screen();
                     if(!s.includes(expected)) throw Error(cmd+'\n'+s);
@@ -356,7 +366,7 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         }
         throw Error('timeout '+cmd+' PC='+cpu.getPC().toString(16)+'\n'+screen());
     }
-    if(process.env.PHASOR_MODE)await until('','Welcome to 2.65BSD');
+    if(quick==='readonly'||quick==='discard'||process.env.PHASOR_MODE)await until('','Welcome to 2.65BSD');
     else await until('','Cards: last scan');
     assert.equal(seen.size,3);
     if(process.env.MAKE_FLOW){
@@ -454,7 +464,7 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         await until('ls -l '+obj,obj);
         // The + entries in front.gl live in the last module. Keep
         // parse65 with program by cutting before the parser loop.
-        const limit=unit==='front'?' 11200':'';
+        const limit=' 11200';
         await until('osplit '+obj+' '+prefix+limit,'00.o ');
         console.log(screen().split('osplit ').at(-1));
         // The number of modules depends on function boundaries.
@@ -628,7 +638,7 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         keys.push(113);await until('','Context blocks');
         await until('vmstat 1 2','Delta read');
         assert.equal(screen().split('Context blocks').length,2,screen());
-        await until('sysctl kern.osrelease','0.25');
+        await until('sysctl kern.osrelease','kern.osrelease: 0.27.40');
         console.log('VIDEO PASS',nb);return null;
     }
     if(process.env.YIELD_TEST){
@@ -737,9 +747,12 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         console.log('PID PASS',nb);return null;
     }
     if(process.env.JOBS_TEST){
-        const banner='2.65BSD 0.25 APPLE2E 65C02';
-        assert.ok(screen().startsWith(banner+'\nCards: last scan\n'),screen());
-        const initial=screen().split('Welcome to 2.65BSD')[0].split('\n').slice(1,-1).join('\n');
+        const banner='2.65BSD 0.27.40 APPLE2E 65C02';
+        // A full card inventory can scroll the banner past row zero.
+        const inventory=screen().split('Welcome to 2.65BSD')[0].trim();
+        assert.ok(inventory.startsWith('Cards: last scan') ||
+                  inventory.startsWith(banner+'\nCards: last scan'),screen());
+        const initial=inventory.slice(inventory.indexOf('Cards: last scan'));
         console.log(screen());
         await until('cards',initial);
         // /etc/rc can launch commands before the first prompt.
@@ -1018,8 +1031,11 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         await until('sh','# _');
         async function counts(options='-i'){
             await until('df '+options,'IUsed');
-            const fields=screen().split('\n').at(-2).trim().split(/\s+/);
-            assert.equal(fields[0],'V7');
+            // The AUX pool follows the root filesystem on 128 KiB.
+            const row=screen().split('\n').reverse().find(line=>line.trim().startsWith('/dev/hd1 '));
+            assert.ok(row,screen());
+            const fields=row.trim().split(/\s+/);
+            assert.equal(fields.at(-1),'/');
             return fields.slice(-5,-2).map(Number);
         }
         const original=await counts();
@@ -1285,7 +1301,7 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         console.log('MIXED PASS',nb);return;
     }
     if(quick==='unix') {
-        await until('uname -v','2.65BSD 0.25 APPLE2E');
+        await until('uname -v','2.65BSD 0.27.40 APPLE2E');
         await until('/bin/let "2+3*4"','\n14\n');
         await until('let "12/0"','division by 0');
         await until('x=15; echo $((($x+1)*3))','\n48\n');

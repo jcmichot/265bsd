@@ -1,0 +1,10 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts
+nfs 127.0.0.1 20048 @export,,,,1257860,,"{""MOUNT"": 1, ""mountd:20048"": 1}"
+ls /net,,,,1072132,,"{""NFS16"": 1}"
+cat /net/note,,,,1099682,,"{""NFS3"": 1, ""NFS6"": 1}"
+nfs get /net/f16 /n16,nfs,get,16384,6180481,2.5888,"{""NFS3"": 1, ""NFS6"": 16}"
+wget -O ftp16 ftp://127.0.0.1/f16,ftp,get,16384,7268812,2.2012,"{""RETR"": 1}"
+nfs get /net/f32 /n32,nfs,get,32768,11623936,2.7529,"{""NFS3"": 1, ""NFS6"": 32}"
+wget -O ftp32 ftp://127.0.0.1/f32,ftp,get,32768,13380008,2.3916,"{""RETR"": 1}"
+nfs umount,,,,1127850,,{}
+fsck,,,,105466679,,{}

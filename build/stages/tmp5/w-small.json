@@ -1,0 +1,65 @@
+[
+  {
+    "cmd": "wget -O /dev/null http://127.0.0.1/f32",
+    "proto": "null",
+    "file": "f32",
+    "expect": "SESSION OK"
+  },
+  {
+    "cmd": "wget -O wg http://127.0.0.1/f32",
+    "proto": "wget",
+    "file": "f32",
+    "target": "wg",
+    "expect": "SESSION OK"
+  },
+  {
+    "cmd": "ftp 127.0.0.1 get f32 ft",
+    "proto": "ftp",
+    "file": "f32",
+    "target": "ft",
+    "expect": "SESSION OK"
+  },
+  {
+    "cmd": "ftp 127.0.0.1 put ft uploaded",
+    "proto": "ftp-put",
+    "file": "f32",
+    "target": "ft",
+    "expect": "SESSION OK",
+    "upload": "uploaded"
+  },
+  {
+    "cmd": "smb get 127.0.0.1 public f32 sm",
+    "proto": "smb",
+    "file": "f32",
+    "target": "sm"
+  },
+  {
+    "cmd": "nfs 127.0.0.1 20048 @export",
+    "expect": "NFS /net RO"
+  },
+  {
+    "cmd": "nfs get /net/f32 nf",
+    "proto": "nfs",
+    "file": "f32",
+    "target": "nf"
+  },
+  {
+    "cmd": "nfs umount"
+  },
+  {
+    "cmd": "cp wg copy",
+    "proto": "cp",
+    "file": "f32",
+    "target": "copy"
+  },
+  {
+    "cmd": "dd if=wg of=d4 bs=4096",
+    "proto": "dd4096",
+    "file": "f32",
+    "target": "d4"
+  },
+  {
+    "cmd": "fsck",
+    "expect": "FSCK OK"
+  }
+]

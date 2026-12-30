@@ -43,7 +43,7 @@ probe=r"""
 with tempfile.TemporaryDirectory() as work:
     folder=Path(work)
     (folder/'deps').symlink_to(Path(sys.argv[1]).resolve())
-    v=Volume(bytearray(Path('265bsd-025.po').read_bytes()))
+    v=Volume(bytearray(Path('265bsd-02716.po').read_bytes()))
     v.file(2,'saying',b'GAMES OK\n',0o100644)
     v.file(2,'words',b'abcdefg\n',0o100644)
     (folder/'test.po').write_bytes(v.data)

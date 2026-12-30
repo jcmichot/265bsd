@@ -1,0 +1,74 @@
+[
+  {
+    "cmd": "mkdir /one"
+  },
+  {
+    "cmd": "mkdir /two"
+  },
+  {
+    "cmd": "mount -t smbxfs //127.0.0.1/public /one",
+    "expect": "mounted ro"
+  },
+  {
+    "cmd": "mount -t nfs 127.0.0.1:20048@export /two",
+    "expect": "mounted ro"
+  },
+  {
+    "cmd": "vi /one/note\r:w /vi1\r:q!",
+    "target": "vi1",
+    "file": "note",
+    "expect": "VI EXIT"
+  },
+  {
+    "cmd": "vi /two/sub/hello\r:w /vi2\r:q!",
+    "target": "vi2",
+    "file": "sub/hello",
+    "expect": "VI EXIT"
+  },
+  {
+    "cmd": "nano /one/sub/hello\r\u0018",
+    "expect": "NANO EXIT"
+  },
+  {
+    "cmd": "nano /two/note\r\u0018",
+    "expect": "NANO EXIT"
+  },
+  {
+    "cmd": "ue /one/sub/hello\r\u0018q",
+    "expect": "UE EXIT"
+  },
+  {
+    "cmd": "ue /two/note\r\u0018q",
+    "expect": "UE EXIT"
+  },
+  {
+    "cmd": "dd if=/one/f16 of=/dd1 bs=512 skip=7 count=3",
+    "target": "dd1",
+    "file": "f16",
+    "offset": 3584,
+    "length": 1536
+  },
+  {
+    "cmd": "dd if=/two/f32 of=/dd2 bs=512 skip=11 count=4",
+    "target": "dd2",
+    "file": "f32",
+    "offset": 5632,
+    "length": 2048
+  },
+  {
+    "cmd": "umount /one",
+    "expect": "unmounted"
+  },
+  {
+    "cmd": "umount /two",
+    "expect": "unmounted"
+  },
+  {
+    "cmd": "vi /local3\riOriginal\u001b:wq",
+    "expect": "VI EXIT"
+  },
+  {
+    "cmd": "cat /local3",
+    "expect": "Original"
+  }
+]

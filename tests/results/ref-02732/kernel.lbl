@@ -1,0 +1,9 @@
+al 003C07 ._create
+al 00F406 ._hits
+al 005147 ._inodeAddress
+al 0026A7 ._linkfile
+al 00F408 ._misses
+al 005043 ._readblk
+al 0050ED ._syncblk
+al 003E19 ._unlinkfile
+al 004C50 ._v7Slot

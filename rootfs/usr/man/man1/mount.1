@@ -1,4 +1,4 @@
-MOUNT(1)    BSD65 0.22.3-alpa
+MOUNT(1)    2.65BSD 0.27.40
 
 mount [hd2]
 Liste les volumes ou attache le second disque V7 compatible en lecture seule
@@ -9,8 +9,8 @@ Liste les volumes actifs. Maximum 16 volumes secondaires. Les inodes
 secondaires accessibles vont de 1 a 1023.
 
 mount -a
-Lit /etc/fstab, puis /etc/mtab en l'absence de volume secondaire configure.
-Voir man fstab.
+Restaure les volumes locaux de /etc/fstab ou, a defaut, de /etc/mtab. Les
+montages reseau sont temporaires. Voir man fstab.
 
 mount -t v7 /dev/hd3 /mnt
 Monter un volume de donnees V7 secondaire en lecture seule.
@@ -25,9 +25,19 @@ seule par defaut.
 mount hd2
 Attache une seconde image V7 en lecture seule sous /hd2.
 
+mount -t smbxfs -o ro,guest //192.0.2.10/public /smb
+Monte le partage en lecture seule sur un repertoire V7 existant. SMB2 invite
+ou anonyme, W5100 et TCP 445. Voir man smb.
+
+mount -t nfs -o ro 192.0.2.11:892/export /nfs
+Monte l'export NFSv3 en lecture seule sur un repertoire V7 existant. Les
+formes 192.0.2.11:892/export et 192.0.2.11:892:/export utilisent le port UDP
+892 pour mountd. La forme 192.0.2.11:/export utilise le port 20048. Voir man
+nfs.
+
 mount -t nfs ip port_mountd /export
-Charge le client NFSv3/UDP sur demande, si la carte reseau est presente. Le
-point de montage est /net.
+Ancienne syntaxe pour le client autonome sous /net. Utiliser ls, cat ou nfs
+get.
 
 mount nfs umount
 Detache /net.
@@ -47,9 +57,25 @@ df -h
 umount /prodos
 fds6d2 designe le lecteur 2 du slot 6. Deux noms par controleur detecte,
 meme sans disquette. Pour SmartPort, utiliser /dev/hd2.
-16 volumes secondaires V7 ou ProDOS. V7 rw avec -o rw sur support
-inscriptible (1016 inodes maximum). Quitter son repertoire et le demonter
-avant de changer de support.
+16 emplacements partages entre disques locaux et montages reseau. V7 rw avec
+-o rw sur support inscriptible (1016 inodes maximum). Quitter son repertoire
+et le demonter avant de changer de support.
+
+Montages W5100 en lecture seule
+Configurer IPv4 et creer un repertoire distinct par montage sur le disque V7
+inscriptible. Sortir de ce repertoire avant de monter ou de demonter.
+Utiliser uniquement des fichiers publics sur un reseau de confiance.
+Le montage indexe 117 entrees au plus. Limites en octets ASCII imprimables,
+14 pour un nom, 57 pour le chemin relatif et 45 pour le point de montage.
+Eviter les espaces. La limite de 6 Mio par fichier depend aussi de la place
+dans les tables V7.
+Chaque montage garde une fenetre de 64 Kio sur disque. Un autre fichier ou
+une nouvelle fenetre la remplace. Ne pas modifier le partage pendant son
+utilisation. Pour rafraichir le contenu, demonter et remonter.
 
 16 volumes secondaires maximum. Un repertoire V7 distinct par volume. Inodes
 secondaires 1 a 1023. Voir man fstab et man tmpfs.
+
+mount -t dos33 [-o rw] device directory - Mount a standard 35-track DOS 3.3
+disk. Default ro. On writable images use write or append for text, cp for a
+new binary or Applesoft SAVE for type A. Locked files cannot be replaced.

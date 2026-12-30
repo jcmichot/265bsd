@@ -33,7 +33,7 @@ probe=r"""
 with tempfile.TemporaryDirectory() as work:
     folder=Path(work)
     (folder/'deps').symlink_to(Path(sys.argv[1]).resolve())
-    v=Volume(bytearray(Path(os.environ.get('IMAGE','265bsd-025.po')).read_bytes()))
+    v=Volume(bytearray(Path(os.environ.get('IMAGE','265bsd-02716.po')).read_bytes()))
     pcs=set()
     for name in ['awk','vi','ed']:
         prefix=v.bytes(v.entries(v.entries(2)['bin'])[name])[16:528]

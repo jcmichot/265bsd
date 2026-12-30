@@ -1,0 +1,5 @@
+[
+ {"cmd":"wget -O src http://127.0.0.1/f32","expect":"SESSION OK"},
+ {"cmd":"ftp 127.0.0.1 put src uploaded","expect":"SESSION OK","proto":"ftp-put","burst":34080,"target":"src","file":"f32","upload":"uploaded"},
+ {"cmd":"fsck","expect":"FSCK OK"}
+]

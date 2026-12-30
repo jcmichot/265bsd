@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from installbin import Volume
 
-v=Volume(bytearray(Path('265bsd-025.po').read_bytes()))
+v=Volume(bytearray(Path(os.getenv('V7_IMAGE','265bsd-02739.po')).read_bytes()))
 checks=[]
 for i in [0,3,55,56,64,513]:
     data=bytes((j*37+1)%256 for j in range(i))
@@ -14,6 +14,12 @@ for i in [0,3,55,56,64,513]:
     for alg in ('sha1','sha256'):
         checks.append([alg+' -q '+name,hashlib.new(alg,data).hexdigest()])
     checks.append(['cksum '+name,subprocess.check_output(['cksum'],input=data).decode().strip()+' '+name])
+# The upper six bits of a mounted inode handle encode its volume.
+# Verify a real, addressable file as well as an out-of-range lookup.
+motd = v.entries(v.entries(2)['etc'])['motd']
+assert 0 < motd < 1024
+motd_sum = subprocess.check_output(['cksum'],input=v.bytes(motd)).decode().strip()
+high_inode = v.entries(2)['msg3'] >= 1024
 for i in range(17):
     v.directory(2,'m'+str(i))
 s=Path('tests/test-apple2js.cjs').read_text()
@@ -63,7 +69,8 @@ probe=r"""
     media.set(cpu.read(0x883)|1,initial);
     cpu.write(0x2b8,255);cpu.write(0x2b9,255);
     await until('mount -t v7 /dev/hd3 /m1','/m1 ');
-    await until('cksum /m1/msg3','2834450606 3 /m1/msg3');
+    await until('cksum /m1/etc/motd','MOTD_RESULT');
+    await until('cksum /m1/msg3','MSG_RESULT');
     await until('cd /m1','');
     await until('umount /m1','device busy');
     await until('cd ..','');
@@ -72,6 +79,8 @@ probe=r"""
     await until('fsck','FSCK OK');
     console.log('MULTI PASS');return null;
 """
+probe=probe.replace('MOTD_RESULT',motd_sum+' /m1/etc/motd')
+probe=probe.replace('MSG_RESULT','/m1/msg3: read error' if high_inode else '2834450606 3 /m1/msg3')
 probe='for(const [cmd,expected] of '+json.dumps(checks)+')await until(cmd,expected);'+probe
 s=s.replace('if(process.env.TMP_TEST){','if(true){'+probe)
 with tempfile.TemporaryDirectory() as work:

@@ -1,0 +1,12 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts,v7,network,calls,reads,writes,superWrites,commits
+mkdir /nfs,,,,1285148,,{},,,,,,,
+mkdir /smb,,,,1293671,,{},,,,,,,
+mount -t nfs -o ro 127.0.0.1:20048@export /nfs,,,,4933503,,"{""MOUNT"": 1, ""NFS16"": 2, ""NFS3"": 7, ""mountd:20048"": 1}",,,,,,,
+"mount -t smbxfs -o ro,guest //127.0.0.1/public /smb",,,,4847457,,"{""SMB0"": 1, ""SMB1"": 2, ""SMB14"": 4, ""SMB3"": 1, ""SMB5"": 2, ""SMB6"": 2}",,,,,,,
+cp /nfs/big /big1,nfs-long,,73735,16568675,4.346,"{""MOUNT"": 1, ""NFS3"": 1, ""NFS6"": 73, ""mountd:20048"": 1}",5613678,0,19,801,398,25,20
+cp /smb/big /big2,smb-long,,73735,15616178,4.611,"{""SMB0"": 1, ""SMB1"": 2, ""SMB3"": 1, ""SMB5"": 1, ""SMB6"": 1, ""SMB8"": 21}",5912409,0,19,808,408,30,20
+umount /nfs,,,,982389,,{},,,,,,,
+umount /smb,,,,848270,,{},,,,,,,
+cp /big1 /big3,cp-long,,73735,7680742,9.375,{},5164813,0,15,440,209,23,16
+dd if=/big1 of=/big4 bs=2048,dd-long,,73735,11247022,6.4023,{},8021512,0,37,589,275,44,38
+fsck,,,,106177165,,{},,,,,,,

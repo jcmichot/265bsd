@@ -1,0 +1,54 @@
+SmartPort card
+reset
+PASS cards 4473615
+PASS mount 6606111
+PASS dmesg 8093549
+PASS getty 9159612
+PASS login 9693942
+ROM RESET => Welcome to 2.65BSD
+PASS f77 12963340
+PASS f77lex 13923334
+PASS f77skip 15081337
+PASS f77decl 15991474
+PASS f77parse 17217324
+PASS f77sem 19521580
+PASS f77gen 21192017
+PASS f77 22406078
+PASS pcc|cc 23006628
+PASS pcc1 23862260
+PASS pccw 24929361
+PASS pcc2 25620937
+PASS c2 27251957
+PASS c2b 28968374
+PASS as 30895473
+PASS f77 32591417
+PASS ld 33199417
+PASS f77 42919677
+TimeMaster II H.O. tested [1,2,3,4,5,6] found slot 4
+No-Slot Clock: not probed (slot clock active)
+AppleMouse II tested [1,2,3,4,5,6] not found
+VIA 6522 at +00 tested [1,2,5] found slot 1
+Mockingboard/Phasor tested [1] found slot 1
+VIA T1 IRQ: verified
+Timer: Mockingboard/Phasor slot 1 IRQ 128 Hz
+Quantum 62.5 ms
+Disk II tested [1,2,3,4,5,6] found slot 6
+Uthernet II W5100 tested [2,3,5] not found
+Uthernet CS8900A tested [2,3,5] not found
+W5100 ABSENT
+login: root
+Password:
+Welcome to 2.65BSD
+# f77 -x80 demo.f trial
+F77LEX OK
+F77DECL OK
+F77PARSE OK
+F77SEM OK
+F77GEN OK
+OBJECT BYTES 117
+F77 DRIVER OK
+# _
+42
+# _
+RESULT 33193785 1631344
+OUTPUT 5971 5cb4ce2ac6c1c5957f919ac89e652091a0d7128470f61c279e97f62d189978fa

@@ -1,0 +1,17 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts,v7,network,calls,reads,writes,superWrites,commits
+wget -O /dev/null http://127.0.0.1/f32,null,,,4464466,,"{""framesRx"": 34, ""framesTx"": 38}",2772,0,7,44,0,,0
+wget -O /tmp/wg http://127.0.0.1/f32,wget,,32768,5779008,5.5373,"{""framesRx"": 34, ""framesTx"": 38}",1175335,0,7,38,0,,8
+ftp 127.0.0.1 get f32 /tmp/ft,ftp,,32768,5877919,5.4441,"{""framesRx"": 41, ""framesTx"": 51}",1176388,0,7,39,0,,8
+ftp 127.0.0.1 put /tmp/ft uploaded,ftp-put,,32768,5241314,6.1053,"{""framesRx"": 41, ""framesTx"": 51}",0,0,0,38,0,,0
+smb get 127.0.0.1 public f32 /tmp/sm,smb,,32768,6588602,4.8569,"{""framesRx"": 47, ""framesTx"": 64}",1312722,0,8,43,0,,9
+nfs get 127.0.0.1 @export f32 /tmp/nf,nfs,,32768,6823761,4.6895,"{""UDP20048"": 1, ""UDP2049"": 33, ""framesRx"": 34, ""framesTx"": 35}",1246864,0,8,38,0,,9
+cp /tmp/wg /tmp/copy,cp,,32768,3756666,8.5182,{},1333152,0,8,35,0,,9
+dd if=/tmp/wg of=/tmp/d4 bs=4096,dd4096,,32768,4165130,7.6828,{},1374776,0,8,35,0,,9
+ls -la /tmp,,,,2667820,,{},,,,,,,
+cp /tmp/wg /wg,,,,4553407,,{},,,,,,,
+cp /tmp/ft /ft,,,,4487826,,{},,,,,,,
+cp /tmp/sm /sm,,,,4708264,,{},,,,,,,
+cp /tmp/nf /nf,,,,4580721,,{},,,,,,,
+cp /tmp/copy /copy,,,,4607652,,{},,,,,,,
+cp /tmp/d4 /d4,,,,4581767,,{},,,,,,,
+fsck,,,,106577707,,{},,,,,,,

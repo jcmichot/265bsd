@@ -1,0 +1,5 @@
+[
+  {"cmd":"smb get 127.0.0.1 public f32 /small","proto":"smb-split","target":"small","file":"f32","burst":39159},
+  {"cmd":"smb get 127.0.0.1 public big /large","proto":"smb-long","target":"large","file":"big","burst":39159},
+  {"cmd":"fsck","expect":"FSCK OK"}
+]

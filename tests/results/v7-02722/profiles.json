@@ -1,0 +1,5186 @@
+{
+  "21-1-poll": {
+    "sha256": "100fb1553117dc9ba349ac269dc832b1576eb57e2a9a6bfea7a6cbaa1140feb3",
+    "kib": 128,
+    "irq": false,
+    "runs": [
+      {
+        "cmd": "/bin/echo HELLO",
+        "cycles": 1218751,
+        "v7samples": {
+          "emit": [
+            24,
+            44051
+          ],
+          "auxblock": [
+            23,
+            162782
+          ],
+          "io": [
+            101,
+            603205
+          ],
+          "inode": [
+            6,
+            43322
+          ],
+          "nodeRead": [
+            2,
+            91836
+          ],
+          "executable": [
+            1,
+            34551
+          ],
+          "execute": [
+            1,
+            816920
+          ]
+        },
+        "output": "HELLO\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/motd",
+        "cycles": 1762378,
+        "v7samples": {
+          "emit": [
+            282,
+            393138
+          ],
+          "auxblock": [
+            37,
+            261870
+          ],
+          "io": [
+            85,
+            513713
+          ],
+          "inode": [
+            14,
+            106212
+          ],
+          "nodeRead": [
+            6,
+            178738
+          ],
+          "executable": [
+            1,
+            31253
+          ],
+          "execute": [
+            1,
+            1411715
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 10535359,
+        "v7samples": {
+          "emit": [
+            54,
+            90570
+          ],
+          "auxblock": [
+            283,
+            2003222
+          ],
+          "io": [
+            126,
+            740062
+          ],
+          "inode": [
+            107,
+            1020105
+          ],
+          "nodeRead": [
+            95,
+            3136768
+          ],
+          "executable": [
+            1,
+            32447
+          ],
+          "execute": [
+            1,
+            10104406
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/cp /etc/motd /etc/sample",
+        "cycles": 2396330,
+        "v7samples": {
+          "emit": [
+            32,
+            47624
+          ],
+          "auxblock": [
+            78,
+            552060
+          ],
+          "io": [
+            110,
+            1009131
+          ],
+          "inode": [
+            35,
+            531100
+          ],
+          "nodeRead": [
+            6,
+            155250
+          ],
+          "executable": [
+            1,
+            30840
+          ],
+          "execute": [
+            1,
+            1993943
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/sample",
+        "cycles": 1789603,
+        "v7samples": {
+          "emit": [
+            284,
+            394073
+          ],
+          "auxblock": [
+            37,
+            261872
+          ],
+          "io": [
+            87,
+            529278
+          ],
+          "inode": [
+            14,
+            106224
+          ],
+          "nodeRead": [
+            6,
+            180806
+          ],
+          "executable": [
+            1,
+            31260
+          ],
+          "execute": [
+            1,
+            1427688
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 10515947,
+        "v7samples": {
+          "emit": [
+            54,
+            90570
+          ],
+          "auxblock": [
+            284,
+            2010296
+          ],
+          "io": [
+            123,
+            713596
+          ],
+          "inode": [
+            107,
+            1027781
+          ],
+          "nodeRead": [
+            95,
+            3109172
+          ],
+          "executable": [
+            1,
+            27771
+          ],
+          "execute": [
+            1,
+            10084987
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/usr/local/265BSD/README.TXT of=/etc/ddcopy bs=512",
+        "cycles": 12990720,
+        "v7samples": {
+          "emit": [
+            97,
+            143338
+          ],
+          "auxblock": [
+            268,
+            1896807
+          ],
+          "io": [
+            245,
+            4178708
+          ],
+          "inode": [
+            86,
+            1871366
+          ],
+          "nodeRead": [
+            25,
+            1301580
+          ],
+          "executable": [
+            1,
+            34403
+          ],
+          "execute": [
+            1,
+            12457677
+          ]
+        },
+        "output": "22+1 records in\n22+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/ddcopy of=/etc/large bs=2048",
+        "cycles": 11641825,
+        "v7samples": {
+          "emit": [
+            78,
+            134454
+          ],
+          "auxblock": [
+            207,
+            1465046
+          ],
+          "io": [
+            199,
+            3589861
+          ],
+          "inode": [
+            51,
+            767131
+          ],
+          "nodeRead": [
+            25,
+            1235675
+          ],
+          "executable": [
+            1,
+            34403
+          ],
+          "execute": [
+            1,
+            11179706
+          ]
+        },
+        "output": "5+1 records in\n5+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cmp /etc/large /usr/local/265BSD/README.TXT",
+        "cycles": 29496085,
+        "v7samples": {
+          "emit": [
+            51,
+            56505
+          ],
+          "auxblock": [
+            524,
+            3709230
+          ],
+          "io": [
+            180,
+            934143
+          ],
+          "inode": [
+            204,
+            2039977
+          ],
+          "nodeRead": [
+            188,
+            6188829
+          ],
+          "executable": [
+            1,
+            30687
+          ],
+          "execute": [
+            1,
+            29018214
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/motd of=/etc/ddcopy bs=512",
+        "cycles": 2682755,
+        "v7samples": {
+          "emit": [
+            76,
+            133519
+          ],
+          "auxblock": [
+            33,
+            233560
+          ],
+          "io": [
+            118,
+            1569079
+          ],
+          "inode": [
+            13,
+            175496
+          ],
+          "nodeRead": [
+            3,
+            387297
+          ],
+          "executable": [
+            1,
+            34403
+          ],
+          "execute": [
+            1,
+            2231825
+          ]
+        },
+        "output": "0+1 records in\n0+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/ddcopy",
+        "cycles": 1804922,
+        "v7samples": {
+          "emit": [
+            284,
+            394073
+          ],
+          "auxblock": [
+            38,
+            268950
+          ],
+          "io": [
+            88,
+            537085
+          ],
+          "inode": [
+            14,
+            113882
+          ],
+          "nodeRead": [
+            6,
+            180795
+          ],
+          "executable": [
+            1,
+            31260
+          ],
+          "execute": [
+            1,
+            1443005
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      }
+    ]
+  },
+  "21-1-irq": {
+    "sha256": "100fb1553117dc9ba349ac269dc832b1576eb57e2a9a6bfea7a6cbaa1140feb3",
+    "kib": 128,
+    "irq": true,
+    "runs": [
+      {
+        "cmd": "/bin/echo HELLO",
+        "cycles": 1300384,
+        "v7samples": {
+          "emit": [
+            24,
+            77250
+          ],
+          "auxblock": [
+            23,
+            165473
+          ],
+          "io": [
+            101,
+            604925
+          ],
+          "inode": [
+            6,
+            44141
+          ],
+          "nodeRead": [
+            2,
+            91938
+          ],
+          "executable": [
+            1,
+            34919
+          ],
+          "execute": [
+            1,
+            858785
+          ]
+        },
+        "output": "HELLO\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/motd",
+        "cycles": 1820386,
+        "v7samples": {
+          "emit": [
+            282,
+            395955
+          ],
+          "auxblock": [
+            37,
+            265848
+          ],
+          "io": [
+            85,
+            520823
+          ],
+          "inode": [
+            14,
+            107616
+          ],
+          "nodeRead": [
+            6,
+            176479
+          ],
+          "executable": [
+            1,
+            30197
+          ],
+          "execute": [
+            1,
+            1461406
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 11082158,
+        "v7samples": {
+          "emit": [
+            54,
+            91749
+          ],
+          "auxblock": [
+            283,
+            2033588
+          ],
+          "io": [
+            126,
+            724670
+          ],
+          "inode": [
+            107,
+            1040981
+          ],
+          "nodeRead": [
+            95,
+            3161434
+          ],
+          "executable": [
+            1,
+            32264
+          ],
+          "execute": [
+            1,
+            10649140
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/cp /etc/motd /etc/sample",
+        "cycles": 2490435,
+        "v7samples": {
+          "emit": [
+            32,
+            48335
+          ],
+          "auxblock": [
+            78,
+            560267
+          ],
+          "io": [
+            110,
+            1006260
+          ],
+          "inode": [
+            35,
+            541919
+          ],
+          "nodeRead": [
+            6,
+            159167
+          ],
+          "executable": [
+            1,
+            30006
+          ],
+          "execute": [
+            1,
+            2086344
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/sample",
+        "cycles": 1833607,
+        "v7samples": {
+          "emit": [
+            284,
+            396890
+          ],
+          "auxblock": [
+            37,
+            265759
+          ],
+          "io": [
+            87,
+            522332
+          ],
+          "inode": [
+            14,
+            107879
+          ],
+          "nodeRead": [
+            6,
+            180881
+          ],
+          "executable": [
+            1,
+            30307
+          ],
+          "execute": [
+            1,
+            1470258
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 11097365,
+        "v7samples": {
+          "emit": [
+            54,
+            91281
+          ],
+          "auxblock": [
+            284,
+            2040706
+          ],
+          "io": [
+            123,
+            722681
+          ],
+          "inode": [
+            107,
+            1049718
+          ],
+          "nodeRead": [
+            95,
+            3157725
+          ],
+          "executable": [
+            1,
+            28122
+          ],
+          "execute": [
+            1,
+            10664351
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/usr/local/265BSD/README.TXT of=/etc/ddcopy bs=512",
+        "cycles": 13349954,
+        "v7samples": {
+          "emit": [
+            97,
+            143923
+          ],
+          "auxblock": [
+            268,
+            1924940
+          ],
+          "io": [
+            245,
+            4357414
+          ],
+          "inode": [
+            86,
+            1878221
+          ],
+          "nodeRead": [
+            25,
+            1380815
+          ],
+          "executable": [
+            1,
+            34544
+          ],
+          "execute": [
+            1,
+            12813870
+          ]
+        },
+        "output": "22+1 records in\n22+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/ddcopy of=/etc/large bs=2048",
+        "cycles": 11837066,
+        "v7samples": {
+          "emit": [
+            78,
+            134922
+          ],
+          "auxblock": [
+            207,
+            1487069
+          ],
+          "io": [
+            199,
+            3650135
+          ],
+          "inode": [
+            51,
+            777023
+          ],
+          "nodeRead": [
+            25,
+            1239185
+          ],
+          "executable": [
+            1,
+            34654
+          ],
+          "execute": [
+            1,
+            11372407
+          ]
+        },
+        "output": "5+1 records in\n5+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cmp /etc/large /usr/local/265BSD/README.TXT",
+        "cycles": 34295278,
+        "v7samples": {
+          "emit": [
+            51,
+            57450
+          ],
+          "auxblock": [
+            524,
+            3764317
+          ],
+          "io": [
+            180,
+            1091435
+          ],
+          "inode": [
+            204,
+            2071340
+          ],
+          "nodeRead": [
+            188,
+            6423126
+          ],
+          "executable": [
+            1,
+            29853
+          ],
+          "execute": [
+            1,
+            33814866
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/motd of=/etc/ddcopy bs=512",
+        "cycles": 2707280,
+        "v7samples": {
+          "emit": [
+            76,
+            134221
+          ],
+          "auxblock": [
+            33,
+            236970
+          ],
+          "io": [
+            118,
+            1566430
+          ],
+          "inode": [
+            13,
+            175004
+          ],
+          "nodeRead": [
+            3,
+            387595
+          ],
+          "executable": [
+            1,
+            34771
+          ],
+          "execute": [
+            1,
+            2246402
+          ]
+        },
+        "output": "0+1 records in\n0+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/ddcopy",
+        "cycles": 1884171,
+        "v7samples": {
+          "emit": [
+            284,
+            397124
+          ],
+          "auxblock": [
+            38,
+            272838
+          ],
+          "io": [
+            88,
+            528780
+          ],
+          "inode": [
+            14,
+            115547
+          ],
+          "nodeRead": [
+            6,
+            180868
+          ],
+          "executable": [
+            1,
+            30183
+          ],
+          "execute": [
+            1,
+            1520820
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      }
+    ]
+  },
+  "21-7-poll": {
+    "sha256": "100fb1553117dc9ba349ac269dc832b1576eb57e2a9a6bfea7a6cbaa1140feb3",
+    "kib": 512,
+    "irq": false,
+    "runs": [
+      {
+        "cmd": "/bin/echo HELLO",
+        "cycles": 1242946,
+        "v7samples": {
+          "emit": [
+            24,
+            44051
+          ],
+          "auxblock": [
+            87,
+            615708
+          ],
+          "inode": [
+            6,
+            43318
+          ],
+          "io": [
+            35,
+            204505
+          ],
+          "nodeRead": [
+            2,
+            91717
+          ],
+          "executable": [
+            1,
+            34659
+          ],
+          "execute": [
+            1,
+            827513
+          ]
+        },
+        "output": "HELLO\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/motd",
+        "cycles": 1748766,
+        "v7samples": {
+          "emit": [
+            282,
+            393138
+          ],
+          "auxblock": [
+            83,
+            587416
+          ],
+          "inode": [
+            14,
+            106211
+          ],
+          "io": [
+            31,
+            196234
+          ],
+          "nodeRead": [
+            6,
+            171140
+          ],
+          "executable": [
+            1,
+            27953
+          ],
+          "execute": [
+            1,
+            1412568
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 10535875,
+        "v7samples": {
+          "emit": [
+            54,
+            90570
+          ],
+          "auxblock": [
+            329,
+            2328763
+          ],
+          "inode": [
+            107,
+            1020003
+          ],
+          "io": [
+            76,
+            435852
+          ],
+          "nodeRead": [
+            95,
+            3136890
+          ],
+          "executable": [
+            1,
+            32305
+          ],
+          "execute": [
+            1,
+            10125922
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/cp /etc/motd /etc/sample",
+        "cycles": 2313846,
+        "v7samples": {
+          "emit": [
+            32,
+            47624
+          ],
+          "auxblock": [
+            124,
+            877582
+          ],
+          "inode": [
+            35,
+            528925
+          ],
+          "io": [
+            47,
+            624208
+          ],
+          "nodeRead": [
+            6,
+            153506
+          ],
+          "executable": [
+            1,
+            30526
+          ],
+          "execute": [
+            1,
+            1929580
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/sample",
+        "cycles": 1755244,
+        "v7samples": {
+          "emit": [
+            284,
+            394073
+          ],
+          "auxblock": [
+            83,
+            587415
+          ],
+          "inode": [
+            14,
+            106214
+          ],
+          "io": [
+            30,
+            191974
+          ],
+          "nodeRead": [
+            6,
+            170861
+          ],
+          "executable": [
+            1,
+            27953
+          ],
+          "execute": [
+            1,
+            1405878
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 10489076,
+        "v7samples": {
+          "emit": [
+            54,
+            90570
+          ],
+          "auxblock": [
+            330,
+            2335831
+          ],
+          "inode": [
+            107,
+            1027418
+          ],
+          "io": [
+            67,
+            383306
+          ],
+          "nodeRead": [
+            95,
+            3101886
+          ],
+          "executable": [
+            1,
+            27769
+          ],
+          "execute": [
+            1,
+            10078486
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/usr/local/265BSD/README.TXT of=/etc/ddcopy bs=512",
+        "cycles": 12891396,
+        "v7samples": {
+          "emit": [
+            97,
+            143338
+          ],
+          "auxblock": [
+            314,
+            2222309
+          ],
+          "inode": [
+            86,
+            1821107
+          ],
+          "io": [
+            165,
+            3779709
+          ],
+          "nodeRead": [
+            25,
+            1302935
+          ],
+          "executable": [
+            1,
+            34516
+          ],
+          "execute": [
+            1,
+            12372853
+          ]
+        },
+        "output": "22+1 records in\n22+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/ddcopy of=/etc/large bs=2048",
+        "cycles": 11513982,
+        "v7samples": {
+          "emit": [
+            78,
+            134454
+          ],
+          "auxblock": [
+            253,
+            1790579
+          ],
+          "inode": [
+            51,
+            751036
+          ],
+          "nodeRead": [
+            25,
+            1163294
+          ],
+          "executable": [
+            1,
+            27876
+          ],
+          "io": [
+            126,
+            3160120
+          ],
+          "execute": [
+            1,
+            11068729
+          ]
+        },
+        "output": "5+1 records in\n5+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cmp /etc/large /usr/local/265BSD/README.TXT",
+        "cycles": 29438947,
+        "v7samples": {
+          "emit": [
+            51,
+            56505
+          ],
+          "auxblock": [
+            570,
+            4034735
+          ],
+          "io": [
+            103,
+            567798
+          ],
+          "inode": [
+            204,
+            2038843
+          ],
+          "nodeRead": [
+            188,
+            6144255
+          ],
+          "executable": [
+            1,
+            30487
+          ],
+          "execute": [
+            1,
+            28976010
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/motd of=/etc/ddcopy bs=512",
+        "cycles": 2662545,
+        "v7samples": {
+          "emit": [
+            76,
+            133519
+          ],
+          "auxblock": [
+            79,
+            559108
+          ],
+          "io": [
+            66,
+            1251173
+          ],
+          "inode": [
+            13,
+            180638
+          ],
+          "nodeRead": [
+            3,
+            387328
+          ],
+          "executable": [
+            1,
+            34516
+          ],
+          "execute": [
+            1,
+            2225676
+          ]
+        },
+        "output": "0+1 records in\n0+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/ddcopy",
+        "cycles": 1777313,
+        "v7samples": {
+          "emit": [
+            284,
+            394073
+          ],
+          "auxblock": [
+            84,
+            594502
+          ],
+          "inode": [
+            14,
+            113871
+          ],
+          "io": [
+            34,
+            205583
+          ],
+          "nodeRead": [
+            6,
+            180763
+          ],
+          "executable": [
+            1,
+            31054
+          ],
+          "execute": [
+            1,
+            1430593
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      }
+    ]
+  },
+  "21-7-irq": {
+    "sha256": "100fb1553117dc9ba349ac269dc832b1576eb57e2a9a6bfea7a6cbaa1140feb3",
+    "kib": 512,
+    "irq": true,
+    "runs": [
+      {
+        "cmd": "/bin/echo HELLO",
+        "cycles": 1331481,
+        "v7samples": {
+          "emit": [
+            24,
+            76782
+          ],
+          "auxblock": [
+            87,
+            625095
+          ],
+          "inode": [
+            6,
+            43795
+          ],
+          "io": [
+            35,
+            205863
+          ],
+          "nodeRead": [
+            2,
+            91707
+          ],
+          "executable": [
+            1,
+            34805
+          ],
+          "execute": [
+            1,
+            872579
+          ]
+        },
+        "output": "HELLO\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/motd",
+        "cycles": 1813389,
+        "v7samples": {
+          "emit": [
+            282,
+            395604
+          ],
+          "auxblock": [
+            83,
+            596560
+          ],
+          "inode": [
+            14,
+            107498
+          ],
+          "io": [
+            31,
+            189288
+          ],
+          "nodeRead": [
+            6,
+            171422
+          ],
+          "executable": [
+            1,
+            28421
+          ],
+          "execute": [
+            1,
+            1474421
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 11162963,
+        "v7samples": {
+          "emit": [
+            54,
+            90930
+          ],
+          "auxblock": [
+            329,
+            2363133
+          ],
+          "inode": [
+            107,
+            1042175
+          ],
+          "io": [
+            76,
+            429772
+          ],
+          "nodeRead": [
+            95,
+            3173119
+          ],
+          "executable": [
+            1,
+            32010
+          ],
+          "execute": [
+            1,
+            10747493
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/cp /etc/motd /etc/sample",
+        "cycles": 2407792,
+        "v7samples": {
+          "emit": [
+            32,
+            48452
+          ],
+          "auxblock": [
+            124,
+            890839
+          ],
+          "inode": [
+            35,
+            542016
+          ],
+          "io": [
+            47,
+            628687
+          ],
+          "nodeRead": [
+            6,
+            160670
+          ],
+          "executable": [
+            1,
+            36580
+          ],
+          "execute": [
+            1,
+            2020632
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/sample",
+        "cycles": 1806093,
+        "v7samples": {
+          "emit": [
+            284,
+            396773
+          ],
+          "auxblock": [
+            83,
+            595973
+          ],
+          "inode": [
+            14,
+            108203
+          ],
+          "io": [
+            30,
+            186318
+          ],
+          "nodeRead": [
+            6,
+            171480
+          ],
+          "executable": [
+            1,
+            28421
+          ],
+          "execute": [
+            1,
+            1458850
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 11089887,
+        "v7samples": {
+          "emit": [
+            54,
+            91740
+          ],
+          "auxblock": [
+            330,
+            2370553
+          ],
+          "inode": [
+            107,
+            1045330
+          ],
+          "io": [
+            67,
+            386080
+          ],
+          "nodeRead": [
+            95,
+            3145168
+          ],
+          "executable": [
+            1,
+            28120
+          ],
+          "execute": [
+            1,
+            10674525
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/usr/local/265BSD/README.TXT of=/etc/ddcopy bs=512",
+        "cycles": 13159433,
+        "v7samples": {
+          "emit": [
+            97,
+            144985
+          ],
+          "auxblock": [
+            314,
+            2255248
+          ],
+          "inode": [
+            86,
+            1829030
+          ],
+          "io": [
+            165,
+            3861958
+          ],
+          "nodeRead": [
+            25,
+            1304470
+          ],
+          "executable": [
+            1,
+            34655
+          ],
+          "execute": [
+            1,
+            12638725
+          ]
+        },
+        "output": "22+1 records in\n22+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/ddcopy of=/etc/large bs=2048",
+        "cycles": 11709089,
+        "v7samples": {
+          "emit": [
+            78,
+            135273
+          ],
+          "auxblock": [
+            253,
+            1817272
+          ],
+          "inode": [
+            51,
+            759707
+          ],
+          "nodeRead": [
+            25,
+            1167399
+          ],
+          "executable": [
+            1,
+            28236
+          ],
+          "io": [
+            126,
+            3215677
+          ],
+          "execute": [
+            1,
+            11255730
+          ]
+        },
+        "output": "5+1 records in\n5+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cmp /etc/large /usr/local/265BSD/README.TXT",
+        "cycles": 34178483,
+        "v7samples": {
+          "emit": [
+            51,
+            57207
+          ],
+          "auxblock": [
+            570,
+            4095926
+          ],
+          "io": [
+            103,
+            625612
+          ],
+          "inode": [
+            204,
+            2065291
+          ],
+          "nodeRead": [
+            188,
+            6281097
+          ],
+          "executable": [
+            1,
+            36770
+          ],
+          "execute": [
+            1,
+            33709958
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/motd of=/etc/ddcopy bs=512",
+        "cycles": 2686527,
+        "v7samples": {
+          "emit": [
+            76,
+            133987
+          ],
+          "auxblock": [
+            79,
+            567800
+          ],
+          "io": [
+            66,
+            1251307
+          ],
+          "inode": [
+            13,
+            176328
+          ],
+          "nodeRead": [
+            3,
+            387416
+          ],
+          "executable": [
+            1,
+            34884
+          ],
+          "execute": [
+            1,
+            2241663
+          ]
+        },
+        "output": "0+1 records in\n0+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/ddcopy",
+        "cycles": 1870163,
+        "v7samples": {
+          "emit": [
+            284,
+            396647
+          ],
+          "auxblock": [
+            84,
+            603538
+          ],
+          "inode": [
+            14,
+            115176
+          ],
+          "io": [
+            34,
+            202147
+          ],
+          "nodeRead": [
+            6,
+            180728
+          ],
+          "executable": [
+            1,
+            30222
+          ],
+          "execute": [
+            1,
+            1522816
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      }
+    ]
+  },
+  "21-31-poll": {
+    "sha256": "100fb1553117dc9ba349ac269dc832b1576eb57e2a9a6bfea7a6cbaa1140feb3",
+    "kib": 2048,
+    "irq": false,
+    "runs": [
+      {
+        "cmd": "/bin/echo HELLO",
+        "cycles": 1293899,
+        "v7samples": {
+          "emit": [
+            24,
+            44051
+          ],
+          "auxblock": [
+            87,
+            615708
+          ],
+          "inode": [
+            6,
+            43294
+          ],
+          "io": [
+            35,
+            203588
+          ],
+          "nodeRead": [
+            2,
+            91876
+          ],
+          "executable": [
+            1,
+            34661
+          ],
+          "execute": [
+            1,
+            877831
+          ]
+        },
+        "output": "HELLO\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/motd",
+        "cycles": 1799706,
+        "v7samples": {
+          "emit": [
+            282,
+            393138
+          ],
+          "auxblock": [
+            83,
+            587416
+          ],
+          "inode": [
+            14,
+            106142
+          ],
+          "io": [
+            31,
+            195744
+          ],
+          "nodeRead": [
+            6,
+            169640
+          ],
+          "executable": [
+            1,
+            27941
+          ],
+          "execute": [
+            1,
+            1462598
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 10535579,
+        "v7samples": {
+          "emit": [
+            54,
+            90570
+          ],
+          "auxblock": [
+            329,
+            2328747
+          ],
+          "inode": [
+            107,
+            1019316
+          ],
+          "io": [
+            66,
+            373581
+          ],
+          "nodeRead": [
+            95,
+            3097992
+          ],
+          "executable": [
+            1,
+            31109
+          ],
+          "execute": [
+            1,
+            10123374
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/cp /etc/motd /etc/sample",
+        "cycles": 2371970,
+        "v7samples": {
+          "emit": [
+            32,
+            47624
+          ],
+          "auxblock": [
+            124,
+            877588
+          ],
+          "inode": [
+            35,
+            527481
+          ],
+          "io": [
+            47,
+            631152
+          ],
+          "nodeRead": [
+            6,
+            159004
+          ],
+          "executable": [
+            1,
+            36044
+          ],
+          "execute": [
+            1,
+            1985320
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/sample",
+        "cycles": 1799184,
+        "v7samples": {
+          "emit": [
+            284,
+            394073
+          ],
+          "auxblock": [
+            83,
+            587415
+          ],
+          "inode": [
+            14,
+            106154
+          ],
+          "io": [
+            30,
+            184484
+          ],
+          "nodeRead": [
+            6,
+            169352
+          ],
+          "executable": [
+            1,
+            27941
+          ],
+          "execute": [
+            1,
+            1455894
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 10406617,
+        "v7samples": {
+          "emit": [
+            54,
+            90570
+          ],
+          "auxblock": [
+            330,
+            2335803
+          ],
+          "inode": [
+            107,
+            1022452
+          ],
+          "io": [
+            39,
+            242753
+          ],
+          "nodeRead": [
+            95,
+            2986589
+          ],
+          "executable": [
+            1,
+            27945
+          ],
+          "execute": [
+            1,
+            9992746
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/usr/local/265BSD/README.TXT of=/etc/ddcopy bs=512",
+        "cycles": 12734575,
+        "v7samples": {
+          "emit": [
+            97,
+            143338
+          ],
+          "auxblock": [
+            314,
+            2222295
+          ],
+          "inode": [
+            86,
+            1810251
+          ],
+          "io": [
+            142,
+            3625856
+          ],
+          "nodeRead": [
+            25,
+            1183688
+          ],
+          "executable": [
+            1,
+            34511
+          ],
+          "execute": [
+            1,
+            12216032
+          ]
+        },
+        "output": "22+1 records in\n22+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/ddcopy of=/etc/large bs=2048",
+        "cycles": 11474211,
+        "v7samples": {
+          "emit": [
+            78,
+            134454
+          ],
+          "auxblock": [
+            253,
+            1790563
+          ],
+          "inode": [
+            51,
+            743764
+          ],
+          "nodeRead": [
+            25,
+            1124790
+          ],
+          "executable": [
+            1,
+            27864
+          ],
+          "io": [
+            119,
+            3119868
+          ],
+          "execute": [
+            1,
+            11028958
+          ]
+        },
+        "output": "5+1 records in\n5+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cmp /etc/large /usr/local/265BSD/README.TXT",
+        "cycles": 29262472,
+        "v7samples": {
+          "emit": [
+            51,
+            56505
+          ],
+          "auxblock": [
+            570,
+            4034693
+          ],
+          "inode": [
+            204,
+            1978553
+          ],
+          "io": [
+            52,
+            336459
+          ],
+          "nodeRead": [
+            188,
+            5931989
+          ],
+          "executable": [
+            1,
+            36005
+          ],
+          "execute": [
+            1,
+            28801248
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/motd of=/etc/ddcopy bs=512",
+        "cycles": 2648916,
+        "v7samples": {
+          "emit": [
+            76,
+            133519
+          ],
+          "auxblock": [
+            79,
+            559097
+          ],
+          "inode": [
+            13,
+            168427
+          ],
+          "io": [
+            64,
+            1237969
+          ],
+          "nodeRead": [
+            3,
+            387494
+          ],
+          "executable": [
+            1,
+            34511
+          ],
+          "execute": [
+            1,
+            2212042
+          ]
+        },
+        "output": "0+1 records in\n0+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/ddcopy",
+        "cycles": 1828253,
+        "v7samples": {
+          "emit": [
+            284,
+            394073
+          ],
+          "auxblock": [
+            84,
+            594487
+          ],
+          "inode": [
+            14,
+            113805
+          ],
+          "io": [
+            34,
+            205114
+          ],
+          "nodeRead": [
+            6,
+            179269
+          ],
+          "executable": [
+            1,
+            29572
+          ],
+          "execute": [
+            1,
+            1480630
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      }
+    ]
+  },
+  "21-31-irq": {
+    "sha256": "100fb1553117dc9ba349ac269dc832b1576eb57e2a9a6bfea7a6cbaa1140feb3",
+    "kib": 2048,
+    "irq": true,
+    "runs": [
+      {
+        "cmd": "/bin/echo HELLO",
+        "cycles": 1381099,
+        "v7samples": {
+          "emit": [
+            24,
+            77376
+          ],
+          "auxblock": [
+            87,
+            624743
+          ],
+          "inode": [
+            6,
+            43996
+          ],
+          "io": [
+            35,
+            201859
+          ],
+          "nodeRead": [
+            2,
+            91863
+          ],
+          "executable": [
+            1,
+            34912
+          ],
+          "execute": [
+            1,
+            931593
+          ]
+        },
+        "output": "HELLO\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/motd",
+        "cycles": 1883588,
+        "v7samples": {
+          "emit": [
+            282,
+            396072
+          ],
+          "auxblock": [
+            83,
+            595966
+          ],
+          "inode": [
+            14,
+            107780
+          ],
+          "io": [
+            31,
+            190959
+          ],
+          "nodeRead": [
+            6,
+            170149
+          ],
+          "executable": [
+            1,
+            28292
+          ],
+          "execute": [
+            1,
+            1540975
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 11244984,
+        "v7samples": {
+          "emit": [
+            54,
+            91623
+          ],
+          "auxblock": [
+            329,
+            2363369
+          ],
+          "inode": [
+            107,
+            1039542
+          ],
+          "io": [
+            66,
+            382818
+          ],
+          "nodeRead": [
+            95,
+            3144895
+          ],
+          "executable": [
+            1,
+            36505
+          ],
+          "execute": [
+            1,
+            10829414
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/cp /etc/motd /etc/sample",
+        "cycles": 2478189,
+        "v7samples": {
+          "emit": [
+            32,
+            48443
+          ],
+          "auxblock": [
+            124,
+            890719
+          ],
+          "inode": [
+            35,
+            540357
+          ],
+          "io": [
+            47,
+            631621
+          ],
+          "nodeRead": [
+            6,
+            159298
+          ],
+          "executable": [
+            1,
+            35222
+          ],
+          "execute": [
+            1,
+            2089252
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/sample",
+        "cycles": 1890151,
+        "v7samples": {
+          "emit": [
+            284,
+            396890
+          ],
+          "auxblock": [
+            83,
+            595857
+          ],
+          "inode": [
+            14,
+            107324
+          ],
+          "io": [
+            30,
+            186843
+          ],
+          "nodeRead": [
+            6,
+            169769
+          ],
+          "executable": [
+            1,
+            28292
+          ],
+          "execute": [
+            1,
+            1541084
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 11095351,
+        "v7samples": {
+          "emit": [
+            54,
+            91038
+          ],
+          "auxblock": [
+            330,
+            2370534
+          ],
+          "inode": [
+            107,
+            1037356
+          ],
+          "io": [
+            39,
+            242115
+          ],
+          "nodeRead": [
+            95,
+            3030389
+          ],
+          "executable": [
+            1,
+            28422
+          ],
+          "execute": [
+            1,
+            10676591
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/usr/local/265BSD/README.TXT of=/etc/ddcopy bs=512",
+        "cycles": 13009440,
+        "v7samples": {
+          "emit": [
+            97,
+            144859
+          ],
+          "auxblock": [
+            314,
+            2254667
+          ],
+          "inode": [
+            86,
+            1824650
+          ],
+          "io": [
+            142,
+            3716098
+          ],
+          "nodeRead": [
+            25,
+            1196285
+          ],
+          "executable": [
+            1,
+            34666
+          ],
+          "execute": [
+            1,
+            12488758
+          ]
+        },
+        "output": "22+1 records in\n22+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/ddcopy of=/etc/large bs=2048",
+        "cycles": 11676283,
+        "v7samples": {
+          "emit": [
+            78,
+            135858
+          ],
+          "auxblock": [
+            253,
+            1817302
+          ],
+          "inode": [
+            51,
+            752415
+          ],
+          "nodeRead": [
+            25,
+            1131866
+          ],
+          "executable": [
+            1,
+            28215
+          ],
+          "io": [
+            119,
+            3182820
+          ],
+          "execute": [
+            1,
+            11222895
+          ]
+        },
+        "output": "5+1 records in\n5+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cmp /etc/large /usr/local/265BSD/README.TXT",
+        "cycles": 34210671,
+        "v7samples": {
+          "emit": [
+            51,
+            57090
+          ],
+          "auxblock": [
+            570,
+            4094650
+          ],
+          "inode": [
+            204,
+            2008702
+          ],
+          "io": [
+            52,
+            350154
+          ],
+          "nodeRead": [
+            188,
+            6024006
+          ],
+          "executable": [
+            1,
+            35176
+          ],
+          "execute": [
+            1,
+            33740849
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/motd of=/etc/ddcopy bs=512",
+        "cycles": 2686897,
+        "v7samples": {
+          "emit": [
+            76,
+            134455
+          ],
+          "auxblock": [
+            79,
+            567890
+          ],
+          "inode": [
+            13,
+            168675
+          ],
+          "io": [
+            64,
+            1252203
+          ],
+          "nodeRead": [
+            3,
+            387696
+          ],
+          "executable": [
+            1,
+            34879
+          ],
+          "execute": [
+            1,
+            2242012
+          ]
+        },
+        "output": "0+1 records in\n0+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/ddcopy",
+        "cycles": 1934568,
+        "v7samples": {
+          "emit": [
+            284,
+            397007
+          ],
+          "auxblock": [
+            84,
+            603747
+          ],
+          "inode": [
+            14,
+            115326
+          ],
+          "io": [
+            34,
+            209965
+          ],
+          "nodeRead": [
+            6,
+            186234
+          ],
+          "executable": [
+            1,
+            35841
+          ],
+          "execute": [
+            1,
+            1585727
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      }
+    ]
+  },
+  "22-1-poll": {
+    "sha256": "9319a5f6276647837a922bd4dce7599f2453c806dc868f9b56d61951a051c18a",
+    "kib": 128,
+    "irq": false,
+    "runs": [
+      {
+        "cmd": "/bin/echo HELLO",
+        "cycles": 1212250,
+        "v7samples": {
+          "emit": [
+            24,
+            44053
+          ],
+          "auxblock": [
+            23,
+            162794
+          ],
+          "io": [
+            101,
+            614347
+          ],
+          "inodeAddress": [
+            9,
+            63018
+          ],
+          "inode": [
+            5,
+            38221
+          ],
+          "nodeRead": [
+            2,
+            87054
+          ],
+          "executable": [
+            1,
+            32750
+          ],
+          "execute": [
+            1,
+            809393
+          ]
+        },
+        "output": "HELLO\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/motd",
+        "cycles": 1685060,
+        "v7samples": {
+          "emit": [
+            282,
+            393146
+          ],
+          "auxblock": [
+            32,
+            226496
+          ],
+          "io": [
+            85,
+            509541
+          ],
+          "inodeAddress": [
+            16,
+            90286
+          ],
+          "inode": [
+            10,
+            69100
+          ],
+          "nodeRead": [
+            6,
+            119679
+          ],
+          "executable": [
+            1,
+            31989
+          ],
+          "streamRead": [
+            1,
+            11964
+          ],
+          "execute": [
+            1,
+            1333749
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 8551400,
+        "v7samples": {
+          "emit": [
+            54,
+            90572
+          ],
+          "auxblock": [
+            84,
+            594558
+          ],
+          "io": [
+            120,
+            712742
+          ],
+          "inodeAddress": [
+            20,
+            137506
+          ],
+          "inode": [
+            14,
+            118447
+          ],
+          "nodeRead": [
+            95,
+            1172146
+          ],
+          "executable": [
+            1,
+            32213
+          ],
+          "streamRead": [
+            3,
+            37187
+          ],
+          "execute": [
+            1,
+            8119814
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/cp /etc/motd /etc/sample",
+        "cycles": 2329024,
+        "v7samples": {
+          "emit": [
+            32,
+            47625
+          ],
+          "auxblock": [
+            78,
+            552084
+          ],
+          "io": [
+            110,
+            1000016
+          ],
+          "inodeAddress": [
+            44,
+            272675
+          ],
+          "inode": [
+            34,
+            507754
+          ],
+          "nodeRead": [
+            6,
+            149951
+          ],
+          "executable": [
+            1,
+            31565
+          ],
+          "execute": [
+            1,
+            1925999
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/sample",
+        "cycles": 1726297,
+        "v7samples": {
+          "emit": [
+            284,
+            394081
+          ],
+          "auxblock": [
+            32,
+            226496
+          ],
+          "io": [
+            87,
+            539219
+          ],
+          "inodeAddress": [
+            16,
+            97769
+          ],
+          "inode": [
+            10,
+            69099
+          ],
+          "nodeRead": [
+            6,
+            127735
+          ],
+          "executable": [
+            1,
+            31990
+          ],
+          "streamRead": [
+            1,
+            11964
+          ],
+          "execute": [
+            1,
+            1363726
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 8544713,
+        "v7samples": {
+          "emit": [
+            54,
+            90572
+          ],
+          "auxblock": [
+            84,
+            594552
+          ],
+          "io": [
+            117,
+            706557
+          ],
+          "inodeAddress": [
+            20,
+            133079
+          ],
+          "inode": [
+            14,
+            118433
+          ],
+          "nodeRead": [
+            95,
+            1158573
+          ],
+          "executable": [
+            1,
+            24762
+          ],
+          "streamRead": [
+            3,
+            37746
+          ],
+          "execute": [
+            1,
+            8113118
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/usr/local/265BSD/README.TXT of=/etc/ddcopy bs=512",
+        "cycles": 12788855,
+        "v7samples": {
+          "emit": [
+            97,
+            143341
+          ],
+          "auxblock": [
+            256,
+            1812010
+          ],
+          "io": [
+            245,
+            4232490
+          ],
+          "inodeAddress": [
+            90,
+            720013
+          ],
+          "inode": [
+            85,
+            1843978
+          ],
+          "nodeRead": [
+            25,
+            1282778
+          ],
+          "executable": [
+            1,
+            32683
+          ],
+          "streamRead": [
+            16,
+            199411
+          ],
+          "execute": [
+            1,
+            12255158
+          ]
+        },
+        "output": "22+1 records in\n22+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/ddcopy of=/etc/large bs=2048",
+        "cycles": 11191456,
+        "v7samples": {
+          "emit": [
+            78,
+            134457
+          ],
+          "auxblock": [
+            178,
+            1259908
+          ],
+          "io": [
+            199,
+            3507551
+          ],
+          "inodeAddress": [
+            38,
+            248739
+          ],
+          "inode": [
+            33,
+            592362
+          ],
+          "nodeRead": [
+            25,
+            994404
+          ],
+          "executable": [
+            1,
+            32684
+          ],
+          "streamRead": [
+            16,
+            199412
+          ],
+          "execute": [
+            1,
+            10728670
+          ]
+        },
+        "output": "5+1 records in\n5+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cmp /etc/large /usr/local/265BSD/README.TXT",
+        "cycles": 29172200,
+        "v7samples": {
+          "emit": [
+            51,
+            56506
+          ],
+          "auxblock": [
+            524,
+            3708911
+          ],
+          "io": [
+            180,
+            1007346
+          ],
+          "inodeAddress": [
+            211,
+            1610303
+          ],
+          "inode": [
+            203,
+            1885008
+          ],
+          "nodeRead": [
+            188,
+            5904522
+          ],
+          "executable": [
+            1,
+            31419
+          ],
+          "streamRead": [
+            6,
+            75045
+          ],
+          "execute": [
+            1,
+            28693703
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/motd of=/etc/ddcopy bs=512",
+        "cycles": 2661579,
+        "v7samples": {
+          "emit": [
+            76,
+            133522
+          ],
+          "auxblock": [
+            33,
+            233574
+          ],
+          "io": [
+            118,
+            1579731
+          ],
+          "inodeAddress": [
+            17,
+            103609
+          ],
+          "inode": [
+            12,
+            169650
+          ],
+          "nodeRead": [
+            3,
+            381241
+          ],
+          "executable": [
+            1,
+            32683
+          ],
+          "streamRead": [
+            16,
+            199413
+          ],
+          "execute": [
+            1,
+            2209992
+          ]
+        },
+        "output": "0+1 records in\n0+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/ddcopy",
+        "cycles": 1734530,
+        "v7samples": {
+          "emit": [
+            284,
+            394081
+          ],
+          "auxblock": [
+            33,
+            233574
+          ],
+          "io": [
+            88,
+            540324
+          ],
+          "inodeAddress": [
+            16,
+            102523
+          ],
+          "inode": [
+            10,
+            76438
+          ],
+          "nodeRead": [
+            6,
+            127727
+          ],
+          "executable": [
+            1,
+            31984
+          ],
+          "streamRead": [
+            1,
+            11964
+          ],
+          "execute": [
+            1,
+            1371957
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      }
+    ]
+  },
+  "22-1-irq": {
+    "sha256": "9319a5f6276647837a922bd4dce7599f2453c806dc868f9b56d61951a051c18a",
+    "kib": 128,
+    "irq": true,
+    "runs": [
+      {
+        "cmd": "/bin/echo HELLO",
+        "cycles": 1286196,
+        "v7samples": {
+          "emit": [
+            24,
+            76898
+          ],
+          "auxblock": [
+            23,
+            165346
+          ],
+          "io": [
+            101,
+            615652
+          ],
+          "inodeAddress": [
+            9,
+            62962
+          ],
+          "inode": [
+            5,
+            38685
+          ],
+          "nodeRead": [
+            2,
+            87127
+          ],
+          "executable": [
+            1,
+            33123
+          ],
+          "execute": [
+            1,
+            851158
+          ]
+        },
+        "output": "HELLO\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/motd",
+        "cycles": 1756809,
+        "v7samples": {
+          "emit": [
+            282,
+            396287
+          ],
+          "auxblock": [
+            32,
+            229976
+          ],
+          "io": [
+            85,
+            531397
+          ],
+          "inodeAddress": [
+            16,
+            91562
+          ],
+          "inode": [
+            10,
+            70260
+          ],
+          "nodeRead": [
+            6,
+            123746
+          ],
+          "executable": [
+            1,
+            31144
+          ],
+          "streamRead": [
+            1,
+            11422
+          ],
+          "execute": [
+            1,
+            1397103
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 9114061,
+        "v7samples": {
+          "emit": [
+            54,
+            90920
+          ],
+          "auxblock": [
+            84,
+            603169
+          ],
+          "io": [
+            120,
+            717093
+          ],
+          "inodeAddress": [
+            20,
+            138720
+          ],
+          "inode": [
+            14,
+            119753
+          ],
+          "nodeRead": [
+            95,
+            1186657
+          ],
+          "executable": [
+            1,
+            31907
+          ],
+          "streamRead": [
+            3,
+            36573
+          ],
+          "execute": [
+            1,
+            8680460
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/cp /etc/motd /etc/sample",
+        "cycles": 2415854,
+        "v7samples": {
+          "emit": [
+            32,
+            48205
+          ],
+          "auxblock": [
+            78,
+            560222
+          ],
+          "io": [
+            110,
+            1005092
+          ],
+          "inodeAddress": [
+            44,
+            276075
+          ],
+          "inode": [
+            34,
+            518196
+          ],
+          "nodeRead": [
+            6,
+            146949
+          ],
+          "executable": [
+            1,
+            30734
+          ],
+          "execute": [
+            1,
+            2010961
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/sample",
+        "cycles": 1783902,
+        "v7samples": {
+          "emit": [
+            284,
+            396990
+          ],
+          "auxblock": [
+            32,
+            229753
+          ],
+          "io": [
+            87,
+            532647
+          ],
+          "inodeAddress": [
+            16,
+            98499
+          ],
+          "inode": [
+            10,
+            69911
+          ],
+          "nodeRead": [
+            6,
+            127210
+          ],
+          "executable": [
+            1,
+            31152
+          ],
+          "streamRead": [
+            1,
+            11538
+          ],
+          "execute": [
+            1,
+            1419944
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 9100928,
+        "v7samples": {
+          "emit": [
+            54,
+            91616
+          ],
+          "auxblock": [
+            84,
+            603154
+          ],
+          "io": [
+            117,
+            714671
+          ],
+          "inodeAddress": [
+            20,
+            134510
+          ],
+          "inode": [
+            14,
+            119873
+          ],
+          "nodeRead": [
+            95,
+            1179541
+          ],
+          "executable": [
+            1,
+            25110
+          ],
+          "streamRead": [
+            3,
+            36474
+          ],
+          "execute": [
+            1,
+            8667339
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/usr/local/265BSD/README.TXT of=/etc/ddcopy bs=512",
+        "cycles": 12991893,
+        "v7samples": {
+          "emit": [
+            97,
+            144153
+          ],
+          "auxblock": [
+            256,
+            1838699
+          ],
+          "io": [
+            245,
+            4259935
+          ],
+          "inodeAddress": [
+            90,
+            724778
+          ],
+          "inode": [
+            85,
+            1849057
+          ],
+          "nodeRead": [
+            25,
+            1283264
+          ],
+          "executable": [
+            1,
+            33046
+          ],
+          "streamRead": [
+            16,
+            198735
+          ],
+          "execute": [
+            1,
+            12455211
+          ]
+        },
+        "output": "22+1 records in\n22+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/ddcopy of=/etc/large bs=2048",
+        "cycles": 11468830,
+        "v7samples": {
+          "emit": [
+            78,
+            135037
+          ],
+          "auxblock": [
+            178,
+            1278647
+          ],
+          "io": [
+            199,
+            3656704
+          ],
+          "inodeAddress": [
+            38,
+            244452
+          ],
+          "inode": [
+            33,
+            588570
+          ],
+          "nodeRead": [
+            25,
+            1003891
+          ],
+          "executable": [
+            1,
+            32924
+          ],
+          "streamRead": [
+            16,
+            198288
+          ],
+          "execute": [
+            1,
+            11003698
+          ]
+        },
+        "output": "5+1 records in\n5+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cmp /etc/large /usr/local/265BSD/README.TXT",
+        "cycles": 33772167,
+        "v7samples": {
+          "emit": [
+            51,
+            56622
+          ],
+          "auxblock": [
+            524,
+            3763022
+          ],
+          "io": [
+            180,
+            984595
+          ],
+          "inodeAddress": [
+            211,
+            1655337
+          ],
+          "inode": [
+            203,
+            1934569
+          ],
+          "nodeRead": [
+            188,
+            5934062
+          ],
+          "executable": [
+            1,
+            30581
+          ],
+          "streamRead": [
+            6,
+            74699
+          ],
+          "execute": [
+            1,
+            33291199
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/motd of=/etc/ddcopy bs=512",
+        "cycles": 2686047,
+        "v7samples": {
+          "emit": [
+            76,
+            133986
+          ],
+          "auxblock": [
+            33,
+            237054
+          ],
+          "io": [
+            118,
+            1578044
+          ],
+          "inodeAddress": [
+            17,
+            102743
+          ],
+          "inode": [
+            12,
+            168578
+          ],
+          "nodeRead": [
+            3,
+            381368
+          ],
+          "executable": [
+            1,
+            32930
+          ],
+          "streamRead": [
+            16,
+            198746
+          ],
+          "execute": [
+            1,
+            2224386
+          ]
+        },
+        "output": "0+1 records in\n0+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/ddcopy",
+        "cycles": 1820360,
+        "v7samples": {
+          "emit": [
+            284,
+            397221
+          ],
+          "auxblock": [
+            33,
+            237081
+          ],
+          "io": [
+            88,
+            537427
+          ],
+          "inodeAddress": [
+            16,
+            103832
+          ],
+          "inode": [
+            10,
+            77839
+          ],
+          "nodeRead": [
+            6,
+            127200
+          ],
+          "executable": [
+            1,
+            31162
+          ],
+          "streamRead": [
+            1,
+            11415
+          ],
+          "execute": [
+            1,
+            1456401
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      }
+    ]
+  },
+  "22-7-poll": {
+    "sha256": "9319a5f6276647837a922bd4dce7599f2453c806dc868f9b56d61951a051c18a",
+    "kib": 512,
+    "irq": false,
+    "runs": [
+      {
+        "cmd": "/bin/echo HELLO",
+        "cycles": 1234770,
+        "v7samples": {
+          "emit": [
+            24,
+            44053
+          ],
+          "auxblock": [
+            87,
+            615786
+          ],
+          "inodeAddress": [
+            9,
+            62375
+          ],
+          "inode": [
+            5,
+            38217
+          ],
+          "io": [
+            35,
+            214662
+          ],
+          "nodeRead": [
+            2,
+            87056
+          ],
+          "executable": [
+            1,
+            32764
+          ],
+          "execute": [
+            1,
+            818890
+          ]
+        },
+        "output": "HELLO\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/motd",
+        "cycles": 1669936,
+        "v7samples": {
+          "emit": [
+            282,
+            393146
+          ],
+          "auxblock": [
+            78,
+            552093
+          ],
+          "inodeAddress": [
+            16,
+            90304
+          ],
+          "inode": [
+            10,
+            69093
+          ],
+          "io": [
+            31,
+            191916
+          ],
+          "nodeRead": [
+            6,
+            110159
+          ],
+          "executable": [
+            1,
+            24774
+          ],
+          "streamRead": [
+            1,
+            12073
+          ],
+          "execute": [
+            1,
+            1331718
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 8550081,
+        "v7samples": {
+          "emit": [
+            54,
+            90572
+          ],
+          "auxblock": [
+            130,
+            920140
+          ],
+          "inodeAddress": [
+            20,
+            137486
+          ],
+          "inode": [
+            14,
+            118433
+          ],
+          "io": [
+            70,
+            407716
+          ],
+          "nodeRead": [
+            95,
+            1171726
+          ],
+          "executable": [
+            1,
+            32203
+          ],
+          "streamRead": [
+            3,
+            37212
+          ],
+          "execute": [
+            1,
+            8134864
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/cp /etc/motd /etc/sample",
+        "cycles": 2265995,
+        "v7samples": {
+          "emit": [
+            32,
+            47625
+          ],
+          "auxblock": [
+            124,
+            877672
+          ],
+          "inodeAddress": [
+            44,
+            274036
+          ],
+          "inode": [
+            34,
+            506313
+          ],
+          "io": [
+            47,
+            636121
+          ],
+          "nodeRead": [
+            6,
+            144637
+          ],
+          "executable": [
+            1,
+            31373
+          ],
+          "execute": [
+            1,
+            1880025
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/sample",
+        "cycles": 1676482,
+        "v7samples": {
+          "emit": [
+            284,
+            394081
+          ],
+          "auxblock": [
+            78,
+            552093
+          ],
+          "inodeAddress": [
+            16,
+            90292
+          ],
+          "inode": [
+            10,
+            69092
+          ],
+          "io": [
+            30,
+            187442
+          ],
+          "nodeRead": [
+            6,
+            110141
+          ],
+          "executable": [
+            1,
+            24768
+          ],
+          "streamRead": [
+            1,
+            12073
+          ],
+          "execute": [
+            1,
+            1331979
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 8523003,
+        "v7samples": {
+          "emit": [
+            54,
+            90572
+          ],
+          "auxblock": [
+            130,
+            920146
+          ],
+          "inodeAddress": [
+            20,
+            134612
+          ],
+          "inode": [
+            14,
+            119971
+          ],
+          "io": [
+            61,
+            382168
+          ],
+          "nodeRead": [
+            95,
+            1145804
+          ],
+          "executable": [
+            1,
+            24760
+          ],
+          "streamRead": [
+            3,
+            37756
+          ],
+          "execute": [
+            1,
+            8109217
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/usr/local/265BSD/README.TXT of=/etc/ddcopy bs=512",
+        "cycles": 12666112,
+        "v7samples": {
+          "emit": [
+            97,
+            143341
+          ],
+          "auxblock": [
+            302,
+            2137592
+          ],
+          "inodeAddress": [
+            90,
+            661570
+          ],
+          "inode": [
+            85,
+            1778014
+          ],
+          "io": [
+            165,
+            3818849
+          ],
+          "nodeRead": [
+            25,
+            1284323
+          ],
+          "executable": [
+            1,
+            32695
+          ],
+          "streamRead": [
+            16,
+            199489
+          ],
+          "execute": [
+            1,
+            12147199
+          ]
+        },
+        "output": "22+1 records in\n22+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/ddcopy of=/etc/large bs=2048",
+        "cycles": 11081745,
+        "v7samples": {
+          "emit": [
+            78,
+            134457
+          ],
+          "auxblock": [
+            224,
+            1585508
+          ],
+          "inodeAddress": [
+            38,
+            225922
+          ],
+          "inode": [
+            33,
+            576024
+          ],
+          "nodeRead": [
+            25,
+            933477
+          ],
+          "executable": [
+            1,
+            24734
+          ],
+          "io": [
+            126,
+            3105327
+          ],
+          "streamRead": [
+            16,
+            196248
+          ],
+          "execute": [
+            1,
+            10636128
+          ]
+        },
+        "output": "5+1 records in\n5+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cmp /etc/large /usr/local/265BSD/README.TXT",
+        "cycles": 29034905,
+        "v7samples": {
+          "emit": [
+            51,
+            56506
+          ],
+          "auxblock": [
+            570,
+            4034484
+          ],
+          "io": [
+            103,
+            570518
+          ],
+          "inodeAddress": [
+            211,
+            1609256
+          ],
+          "inode": [
+            203,
+            1883947
+          ],
+          "nodeRead": [
+            188,
+            5767017
+          ],
+          "executable": [
+            1,
+            31230
+          ],
+          "streamRead": [
+            6,
+            75098
+          ],
+          "execute": [
+            1,
+            28570203
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/motd of=/etc/ddcopy bs=512",
+        "cycles": 2640076,
+        "v7samples": {
+          "emit": [
+            76,
+            133522
+          ],
+          "auxblock": [
+            79,
+            559171
+          ],
+          "io": [
+            66,
+            1261876
+          ],
+          "inodeAddress": [
+            17,
+            107830
+          ],
+          "inode": [
+            12,
+            171862
+          ],
+          "nodeRead": [
+            3,
+            381356
+          ],
+          "executable": [
+            1,
+            32695
+          ],
+          "streamRead": [
+            16,
+            199478
+          ],
+          "execute": [
+            1,
+            2202847
+          ]
+        },
+        "output": "0+1 records in\n0+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/ddcopy",
+        "cycles": 1712431,
+        "v7samples": {
+          "emit": [
+            284,
+            394081
+          ],
+          "auxblock": [
+            79,
+            559171
+          ],
+          "inodeAddress": [
+            16,
+            102657
+          ],
+          "inode": [
+            10,
+            76430
+          ],
+          "io": [
+            34,
+            215746
+          ],
+          "nodeRead": [
+            6,
+            127558
+          ],
+          "executable": [
+            1,
+            31804
+          ],
+          "streamRead": [
+            1,
+            11947
+          ],
+          "execute": [
+            1,
+            1364162
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      }
+    ]
+  },
+  "22-7-irq": {
+    "sha256": "9319a5f6276647837a922bd4dce7599f2453c806dc868f9b56d61951a051c18a",
+    "kib": 512,
+    "irq": true,
+    "runs": [
+      {
+        "cmd": "/bin/echo HELLO",
+        "cycles": 1308618,
+        "v7samples": {
+          "emit": [
+            24,
+            76791
+          ],
+          "auxblock": [
+            87,
+            625084
+          ],
+          "inodeAddress": [
+            9,
+            61900
+          ],
+          "inode": [
+            5,
+            38797
+          ],
+          "io": [
+            35,
+            208945
+          ],
+          "nodeRead": [
+            2,
+            87135
+          ],
+          "executable": [
+            1,
+            33011
+          ],
+          "execute": [
+            1,
+            856740
+          ]
+        },
+        "output": "HELLO\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/motd",
+        "cycles": 1727543,
+        "v7samples": {
+          "emit": [
+            282,
+            396046
+          ],
+          "auxblock": [
+            78,
+            560257
+          ],
+          "inodeAddress": [
+            16,
+            91589
+          ],
+          "inode": [
+            10,
+            70369
+          ],
+          "io": [
+            31,
+            194368
+          ],
+          "nodeRead": [
+            6,
+            110169
+          ],
+          "executable": [
+            1,
+            25131
+          ],
+          "streamRead": [
+            1,
+            10450
+          ],
+          "execute": [
+            1,
+            1384047
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 9139573,
+        "v7samples": {
+          "emit": [
+            54,
+            91036
+          ],
+          "auxblock": [
+            130,
+            933641
+          ],
+          "inodeAddress": [
+            20,
+            139053
+          ],
+          "inode": [
+            14,
+            119985
+          ],
+          "io": [
+            70,
+            417941
+          ],
+          "nodeRead": [
+            95,
+            1195627
+          ],
+          "executable": [
+            1,
+            32016
+          ],
+          "streamRead": [
+            3,
+            36707
+          ],
+          "execute": [
+            1,
+            8722724
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/cp /etc/motd /etc/sample",
+        "cycles": 2359268,
+        "v7samples": {
+          "emit": [
+            32,
+            48321
+          ],
+          "auxblock": [
+            124,
+            890726
+          ],
+          "inodeAddress": [
+            44,
+            276468
+          ],
+          "inode": [
+            34,
+            520960
+          ],
+          "io": [
+            47,
+            625732
+          ],
+          "nodeRead": [
+            6,
+            144881
+          ],
+          "executable": [
+            1,
+            30528
+          ],
+          "execute": [
+            1,
+            1972126
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/sample",
+        "cycles": 1734108,
+        "v7samples": {
+          "emit": [
+            284,
+            396990
+          ],
+          "auxblock": [
+            78,
+            560124
+          ],
+          "inodeAddress": [
+            16,
+            91684
+          ],
+          "inode": [
+            10,
+            70020
+          ],
+          "io": [
+            30,
+            189906
+          ],
+          "nodeRead": [
+            6,
+            109815
+          ],
+          "executable": [
+            1,
+            25116
+          ],
+          "streamRead": [
+            1,
+            10346
+          ],
+          "execute": [
+            1,
+            1384176
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 9057577,
+        "v7samples": {
+          "emit": [
+            54,
+            90920
+          ],
+          "auxblock": [
+            130,
+            933048
+          ],
+          "inodeAddress": [
+            20,
+            130917
+          ],
+          "inode": [
+            14,
+            116044
+          ],
+          "io": [
+            61,
+            365958
+          ],
+          "nodeRead": [
+            95,
+            1155080
+          ],
+          "executable": [
+            1,
+            25108
+          ],
+          "streamRead": [
+            3,
+            36368
+          ],
+          "execute": [
+            1,
+            8643588
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/usr/local/265BSD/README.TXT of=/etc/ddcopy bs=512",
+        "cycles": 12862028,
+        "v7samples": {
+          "emit": [
+            97,
+            144742
+          ],
+          "auxblock": [
+            302,
+            2169795
+          ],
+          "inodeAddress": [
+            90,
+            676489
+          ],
+          "inode": [
+            85,
+            1798386
+          ],
+          "io": [
+            165,
+            3834433
+          ],
+          "nodeRead": [
+            25,
+            1285870
+          ],
+          "executable": [
+            1,
+            32942
+          ],
+          "streamRead": [
+            16,
+            198945
+          ],
+          "execute": [
+            1,
+            12340999
+          ]
+        },
+        "output": "22+1 records in\n22+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/ddcopy of=/etc/large bs=2048",
+        "cycles": 11345002,
+        "v7samples": {
+          "emit": [
+            78,
+            135037
+          ],
+          "auxblock": [
+            224,
+            1608271
+          ],
+          "inodeAddress": [
+            38,
+            228752
+          ],
+          "inode": [
+            33,
+            575578
+          ],
+          "nodeRead": [
+            25,
+            941900
+          ],
+          "executable": [
+            1,
+            25198
+          ],
+          "io": [
+            126,
+            3235481
+          ],
+          "streamRead": [
+            16,
+            196683
+          ],
+          "execute": [
+            1,
+            10891211
+          ]
+        },
+        "output": "5+1 records in\n5+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cmp /etc/large /usr/local/265BSD/README.TXT",
+        "cycles": 33673522,
+        "v7samples": {
+          "emit": [
+            51,
+            57318
+          ],
+          "auxblock": [
+            570,
+            4093323
+          ],
+          "io": [
+            103,
+            563293
+          ],
+          "inodeAddress": [
+            211,
+            1650009
+          ],
+          "inode": [
+            203,
+            1928399
+          ],
+          "nodeRead": [
+            188,
+            5834386
+          ],
+          "executable": [
+            1,
+            30399
+          ],
+          "streamRead": [
+            6,
+            74405
+          ],
+          "execute": [
+            1,
+            33202107
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/motd of=/etc/ddcopy bs=512",
+        "cycles": 2671529,
+        "v7samples": {
+          "emit": [
+            76,
+            134334
+          ],
+          "auxblock": [
+            79,
+            567791
+          ],
+          "io": [
+            66,
+            1262731
+          ],
+          "inodeAddress": [
+            17,
+            104010
+          ],
+          "inode": [
+            12,
+            167403
+          ],
+          "nodeRead": [
+            3,
+            381385
+          ],
+          "executable": [
+            1,
+            33051
+          ],
+          "streamRead": [
+            16,
+            198825
+          ],
+          "execute": [
+            1,
+            2218529
+          ]
+        },
+        "output": "0+1 records in\n0+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/ddcopy",
+        "cycles": 1805307,
+        "v7samples": {
+          "emit": [
+            284,
+            397454
+          ],
+          "auxblock": [
+            79,
+            567335
+          ],
+          "inodeAddress": [
+            16,
+            106918
+          ],
+          "inode": [
+            10,
+            77590
+          ],
+          "io": [
+            34,
+            217271
+          ],
+          "nodeRead": [
+            6,
+            126917
+          ],
+          "executable": [
+            1,
+            30966
+          ],
+          "streamRead": [
+            1,
+            11528
+          ],
+          "execute": [
+            1,
+            1452407
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      }
+    ]
+  },
+  "22-31-poll": {
+    "sha256": "9319a5f6276647837a922bd4dce7599f2453c806dc868f9b56d61951a051c18a",
+    "kib": 2048,
+    "irq": false,
+    "runs": [
+      {
+        "cmd": "/bin/echo HELLO",
+        "cycles": 1285681,
+        "v7samples": {
+          "emit": [
+            24,
+            44053
+          ],
+          "auxblock": [
+            87,
+            615786
+          ],
+          "inodeAddress": [
+            9,
+            62419
+          ],
+          "inode": [
+            5,
+            38193
+          ],
+          "io": [
+            35,
+            214116
+          ],
+          "nodeRead": [
+            2,
+            87112
+          ],
+          "executable": [
+            1,
+            32767
+          ],
+          "execute": [
+            1,
+            869071
+          ]
+        },
+        "output": "HELLO\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/motd",
+        "cycles": 1720864,
+        "v7samples": {
+          "emit": [
+            282,
+            393146
+          ],
+          "auxblock": [
+            78,
+            552093
+          ],
+          "inodeAddress": [
+            16,
+            90232
+          ],
+          "inode": [
+            10,
+            69060
+          ],
+          "io": [
+            31,
+            191391
+          ],
+          "nodeRead": [
+            6,
+            108681
+          ],
+          "executable": [
+            1,
+            24762
+          ],
+          "streamRead": [
+            1,
+            10625
+          ],
+          "execute": [
+            1,
+            1381787
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 8573924,
+        "v7samples": {
+          "emit": [
+            54,
+            90572
+          ],
+          "auxblock": [
+            130,
+            920140
+          ],
+          "inodeAddress": [
+            20,
+            137453
+          ],
+          "inode": [
+            14,
+            118391
+          ],
+          "io": [
+            66,
+            381239
+          ],
+          "nodeRead": [
+            95,
+            1160311
+          ],
+          "executable": [
+            1,
+            27174
+          ],
+          "streamRead": [
+            3,
+            37240
+          ],
+          "execute": [
+            1,
+            8163320
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/cp /etc/motd /etc/sample",
+        "cycles": 2310187,
+        "v7samples": {
+          "emit": [
+            32,
+            47625
+          ],
+          "auxblock": [
+            124,
+            877672
+          ],
+          "inodeAddress": [
+            44,
+            272491
+          ],
+          "inode": [
+            34,
+            504891
+          ],
+          "io": [
+            47,
+            629219
+          ],
+          "nodeRead": [
+            6,
+            143137
+          ],
+          "executable": [
+            1,
+            29885
+          ],
+          "execute": [
+            1,
+            1928816
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/sample",
+        "cycles": 1727404,
+        "v7samples": {
+          "emit": [
+            284,
+            394081
+          ],
+          "auxblock": [
+            78,
+            552093
+          ],
+          "inodeAddress": [
+            16,
+            90220
+          ],
+          "inode": [
+            10,
+            69050
+          ],
+          "io": [
+            30,
+            186910
+          ],
+          "nodeRead": [
+            6,
+            108677
+          ],
+          "executable": [
+            1,
+            24756
+          ],
+          "streamRead": [
+            1,
+            10639
+          ],
+          "execute": [
+            1,
+            1382031
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 8443488,
+        "v7samples": {
+          "emit": [
+            54,
+            90572
+          ],
+          "auxblock": [
+            130,
+            920140
+          ],
+          "inodeAddress": [
+            20,
+            127428
+          ],
+          "inode": [
+            14,
+            112785
+          ],
+          "io": [
+            39,
+            255168
+          ],
+          "nodeRead": [
+            95,
+            1046368
+          ],
+          "executable": [
+            1,
+            24771
+          ],
+          "streamRead": [
+            3,
+            39739
+          ],
+          "execute": [
+            1,
+            8028838
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/usr/local/265BSD/README.TXT of=/etc/ddcopy bs=512",
+        "cycles": 12516134,
+        "v7samples": {
+          "emit": [
+            97,
+            143341
+          ],
+          "auxblock": [
+            302,
+            2137598
+          ],
+          "inodeAddress": [
+            90,
+            657821
+          ],
+          "inode": [
+            85,
+            1776151
+          ],
+          "io": [
+            142,
+            3674889
+          ],
+          "nodeRead": [
+            25,
+            1130204
+          ],
+          "executable": [
+            1,
+            32698
+          ],
+          "streamRead": [
+            16,
+            199649
+          ],
+          "execute": [
+            1,
+            11997207
+          ]
+        },
+        "output": "22+1 records in\n22+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/ddcopy of=/etc/large bs=2048",
+        "cycles": 11041727,
+        "v7samples": {
+          "emit": [
+            78,
+            134457
+          ],
+          "auxblock": [
+            224,
+            1585511
+          ],
+          "inodeAddress": [
+            38,
+            217919
+          ],
+          "inode": [
+            33,
+            562266
+          ],
+          "nodeRead": [
+            25,
+            910365
+          ],
+          "executable": [
+            1,
+            24722
+          ],
+          "io": [
+            119,
+            3068295
+          ],
+          "streamRead": [
+            16,
+            196450
+          ],
+          "execute": [
+            1,
+            10596100
+          ]
+        },
+        "output": "5+1 records in\n5+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cmp /etc/large /usr/local/265BSD/README.TXT",
+        "cycles": 28848264,
+        "v7samples": {
+          "emit": [
+            51,
+            56506
+          ],
+          "auxblock": [
+            570,
+            4034490
+          ],
+          "inodeAddress": [
+            211,
+            1565518
+          ],
+          "inode": [
+            203,
+            1840229
+          ],
+          "io": [
+            52,
+            343139
+          ],
+          "nodeRead": [
+            188,
+            5551443
+          ],
+          "executable": [
+            1,
+            29743
+          ],
+          "streamRead": [
+            6,
+            75159
+          ],
+          "execute": [
+            1,
+            28382762
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/motd of=/etc/ddcopy bs=512",
+        "cycles": 2626596,
+        "v7samples": {
+          "emit": [
+            76,
+            133522
+          ],
+          "auxblock": [
+            79,
+            559162
+          ],
+          "inodeAddress": [
+            17,
+            94648
+          ],
+          "inode": [
+            12,
+            158761
+          ],
+          "io": [
+            64,
+            1249140
+          ],
+          "nodeRead": [
+            3,
+            381549
+          ],
+          "executable": [
+            1,
+            32698
+          ],
+          "streamRead": [
+            16,
+            199637
+          ],
+          "execute": [
+            1,
+            2189341
+          ]
+        },
+        "output": "0+1 records in\n0+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/ddcopy",
+        "cycles": 1763375,
+        "v7samples": {
+          "emit": [
+            284,
+            394081
+          ],
+          "auxblock": [
+            79,
+            559162
+          ],
+          "inodeAddress": [
+            16,
+            102622
+          ],
+          "inode": [
+            10,
+            76382
+          ],
+          "io": [
+            34,
+            215270
+          ],
+          "nodeRead": [
+            6,
+            126102
+          ],
+          "executable": [
+            1,
+            30316
+          ],
+          "streamRead": [
+            1,
+            11983
+          ],
+          "execute": [
+            1,
+            1414247
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      }
+    ]
+  },
+  "22-31-irq": {
+    "sha256": "9319a5f6276647837a922bd4dce7599f2453c806dc868f9b56d61951a051c18a",
+    "kib": 2048,
+    "irq": true,
+    "runs": [
+      {
+        "cmd": "/bin/echo HELLO",
+        "cycles": 1365698,
+        "v7samples": {
+          "emit": [
+            24,
+            77130
+          ],
+          "auxblock": [
+            87,
+            624994
+          ],
+          "inodeAddress": [
+            9,
+            61831
+          ],
+          "inode": [
+            5,
+            38657
+          ],
+          "io": [
+            35,
+            205711
+          ],
+          "nodeRead": [
+            2,
+            87079
+          ],
+          "executable": [
+            1,
+            32902
+          ],
+          "execute": [
+            1,
+            915731
+          ]
+        },
+        "output": "HELLO\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/motd",
+        "cycles": 1811539,
+        "v7samples": {
+          "emit": [
+            282,
+            395930
+          ],
+          "auxblock": [
+            78,
+            560115
+          ],
+          "inodeAddress": [
+            16,
+            91624
+          ],
+          "inode": [
+            10,
+            70220
+          ],
+          "io": [
+            31,
+            194961
+          ],
+          "nodeRead": [
+            6,
+            115348
+          ],
+          "executable": [
+            1,
+            25110
+          ],
+          "streamRead": [
+            1,
+            16016
+          ],
+          "execute": [
+            1,
+            1473208
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 9205645,
+        "v7samples": {
+          "emit": [
+            54,
+            91277
+          ],
+          "auxblock": [
+            130,
+            933864
+          ],
+          "inodeAddress": [
+            20,
+            138801
+          ],
+          "inode": [
+            14,
+            119369
+          ],
+          "io": [
+            66,
+            389283
+          ],
+          "nodeRead": [
+            95,
+            1182991
+          ],
+          "executable": [
+            1,
+            32685
+          ],
+          "streamRead": [
+            3,
+            36503
+          ],
+          "execute": [
+            1,
+            8790497
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/cp /etc/motd /etc/sample",
+        "cycles": 2402007,
+        "v7samples": {
+          "emit": [
+            32,
+            48205
+          ],
+          "auxblock": [
+            124,
+            890584
+          ],
+          "inodeAddress": [
+            44,
+            272956
+          ],
+          "inode": [
+            34,
+            516982
+          ],
+          "io": [
+            47,
+            615983
+          ],
+          "nodeRead": [
+            6,
+            143291
+          ],
+          "executable": [
+            1,
+            28820
+          ],
+          "execute": [
+            1,
+            2011517
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/sample",
+        "cycles": 1798197,
+        "v7samples": {
+          "emit": [
+            284,
+            397570
+          ],
+          "auxblock": [
+            78,
+            560239
+          ],
+          "inodeAddress": [
+            16,
+            91496
+          ],
+          "inode": [
+            10,
+            69978
+          ],
+          "io": [
+            30,
+            193962
+          ],
+          "nodeRead": [
+            6,
+            115466
+          ],
+          "executable": [
+            1,
+            25220
+          ],
+          "streamRead": [
+            1,
+            15920
+          ],
+          "execute": [
+            1,
+            1450043
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      },
+      {
+        "cmd": "/bin/wc /usr/local/265BSD/README.TXT",
+        "cycles": 9048238,
+        "v7samples": {
+          "emit": [
+            54,
+            91152
+          ],
+          "auxblock": [
+            130,
+            933514
+          ],
+          "inodeAddress": [
+            20,
+            129408
+          ],
+          "inode": [
+            14,
+            114641
+          ],
+          "io": [
+            39,
+            247436
+          ],
+          "nodeRead": [
+            95,
+            1053442
+          ],
+          "executable": [
+            1,
+            25119
+          ],
+          "streamRead": [
+            3,
+            37263
+          ],
+          "execute": [
+            1,
+            8631084
+          ]
+        },
+        "output": "288 1587 11734\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/usr/local/265BSD/README.TXT of=/etc/ddcopy bs=512",
+        "cycles": 12711905,
+        "v7samples": {
+          "emit": [
+            97,
+            144153
+          ],
+          "auxblock": [
+            302,
+            2169142
+          ],
+          "inodeAddress": [
+            90,
+            667831
+          ],
+          "inode": [
+            85,
+            1789937
+          ],
+          "io": [
+            142,
+            3690243
+          ],
+          "nodeRead": [
+            25,
+            1141839
+          ],
+          "executable": [
+            1,
+            32833
+          ],
+          "streamRead": [
+            16,
+            198638
+          ],
+          "execute": [
+            1,
+            12190866
+          ]
+        },
+        "output": "22+1 records in\n22+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/ddcopy of=/etc/large bs=2048",
+        "cycles": 11318960,
+        "v7samples": {
+          "emit": [
+            78,
+            135037
+          ],
+          "auxblock": [
+            224,
+            1608872
+          ],
+          "inodeAddress": [
+            38,
+            221283
+          ],
+          "inode": [
+            33,
+            568774
+          ],
+          "nodeRead": [
+            25,
+            920917
+          ],
+          "executable": [
+            1,
+            25186
+          ],
+          "io": [
+            119,
+            3212876
+          ],
+          "streamRead": [
+            16,
+            197008
+          ],
+          "execute": [
+            1,
+            10865283
+          ]
+        },
+        "output": "5+1 records in\n5+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cmp /etc/large /usr/local/265BSD/README.TXT",
+        "cycles": 33751637,
+        "v7samples": {
+          "emit": [
+            51,
+            56738
+          ],
+          "auxblock": [
+            570,
+            4093659
+          ],
+          "inodeAddress": [
+            211,
+            1588993
+          ],
+          "inode": [
+            203,
+            1866515
+          ],
+          "io": [
+            52,
+            323282
+          ],
+          "nodeRead": [
+            188,
+            5612911
+          ],
+          "executable": [
+            1,
+            28912
+          ],
+          "streamRead": [
+            6,
+            74458
+          ],
+          "execute": [
+            1,
+            33280296
+          ]
+        },
+        "output": "# _"
+      },
+      {
+        "cmd": "/bin/dd if=/etc/motd of=/etc/ddcopy bs=512",
+        "cycles": 2657210,
+        "v7samples": {
+          "emit": [
+            76,
+            134575
+          ],
+          "auxblock": [
+            79,
+            567523
+          ],
+          "inodeAddress": [
+            17,
+            95823
+          ],
+          "inode": [
+            12,
+            159427
+          ],
+          "io": [
+            64,
+            1256406
+          ],
+          "nodeRead": [
+            3,
+            381918
+          ],
+          "executable": [
+            1,
+            32945
+          ],
+          "streamRead": [
+            16,
+            198513
+          ],
+          "execute": [
+            1,
+            2211989
+          ]
+        },
+        "output": "0+1 records in\n0+1 records out\n# _"
+      },
+      {
+        "cmd": "/bin/cat /etc/ddcopy",
+        "cycles": 1875258,
+        "v7samples": {
+          "emit": [
+            284,
+            396766
+          ],
+          "auxblock": [
+            79,
+            567193
+          ],
+          "inodeAddress": [
+            16,
+            106876
+          ],
+          "inode": [
+            10,
+            77676
+          ],
+          "io": [
+            34,
+            215640
+          ],
+          "nodeRead": [
+            6,
+            125568
+          ],
+          "executable": [
+            1,
+            29464
+          ],
+          "streamRead": [
+            1,
+            11448
+          ],
+          "execute": [
+            1,
+            1521958
+          ]
+        },
+        "output": "Welcome to 2.65BSD\nDocumentation is installed in /usr/local/265BSD.\n. The K&R C compiler (cc) for the 65C02 is based on PCC.\n. Up to 16 secondary volumes can be mounted.\n. Run /bin/cards to list detected hardware.\n. Project: https://github.com/jcmichot/265bsd\n# _"
+      }
+    ]
+  }
+}

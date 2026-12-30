@@ -74,4 +74,4 @@ with tempfile.TemporaryDirectory() as work:
     (folder/'boot.cjs').write_text(source.replace(mark,mark+probe,1))
     subprocess.run(['node','boot.cjs','--console'],cwd=folder,check=True,timeout=240,
         env=dict(os.environ,BANKS='64',TIMER='2',MB_SLOT='1',
-                 IMAGE=str(Path('265bsd-025.po').resolve()),INIT_TEST='1'))
+                 IMAGE=str(Path('265bsd-02716.po').resolve()),INIT_TEST='1'))

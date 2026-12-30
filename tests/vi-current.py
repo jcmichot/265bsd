@@ -18,7 +18,7 @@ def content(disk,name):
 with tempfile.TemporaryDirectory() as work:
     root=Path(work)
     (root/'deps').symlink_to(Path(sys.argv[1]).resolve())
-    v=Volume(bytearray(Path('265bsd-025.po').read_bytes()))
+    v=Volume(bytearray(Path('265bsd-02716.po').read_bytes()))
     full=b''.join((str(i).zfill(5)+'a'*58+'\n').encode() for i in range(1024))
     small=full[:11264]
     v.file(2,'small',small,0o100644)

@@ -1,0 +1,9 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts,v7,network,calls,reads,writes,superWrites,commits
+mkdir /nfs,,,,1806728,,{},,,,,,,
+mkdir /smb,,,,1808130,,{},,,,,,,
+mount -t nfs -o ro 127.0.0.1:20048@export /nfs,,,,5908165,,"{""UDP20048"": 1, ""UDP2049"": 9, ""framesRx"": 10, ""framesTx"": 11}",,,,,,,
+"mount -t smbxfs -o ro,guest //127.0.0.1/public /smb",,,,6005300,,"{""framesRx"": 13, ""framesTx"": 28}",,,,,,,
+cp /nfs/big /big1,nfs-long,,196615,40723186,4.7149,"{""UDP20048"": 3, ""UDP2049"": 196, ""framesRx"": 199, ""framesTx"": 202}",14538988,0,49,887,687,61,50
+cp /smb/big /big2,smb-long,,196615,42210659,4.5488,"{""framesRx"": 262, ""framesTx"": 338}",14714012,0,49,890,693,64,50
+umount /nfs,,,,1427934,,{},,,,,,,
+umount /smb,,,,1314403,,{},,,,,,,

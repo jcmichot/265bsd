@@ -1,6 +1,9 @@
-DF(1)    BSD65 0.22.3-alpa
+DF(1)    2.65BSD 0.27.40
 
 df [-hi] [path ...]
 Report each selected filesystem once. Files and directories may be relative.
 -h uses binary units. -i includes inodes. AUX appears last for an unfiltered
 list or temporary storage. Example: df -hi / /home
+
+SMB2 and NFSv3 mounts display dashes for unknown server capacity and inode
+counts.

@@ -1,0 +1,24 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+mem => 1 AUX BANKS / 128 KIB
+uname -v => 2.65BSD 0.27.27 APPLE2E
+man pc => See /usr/local/pascal/README, man pix, man pxp and man ld.
+pc -s -o /psmallarr smallarr.p => PC DRIVER OK
+file /psmallarr => /psmallarr: BSD65 a.out 0407 65C02 executable
+/psmallarr => 44
+BENCH smallarr 128 69051536 963166
+PASS smallarr 44
+pc -o /pedges edges.p => PC DRIVER OK
+file /pedges => /pedges: BSD65 a.out 0407 65C02 executable
+/pedges => 12
+BENCH edges 128 244912620 1182117
+PASS edges 1 11 12
+pix profile.p => PIX OK
+PASS pix
+pxp profile.p => PXP OK
+PASS pxp
+fsck => FSCK OK
+smallarr 5917 bytes x80
+edges 8868 bytes x80
+PASS 128 KiB, BRK32 inactive, temporary files removed

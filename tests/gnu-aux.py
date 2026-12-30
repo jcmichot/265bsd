@@ -20,6 +20,8 @@ if os.environ.get('MAXPROC'):
 mark="await until('','Cards: last scan');"
 assert mark in src
 probe=r"""
+    await until('uname -v','2.65BSD 0.27.39 APPLE2E');
+    await until('sysctl kern.osrelease','kern.osrelease: 0.27.39');
     if(nb>1)await until("/gfork","Guest fork OK");
     await until('/bin/bash-2.05b --version', nb===1?'needs 4 MiB':'GNU bash, version 2.05b');
     if(nb>1){
@@ -54,7 +56,7 @@ probe=r"""
 with tempfile.TemporaryDirectory() as work:
     folder=Path(work)
     (folder/'deps').symlink_to(Path(sys.argv[1]).resolve())
-    v=Volume(bytearray(Path('265bsd-025.po').read_bytes()))
+    v=Volume(bytearray(Path('265bsd-02739.po').read_bytes()))
     entries=v.entries(10)
     assert entries['bash']==entries['bash-1.14.7']!=entries['bash-2.05b']
     assert v.bytes(entries['bash-2.05b'])[19:22]==b'MP1'

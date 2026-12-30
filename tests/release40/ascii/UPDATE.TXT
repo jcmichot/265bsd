@@ -1,0 +1,639 @@
+# 2.65BSD release history
+ 
+## 0.27.40
+
+- Hybrid WIP12. W5100, Uthernet CS8900A and LANceGS.
+- V7 cache, RAMWorks transfers, NFSv3 and SMB2 read-only mounts.
+- Keep rsync cc65. See TECH.TXT. Use a fresh disk copy.
+
+## 0.27.39
+
+- Read-only SMB2 guest and NFSv3 mounts share V7 paths on the W5100.
+- Faster NFS reads use 1024-byte requests. Direct SMB and NFS get remain available.
+- Keep /bin/rsync cc65 X80, protocol 29, and its manual.
+- See man mount, man smb, man nfs, man rsync and TECH.TXT.
+
+## 0.27.38
+
+- Added /bin/rsync WIP6 cc65 X80 and man rsync.
+- NFSv3 UDP: nfs get /net/file /copy and 32-bit read offsets.
+
+## 0.27.37
+
+- Hybrid reference with vi WIP2, MicroEMACS WIP3 and Nano WIP2.
+- vi0 retains the original vi. ee and ue share one V7 inode.
+- See man vi, man vi0, man ee, man ue, man nano and docs/editor.md.
+
+## 0.27.36
+
+- Hybrid reference based on LLVM WIP12. 43 kernel sectors, 495 bytes free.
+- Keep C, as and linkers on cc65. Pascal and Fortran use LLVM-MOS.
+- LLVM commands include dd, awk, sed, grep, fgrep, cmp, sort, uniq, lex, yacc, wc, strings, sum and cksum.
+- Fix repeated X80 launches and preserve V7 inode state across overlays.
+
+## 0.27.35
+
+- Hybrid LLVM-MOS and cc65 kernel. Synchronous verified V7 cache writes.
+- Native slot 5 CS8900A test client csudp for ARP, IPv4 and UDP echo.
+- W5100 and the optional MAME socket adapter remain available for TCP.
+
+## 0.27.34
+
+- Integrate the W5100 network series, interactive FTP, wget, DHCP and DNS.
+- Configure ue0 with /etc/rc.conf. Default NO skips automatic configuration.
+- Accelerate W5100 reads and writes with 65C02 auto-increment transfers.
+- Use trusted networks only. FTP and HTTP are unencrypted.
+
+## 0.27.33
+
+- Integrate the UID/GID WIP1 on top of 0.27.32. Add demo/demo, group
+  membership, V7 permissions and set-ID handling for scheduled programs.
+- Optimize inode access, name lookup and shell memory transfers on 128 KiB.
+- Keep the DHGR loader and the frozen Bash 2.05b executable.
+- Start with a fresh disk. Earlier work.po files lack the new account data.
+
+## 0.27.32
+
+- Integrate the V7 cache series through WIP5 on the root-only 0.27.30
+  branch. The separate 0.27.31 UID/GID experiment remains archived.
+- Cache two positive directory lookups. Keep the free inode search
+  position in RAM and group free-list updates during unlink.
+- Verify every written V7 sector. The filesystem is not journaled.
+- Display the DHGR logo during boot. Escape skips it. Preserve
+  /bootlogo.rle in place and use the matching boot/START.PO for MAME.
+- Start with a new work.po. Login remains root with password root.
+  Change this demo password with passwd. Bash 2.05b remains at WIP8.
+
+## 0.27.30
+
+- Integrate console login WIP2 and retain Bash 2.05b WIP8.
+- Start getty after rc. Log in with root / root and use passwd to change
+  the password. Exit the Bourne shell to return to login.
+- Supply V7 passwd and group readers in libc. Only root can log in.
+  su reauthenticates root. There is no kernel privilege separation.
+- Use PBKDF2-HMAC-SHA256 with 8 iterations on the reference disk.
+  Use a disposable password for this local demonstration.
+- Save any previous work.po separately before starting the new disk.
+
+## Console login WIP2 on 0.27.29
+
+- Use lookup tables and indexed schedule reads in the 65C02 SHA-256 core.
+- Flush the boot journal before getty and read accounts before Password.
+- Select the existing 08 profile for the fresh demo disk. Existing accounts
+  retain their work factors. Use only a disposable password on this image.
+
+## Console login WIP1 on 0.27.29
+
+- Start getty and login after rc. Use exit from sh to log out.
+- Add V7 account lookup to the native PCC libraries.
+- Add passwd and root-only su. The local PBKDF2 format uses 16 rounds
+  by default. This low work factor is for a retrocomputing demo only.
+  No privilege separation or network login protection is provided.
+
+## 0.27.29
+
+- Align sysctl, systat and dmesg version strings with the kernel banner.
+- Integrate the optimized MP1 shell and kernel terminal query. Keep the
+  previous MP1 backend for Hack and preserve the shell aliases.
+- Run /bin/bash-2.05b -i with 4 MiB RAMWorks and 28 free high banks.
+  The boot shell remains /bin/sh and /bin/bash selects 1.14.7.
+- Reuse Readline terminal settings, reduce signal registration calls
+  and pack the GNU code into 391 pages. See [Bash](BASH205-WIP8.md).
+
+## 0.27.28
+
+- Integrate X80 assembler WIP1. Stream relocation records in ld and ld32
+  and reuse resolved symbol addresses within each object.
+
+## 0.27.27
+
+- Chain Pascal X80 passes, hand off short streams in memory and link prebuilt
+  text and numeric output routines. See [measurements](PASCAL-02727.md).
+
+## 0.27.26
+
+- Replace dense Pascal page initialization with sparse backing and align the
+  X80 page buffers. Retain the previous page when space permits and copy
+  contiguous numeric values in a single transfer.
+- See [Pascal runtime profile and benchmarks](PASCAL-02726.md).
+
+## 0.27.25
+
+- Fix nested Pascal FOR loops and evaluate computed limits once per loop.
+- Use direct 16-bit variables and small arrays in eligible classic programs.
+- Fold checked constant array offsets and precompile the Pascal output helpers.
+- See [Pascal measurements](PASCAL-02725.md).
+
+## 0.27.24
+
+- Recompile basename, dirname and echo with native K&R PCC, X80 c2 and c2b,
+  and the 0.27.23 BRK libc. See [measurements](COMMANDS-02724.md).
+
+## 0.27.23
+
+- Integrate X80 WIP2 instruction selection and local control-flow optimization
+  in two successive K&R passes, /lib/c2 and /lib/c2b.
+- Rebuild nine V7 C routines for all three libc variants.
+- Add cc -help and pcc -help and expand both manual entries.
+  See [PCC options and examples](PCC-02723.md).
+
+## 0.27.22
+
+- Accelerate V7 root cache hits and inode addressing in 65C02 assembly.
+- Retain the last root read inode and logical block mapping across reads.
+- Copy streaming AUX hits directly to callers and skip the old sector
+  read for complete root writes. Keep synchronous write verification.
+- See V7PERF-02722.md for the benchmark and memory footprint.
+
+## 0.27.21
+
+- Build basename, dirname and echo with native K&R PCC, c2 and the V7 libc.
+  See COMMANDS-02721.md for eligibility, checks and cycle counts.
+
+## 0.27.20
+
+- Rebuild strlen, strcpy, strcmp, strcat, abs, strncpy, strncmp, strncat
+  and atoi from the original V7 C sources using native K&R PCC and c2.
+- Install the resulting objects in libc.a, libcx.a and libc32.a.
+  Relink existing objects to use the new routines.
+- Add a repeatable native rebuild, archive checks and per-function
+  performance tests. See V7LIB-02720.md for measurements.
+
+## 0.27.19
+
+- Optimize the 65C02 code emitted by native K&R cc and pcc before assembly.
+  Both tree generators use /lib/c2. Use -O0 for the original instructions.
+- Reduce stack traffic in scalar expressions and loops. Select direct frame
+  and global addressing, combine comparisons with branches, and specialize
+  common constant operations, array reads and pointer increments.
+- Speed up 16-bit multiply, divide, remainder and equality in the runtime.
+  See KROPT-02719.md for cycle measurements and regression coverage.
+
+## 0.27.18
+
+- Chain native F77 passes directly and plan optional rewrites in one token scan per stream.
+- Use 512-byte buffers in extended X80 passes and remove unused V7 spool links.
+- Stream large root reads, skip redundant temporary page reads and align linker output to V7 sectors.
+- Invalidate folded AUX cache tags on X80-20 entry to prevent stale V7 directory lookups.
+- Include the WIP14 validation suite and profiling tools. See FORTRAN-02718.md.
+ 
+## 0.27.17
+
+Native X80 Fortran 77 WIP14 driver, passes and runtime libraries. Targets include X80, BRK32 and BRK32 overlays.
+
+
+## 0.27.16
+
+- Integrate PCC ANSI 0.9 (TRANSLATION-C89) and Pascal X80 WIP10.
+  Keep cc and pcc as hard links. Select the K&R default with -kr or
+  the experimental ANSI dialect with -ansi. Use pc, pix and pxp for Pascal.
+- Add native cc -mx80, -mbrk and -mbrk32, with optional -V page.o
+  overlays for all three models. Keep automatic BRK selection by default.
+- Keep K&R parser decisions resident, reuse input lines and pass short
+  assembly directly to as. Reduce symbol and archive lookup costs.
+- Install manual pages and Pascal examples. See docs/TOOLCHAIN-02716.md
+  for the native tests, performance comparison and runtime limits.
+
+## 0.27.15
+
+- Enable X80 extended pipes and command substitution in sh and bash.
+- Keep both pipe buffers in place. Remap RTC, Disk II and DMA during
+  command execution and retain unaffected V7 cache entries on return.
+- Clear only pages not fully covered by executable text and data.
+- Accept piped specifications in lex and yacc with no filename or -.
+  Example: cat /usr/src/lang/math.l | lex -t | wc -c
+
+## 0.27.14
+
+- Add a 20 KiB X80 window at $7000 and retain the $8000 loader.
+- Select the window in ld -X and identify extended images in file.
+- Move lex and yacc to the extended ABI with 6144-byte source buffers.
+- Check the software stack guard on return. Run extended commands
+  with file arguments outside shell pipelines and command capture.
+
+## 0.27.13
+
+- Grow X80 ld and ld32 object tables on demand beyond 255 entries.
+- Separate global symbol IDs from per-object a.out trailer lengths.
+- Stream ranlib indexes and remove the 256-record archive index cap.
+- Allocate as include frames and line storage from the MAIN arena.
+- See [the validation report](OBJECTS-02713.md).
+
+
+## 0.27.12
+
+- Add native libc fast arenas and BRK far handles in <arena.h>.
+- Page the X80 ld and ld32 object tables through RAMWorks and V7.
+  Raise the selected object limit from 40 to 255. Batch index reads.
+- See [the linker tests](LINK-02712.md).
+
+
+## 0.27.11
+
+- Keep the PCC toolchain, as, ld and ld32 in X80. Use MAIN arenas for
+  macro expansion, nested input and selected linker objects.
+- Share RAMWorks pages dynamically between assembler symbols and
+  relocations, with V7 spill on small systems. Add tests for interleaved
+  stores, 64 KiB boundaries and native PCC bootstrap.
+- See [the benchmark report](ARENAS.md) and [technical notes](TECH.md).
+
+## 0.27.10
+
+- Add native passes for 31-character identifiers, extended declarations
+  and large fixed frames. Use RAMWorks for paged metadata with V7 spill.
+  See PCC-FRAMES.md for the supported declaration forms and tests.
+
+## 0.27.9
+
+- Support 1,024 simultaneous variable bindings in both native PCC
+  generators. Allocate 512-byte pages as needed in free RAMWorks
+  windows, with a V7 scratch file for the remaining pages.
+- Preserve the full syntax tree when compact output would overflow
+  the page store. See PCC-SYMBOLS.md for limits and measurements.
+
+## 0.27.8
+
+- Switch directly between eligible BRK32 processes on a 128 KiB IIe.
+  Keep the system snapshot on disk and track zero blocks per guest.
+- Pass live AUX0 to the immediate child on fork. Clear zero pages in
+  the child bank on RAMWorks and streamline the 65C02 context loop.
+- Add IRQ, overlay and V7 isolation tests. See SWAP.md for profiles
+  against 0.27.7 on six memory configurations.
+
+## 0.27.7
+
+- Reduce kernel stack copies, V7 directory scans and MP1 overlay reads.
+- Batch BRK32 loads and swap transfers on 128 KiB machines.
+- Omit zero-filled 2 KiB chunks at native link time and batch PCC
+  puts output in the BRK32 mailbox. See LOADER.md for measurements.
+
+## 0.27.6
+
+- Generate BRK32 executables directly from ordinary C on the 65C02.
+  Use cc -32 or let ld forward oversized PCC images to ld32.
+- Add AUX startup, mailbox console output and a private heap runtime.
+
+## 0.27.5
+
+- Native PCC ld chooses fixed BRK, a supplied BRK32 executable or a
+  dual-entry R65B with a supplied X80 implementation. See TECH.md.
+- Keep fixed zero-record R65B payloads at their link address.
+
+## 0.27.4
+
+- Select fixed BRK for single-origin scheduled commands at link time.
+  Drop redundant page fixups. Preserve X80, overlay and banked ABIs.
+- Resolve scheduled o65 fixups on the host when a fixed image fits.
+  Keep runtime selection available for dual-entry programs.
+
+## 0.27.3
+
+- Apply R65B fixups once during execve. Preserve the old process on
+  validation failures. Reserve 14 additional blocks for rollback.
+- Select an optional X80 entry in the foreground and scheduled BRK or
+  BRK32 using declared working set sizes. Keep existing fast ABIs.
+- Populate DATA and BSS from ld65 maps for classic command builds.
+  See docs/EXECVE.md for measurements and test details.
+
+## 0.27.2
+
+- Run BRK32 and BRK32 overlays on a 128 KiB Enhanced IIe using AUX0
+  snapshots on a writable boot volume. Reserve 276 blocks (138 KiB).
+- Reduce scheduler copies and skip unused heap and stack pages on
+  RAMWorks fork. Extend the cycle profiler in tests/brk32-current.py.
+- See docs/BRK32.md for measurements, disk costs and failure behavior.
+
+## 0.27.1
+
+- Allocate one AUX bank per BRK32 process starting at 256 KiB. Release
+  it on exit or successful exec. Keep the 128 KiB classic ABI available.
+- Test both BRK32 layouts, heap isolation, preemption and bank reuse.
+  See docs/BRK32.md for cycle counts and the scheduler fallback.
+
+## 0.27.0
+
+- Add BRK32 and optional 8 KiB overlays, host build tools and a private
+  allocator. The first implementation requires the 4 MiB RAMWorks profile.
+- Add br32, br32ov and file identification. Exercise IRQ preemption,
+  fork, execve, wait and heap isolation against the classic process ABI.
+
+## 0.26.14
+
+- Install Mystery House, its HGR pictures and man mystery. The launcher
+  runs the supplied Applesoft edition above the first HGR page.
+
+## 0.26.13
+
+- Restore the 40-column Applesoft cursor cell before Return.
+- Stream full overlay blocks, retain V7 indirect mappings and speed up
+  RAMWorks frame transfers and display copies.
+
+## 0.26.12
+
+- Reuse the active Applesoft text handler across consecutive calls.
+  Chain native writes directly and skip unnecessary bare CLOSE callbacks.
+- Add a cycle breakdown and repeated RUN measurement for record writes.
+
+## 0.26.11
+
+- Patch existing random records in place on ProDOS and DOS 3.3.
+  Keep the Apple text overlay and the native writer in separate cache slots.
+- Fix direct prompt deletion and arrow keys. Add /bin/basic as a hard
+  link and start file sessions in the program directory.
+
+## 0.26.10
+
+- Add Applesoft fixed-length text records, indexed READ and WRITE,
+  and POSITION for random and sequential files.
+- Add /bin/strings for disk files and shell pipelines.
+- Set UTC with date, with or without a calendar card. Use the adjusted
+  system clock for V7 timestamps without changing elapsed time.
+
+## 0.26.9
+
+- Enable sequential Applesoft text writes, append, delete and in-place
+  rename on writable ProDOS and DOS 3.3 images. Test multi-block data,
+  cold boot persistence and block reclamation with and without RAMWorks.
+
+## 0.26.8
+
+- Add OPEN, CLOSE, READ, WRITE, APPEND, DELETE and RENAME through
+  Applesoft PRINT CHR$(4). Four channels share buffered sequential I/O.
+  INPUT and GET support text input and ONERR handles end of data.
+- Reserve $AC00-$AFFF for the hooks and state. HIMEM is now $AC00.
+  Text writes use V7, /tmp and /ram. Foreign text mounts are read-only
+  through this interface. SAVE and BSAVE retain their existing writers.
+
+## 0.26.7
+
+- Enable the 80-column cursor on PR#3. Install uppercase .BAS names.
+- Preserve command case in sh and bash. Only Applesoft folds file names
+  when searching for a unique match.
+- Add LOAD, SAVE, RUN, CAT, CATALOG and PREFIX through PRINT CHR$(4).
+  Share the prompt dispatcher and handle multi-page catalog replies.
+  LOAD and RUN discard the old PRINT and GOSUB frames.
+- Add [APPLESOFT.md](APPLESOFT.md) and install /usr/local/265BSD/APPLESOFT.TXT.
+
+## 0.26.6
+
+- Add screen-only BLOAD and BSAVE at the prompt and through PRINT
+  CHR$(4). Support MAIN text, lores, HGR and HGR2, plus AUX text page 1.
+- Save raw V7 files and binary files on writable ProDOS and DOS 3.3.
+
+## 0.26.5
+
+- Cache Applesoft SAVE overlays in RAMWorks. Transfer individual blocks
+  for /tmp and /ram. Allocate V7 inodes from the high end.
+- Add 15 BASIC programs under /usr/local/applesoft, including HANOI,
+  HEXAPAWN, LUNAR and LIFE. Preserve the source credits in REM lines.
+
+## 0.26.4
+
+- Resolve Applesoft paths without regard to case. Run ordinary file
+  commands in AUX0 without exchanging the kernel or visible text pages.
+- Stage and verify Applesoft SAVE before atomic V7 publication.
+- Add writable DOS 3.3 image mounts for SAVE, write, append and cp.
+  Read-only remains the default. Start /etc/motd with a blank line.
+
+## 0.26.3
+
+- SAVE tokenized Applesoft programs on V7 and writable ProDOS mounts.
+  NEW clears the program. The prompt identifies the patched ROM copy.
+- Add RANDOM, CURVE, COLORS and HGR2 under /usr/local/applesoft.
+
+## 0.26.2
+
+- Select 80 or 40 columns with PR#3 and PR#0 in Applesoft. IN#3
+  and IN#0 switch local keyboard handlers. Other slots remain blocked.
+- Preserve both halves of the text display across IRQs, scheduler
+  dispatch and VFS calls on 128 KiB and RAMWorks configurations.
+- Show a command summary before the first prompt. Type EXIT to return
+  normally to the shell without replaying the BASIC screen.
+
+## 0.26.1
+
+- Use RAMWorks for Applesoft context images and the scheduler overlay
+  with 16 or more detected AUX banks. Keep disk fallback for 128 KiB.
+- Add direct-mode CAT, CATALOG, PREFIX, LOAD and RUN with VFS paths.
+- Allow six monitor CALL targets for text, low-resolution graphics
+  and sound. See TECH for exact addresses and restrictions.
+
+## 0.26
+
+- Mount 35-track DOS 3.3 disks read-only through the VFS. Expose a
+  single directory, translate text and strip DOS file headers.
+- Identify Applesoft and Integer BASIC by catalog type on DOS 3.3
+  and ProDOS. Only Applesoft is executable.
+- Add a foreground video lease for text, lores, HGR and HGR2.
+  The video command reports the local display lease.
+- Run the machine's own Applesoft interpreter from a patched RAM
+  copy. Use the direct prompt or load a tokenized program at $0801.
+  Move the low kernel to AUX and keep the original graphics pages in
+  MAIN. Forward timer interrupts and yield at interpreter safe points.
+  See TECH.md for the execution model and compatibility limits.
+
+## 0.25
+
+- Correct pointer differences, including negative distances. Preserve
+  local static storage across calls and copy packed records by value.
+- Accept enumerators with implicit values and explicit integer literals.
+  Store LR shift and reduce indices together in /lib/pcc.tbl.
+- All 24 original K&R cases pass on the Apple2js 65C02 core.
+- Split the compact parser reductions and separate record copies and
+  arithmetic from the recursive code generator. Each function must fit
+  within one native 12 KiB bank for osplit and bld.
+- Share the AX operand restore sequence to keep the bootstrap generator
+  within its 16 KiB execution window.
+- Pass the RAMRD or RAMWRT switch index in X on every native bank copy,
+  including the second half of a 1 KiB transfer.
+- Keep the compact lexer tables resident across parser bank switches.
+- Leave the scanner window at $bc00 free in the extended parser. Split
+  long record-copy literals to fit the bank trampoline argument buffers.
+- Verify that two native builds of all eight PCC executables match byte
+  for byte. The second generation passes all four additional K&R tests.
+- Speed up the MP1 gate in Hack by decoding common memory instructions
+  without a byte loop.
+- Move the host documentation to docs and update the Apple2js screenshot.
+
+## 0.24 - Hack 1.0.3
+
+- Cross-build Hack for direct 65C02 execution in RAMWorks. Install the game
+  in /usr/local/bin and help, symbols, rumors and notices in /usr/games/hack.
+  Save and resume games on V7 and keep a persistent score list for hack -s.
+- Profile startup, turns, combat and stairs with repeatable inputs. Group
+  hot code and first-attack routines by page. Keep arithmetic, formatting,
+  object groups, probabilities, property timers and dog scoring resident.
+  Scan the map by column and draw rooms in the process bank.
+- Batch map and status output, compress temporary maps and combine short
+  level writes. Preserve the full save format. Show an Apple80 spinner
+  while loading and clear the foreground screen on Ctrl-C. Test interrupts
+  during loading and play. Make ls interruptible during scans, sort and output.
+
+## 0.23 - GNU Bash and Readline
+
+- Keep /bin/sh as the console shell and /bin/bash linked to /bin/bash-1.14.7.
+  Cross-build the separate experimental /bin/bash-2.05b from GNU sources.
+  Include parser tables, help, lexical overlays, expression evaluation,
+  sparse arrays, numeric subscripts, substitutions, pattern removal, tests,
+  conditionals, loops and logical connections. Move compound V7 parsing to
+  /lib/shparse and retain the simple command path.
+- Add interactive word editing, reverse search, transpose, yank, undo,
+  completion and history. Handle job selection and background resume.
+  Test both parser versions, two concurrent groups and low-memory behavior.
+- Execute GNU code and Readline directly in RAMWorks. Preserve nonlocal
+  returns and rebase the environment. Lease banks 36 through 63 for the
+  shell lifetime after checking processes, extended allocations and tmpfs.
+  Group hot GNU, Readline and libc code using interactive profiles.
+
+## 0.22 - Kernel, banking and performance
+
+- Add scheduled MP1 a.out execution, a host cross-linker, BRK 81, wider
+  offsets, 65C02 call gates, instruction caching and private snapshots.
+  Preserve the MB1 ABI. Test fork, pipes, execve and failure recovery.
+- Shorten bank switches, tail transfers and leaf vectors. Read parser and
+  callback words directly. Use zero-page operands and a specialized cc65
+  byte multiplier. Align the V7 buffer, copy only live stack bytes, unroll
+  block transfers and stream interior blocks directly into the MP1 window.
+  Cache services and skip zero pages and empty sector suffixes.
+- Add V7 descriptor services, WUNTRACED and Apple2js profiling by phase,
+  PC and AUX bank with SmartPort read and write counts.
+
+## 0.21 - Processes and memory
+
+- Assign process groups to launches and pipelines. Expose PGID in jobs,
+  support PID selection in fg, bg and wait, and provide group signals,
+  waitpid, getpgrp, setpgid and killpg.
+- Reserve MB1 data frames and reuse spare frames for code. Add mbcalloc,
+  mbrealloc, mbsize and overlapping mbmove. Separate service caching
+  from process snapshots and retain the 128 KiB disk fallback.
+
+## 0.20 - V7 programs, libraries and shells
+
+- Expand libc and the V7 toolset. Add compact lex, yacc and awk. Port sed,
+  grep and egrep. Stream sed input in 512-byte blocks and separate script
+  compilation from execution. Share regex code with ed and vi. Cache overlays
+  and displaced callers in RAMWorks with a disk fallback.
+- Install arithmetic, backgammon, chess, fish, fortune, hangman, quiz and
+  lantern alongside mbtest in /usr/local/bin. Both shells search /bin,
+  /usr/bin and /usr/local/bin. Completion follows PATH. Keep ls unchanged
+  and provide the aliases l='ls -la' and lf='ls -FCa'.
+- Add longer variable values, private environments, execve, environ,
+  setenv, unsetenv, putenv, env, printenv, export and temporary assignments.
+  Add dup2, FIFO nodes, mkfifo, scheduled input redirection and four shared
+  128-byte pipe buffers. Group sources in kernel-src and host tools in tools.
+
+## 0.19 - Heap checks and terminals
+
+- Check heap boundaries and mark both ends of freed blocks. Report detected
+  corruption on the console and in /var/log/messages. Extend vi to 64 KiB.
+  Add banked application memory, terminal dimensions, curses and drivers
+  for Apple80, UltraTerm, serial and Telnet.
+
+## 0.18 - Allocation and system identity
+
+- Add brk, sbrk, malloc, calloc, realloc and free with 16-bit pointers.
+  Use xmalloc with RAMWorks and swap for larger allocations. Reduce copies
+  and disk reads. Add /etc/hostname, uname options and df path arguments.
+  List AUX last.
+
+## 0.17 - First public release
+
+- Publish 0.17.4 on GitHub with Apple //e Enhanced scheduling, RAMWorks,
+  V7 and ProDOS volumes, shell tools and the native PCC-based K&R toolchain.
+  Add Phasor detection and VIA timer IRQ support.
+
+## Program notes
+
+[Console manual](manual.md)
+
+## Hack 1.0.3
+
+On Apple80 a spinner in the top right shows direct MP1 loading activity.
+Press Ctrl-C to interrupt foreground loading. See the [profile](tests/hack-profiles/0249.md).
+
+With 4 MiB RAMWorks and an 80-column console, run `hack -F` for a Fighter.
+Use `?` for help, `i` for inventory and `S` to save. Run `hack` to resume.
+The [port notes](ports/hack/README.md) describe the cross-build and limitations.
+
+## Shell environments in 0.25
+
+GNU Bash 2.05b and Readline run on the 65C02 with 4 MiB RAMWorks.
+The shell takes time to start. On smaller systems the launcher returns
+to the existing shell. GNU Bash leases 28 RAMWorks banks on demand and returns them on exit.
+GNU code and Readline now execute directly in RAMWorks. C applications
+built with the MP1 and MB1 packers also use direct instruction fetches.
+See the technical notes for the memory map and current limits.
+See [CPU profiling](tests/PROFILING.md) and [Bash benchmarks](bash/gnu/BENCHMARK.md).
+
+    /bin/bash-2.05b --version
+    /bin/bash-2.05b -c 'echo PIPE65 | /bin/cat'
+    /bin/bash-2.05b --norc -i
+    echo $BASH_VERSION
+    exit
+
+/bin/sh remains the default. /bin/bash and /bin/bash-1.14.7 are hard
+links to the same partial GNU Bash 1.14.7 port. Both shells distinguish
+local variables from exported values. Use set to see both kinds.
+
+    export PROJECT=265BSD
+    env | grep PROJECT
+    PROJECT=test printenv PROJECT
+    printenv PROJECT
+    unset PROJECT
+
+Use jobs to see process groups. The following test sends 2048 bytes
+through a V7 FIFO between two scheduled programs.
+
+    mkfifo /tmp/channel
+    consume < /tmp/channel &
+    produce > /tmp/channel
+    wait
+    rm /tmp/channel
+
+## Command search and games
+
+Both shells start with PATH=/bin:/usr/bin:/usr/local/bin. Use Tab to
+complete a command. Optional programs live in /usr/local/bin. Data files
+for the games are under /usr/games. Press Escape to leave a game.
+
+    echo $PATH
+    ls /usr/local/bin
+    arithmetic + 12
+    quiz state capital
+    man backgammon
+
+## Shell shortcuts
+
+In both interactive shells, l runs ls -la and lf runs ls -FCa. Use /bin/ls for the original defaults. Bash also accepts unalias l and unalias lf. The sh shortcuts are fixed and do not expand inside sh script files.
+
+## V7 regular expressions
+
+Use grep for basic regular expressions, egrep for extended expressions
+and fgrep for literal text. Quote patterns so the shell leaves ^ and |
+intact. The same basic syntax works in sed, ed and vi. The extended
+syntax also works in awk.
+
+    grep -n '^root:' /etc/passwd
+    ls /bin | egrep '^(grep|egrep|fgrep)$'
+
+## V7 stream editor
+
+The 0.20.4 release ports Research Unix V7 sed. It reads files in 512-byte blocks. The old 4095-byte whole-input limit is gone. Pattern and hold spaces each accept up to 1024 bytes. Use man sed for commands and limits.
+
+    sed -n '1,5p' /etc/motd
+
+## Lex, yacc and awk
+
+The 0.25 image includes compact implementations of lex, yacc and awk. The host builds the three binaries for the 65C02. Native PCC can compile small generated C programs. The examples below use a fresh working directory with no previous generator output.
+
+~~~sh
+cd /usr/src/lang
+awk -f bykey.awk rows
+lex math.l
+yacc -d math.y
+cc -o math y.tab.c
+cat formula | math
+~~~
+
+The calculator prints `answer 14`.
+

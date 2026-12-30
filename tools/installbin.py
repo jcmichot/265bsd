@@ -183,9 +183,10 @@ def install(disk,programs,*,fixture=False,old=None):
         if not fixture:
             from struct import unpack_from
             magic,text,data,bss,syms,entry,reloc,flags=unpack_from('<8H',content)
-            if (magic!=0o407 or entry!=0x8000 or flags not in (0,1,3,4,12,16,36,68,1025,1028)
+            wide=entry==0x7000 and flags==4 and not (syms or reloc) and text>0
+            if (magic!=0o407 or (entry!=0x8000 and not wide) or flags not in (0,1,3,4,12,16,36,68,1025,1028,2049,2053)
                 or len(content)!=16+text+data+(syms<<16 if flags==1025 else syms)+reloc
-                or text+data+bss>(16384 if flags&20 else 7680)):
+                or text+data+bss>(20480 if wide else 16384 if flags&20 else 7680)):
                 raise ValueError('a.out invalide '+name)
         v.file(10,name,content,0o101555 if flags&4 else 0o100555,(old or {}).get(name))
 
@@ -221,7 +222,7 @@ def system_files(disk,files,old=None):
     for folder,parent,mode in [('lib',2,0o100444),('include',13,0o100444)]:
         target=v.directory(parent,folder)
         for name,data in files(folder):
-            v.file(target,name,data,0o101555 if name in ("c65","prodos","pcopy","pccinit","shparse","b2lex","bash205") else mode,(old or {}).get(folder+"/"+name))
+            v.file(target,name,data,0o101555 if name in ("c65","prodos","doswrite","pcopy","pccinit","shparse","b2lex","bash205") else mode,(old or {}).get(folder+"/"+name))
 
 def manuals(disk, pages):
     """Les pages sont des fichiers texte V7 ordinaires, lisibles avec more."""

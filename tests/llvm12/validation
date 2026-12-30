@@ -1,0 +1,33 @@
+PASS 65536 decimal values, 50 signed parses and 66 bounded copies
+SAVE 737
+RESTORE 593
+FORK_TASK 545
+EXEC_CLEAR_8192 46784
+COPY 0 64 1002
+COPY 0 128 1882
+COPY 0 256 3652
+COPY 0 512 7190
+COPY 1 64 1005
+COPY 1 128 1949
+COPY 1 256 3847
+COPY 1 512 7622
+PASS 1026 V7 copies
+DISPATCH 3 640
+PASS stream arguments 3 48
+DISPATCH 4 640
+PASS stream arguments 4 48
+PASS 6 PROC wrapper cases with nested calls stubbed
+PASS 2304 BRK returns
+PASS 1024 descriptor dispatches
+PASS map 393216
+PASS transfer 262144
+PASS V7 direct, single, double and triple 65536
+PASS EOF and space 1488
+PASS exec clear 30
+PASS triple tree postorder [ 2030, 2010, 2040, 2011, 2000 ] reads 5
+PASS 128 indirect indices, allocation, refill, invalid counts and read failure
+PASS swap plans 1520
+PASS cache invalidation, uncached writes, 1024 single-byte readback faults
+PASS direct initialization and five fallback cases
+PASS 130 inode comparisons, all offsets and joined sectors
+PASS 16 root and bypass size cases

@@ -10,7 +10,7 @@ from installbin import Volume
 with tempfile.TemporaryDirectory() as work:
     root = Path(work)
     (root/'deps').symlink_to(Path(sys.argv[1]).resolve())
-    v = Volume(bytearray(Path('265bsd-025.po').read_bytes()))
+    v = Volume(bytearray(Path('265bsd-02716.po').read_bytes()))
     v.file(2,'gaps.c',Path('tests/memory-current/gaps.c').read_bytes(),0o100644)
     (root/'test.po').write_bytes(v.data)
     script = Path('tests/test-apple2js.cjs').read_text()

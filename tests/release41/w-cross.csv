@@ -1,0 +1,13 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts,v7,network,calls,reads,writes,superWrites,commits
+wget -O /tmp/wg http://127.0.0.1/f32,wget,,,3731449,,{},1240368,0,8,36,0,,9
+cp /tmp/wg /tmp/a,,,,3694747,,{},,,,,,,
+dd if=/tmp/wg of=/tmp/a bs=513 skip=2 seek=9 count=5 conv=notrunc,,,,2995769,,{},,,,,,,
+dd if=/tmp/wg of=/tmp/a bs=513 skip=9 seek=9 count=5 conv=notrunc,,,,3031091,,{},,,,,,,
+cp /tmp/a /out,cp,,32768,4536742,7.0535,{},2257941,0,8,127,96,11,9
+rm /tmp/a,,,,2318891,,{},,,,,,,
+dd if=/tmp/wg of=/tmp/a bs=513,,,,17077134,,{},,,,,,,
+cp /tmp/a /out2,cp,,32768,4501552,7.1087,{},2201934,0,8,126,94,10,9
+rm /tmp/a,,,,2311997,,{},,,,,,,
+rm /tmp/wg,,,,2305283,,{},,,,,,,
+df /tmp,,,,1566255,,{},,,,,,,
+fsck,,,,106523974,,{},,,,,,,

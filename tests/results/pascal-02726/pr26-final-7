@@ -1,0 +1,7 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+pc -o /pxmix xmix.p => PC DRIVER OK
+/pxmix => 70009
+{"name":"xmix","nb":7,"total":1516758,"entry":664892,"firstBody":668666,"pages":0,"pageCycles":0,"allocations":0,"addresses":221,"capacity":2094}
+fsck => FSCK OK

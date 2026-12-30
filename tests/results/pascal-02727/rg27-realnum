@@ -1,0 +1,20 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+mem => 1 AUX BANKS / 128 KIB
+uname -v => 2.65BSD 0.27.27 APPLE2E
+man pc => See /usr/local/pascal/README, man pix, man pxp and man ld.
+pc -o /prealnum realnum.p => PC DRIVER OK
+file /prealnum => /prealnum: BSD65 a.out 0407 65C02 executable
+/prealnum => 3
+BENCH realnum 128 284835445 1754730
+PASS realnum 3.25 3.00 3
+pc -o /pmath math.p => PC DRIVER OK
+file /pmath => /pmath: BSD65 a.out 0407 65C02 executable
+/pmath => 1.00
+BENCH math 128 68774703 1531026
+PASS math 0.84 0.54 0.79 1.00
+fsck => FSCK OK
+realnum 11805 bytes x80
+math 10821 bytes x80
+PASS 128 KiB, BRK32 inactive, temporary files removed

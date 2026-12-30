@@ -1,0 +1,4682 @@
+{
+  "02719-x80-128": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mx80 -o v7perf v7perf.o",
+    "compile": 34280434,
+    "link": 10608918,
+    "runs": [
+      {
+        "command": 1338369,
+        "program": 164824,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33768,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 34289,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33982,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 35603,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 36589,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 36152,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34619,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34754,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1287882,
+        "program": 164824,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33768,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 34289,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33982,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 35603,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 36589,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 36152,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34619,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34754,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1287881,
+        "program": 164824,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33768,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 34289,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33982,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 35603,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 36589,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 36152,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34619,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34754,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 128,
+    "model": "x80",
+    "irq": false,
+    "size": 4298,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "2f9b321bc6f1c5561ee040250e8f55e6d3bf2bba2fa30f09f135ae9af2bb73da",
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "library_sha256": "c39c4f76e277b30661a91faf3263c24acd0132fbc78ff693692016f0034b8624",
+    "median": {
+      "library": 127491,
+      "program": 164824,
+      "command": 1287882
+    }
+  },
+  "02719-x80-512": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mx80 -o v7perf v7perf.o",
+    "compile": 33061719,
+    "link": 10612593,
+    "runs": [
+      {
+        "command": 1297797,
+        "program": 164824,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33768,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 34289,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33982,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 35603,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 36589,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 36152,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34619,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34754,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1247206,
+        "program": 164824,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33768,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 34289,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33982,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 35603,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 36589,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 36152,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34619,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34754,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1247214,
+        "program": 164824,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33768,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 34289,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33982,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 35603,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 36589,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 36152,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34619,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34754,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 512,
+    "model": "x80",
+    "irq": false,
+    "size": 4298,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "2f9b321bc6f1c5561ee040250e8f55e6d3bf2bba2fa30f09f135ae9af2bb73da",
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "library_sha256": "c39c4f76e277b30661a91faf3263c24acd0132fbc78ff693692016f0034b8624",
+    "median": {
+      "library": 127491,
+      "program": 164824,
+      "command": 1247214
+    }
+  },
+  "02719-x80-2048": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mx80 -o v7perf v7perf.o",
+    "compile": 33055489,
+    "link": 10462462,
+    "runs": [
+      {
+        "command": 1284188,
+        "program": 164824,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33768,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 34289,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33982,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 35603,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 36589,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 36152,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34619,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34754,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1240402,
+        "program": 164824,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33768,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 34289,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33982,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 35603,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 36589,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 36152,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34619,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34754,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1240400,
+        "program": 164824,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33768,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 34289,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33982,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 35603,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 36589,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 36152,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34619,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34754,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 2048,
+    "model": "x80",
+    "irq": false,
+    "size": 4298,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "2f9b321bc6f1c5561ee040250e8f55e6d3bf2bba2fa30f09f135ae9af2bb73da",
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "library_sha256": "c39c4f76e277b30661a91faf3263c24acd0132fbc78ff693692016f0034b8624",
+    "median": {
+      "library": 127491,
+      "program": 164824,
+      "command": 1240402
+    }
+  },
+  "02719-brk-128": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mbrk -o v7perf v7perf.o",
+    "compile": 34280434,
+    "link": 11985110,
+    "runs": [
+      {
+        "command": 2034699,
+        "program": 164713,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33562,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 34083,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33776,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 35355,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 36341,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 35904,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 35220,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 34413,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1984208,
+        "program": 164713,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33562,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 34083,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33776,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 35355,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 36341,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 35904,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 35220,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 34413,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1984206,
+        "program": 164713,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33562,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 34083,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33776,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 35355,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 36341,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 35904,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 35220,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 34413,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 128,
+    "model": "brk",
+    "irq": false,
+    "size": 4092,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "b56f049abf875dee204dbce062d87d799c01b1d754b30ee4f29b9304c479d70e",
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "library_sha256": "b791d470528437c5f3e7f22d37c82f3b933c3e27d88e02685ad70c037246185d",
+    "median": {
+      "library": 127491,
+      "program": 164713,
+      "command": 1984208
+    }
+  },
+  "02719-brk-512": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mbrk -o v7perf v7perf.o",
+    "compile": 33061719,
+    "link": 11995232,
+    "runs": [
+      {
+        "command": 1931555,
+        "program": 164713,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33562,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 34083,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33776,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 35355,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 36341,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 35904,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 35220,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 34413,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1873973,
+        "program": 164713,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33562,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 34083,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33776,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 35355,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 36341,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 35904,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 35220,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 34413,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1873973,
+        "program": 164713,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33562,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 34083,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33776,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 35355,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 36341,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 35904,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 35220,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 34413,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 512,
+    "model": "brk",
+    "irq": false,
+    "size": 4092,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "b56f049abf875dee204dbce062d87d799c01b1d754b30ee4f29b9304c479d70e",
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "library_sha256": "b791d470528437c5f3e7f22d37c82f3b933c3e27d88e02685ad70c037246185d",
+    "median": {
+      "library": 127491,
+      "program": 164713,
+      "command": 1873973
+    }
+  },
+  "02719-brk-2048": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mbrk -o v7perf v7perf.o",
+    "compile": 33055489,
+    "link": 11913733,
+    "runs": [
+      {
+        "command": 1975817,
+        "program": 164713,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33562,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 34083,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33776,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 35355,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 36341,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 35904,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 35220,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 34413,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1925137,
+        "program": 164713,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33562,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 34083,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33776,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 35355,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 36341,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 35904,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 35220,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 34413,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1925141,
+        "program": 164713,
+        "library": 127491,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33562,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 34083,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33776,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 35355,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 36341,
+            "cycles": 14814,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 35904,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 35220,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 34413,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 2048,
+    "model": "brk",
+    "irq": false,
+    "size": 4092,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "b56f049abf875dee204dbce062d87d799c01b1d754b30ee4f29b9304c479d70e",
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "library_sha256": "b791d470528437c5f3e7f22d37c82f3b933c3e27d88e02685ad70c037246185d",
+    "median": {
+      "library": 127491,
+      "program": 164713,
+      "command": 1925141
+    }
+  },
+  "02719-brk32-128": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mbrk32 -o v7perf v7perf.o",
+    "compile": 34280434,
+    "link": 14929040,
+    "runs": [
+      {
+        "command": 4317844,
+        "program": 179000,
+        "library": 127516,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3327,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3848,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3541,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 5120,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 6106,
+            "cycles": 14839,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 5669,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4985,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 4178,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 4274343,
+        "program": 179000,
+        "library": 127516,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3327,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3848,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3541,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 5120,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 6106,
+            "cycles": 14839,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 5669,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4985,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 4178,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 4274346,
+        "program": 179000,
+        "library": 127516,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3327,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3848,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3541,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 5120,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 6106,
+            "cycles": 14839,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 5669,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4985,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 4178,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 128,
+    "model": "brk32",
+    "irq": false,
+    "size": 10256,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "ffeb1020acbe3a9d155312da5ab414c4cbfecb38b7881b71f443f108405963ca",
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "library_sha256": "2ce4e819fe61e69983cc44a4aaae936104aa43d016aa0ed13dbf875b10a79fe7",
+    "median": {
+      "library": 127516,
+      "program": 179000,
+      "command": 4274346
+    }
+  },
+  "02719-brk32-512": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mbrk32 -o v7perf v7perf.o",
+    "compile": 33061719,
+    "link": 14892199,
+    "runs": [
+      {
+        "command": 2941509,
+        "program": 180847,
+        "library": 127516,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3327,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3848,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3541,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 5120,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 6106,
+            "cycles": 14839,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 5669,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4985,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 4178,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 2872118,
+        "program": 180847,
+        "library": 127516,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3327,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3848,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3541,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 5120,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 6106,
+            "cycles": 14839,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 5669,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4985,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 4178,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 2872126,
+        "program": 180847,
+        "library": 127516,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3327,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3848,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3541,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 5120,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 6106,
+            "cycles": 14839,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 5669,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4985,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 4178,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 512,
+    "model": "brk32",
+    "irq": false,
+    "size": 10256,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "ffeb1020acbe3a9d155312da5ab414c4cbfecb38b7881b71f443f108405963ca",
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "library_sha256": "2ce4e819fe61e69983cc44a4aaae936104aa43d016aa0ed13dbf875b10a79fe7",
+    "median": {
+      "library": 127516,
+      "program": 180847,
+      "command": 2872126
+    }
+  },
+  "02719-brk32-2048": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mbrk32 -o v7perf v7perf.o",
+    "compile": 33055489,
+    "link": 14848733,
+    "runs": [
+      {
+        "command": 3004793,
+        "program": 180854,
+        "library": 127516,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3327,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3848,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3541,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 5120,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 6106,
+            "cycles": 14839,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 5669,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4985,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 4178,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 2940418,
+        "program": 180854,
+        "library": 127516,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3327,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3848,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3541,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 5120,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 6106,
+            "cycles": 14839,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 5669,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4985,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 4178,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 2940421,
+        "program": 180854,
+        "library": 127516,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 7515,
+            "instructions": 2514,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3327,
+            "cycles": 8533,
+            "instructions": 2821,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3848,
+            "cycles": 12779,
+            "instructions": 4237,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3541,
+            "cycles": 24801,
+            "instructions": 8138,
+            "jsr": 128,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 5120,
+            "cycles": 19802,
+            "instructions": 6577,
+            "jsr": 75,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 6106,
+            "cycles": 14839,
+            "instructions": 4928,
+            "jsr": 26,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 5669,
+            "cycles": 33729,
+            "instructions": 10979,
+            "jsr": 285,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4985,
+            "cycles": 276,
+            "instructions": 92,
+            "jsr": 2,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 4178,
+            "cycles": 5242,
+            "instructions": 1732,
+            "jsr": 30,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 2048,
+    "model": "brk32",
+    "irq": false,
+    "size": 10256,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "ffeb1020acbe3a9d155312da5ab414c4cbfecb38b7881b71f443f108405963ca",
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "library_sha256": "2ce4e819fe61e69983cc44a4aaae936104aa43d016aa0ed13dbf875b10a79fe7",
+    "median": {
+      "library": 127516,
+      "program": 180854,
+      "command": 2940421
+    }
+  },
+  "02720-x80-128": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mx80 -o v7perf v7perf.o",
+    "compile": 34165924,
+    "link": 9923817,
+    "runs": [
+      {
+        "command": 1221500,
+        "program": 93364,
+        "library": 56031,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33667,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 33975,
+            "cycles": 5329,
+            "instructions": 1517,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33776,
+            "cycles": 12284,
+            "instructions": 3792,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 34708,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 35259,
+            "cycles": 6323,
+            "instructions": 1845,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 34982,
+            "cycles": 15887,
+            "instructions": 4862,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34141,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34203,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1157320,
+        "program": 93364,
+        "library": 56031,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33667,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 33975,
+            "cycles": 5329,
+            "instructions": 1517,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33776,
+            "cycles": 12284,
+            "instructions": 3792,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 34708,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 35259,
+            "cycles": 6323,
+            "instructions": 1845,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 34982,
+            "cycles": 15887,
+            "instructions": 4862,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34141,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34203,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1157318,
+        "program": 93364,
+        "library": 56031,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33667,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 33975,
+            "cycles": 5329,
+            "instructions": 1517,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33776,
+            "cycles": 12284,
+            "instructions": 3792,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 34708,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 35259,
+            "cycles": 6323,
+            "instructions": 1845,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 34982,
+            "cycles": 15887,
+            "instructions": 4862,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34141,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34203,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 128,
+    "model": "x80",
+    "irq": false,
+    "size": 2775,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "3943db6536acb1befb2ae680b48f76b823940390a6a9fcea9739f57639eb3aea",
+    "image_sha256": "bf808e5669e875c2c1c7e2a7f45419a085e2e07fb23cf845a8f00ca53311280b",
+    "library_sha256": "c6c582dc7fa52dfa477fcdc5568c7c2b03a4b180881a5bef8020400c193bbc69",
+    "median": {
+      "library": 56031,
+      "program": 93364,
+      "command": 1157320
+    }
+  },
+  "02720-x80-512": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mx80 -o v7perf v7perf.o",
+    "compile": 32988275,
+    "link": 9915488,
+    "runs": [
+      {
+        "command": 1194620,
+        "program": 93364,
+        "library": 56031,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33667,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 33975,
+            "cycles": 5329,
+            "instructions": 1517,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33776,
+            "cycles": 12284,
+            "instructions": 3792,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 34708,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 35259,
+            "cycles": 6323,
+            "instructions": 1845,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 34982,
+            "cycles": 15887,
+            "instructions": 4862,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34141,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34203,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1144035,
+        "program": 93364,
+        "library": 56031,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33667,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 33975,
+            "cycles": 5329,
+            "instructions": 1517,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33776,
+            "cycles": 12284,
+            "instructions": 3792,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 34708,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 35259,
+            "cycles": 6323,
+            "instructions": 1845,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 34982,
+            "cycles": 15887,
+            "instructions": 4862,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34141,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34203,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1144032,
+        "program": 93364,
+        "library": 56031,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33667,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 33975,
+            "cycles": 5329,
+            "instructions": 1517,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33776,
+            "cycles": 12284,
+            "instructions": 3792,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 34708,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 35259,
+            "cycles": 6323,
+            "instructions": 1845,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 34982,
+            "cycles": 15887,
+            "instructions": 4862,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34141,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34203,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 512,
+    "model": "x80",
+    "irq": false,
+    "size": 2775,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "3943db6536acb1befb2ae680b48f76b823940390a6a9fcea9739f57639eb3aea",
+    "image_sha256": "bf808e5669e875c2c1c7e2a7f45419a085e2e07fb23cf845a8f00ca53311280b",
+    "library_sha256": "c6c582dc7fa52dfa477fcdc5568c7c2b03a4b180881a5bef8020400c193bbc69",
+    "median": {
+      "library": 56031,
+      "program": 93364,
+      "command": 1144035
+    }
+  },
+  "02720-x80-2048": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mx80 -o v7perf v7perf.o",
+    "compile": 32995825,
+    "link": 9797451,
+    "runs": [
+      {
+        "command": 1194811,
+        "program": 93364,
+        "library": 56031,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33667,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 33975,
+            "cycles": 5329,
+            "instructions": 1517,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33776,
+            "cycles": 12284,
+            "instructions": 3792,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 34708,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 35259,
+            "cycles": 6323,
+            "instructions": 1845,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 34982,
+            "cycles": 15887,
+            "instructions": 4862,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34141,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34203,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1137226,
+        "program": 93364,
+        "library": 56031,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33667,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 33975,
+            "cycles": 5329,
+            "instructions": 1517,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33776,
+            "cycles": 12284,
+            "instructions": 3792,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 34708,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 35259,
+            "cycles": 6323,
+            "instructions": 1845,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 34982,
+            "cycles": 15887,
+            "instructions": 4862,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34141,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34203,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1137228,
+        "program": 93364,
+        "library": 56031,
+        "calls": {
+          "strlen": {
+            "site": 33217,
+            "target": 33580,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33235,
+            "target": 33667,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcat": {
+            "site": 33255,
+            "target": 33975,
+            "cycles": 5329,
+            "instructions": 1517,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strcmp": {
+            "site": 33338,
+            "target": 33776,
+            "cycles": 12284,
+            "instructions": 3792,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33364,
+            "target": 34708,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncat": {
+            "site": 33392,
+            "target": 35259,
+            "cycles": 6323,
+            "instructions": 1845,
+            "jsr": 1,
+            "result": 32980
+          },
+          "strncmp": {
+            "site": 33476,
+            "target": 34982,
+            "cycles": 15887,
+            "instructions": 4862,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33495,
+            "target": 34141,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33517,
+            "target": 34203,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 2048,
+    "model": "x80",
+    "irq": false,
+    "size": 2775,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "3943db6536acb1befb2ae680b48f76b823940390a6a9fcea9739f57639eb3aea",
+    "image_sha256": "bf808e5669e875c2c1c7e2a7f45419a085e2e07fb23cf845a8f00ca53311280b",
+    "library_sha256": "c6c582dc7fa52dfa477fcdc5568c7c2b03a4b180881a5bef8020400c193bbc69",
+    "median": {
+      "library": 56031,
+      "program": 93364,
+      "command": 1137228
+    }
+  },
+  "02720-brk-128": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mbrk -o v7perf v7perf.o",
+    "compile": 34165924,
+    "link": 10607599,
+    "runs": [
+      {
+        "command": 1859230,
+        "program": 93162,
+        "library": 55940,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33461,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 33769,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33570,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 34502,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 35053,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 34776,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 34440,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 33935,
+            "cycles": 3436,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1795153,
+        "program": 93162,
+        "library": 55940,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33461,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 33769,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33570,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 34502,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 35053,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 34776,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 34440,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 33935,
+            "cycles": 3436,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1795156,
+        "program": 93162,
+        "library": 55940,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33461,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 33769,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33570,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 34502,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 35053,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 34776,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 34440,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 33935,
+            "cycles": 3436,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 128,
+    "model": "brk",
+    "irq": false,
+    "size": 2569,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "26b933ed29bdf59b0044010fb3d82fa7380bbeabdfa20bd61589c7b7e56251d0",
+    "image_sha256": "bf808e5669e875c2c1c7e2a7f45419a085e2e07fb23cf845a8f00ca53311280b",
+    "library_sha256": "d0f5ef43f4c5acaecdbfae4d6701228c9eaaea374098b7bbc6f707f2e73d93f1",
+    "median": {
+      "library": 55940,
+      "program": 93162,
+      "command": 1795156
+    }
+  },
+  "02720-brk-512": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mbrk -o v7perf v7perf.o",
+    "compile": 32988275,
+    "link": 10645773,
+    "runs": [
+      {
+        "command": 1793023,
+        "program": 93162,
+        "library": 55940,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33461,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 33769,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33570,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 34502,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 35053,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 34776,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 34440,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 33935,
+            "cycles": 3436,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1735440,
+        "program": 93162,
+        "library": 55940,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33461,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 33769,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33570,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 34502,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 35053,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 34776,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 34440,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 33935,
+            "cycles": 3436,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1735440,
+        "program": 93162,
+        "library": 55940,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33461,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 33769,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33570,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 34502,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 35053,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 34776,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 34440,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 33935,
+            "cycles": 3436,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 512,
+    "model": "brk",
+    "irq": false,
+    "size": 2569,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "26b933ed29bdf59b0044010fb3d82fa7380bbeabdfa20bd61589c7b7e56251d0",
+    "image_sha256": "bf808e5669e875c2c1c7e2a7f45419a085e2e07fb23cf845a8f00ca53311280b",
+    "library_sha256": "d0f5ef43f4c5acaecdbfae4d6701228c9eaaea374098b7bbc6f707f2e73d93f1",
+    "median": {
+      "library": 55940,
+      "program": 93162,
+      "command": 1735440
+    }
+  },
+  "02720-brk-2048": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mbrk -o v7perf v7perf.o",
+    "compile": 32995825,
+    "link": 10452803,
+    "runs": [
+      {
+        "command": 1830289,
+        "program": 93162,
+        "library": 55940,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33461,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 33769,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33570,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 34502,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 35053,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 34776,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 34440,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 33935,
+            "cycles": 3436,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1779610,
+        "program": 93162,
+        "library": 55940,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33461,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 33769,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33570,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 34502,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 35053,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 34776,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 34440,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 33935,
+            "cycles": 3436,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 1779609,
+        "program": 93162,
+        "library": 55940,
+        "calls": {
+          "strlen": {
+            "site": 33011,
+            "target": 33374,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 33029,
+            "target": 33461,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcat": {
+            "site": 33049,
+            "target": 33769,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strcmp": {
+            "site": 33132,
+            "target": 33570,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 33158,
+            "target": 34502,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncat": {
+            "site": 33186,
+            "target": 35053,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 32774
+          },
+          "strncmp": {
+            "site": 33270,
+            "target": 34776,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 33289,
+            "target": 34440,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 33311,
+            "target": 33935,
+            "cycles": 3436,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 2048,
+    "model": "brk",
+    "irq": false,
+    "size": 2569,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "26b933ed29bdf59b0044010fb3d82fa7380bbeabdfa20bd61589c7b7e56251d0",
+    "image_sha256": "bf808e5669e875c2c1c7e2a7f45419a085e2e07fb23cf845a8f00ca53311280b",
+    "library_sha256": "d0f5ef43f4c5acaecdbfae4d6701228c9eaaea374098b7bbc6f707f2e73d93f1",
+    "median": {
+      "library": 55940,
+      "program": 93162,
+      "command": 1779610
+    }
+  },
+  "02720-brk32-128": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mbrk32 -o v7perf v7perf.o",
+    "compile": 34165924,
+    "link": 13168065,
+    "runs": [
+      {
+        "command": 4024317,
+        "program": 107422,
+        "library": 55938,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3226,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3534,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3335,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 4267,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 4818,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 4541,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4205,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 3700,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 3980729,
+        "program": 107422,
+        "library": 55938,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3226,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3534,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3335,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 4267,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 4818,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 4541,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4205,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 3700,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 3980729,
+        "program": 107422,
+        "library": 55938,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3226,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3534,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3335,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 4267,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 4818,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 4541,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4205,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 3700,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 128,
+    "model": "brk32",
+    "irq": false,
+    "size": 8208,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "6f353118b92324a8484993de86a9e8b7245f322dacb5e6e80914212ba08d9061",
+    "image_sha256": "bf808e5669e875c2c1c7e2a7f45419a085e2e07fb23cf845a8f00ca53311280b",
+    "library_sha256": "0001db8bb438c672d847c037afa5039940a15e1f220802690b667cf40fdf3cb6",
+    "median": {
+      "library": 55938,
+      "program": 107422,
+      "command": 3980729
+    }
+  },
+  "02720-brk32-512": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mbrk32 -o v7perf v7perf.o",
+    "compile": 32988275,
+    "link": 13123115,
+    "runs": [
+      {
+        "command": 2686201,
+        "program": 109269,
+        "library": 55938,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3226,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3534,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3335,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 4267,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 4818,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 4541,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4205,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 3700,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 2623712,
+        "program": 109269,
+        "library": 55938,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3226,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3534,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3335,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 4267,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 4818,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 4541,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4205,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 3700,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 2623716,
+        "program": 109269,
+        "library": 55938,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3226,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3534,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3335,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 4267,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 4818,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 4541,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4205,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 3700,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 512,
+    "model": "brk32",
+    "irq": false,
+    "size": 8208,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "6f353118b92324a8484993de86a9e8b7245f322dacb5e6e80914212ba08d9061",
+    "image_sha256": "bf808e5669e875c2c1c7e2a7f45419a085e2e07fb23cf845a8f00ca53311280b",
+    "library_sha256": "0001db8bb438c672d847c037afa5039940a15e1f220802690b667cf40fdf3cb6",
+    "median": {
+      "library": 55938,
+      "program": 109269,
+      "command": 2623716
+    }
+  },
+  "02720-brk32-2048": {
+    "compiler": "cc -kr -O -c v7perf.c",
+    "linker": "cc -kr -mbrk32 -o v7perf v7perf.o",
+    "compile": 32995825,
+    "link": 13079038,
+    "runs": [
+      {
+        "command": 2749556,
+        "program": 109276,
+        "library": 55938,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3226,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3534,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3335,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 4267,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 4818,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 4541,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4205,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 3700,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 2678183,
+        "program": 109276,
+        "library": 55938,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3226,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3534,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3335,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 4267,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 4818,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 4541,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4205,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 3700,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      },
+      {
+        "command": 2678180,
+        "program": 109276,
+        "library": 55938,
+        "calls": {
+          "strlen": {
+            "site": 2797,
+            "target": 3139,
+            "cycles": 2175,
+            "instructions": 614,
+            "jsr": 1,
+            "result": 32
+          },
+          "strcpy": {
+            "site": 2815,
+            "target": 3226,
+            "cycles": 3577,
+            "instructions": 1013,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcat": {
+            "site": 2835,
+            "target": 3534,
+            "cycles": 5323,
+            "instructions": 1516,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strcmp": {
+            "site": 2918,
+            "target": 3335,
+            "cycles": 12209,
+            "instructions": 3790,
+            "jsr": 1,
+            "result": 65535
+          },
+          "strncpy": {
+            "site": 2944,
+            "target": 4267,
+            "cycles": 6930,
+            "instructions": 2054,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncat": {
+            "site": 2972,
+            "target": 4818,
+            "cycles": 6317,
+            "instructions": 1844,
+            "jsr": 1,
+            "result": 2560
+          },
+          "strncmp": {
+            "site": 3056,
+            "target": 4541,
+            "cycles": 15881,
+            "instructions": 4861,
+            "jsr": 57,
+            "result": 0
+          },
+          "abs": {
+            "site": 3075,
+            "target": 4205,
+            "cycles": 92,
+            "instructions": 29,
+            "jsr": 1,
+            "result": 12345
+          },
+          "atoi": {
+            "site": 3097,
+            "target": 3700,
+            "cycles": 3434,
+            "instructions": 1129,
+            "jsr": 12,
+            "result": 53191
+          }
+        }
+      }
+    ],
+    "kib": 2048,
+    "model": "brk32",
+    "irq": false,
+    "size": 8208,
+    "object_bytes": 1222,
+    "object_sha256": "e9928e495bb3c3c4afee6d5852920d1236e58aee9ccd65a794e1fb533d60f2fb",
+    "source_sha256": "cef3c7ad46e2b21d4a069edda7e37059a96caac21410c3074f1c5fb3a254a4f9",
+    "sha256": "6f353118b92324a8484993de86a9e8b7245f322dacb5e6e80914212ba08d9061",
+    "image_sha256": "bf808e5669e875c2c1c7e2a7f45419a085e2e07fb23cf845a8f00ca53311280b",
+    "library_sha256": "0001db8bb438c672d847c037afa5039940a15e1f220802690b667cf40fdf3cb6",
+    "median": {
+      "library": 55938,
+      "program": 109276,
+      "command": 2678183
+    }
+  }
+}

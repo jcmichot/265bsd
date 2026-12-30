@@ -1,0 +1,20 @@
+[
+  {
+    "cmd": "nfs get 127.0.0.1 @export f32 nf",
+    "proto": "nfs",
+    "target": "nf",
+    "file": "f32",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "smb get 127.0.0.1 public f32 sm",
+    "proto": "smb",
+    "target": "sm",
+    "file": "f32",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "fsck",
+    "expect": "FSCK OK"
+  }
+]

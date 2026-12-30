@@ -1,0 +1,81 @@
+[
+  {
+    "cmd": "wget -O /dev/null http://127.0.0.1/f32",
+    "proto": "null",
+    "file": "f32",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "wget -O /tmp/wg http://127.0.0.1/f32",
+    "proto": "wget",
+    "file": "f32",
+    "target": "wg",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "ftp 127.0.0.1 get f32 /tmp/ft",
+    "proto": "ftp",
+    "file": "f32",
+    "target": "ft",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "ftp 127.0.0.1 put /tmp/ft uploaded",
+    "proto": "ftp-put",
+    "file": "f32",
+    "target": "ft",
+    "expect": "CS OK",
+    "upload": "uploaded"
+  },
+  {
+    "cmd": "smb get 127.0.0.1 public f32 /tmp/sm",
+    "proto": "smb",
+    "file": "f32",
+    "target": "sm"
+  },
+  {
+    "cmd": "nfs get 127.0.0.1 @export f32 /tmp/nf",
+    "proto": "nfs",
+    "file": "f32",
+    "target": "nf",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "cp /tmp/wg /tmp/copy",
+    "proto": "cp",
+    "file": "f32",
+    "target": "copy"
+  },
+  {
+    "cmd": "dd if=/tmp/wg of=/tmp/d4 bs=4096",
+    "proto": "dd4096",
+    "file": "f32",
+    "target": "d4"
+  },
+  {
+    "cmd": "ls -la /tmp",
+    "expect": "wg"
+  },
+  {
+    "cmd": "cp /tmp/wg /wg"
+  },
+  {
+    "cmd": "cp /tmp/ft /ft"
+  },
+  {
+    "cmd": "cp /tmp/sm /sm"
+  },
+  {
+    "cmd": "cp /tmp/nf /nf"
+  },
+  {
+    "cmd": "cp /tmp/copy /copy"
+  },
+  {
+    "cmd": "cp /tmp/d4 /d4"
+  },
+  {
+    "cmd": "fsck",
+    "expect": "FSCK OK"
+  }
+]

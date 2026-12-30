@@ -63,7 +63,7 @@ probe=r"""
 with tempfile.TemporaryDirectory() as work:
     folder=Path(work)
     (folder/'deps').symlink_to(Path(sys.argv[1]).resolve())
-    v=Volume(bytearray(Path('265bsd-025.po').read_bytes()))
+    v=Volume(bytearray(Path('265bsd-02739.po').read_bytes()))
     for name,data in [('one',b'a foo\na bar\nb two\n'),('two',b'a red\na blue\nc three\n'),('graph',b'red blue\nblue pink\n'),('bad',b'.EQ\n'),('dup',b'apple\napple\npear\n'),('aa',b'apple\norange\npear\n'),('bb',b'blue\npear\n'),('check.c',Path('tests/v7lib.c').read_bytes())]:
         v.file(2,name,data,0o100644)
     (folder/'test.po').write_bytes(v.data)

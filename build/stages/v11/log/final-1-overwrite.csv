@@ -1,0 +1,8 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts,v7,network,calls,reads,writes,superWrites,commits
+wget -O src http://127.0.0.1/f32,,,,4399029,,{},,,,,,,
+wget -O dst http://127.0.0.1/f16,,,,2999468,,{},,,,,,,
+dd if=/src of=/dst bs=513 skip=2 seek=9 count=5 conv=notrunc,,,,2588625,,{},,,,,,,
+cp /dst /again,reread,,16384,2708478,5.9074,{},1178720,0,4,170,51,7,5
+dd if=/src of=/dst bs=2048 skip=1 seek=7 count=3 conv=notrunc,,,,2333358,,{},,,,,,,
+cp /dst /more,extended,,20480,2863502,6.9845,{},1284958,0,4,184,57,6,5
+fsck,,,,106063162,,{},,,,,,,

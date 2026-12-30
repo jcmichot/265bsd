@@ -9,7 +9,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('deps', type=Path)
 parser.add_argument('unit', choices=['pcc','pcc16','pccpack','pccg16','pccw','pccx'])
 parser.add_argument('--image',type=Path,help='save a new stage disk')
-parser.add_argument('--boot',type=Path,default=Path('265bsd-025.po'))
+parser.add_argument('--boot',type=Path,default=Path('265bsd-02716.po'))
 parser.add_argument('--fast-copy',action='store_true')
 parser.add_argument('--assemble', action='store_true')
 args = parser.parse_args()
@@ -30,7 +30,7 @@ probe = r"""
         await until('as -o /trial.o /tmp/test.s','OBJECT BYTES');
         if(process.env.CAPTURE_IMAGE)
             fs.writeFileSync(process.env.CAPTURE_IMAGE,Buffer.from((await sp.getBinary(1)).data));
-        await until('osplit /trial.o /t'+(name==='pcc'||name==='pccw'?' 7680':name==='pccx'?' 5120':''),'00.o ');
+        await until('osplit /trial.o /t'+(name==='pcc'||name==='pccw'?' 7680':name==='pccx'?' 5120':name==='pccg16'?' 11200':''),'00.o ');
         const parts=screen().split('osplit ').at(-1);
         console.log(parts);
         if(parts.includes('osplit:')) throw Error('module split failed');

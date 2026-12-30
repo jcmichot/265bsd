@@ -1,4 +1,4 @@
-FSTAB(1)    BSD65 0.22.3-alpa
+FSTAB(1)    2.65BSD 0.27.40
 
 /etc/fstab : device directory type options dump pass
 
@@ -10,3 +10,6 @@ noauto desactive le rappel. Le repertoire doit exister. Sans entree, mount
 
 tmpfs /tmp tmpfs rw,size=auto 0 0. Remplacer auto par 8k ou 256k pour
 plafonner la memoire commune au demarrage.
+
+Les montages SMB2 et NFSv3 sont temporaires. Apres configuration du W5100,
+les activer avec mount. Voir man mount.

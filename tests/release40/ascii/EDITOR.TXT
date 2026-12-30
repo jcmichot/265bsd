@@ -1,0 +1,332 @@
+# Editeurs de 2.65BSD 0.27.40 - vi, MicroEMACS et Nano
+
+Cette reference decrit les commandes implementees sur le disque de reference.
+Les versions pour Unix moderne ont des commandes supplementaires.
+
+Editeur | Ouvrir ou creer | Enregistrer | Quitter
+vi WIP2 | vi /note | Echap puis :w et Entree | :q et Entree
+MicroEMACS 3.6 WIP3 | ee /note ou ue /note | Ctrl-X s | Ctrl-X q
+Nano 1.0.9 tiny WIP2 | nano /note ou nano | Ctrl-O puis Entree | Ctrl-X
+
+Dans ce guide, Ctrl-X s signifie maintenir Ctrl pour X, relacher les
+deux touches, puis taper s. Echap f signifie appuyer sur Echap, relacher,
+puis taper f. Les lettres majuscules de vi exigent Maj. Pour les commandes
+qui ouvrent une invite de texte, valider par Entree.
+
+## Precautions communes
+
+- Lancer directement au premier plan sur la console 80  24. Travailler
+sur une copie de l'image. Eviter les pipelines et les sessions simultanees.
+- Les trois versions principales editent un document de 256 Kio maximum
+(262 144 octets, sauts de ligne compris). Le registre ou presse-papiers
+interne contient au plus 64 Kio. Il disparait a la fermeture.
+Il n'est partage ni entre programmes ni avec le systeme hote.
+- La saisie est orientee ASCII. Les positions et les limites sont en octets.
+Les fins de ligne sont des LF. Un caractere UTF-8 peut occuper plusieurs
+octets et etre coupe en cours d'edition. Preferer des chemins courts,
+sans espace, de 47 caracteres au plus et des noms V7 de 14 octets au plus.
+- A 128 Kio, la pagination utilise V7. A 2 Mio, faralloc permet de conserver
+jusqu'a 240 pages de 512 octets en RAM auxiliaire avant les debordements
+sur V7. Prevoir de la place pour la pagination et une copie de sauvegarde
+complete. Une panne pendant la mise a jour des inodes peut endommager le
+fichier. Ne pas interrompre une ecriture et conserver une copie independante.
+- Les fichiers temporaires .vi-page, .vi-save, .ue-page, .ue-save,
+.na-page et .na-save sont reserves aux editeurs.
+
+### Ouvrir un fichier sur un montage SMB ou NFS
+
+Apres le montage en lecture seule sur le W5100, lancer l'editeur depuis
+un repertoire local. Les exemples supposent que le fichier note existe
+sur le serveur et que le nom local /copie est libre.
+
+- Dans vi /smb/note, taper :w /copie puis Entree. La copie est locale.
+Le tampon conserve son nom distant et son eventuel indicateur de
+modification. Quitter avec :q! apres avoir verifie la sauvegarde.
+- Dans nano /nfs/note, utiliser Ctrl-O, remplacer le chemin propose
+par un nouveau nom local et valider par Entree.
+- ee /smb/note et ue /nfs/note permettent de lire le texte. Pour le
+modifier avec MicroEMACS, executer d'abord cp /smb/note /copie, puis
+ee /copie. Cette version enregistre uniquement sous le nom courant.
+
+Le chemin historique /net est reserve au client NFS autonome. Pour
+actualiser une version mise en cache, quitter l'editeur, sortir du volume
+et le demonter puis le remonter. Voir man mount.
+
+
+## 1. vi WIP2
+
+### Premiere utilisation
+
+Ouvrir vi /note, taper i, saisir le texte, puis appuyer sur Echap.
+Taper :wq et valider. Le fichier est cree a la sauvegarde. Le texte
+occupe 22 lignes. Les deux dernieres indiquent le mode, les invites et les
+messages. [+] signale un document modifie. En mode normal les touches
+sont des commandes. En insertion elles ecrivent dans le document.
+
+### Deplacements et prefixes
+
+Touches | Action en mode normal
+h, l | Un octet a gauche ou a droite dans la ligne
+j, k | Ligne suivante ou precedente, en conservant la colonne si possible
+Ctrl-H, Ctrl-U, Ctrl-J, Ctrl-K | Autres touches pour gauche, droite, bas et
+haut
+0, $ | Debut de ligne, dernier caractere de la ligne
+w, b | Debut du mot suivant ou precedent. Les espaces et caracteres de
+controle separent les mots
+gg, G | Premiere ou derniere ligne
+42G, 42gg, :42 | Aller a la ligne 42. Seule la forme Ex necessite Entree
+/mot, n | Chercher apres le curseur, puis repeter vers l'avant sans rebouclage
+
+Un prefixe decimal de 1 a 65 535 repete h j k l w b x p P, les commandes
+yy et dd, ou la recherche avec / et n. Devant G ou gg, il designe
+la ligne. 0 seul reste le debut de ligne. Exemples utiles : 12j, 3w,
+5x, 3yy, 2dd, 4p, 2n. Pour une plage de lignes, preferer les
+adresses Ex. Les operateurs composes comme d3w ne sont pas implementes.
+
+### Insertion et modification
+
+Touches | Action
+i, a | Inserer avant ou apres le caractere courant
+I, A | Inserer au premier octet ou en fin de ligne
+o, O | Ouvrir une ligne en dessous ou au-dessus et passer en insertion
+Entree, Tab | En insertion, ecrire un saut de ligne ou une tabulation
+Retour arriere, Ctrl-H, DEL | En insertion, effacer l'octet precedent
+Echap, Ctrl-C | Quitter l'insertion ou annuler une selection
+x | Couper sous le curseur, dans les limites de la ligne
+r puis un caractere | Remplacer le caractere courant
+D, C | Couper jusqu'en fin de ligne. C passe ensuite en insertion
+J | Joindre la ligne suivante en remplacant le LF par une espace
+u | Annuler la derniere modification simple encore disponible
+
+Une seule annulation est conservee pour l'insertion simple, la suppression
+enregistree, le collage lineaire, r ou J. Une nouvelle copie peut
+remplacer les octets necessaires a une annulation. Les rectangles, les
+substitutions Ex, C et les retours arriere avant le debut d'une insertion
+ne beneficient pas de cette garantie. Apres plusieurs collages, u ne
+defait que le dernier. Il n'y a pas de retablissement par Ctrl-R.
+
+### Selection, copie, coupe et collage
+
+Touches | Action
+v | Selection caractere par caractere
+V | Selection de lignes completes
+Ctrl-V | Selection rectangulaire
+o en selection | Echanger l'ancre et le curseur
+y | Copier la selection dans le registre
+d ou x en selection | Couper la selection
+yy, dd | Copier ou couper la ligne entiere hors selection
+p, P | Coller apres ou avant le curseur. Pour des lignes, en dessous ou
+au-dessus
+
+Les deux extremites de la selection en video inverse sont incluses. Repeter
+la touche du mode de selection pour le quitter. Terminer la selection avant
+de coller. Une colonne de rectangle correspond a un octet, tabulation
+comprise.
+Les lignes de destination doivent deja exister et atteindre la colonne
+choisie.
+En cas de message Short row ou Missing row, le bloc est refuse avant
+la modification de la premiere ligne.
+
+- Vjjy puis Gp copie trois lignes en fin de document.
+- Ctrl-V puis lljjy copie un rectangle de trois colonnes sur trois lignes.
+Placer le curseur au coin superieur gauche de la destination puis taper P.
+- Ctrl-V puis ljjd retire deux colonnes sur trois lignes. P les
+reinsere au meme endroit si le curseur n'a pas bouge.
+
+### Commandes Ex
+
+Taper les deux-points en mode normal. Terminer par Entree. Echap, Ctrl-C
+ou Ctrl-G annulent la saisie. Retour arriere corrige le dernier caractere.
+Le texte de commande est limite a 95 octets apres les deux-points.
+Seuls les premiers 80 sont visibles. Les numeros commencent a 1.
+
+Commande | Effet
+:w | Ecrire le fichier courant
+:w /copie | Creer une copie sous un nom libre, en gardant le nom et l'etat
+modifie du document courant
+:q | Quitter si aucune modification n'est en attente
+:q! | Quitter en abandonnant les changements
+:wq, :x | Enregistrer puis quitter. Ici :x ecrit aussi un fichier inchange
+ZZ en mode normal | Enregistrer et quitter sans Entree
+:25, :., :$ | Debut de la ligne 25, de la ligne courante ou de la derniere
+ligne
+:s/tag/sub/ | Remplacer la premiere occurrence de la ligne courante
+:s/tag/sub/g | Remplacer toutes les occurrences de la ligne courante
+:12s/tag/sub/g | Traiter uniquement la ligne 12
+:10,20 s/tag/sub/ | Remplacer la premiere occurrence de chaque ligne de 10 a
+20 incluses
+:10,20 s/tag/sub/g | Remplacer toutes les occurrences sur les lignes 10 a 20
+incluses
+:.,$s/tag/sub/g | Traiter la ligne courante et toutes les suivantes
+:%s/tag/sub/g | Traiter tout le fichier
+:1,5s/tag//g | Supprimer toutes les occurrences sur les cinq premieres lignes
+:%s#/usr/bin#/bin#g | Changer le separateur pour traiter des chemins
+:2,8s/^[0-9][0-9]*/ID/ | Remplacer les chiffres en debut de ligne par ID dans
+la plage
+
+Une plage est inclusive et croissante. L'espace entre la plage et s est
+facultatif. Le drapeau g agit dans chaque ligne. Il n'etend pas la
+plage. Les adresses hors fichier et les plages inversees sont refusees.
+Une substitution verifie la capacite avant la premiere modification.
+La selection visuelle ne fournit pas automatiquement une plage a Ex.
+
+### Motifs de recherche et limites de vi
+
+La recherche / et la substitution acceptent des motifs sensibles a la
+casse de 47 octets au plus. ^ au debut et $ en fin ancrent le motif.
+. correspond a un octet hors LF. [abc], [a-z] et [^0-9] expriment
+des classes. * repete l'element precedent zero ou plusieurs fois, avec
+huit etoiles au maximum. Une barre oblique inverse permet de rechercher
+un metacaractere litteral, par exemple \.. Choisir un separateur absent
+des deux textes. Le remplacement est litteral, sans developpement de &
+ni de groupes. Pas de recherche arriere, de confirmation c, de groupes
+captures, de registres nommes, de macros ou d'historique Ex.
+
+Le vi historique reste accessible par vi0 /note. Il accepte au plus
+64 Kio, avec une copie de ligne de 159 octets maximum. Il conserve son
+ancien moteur d'expressions regulieres V7. Les selections visuelles, les
+comptages et les nouvelles plages presentes ici concernent vi.
+
+
+## 2. MicroEMACS 3.6 WIP3
+
+ee /note et ue /note ouvrent le meme programme par deux liens physiques
+V7. Le nom de fichier est obligatoire. La saisie se fait directement dans
+le texte. Les 22 premieres lignes de l'ecran affichent le document. Echap
+introduit les commandes Meta. Dans une invite, Ctrl-G annule, Entree ou
+Echap valide, Retour arriere corrige.
+
+### Fichier et deplacements
+
+Touches | Action
+Ctrl-X s, Ctrl-X Ctrl-S | Enregistrer sous le nom courant
+Ctrl-X q, Ctrl-X Ctrl-C | Quitter. Si le texte a change, repondre y pour le
+jeter. Toute autre reponse revient au texte
+Ctrl-G | Annuler une invite
+Ctrl-A, Ctrl-E | Debut et fin de ligne
+Ctrl-B, Ctrl-F | Caractere precedent et suivant
+Ctrl-P, Ctrl-N | Ligne precedente et suivante
+Echap b, Echap f | Mot precedent et suivant
+Ctrl-Z ou Echap v, Ctrl-V | Page precedente, page suivante, par pas de 21
+lignes
+Echap <, Echap > | Debut et fin du document
+
+### Modification et region
+
+Touches | Action
+Entree, Ctrl-J, Tab | Nouvelle ligne avec Entree ou Ctrl-J, tabulation avec
+Tab
+Ctrl-D | Supprimer sous le curseur
+Retour arriere, Ctrl-H, DEL | Supprimer avant le curseur
+Ctrl-K | Couper jusqu'a la fin de la ligne. En fin de ligne, couper le LF
+Echap d | Couper jusqu'au mot suivant
+Echap puis Retour arriere, Ctrl-H ou DEL | Couper vers le debut du mot
+precedent
+Echap ., Echap puis espace | Poser la marque a la position courante
+Ctrl-X Ctrl-X | Echanger la marque et le curseur
+Echap w | Copier la region entre la marque et le curseur
+Ctrl-W | Couper la region
+Ctrl-Y | Coller au curseur
+Echap u, Echap l, Echap c | Mettre le mot en majuscules, minuscules ou avec
+capitale initiale
+Ctrl-X Ctrl-U, Ctrl-X Ctrl-L | Mettre la region en majuscules ou minuscules
+
+Pour copier deux lignes, se placer sur la premiere, taper Ctrl-A, puis
+Echap ., deux fois Ctrl-N et Echap w. Aller a destination et taper
+Ctrl-Y. La region s'arrete avant l'octet situe a sa borne superieure.
+Remplacer Echap w par Ctrl-W pour deplacer le texte. Deux coupes
+successives avec Ctrl-K remplacent le contenu du registre.
+
+### Recherche et remplacement
+
+Touches | Action
+Ctrl-S, Ctrl-R | Rechercher vers l'avant ou l'arriere
+Echap Ctrl-S, Echap p | Repeter vers l'avant ou l'arriere
+Echap r | Remplacer toutes les occurrences a partir du curseur
+Echap Ctrl-R | Demander confirmation pour chaque occurrence
+
+En remplacement interactif, y remplace, n passe, ! remplace tout le
+reste et q arrete. Pour remplacer dans tout le document, commencer par
+Echap <. Les motifs et les remplacements sont litteraux, sensibles a la
+casse et limites a 47 octets chacun. Le WIP3 ne propose ni selection
+rectangulaire, ni annulation generale, ni changement de nom a la sauvegarde.
+Les fichiers contenant un octet NUL sont refuses a l'ouverture.
+
+
+## 3. Nano 1.0.9 tiny WIP2
+
+nano /note ouvre ou cree un document. nano seul demarre sans nom.
+La premiere ligne affiche le nom et l'etat, les 20 suivantes montrent
+le texte, puis viennent les messages et deux lignes de raccourcis.
+La notation ^O signifie Ctrl-O. Dans une invite de texte, Ctrl-C ou
+Ctrl-G annule, Retour arriere corrige et Entree ou Echap valide.
+
+### Fichier et deplacements
+
+Touches | Action
+Ctrl-O | Ecrire. Valider le nom courant par Entree ou saisir un nouveau chemin
+libre
+Ctrl-R | Lire un autre fichier et l'inserer au curseur. Le nom du document
+principal reste inchange
+Ctrl-X | Quitter. Si le texte a change, y demande l'enregistrement, n
+abandonne les changements, une autre touche annule la sortie
+Ctrl-A, Ctrl-E | Debut et fin de ligne
+Ctrl-B, Ctrl-F | Caractere precedent et suivant
+Ctrl-P, Ctrl-N | Ligne precedente et suivante
+Ctrl-Y, Ctrl-V | Page precedente et suivante, par pas de 19 lignes
+Echap <, Echap > | Debut et fin du document
+Ctrl-_ ou Echap g | Demander le numero de ligne. Saisir $ pour la fin du texte
+Ctrl-C hors invite | Afficher la position en octets a partir de zero
+Ctrl-L | Redessiner l'ecran et les raccourcis
+
+### Modification et selection
+
+Touches | Action
+Entree ou Ctrl-J, Tab | Inserer un LF ou une tabulation
+Ctrl-D | Supprimer sous le curseur
+Retour arriere, Ctrl-H, DEL | Supprimer avant le curseur
+Ctrl-^ ou Echap a | Poser ou desactiver la marque
+Ctrl-K | Couper la ligne entiere ou la region marquee. Les coupes de lignes
+consecutives s'accumulent
+Ctrl-U | Coller au curseur
+
+Pour dupliquer deux lignes, les couper avec deux Ctrl-K, les remettre
+immediatement avec Ctrl-U, se deplacer puis taper de nouveau Ctrl-U.
+Il n'y a pas de commande de copie directe dans ce profil.
+
+### Recherche et remplacement
+
+Touches | Action
+Ctrl-W | Rechercher vers l'avant
+Echap w | Repeter la recherche
+Ctrl-\ ou Echap r | Demander le motif, le remplacement et la confirmation
+
+Repondre y pour remplacer, n pour passer, a ou ! pour tout le reste
+et q pour arreter. Les motifs et les remplacements sont litteraux et
+sensibles a la casse. Les invites acceptent au plus 47 octets.
+
+### Retour automatique et limites
+
+A la frappe, le depassement de 72 colonnes remplace le dernier espace ou
+la derniere tabulation disponible par un LF. Le saut est enregistre dans
+le fichier. Les tabulations avancent par pas de huit colonnes. La coupure
+concerne la ligne active lorsqu'elle tient dans le cache de 127 octets.
+Un mot sans separateur reste entier. Ouvrir un fichier, le lire par Ctrl-R,
+coller ou remplacer ne reformate pas le document.
+
+Ctrl-R place le curseur apres le dernier octet insere. Si le resultat
+depasserait 256 Kio, la lecture est refusee. Les octets NUL sont conserves
+mais affiches comme des blancs. La version tiny ne propose pas de selection
+rectangulaire, d'annulation generale, de navigateur de fichiers, d'aide
+integree, de correcteur, de justification ni de reglage de la largeur.
+
+## Raccourcis a ne pas confondre
+
+Touche | vi en mode normal | MicroEMACS | Nano
+Ctrl-V | Rectangle | Page suivante | Page suivante
+Ctrl-K | Monter | Couper jusqu'en fin de ligne | Couper la ligne ou la
+selection
+Ctrl-U | Droite | Non affecte seul | Coller
+Ctrl-Y | Non affecte | Coller | Page precedente
+Ctrl-R | Non affecte | Recherche arriere | Inserer un fichier
+Ctrl-X | Non affecte | Prefixe de commande | Quitter

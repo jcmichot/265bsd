@@ -1,0 +1,7 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts
+mkdir /smb,,,,1247871,,{}
+"mount -t smbxfs -o ro,guest //127.0.0.1/public /smb",,,,9282416,,"{""SMB0"": 1, ""SMB1"": 2, ""SMB14"": 6, ""SMB3"": 1, ""SMB5"": 2, ""SMB6"": 2}"
+ls /smb,,,,4648842,,{}
+cat /smb/sub/hello,,,,2084731,,"{""SMB0"": 1, ""SMB1"": 2, ""SMB3"": 1, ""SMB5"": 1, ""SMB6"": 1, ""SMB8"": 1}"
+cp /smb/f256 /copy,,,262144,138543238,1.8478,"{""SMB0"": 4, ""SMB1"": 8, ""SMB3"": 4, ""SMB5"": 4, ""SMB6"": 4, ""SMB8"": 256}"
+umount /smb,,,,991176,,{}

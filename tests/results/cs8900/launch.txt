@@ -1,0 +1,2 @@
+CS8900=1
+<apple2ee> <-rompath> </home/vm/a2/roms> <-window> <-nomaximize> <-resolution> <960x720> <-aux> <ext80> <-sl2> <> <-sl4> <> <-sl6> <> <-sl7> <booti> <-sl5> <uthernet> <-verbose> <-share_directory> </path/to/265bsd/boot> <-autoboot_delay> <1> <-autoboot_script> </path/to/265bsd/block.lua> 

@@ -1,0 +1,26 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+mem => 7 AUX BANKS / 512 KIB
+uname -v => 2.65BSD 0.27.25 APPLE2E
+man pc => See /usr/local/pascal/README, man pix, man pxp and man ld.
+pc -o /ptwofor twofor.p => PC DRIVER OK
+file /ptwofor => /ptwofor: BSD65 a.out 0407 65C02 executable
+/ptwofor => 5050
+BENCH twofor 512 80156811 989768
+PASS twofor 5050
+pc -o /pforbounds forbounds.p => PC DRIVER OK
+file /pforbounds => /pforbounds: BSD65 a.out 0407 65C02 executable
+/pforbounds => 6
+BENCH forbounds 512 84858726 906221
+PASS forbounds 6
+pc -o /pwidefor widefor.p => PC DRIVER OK
+file /pwidefor => /pwidefor: BSD65 a.out 0407 65C02 executable
+/pwidefor => 5050
+BENCH widefor 512 124579910 13944059
+PASS widefor 5050
+fsck => FSCK OK
+twofor 5314 bytes x80
+forbounds 5379 bytes x80
+widefor 6203 bytes x80
+PASS 512 KiB, BRK32 inactive, temporary files removed

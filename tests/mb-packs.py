@@ -40,8 +40,8 @@ int mbmain(int ac,char **av){
     prog=tmp/'many'
     subprocess.run([sys.executable,'x80/multi/mbuild.py','--modules','257',
         '--data-kib','4','-o',prog,src,*units],check=True)
-    subprocess.run([sys.executable,'x80/multi/install.py','265bsd-025.po',prog,tmp/'installed.po'],check=True)
-    disk=Volume(bytearray(Path('265bsd-025.po').read_bytes()))
+    subprocess.run([sys.executable,'x80/multi/install.py','265bsd-02716.po',prog,tmp/'installed.po'],check=True)
+    disk=Volume(bytearray(Path('265bsd-02716.po').read_bytes()))
     root=disk.entries(2)
     disk.file(root['bin'],'many',prog.read_bytes(),0o101555)
     packs=sorted(tmp.glob('mb??????????'))

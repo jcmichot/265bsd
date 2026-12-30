@@ -65,5 +65,5 @@ with tempfile.TemporaryDirectory() as work:
     (root/'deps').symlink_to(Path(sys.argv[1]).resolve())
     (root/'boot.cjs').write_text(src)
     env=dict(os.environ,BANKS=sys.argv[2],TIMER='2',MB_SLOT='1',SLOT='5',
-             IMAGE=str(Path(os.getenv('IMAGE','265bsd-025.po')).resolve()))
+             IMAGE=str(Path(os.getenv('IMAGE','265bsd-02716.po')).resolve()))
     subprocess.run(['node','boot.cjs','--console'],cwd=root,env=env,check=True,timeout=100)

@@ -1,0 +1,22 @@
+/* Generated; do not edit. All offsets are byte offsets. */
+#define YYLHS_OFFSET 4u
+#define YYLHS_COUNT 270u
+#define YYLEN_OFFSET 544u
+#define YYLEN_COUNT 270u
+#define YYDEFRED_OFFSET 1084u
+#define YYDEFRED_COUNT 496u
+#define YYDGOTO_OFFSET 2076u
+#define YYDGOTO_COUNT 102u
+#define YYSINDEX_OFFSET 2280u
+#define YYSINDEX_COUNT 496u
+#define YYRINDEX_OFFSET 3272u
+#define YYRINDEX_COUNT 496u
+#define YYGINDEX_OFFSET 4264u
+#define YYGINDEX_COUNT 102u
+#define YYTABLE_OFFSET 4468u
+#define YYTABLE_COUNT 1712u
+#define YYCHECK_OFFSET 7892u
+#define YYCHECK_COUNT 1712u
+#define YYFINAL 1
+#define YYTABLESIZE 1711
+#define F77_TABLE_BYTES 11316u

@@ -3,7 +3,7 @@ import os,sys,subprocess,tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from installbin import Volume
-v=Volume(bytearray(Path(os.environ.get('BSD65_BOOT','265bsd-025.po')).read_bytes()))
+v=Volume(bytearray(Path(os.environ.get('BSD65_BOOT','265bsd-02716.po')).read_bytes()))
 s=Path('tests/test-apple2js.cjs').read_text()
 s=s.replace('cpu.step();',r"""
     if(globalThis.media && media.has(cpu.read(0x43)) &&
@@ -36,7 +36,7 @@ probe=r"""
         await until(cmd,'');console.log('SNAP',screen());
     }
     await until('ls -l /usr/local/265BSD','TECH.TXT');
-    for(const name of ['README.TXT','EMULATORS.TXT','UPDATE.TXT'])assert.ok(screen().includes(name));
+    for(const name of ['APPLESOFT.TXT','README.TXT','EMULATORS.TXT','UPDATE.TXT'])assert.ok(screen().includes(name));
     console.log('DOCS',screen());
     globalThis.media=new Map();
     Buffer.from('BSD6').forEach((b,i)=>cpu.write(0x8a0+i,b));

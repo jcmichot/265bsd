@@ -1,0 +1,7 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts
+mkdir /nfs,,,,1247868,,{}
+mount -t nfs -o ro 127.0.0.1:20048@export /nfs,,,,11033996,,"{""MOUNT"": 1, ""NFS16"": 4, ""NFS3"": 55, ""mountd:20048"": 1}"
+ls /nfs,,,,4641952,,{}
+cat /nfs/sub/hello,,,,2028966,,"{""MOUNT"": 1, ""NFS3"": 2, ""NFS6"": 1, ""mountd:20048"": 1}"
+cp /nfs/f256 /copy,,,262144,138313281,1.8509,"{""MOUNT"": 4, ""NFS3"": 4, ""NFS6"": 256, ""mountd:20048"": 4}"
+umount /nfs,,,,991170,,{}

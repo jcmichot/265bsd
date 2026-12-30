@@ -10,7 +10,7 @@ from installbin import Volume
 with tempfile.TemporaryDirectory() as work:
     root = Path(work)
     (root/'deps').symlink_to(Path(sys.argv[1]).resolve())
-    disk = Volume(bytearray(Path('265bsd-025.po').read_bytes()))
+    disk = Volume(bytearray(Path('265bsd-02716.po').read_bytes()))
     for source in Path('tests/memory-current').glob('*.c'):
         disk.file(2,source.name,source.read_bytes(),0o100644)
     (root/'test.po').write_bytes(disk.data)

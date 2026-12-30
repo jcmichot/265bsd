@@ -1,0 +1,28 @@
+source,image,protocole,operation,octets,cycles,Kio_s_1MHz,requetes_donnees,commande
+SMBXFS-NFS-FTP-02738-WIP3,0.27.38,nfs,direct,16384,9407225,1.7008,32,nfs get /net/f16 /n16
+SMBXFS-NFS-FTP-02738-WIP3,0.27.38,ftp,direct,16384,7254145,2.2056,1,wget -O ftp16 ftp://127.0.0.1/f16
+SMBXFS-NFS-FTP-02738-WIP3,0.27.38,nfs,direct,32768,18130142,1.765,64,nfs get /net/f32 /n32
+SMBXFS-NFS-FTP-02738-WIP3,0.27.38,ftp,direct,32768,13358375,2.3955,1,wget -O ftp32 ftp://127.0.0.1/f32
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-test-isole,nfs,direct,16384,6165677,2.595,16,nfs get /net/f16 /n16
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-test-isole,ftp,direct,16384,7269271,2.201,1,wget -O ftp16 ftp://127.0.0.1/f16
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-test-isole,nfs,direct,32768,11603221,2.7579,32,nfs get /net/f32 /n32
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-test-isole,ftp,direct,32768,13374159,2.3927,1,wget -O ftp32 ftp://127.0.0.1/f32
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-montages,smb,direct,16384,6451528,2.48,16,smb get 127.0.0.1 public f16 /sget16
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-montages,nfs,direct,16384,6311509,2.5351,16,nfs get /net/f16 /nget16
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-montages,smb,V7-froid,16384,9514768,1.6816,16,cp /smb/f16 /smb16a
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-montages,smb,V7-cache,16384,7055745,2.2677,0,cp /smb/f16 /smb16b
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-montages,nfs,V7-froid,16384,9438529,1.6952,16,cp /nfs/f16 /nfs16a
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-montages,nfs,V7-cache,16384,7070854,2.2628,0,cp /nfs/f16 /nfs16b
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-montages,ftp,direct,16384,7254093,2.2057,1,wget -O ftp16 ftp://127.0.0.1/f16
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-montages,smb,direct,32768,11862291,2.6976,32,smb get 127.0.0.1 public f32 /sget32
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-montages,nfs,direct,32768,11646850,2.7475,32,nfs get /net/f32 /nget32
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-montages,smb,V7-froid,32768,17545748,1.8238,32,cp /smb/f32 /smb32a
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-montages,smb,V7-cache,32768,13533770,2.3645,0,cp /smb/f32 /smb32b
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-montages,nfs,V7-froid,32768,17476340,1.831,32,cp /nfs/f32 /nfs32a
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-montages,nfs,V7-cache,32768,13518991,2.367,0,cp /nfs/f32 /nfs32b
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-montages,ftp,direct,32768,13438535,2.3812,1,wget -O ftp32 ftp://127.0.0.1/f32
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-grand,nfs,direct,262144,88023912,2.9083,256,nfs get /net/f256 /nget256
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-grand,smb,direct,262144,88397148,2.896,256,smb get 127.0.0.1 public f256 /sget256
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-grand,ftp,direct,262144,102418073,2.4996,1,wget -O ftp256 ftp://127.0.0.1/f256
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-grand,smb,V7-froid,262144,138210878,1.8522,256,cp /smb/f256 /copy
+SMBXFS-NFS-FTP-02738-WIP3,WIP3-grand,nfs,V7-froid,262144,137987802,1.8552,256,cp /nfs/f256 /copy

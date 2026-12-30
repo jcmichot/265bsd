@@ -1,0 +1,21 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+mem => 1 AUX BANKS / 128 KIB
+uname -v => 2.65BSD 0.27.26 APPLE2E
+man pc => See /usr/local/pascal/README, man pix, man pxp and man ld.
+pc -o /pnumall numall.p => PC DRIVER OK
+file /pnumall => /pnumall: BSD65 a.out 0407 65C02 executable
+/pnumall => 42
+BENCH numall 128 238990080 1921248
+PASS numall 70000 70001 42
+pc -o /pnumshort numshort.p => PC DRIVER OK
+file /pnumshort => /pnumshort: BSD65 a.out 0407 65C02 executable
+/pnumshort => Pascal: truncated component
+BENCH numshort 128 93065105 1108537
+PASS numshort Pascal: truncated component
+fsck => FSCK OK
+PASS typed bytes 711101000000001400007041
+numall 10757 bytes x80
+numshort 8255 bytes x80
+PASS 128 KiB, BRK32 inactive, temporary files removed

@@ -1,0 +1,48 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+mem => 1 AUX BANKS / 128 KIB
+uname -v => 2.65BSD 0.27.24 APPLE2E
+man pc => See /usr/local/pascal/README, man pix, man pxp and man ld.
+pc -o /phello hello.p => PC DRIVER OK
+file /phello => /phello: BSD65 a.out 0407 65C02 executable
+/phello => Result = 42
+BENCH hello 128 184734351 1027264 [ 2, 2 ]
+/phello => Result = 42
+BENCH hello 128 184734351 997188 [ 2, 2 ]
+/phello => Result = 42
+BENCH hello 128 184734351 997188 [ 2, 2 ]
+PASS hello
+pc -o /ploop loop.p => PC DRIVER OK
+file /ploop => /ploop: BSD65 a.out 0407 65C02 executable
+/ploop => 31375
+BENCH loop 128 125501061 1093731 [ 2, 2 ]
+/ploop => 31375
+BENCH loop 128 125501061 1084238 [ 2, 2 ]
+/ploop => 31375
+BENCH loop 128 125501061 1084236 [ 2, 2 ]
+PASS loop
+pc -o /pmatrix matrix.p => PC DRIVER OK
+file /pmatrix => /pmatrix: BSD65 a.out 0407 65C02 executable
+/pmatrix => 2513
+BENCH matrix 128 206628183 10462598 [ 1, 1 ]
+/pmatrix => 2513
+BENCH matrix 128 206628183 10459813 [ 1, 1 ]
+/pmatrix => 2513
+BENCH matrix 128 206628183 10439173 [ 1, 1 ]
+PASS matrix
+pc -o /pxmix xmix.p => PC DRIVER OK
+file /pxmix => /pxmix: BSD65 a.out 0407 65C02 executable
+/pxmix => 70009
+BENCH xmix 128 224222970 35248160 [ 1, 1 ]
+/pxmix => 70009
+BENCH xmix 128 224222970 35320274 [ 1, 1 ]
+/pxmix => 70009
+BENCH xmix 128 224222970 35306473 [ 1, 1 ]
+PASS xmix
+fsck => FSCK OK
+hello 7283 bytes x80
+loop 5905 bytes x80
+matrix 7492 bytes x80
+xmix 10515 bytes x80
+PASS 128 KiB, BRK32 inactive, temporary files removed

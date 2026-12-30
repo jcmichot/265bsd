@@ -1,0 +1,49 @@
+[
+  {
+    "cmd": "nfs get 127.0.0.1 @export big nf",
+    "proto": "nfs",
+    "target": "nf",
+    "file": "big",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "smb get 127.0.0.1 public big sm",
+    "proto": "smb",
+    "target": "sm",
+    "file": "big",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "wget -O wg http://127.0.0.1/big",
+    "proto": "wget",
+    "target": "wg",
+    "file": "big",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "ftp 127.0.0.1 get big ft",
+    "proto": "ftp",
+    "target": "ft",
+    "file": "big",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "ftp 127.0.0.1 put ft uploaded",
+    "proto": "ftp-put",
+    "target": "ft",
+    "file": "big",
+    "upload": "uploaded",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "wget -O wf ftp://127.0.0.1/big",
+    "proto": "wf",
+    "target": "wf",
+    "file": "big",
+    "expect": "CS OK"
+  },
+  {
+    "cmd": "fsck",
+    "expect": "FSCK OK"
+  }
+]

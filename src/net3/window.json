@@ -1,0 +1,8 @@
+[
+{"cmd":"mkdir /smb"},
+{"cmd":"mount -t smbxfs -o ro,guest //127.0.0.1/public /smb"},
+{"cmd":"ls /smb","expect":"small47"},
+{"cmd":"cat /smb/sub/hello","expect":"NESTED OK"},
+{"cmd":"cp /smb/f256 /copy","target":"copy","file":"f256"},
+{"cmd":"umount /smb"}
+]

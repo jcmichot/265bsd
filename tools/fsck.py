@@ -17,7 +17,7 @@ def check(file, destination=None, recover=False):
     end = long_v7(514)
     first=short(512)
     capacity=(first-2)*8
-    require(image[992:996]==b"B06!" and first in (66,1026) and (end+3839)*512==len(image), "géométrie")
+    require(image[992:996]==b"B06!" and first in (66,1026) and (end+8063+276+14)*512==len(image), "géométrie")
     assigned = {}
     def claim(b, owner):
         require(first<=b<end and b not in assigned, f"bloc {b}, propriétaire {owner}")

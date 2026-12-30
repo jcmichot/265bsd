@@ -1,0 +1,13 @@
+Fortran examples
+================
+
+    cd /usr/local/f77
+    f77 hello.f /tmp/hello
+    /tmp/hello
+
+The result is 42. Choose a new output name for each compilation.
+Keep the first six columns free for labels and continuations.
+
+Try func.f for a function, six.f for argument passing, matrix.f and
+cube.f for arrays, common77.f for shared variables and features.f for
+loops and subroutines. The matching sources are in contrib/f77/tests.

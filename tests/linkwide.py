@@ -12,7 +12,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument('deps',type=Path)
 parser.add_argument('unit',choices=['front','back','pcc16','pccg16','pccpack','pcc','pccx','pccw'])
 parser.add_argument('stage',type=Path)
-parser.add_argument('--boot',type=Path,default=Path('265bsd-025.po'))
+parser.add_argument('--boot',type=Path,default=Path('265bsd-02716.po'))
 parser.add_argument('output',type=Path)
 args = parser.parse_args()
 if args.output.exists():

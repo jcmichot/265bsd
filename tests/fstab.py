@@ -5,7 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 from installbin import Volume
 with tempfile.TemporaryDirectory() as tmp:
     path=Path(tmp)
-    data=bytearray(Path("265bsd-025.po").read_bytes())
+    data=bytearray(Path("265bsd-02716.po").read_bytes())
     v=Volume(data)
     v.directory(2,'data')
     f=v.entries(11)['fstab']

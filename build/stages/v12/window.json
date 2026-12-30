@@ -1,0 +1,12 @@
+[
+{"cmd":"mkdir /nfs"},
+{"cmd":"mkdir /smb"},
+{"cmd":"mount -t nfs -o ro 127.0.0.1:20048@export /nfs"},
+{"cmd":"mount -t smbxfs -o ro,guest //127.0.0.1/public /smb"},
+{"cmd":"cp /nfs/big /big1","proto":"nfs-long","target":"big1","file":"big"},
+{"cmd":"cp /smb/big /big2","proto":"smb-long","target":"big2","file":"big"},
+{"cmd":"umount /nfs","expect":"unmounted"},
+{"cmd":"umount /smb","expect":"unmounted"},
+{"cmd":"cp /big1 /big3","proto":"cp-long","target":"big3","file":"big"},
+{"cmd":"dd if=/big1 of=/big4 bs=2048","proto":"dd-long","target":"big4","file":"big"},
+{"cmd":"fsck","expect":"FSCK OK"}]

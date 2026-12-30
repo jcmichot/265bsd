@@ -4,7 +4,7 @@ set -eu
 deps=$(cd "$1" && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-export IMAGE="$PWD/${BSD65_IMAGE:-265bsd-025.po}" TIMER=2 PREFERENCE=2
+export IMAGE="$PWD/${BSD65_IMAGE:-265bsd-02716.po}" TIMER=2 PREFERENCE=2
 cp tests/test-apple2js.cjs "$tmp/boot.cjs"
 ln -s "$deps" "$tmp/deps"
 cd "$tmp"

@@ -1,0 +1,42 @@
+image,RAM_Kio,serie,protocole,operation,octets,cycles,Kio_s_1MHz,requetes_donnees,commande
+0.27.38,128,base,nfs,direct,16384,9407225,1.7008,32,nfs get /net/f16 /n16
+0.27.38,128,base,ftp,direct,16384,7254145,2.2056,1,wget -O ftp16 ftp://127.0.0.1/f16
+0.27.38,128,base,nfs,direct,32768,18130142,1.765,64,nfs get /net/f32 /n32
+0.27.38,128,base,ftp,direct,32768,13358375,2.3955,1,wget -O ftp32 ftp://127.0.0.1/f32
+0.27.39,128,direct,nfs,direct,16384,6180481,2.5888,16,nfs get /net/f16 /n16
+0.27.39,128,direct,ftp,direct,16384,7268812,2.2012,1,wget -O ftp16 ftp://127.0.0.1/f16
+0.27.39,128,direct,nfs,direct,32768,11623936,2.7529,32,nfs get /net/f32 /n32
+0.27.39,128,direct,ftp,direct,32768,13380008,2.3916,1,wget -O ftp32 ftp://127.0.0.1/f32
+0.27.39,128,mounted,smb,direct,16384,6480098,2.4691,16,smb get 127.0.0.1 public f16 /sget16
+0.27.39,128,mounted,nfs,direct,16384,6311051,2.5352,16,nfs get /net/f16 /nget16
+0.27.39,128,mounted,smb,V7-froid,16384,9499970,1.6842,16,cp /smb/f16 /smb16a
+0.27.39,128,mounted,smb,V7-cache,16384,7070948,2.2628,0,cp /smb/f16 /smb16b
+0.27.39,128,mounted,nfs,V7-froid,16384,9438532,1.6952,16,cp /nfs/f16 /nfs16a
+0.27.39,128,mounted,nfs,V7-cache,16384,7055726,2.2677,0,cp /nfs/f16 /nfs16b
+0.27.39,128,mounted,ftp,direct,16384,7268805,2.2012,1,wget -O ftp16 ftp://127.0.0.1/f16
+0.27.39,128,mounted,smb,direct,32768,11847978,2.7009,32,smb get 127.0.0.1 public f32 /sget32
+0.27.39,128,mounted,nfs,direct,32768,11639530,2.7493,32,nfs get /net/f32 /nget32
+0.27.39,128,mounted,smb,V7-froid,32768,17567967,1.8215,32,cp /smb/f32 /smb32a
+0.27.39,128,mounted,smb,V7-cache,32768,13511715,2.3683,0,cp /smb/f32 /smb32b
+0.27.39,128,mounted,nfs,V7-froid,32768,17483624,1.8303,32,cp /nfs/f32 /nfs32a
+0.27.39,128,mounted,nfs,V7-cache,32768,13526539,2.3657,0,cp /nfs/f32 /nfs32b
+0.27.39,128,mounted,ftp,direct,32768,13389375,2.39,1,wget -O ftp32 ftp://127.0.0.1/f32
+0.27.39,2048,mounted2m,smb,direct,16384,6850507,2.3356,16,smb get 127.0.0.1 public f16 /sget16
+0.27.39,2048,mounted2m,nfs,direct,16384,6737277,2.3748,16,nfs get /net/f16 /nget16
+0.27.39,2048,mounted2m,smb,V7-froid,16384,9947333,1.6085,16,cp /smb/f16 /smb16a
+0.27.39,2048,mounted2m,smb,V7-cache,16384,7511507,2.1301,0,cp /smb/f16 /smb16b
+0.27.39,2048,mounted2m,nfs,V7-froid,16384,9893192,1.6173,16,cp /nfs/f16 /nfs16a
+0.27.39,2048,mounted2m,nfs,V7-cache,16384,7510075,2.1305,0,cp /nfs/f16 /nfs16b
+0.27.39,2048,mounted2m,ftp,direct,16384,7722954,2.0717,1,wget -O ftp16 ftp://127.0.0.1/f16
+0.27.39,2048,mounted2m,smb,direct,32768,12261512,2.6098,32,smb get 127.0.0.1 public f32 /sget32
+0.27.39,2048,mounted2m,nfs,direct,32768,12046072,2.6565,32,nfs get /net/f32 /nget32
+0.27.39,2048,mounted2m,smb,V7-froid,32768,17996137,1.7782,32,cp /smb/f32 /smb32a
+0.27.39,2048,mounted2m,smb,V7-cache,32768,13940223,2.2955,0,cp /smb/f32 /smb32b
+0.27.39,2048,mounted2m,nfs,V7-froid,32768,17898346,1.7879,32,cp /nfs/f32 /nfs32a
+0.27.39,2048,mounted2m,nfs,V7-cache,32768,13955057,2.2931,0,cp /nfs/f32 /nfs32b
+0.27.39,2048,mounted2m,ftp,direct,32768,13817252,2.3159,1,wget -O ftp32 ftp://127.0.0.1/f32
+0.27.39,128,large,nfs,direct,262144,88433116,2.8948,256,nfs get /net/f256 /nget256
+0.27.39,128,large,smb,direct,262144,90622155,2.8249,256,smb get 127.0.0.1 public f256 /sget256
+0.27.39,128,large,ftp,direct,262144,102419158,2.4995,1,wget -O ftp256 ftp://127.0.0.1/f256
+0.27.39,128,smb256,smb,V7-froid,262144,138543238,1.8478,256,cp /smb/f256 /copy
+0.27.39,128,nfs256,nfs,V7-froid,262144,138313281,1.8509,256,cp /nfs/f256 /copy

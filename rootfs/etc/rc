@@ -1,2 +1,4 @@
+/bin/cards -boot
 mount -a
-cat /etc/motd
+/bin/tmpboot
+/bin/dhcp -r

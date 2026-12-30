@@ -1,0 +1,10 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts,v7,network,calls,reads,writes,superWrites,commits
+wget -O /dev/null http://127.0.0.1/f32,null,,,4087018,,"{""framesRx"": 34, ""framesTx"": 38}",2772,0,7,110,0,,0
+wget -O wg http://127.0.0.1/f32,wget,,32768,6521931,4.9065,"{""framesRx"": 34, ""framesTx"": 38}",2227535,0,7,213,93,10,8
+ftp 127.0.0.1 get f32 ft,ftp,,32768,6567715,4.8723,"{""framesRx"": 41, ""framesTx"": 51}",2196949,0,7,221,92,10,8
+ftp 127.0.0.1 put ft uploaded,ftp-put,,32768,4514232,7.0887,"{""framesRx"": 41, ""framesTx"": 51}",0,0,0,177,0,,0
+smb get 127.0.0.1 public f32 sm,smb,,32768,7343924,4.3573,"{""framesRx"": 47, ""framesTx"": 64}",2413695,0,8,219,101,14,9
+nfs get 127.0.0.1 @export f32 nf,nfs,,32768,7494245,4.2699,"{""UDP20048"": 1, ""UDP2049"": 33, ""framesRx"": 34, ""framesTx"": 35}",2275529,0,8,209,96,11,9
+cp wg copy,cp,,32768,3929723,8.1431,{},2168634,0,7,243,92,10,8
+dd if=wg of=d4 bs=4096,dd4096,,32768,4508580,7.0976,{},2299141,0,8,258,95,11,9
+fsck,,,,106082488,,{},,,,,,,

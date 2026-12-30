@@ -1,5 +1,29 @@
-FTP(1)    BSD65 0.22.3-alpa
+FTP(1)    2.65BSD 0.27.33
 
-ftp ip get nom, ftp ip put nom
-Transfert anonyme en mode binaire passif EPSV sur le port 21, meme nom local
-et distant. get exige une destination libre.
+ftp [-i] [host [port]]
+ftp host get|put file
+
+Open an interactive session on port 21. Use open host [port] at ftp>. Press
+Return at Name for anonymous login. Password input is hidden. FTP is
+unencrypted. Use a trusted network.
+
+? or help lists commands. status shows the transfer mode. user name retries
+login. close disconnects. bye exits.
+
+pwd, cd path, cdup, ls, dir, nlist, mkdir, rmdir, delete, rename old new,
+size, modtime, system and quote command operate on the server.
+
+lpwd, lcd path and lls operate on the local V7 disk. Local filenames have at
+most 14 characters. Use lcd to change directory.
+
+get remote [local] refuses an existing file. reget remote [local] resumes an
+existing binary file using REST. Check the prefix first. put local [remote]
+may replace a remote file. append adds to a remote file.
+
+mget, mput, mdelete take a list or one pattern. Use * and ?. Keep batches
+under 959 bytes of names. Answer y to confirm each file. prompt toggles
+confirmation. -i starts without prompts.
+
+binary is the default. ascii converts text line endings. passive toggles
+between EPSV with PASV fallback and active PORT. hash, bell and verbose
+toggle feedback.

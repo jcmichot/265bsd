@@ -31,4 +31,4 @@ with tempfile.TemporaryDirectory() as work:
     for banks in ('1','64'):
         subprocess.run(['node','boot.cjs','--console'],cwd=folder,check=True,timeout=420,
             env=dict(os.environ,BANKS=banks,TIMER='2',MB_SLOT='1',
-                     IMAGE=str(Path('265bsd-025.po').resolve()),INIT_TEST='1'))
+                     IMAGE=str(Path('265bsd-02739.po').resolve()),INIT_TEST='1'))

@@ -1,0 +1,14 @@
+out/v7.s(5547): Error: Range error
+out/v7.s(5550): Error: Range error
+out/v7.s(5555): Error: Range error
+out/v7.s(5615): Error: Range error
+Routines mutualisées 4
+kernel {}
+Traceback (most recent call last):
+  File "/mnt/data/t9/build/w/relax.py", line 55, in <module>
+    assemble(unit)
+  File "/mnt/data/t9/build/w/relax.py", line 21, in assemble
+    subprocess.run(['ca65','-t','none','--cpu','65c02','-l',str(listing),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ca65', '-t', 'none', '--cpu', '65c02', '-l', 'out/v7.lst', '-o', 'v7.o', 'out/v7.s']' returned non-zero exit status 1.

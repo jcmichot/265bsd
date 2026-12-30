@@ -1,0 +1,46 @@
+SmartPort card
+reset
+PASS cards 4473615
+PASS mount 6606111
+PASS dmesg 8093549
+PASS getty 9159612
+PASS login 9693942
+ROM RESET => Welcome to 2.65BSD
+PASS pcc|cc 13152309
+PASS pccrec 15443866
+PASS pccframe 16287851
+PASS pcc1 17287681
+PASS pcc2 19956397
+PASS c2 22229275
+PASS c2b 24437930
+PASS as 26914503
+PASS ld 29190706
+2.65BSD 0.27.35 APPLE2E 65C02
+Cards: last scan
+Boot controller: found slot 7
+Auxiliary RAM: 31 banks, total 2048 KiB
+Videx UltraTerm tested [1,2,3,4,5,6] not found
+Super Serial Card (SSC) tested [1,2,3,4,5,6] not found
+TimeMaster II H.O. tested [1,2,3,4,5,6] found slot 4
+No-Slot Clock: not probed (slot clock active)
+AppleMouse II tested [1,2,3,4,5,6] not found
+VIA 6522 at +00 tested [1,2,5] found slot 1
+Mockingboard/Phasor tested [1] found slot 1
+VIA T1 IRQ: verified
+Timer: Mockingboard/Phasor slot 1 IRQ 128 Hz
+Quantum 62.5 ms
+Disk II tested [1,2,3,4,5,6] found slot 6
+Uthernet II W5100 tested [2,3,5] not found
+Uthernet CS8900A tested [2,3,5] not found
+W5100 ABSENT
+login: root
+Password:
+Welcome to 2.65BSD
+# cc -o trial rec.c
+OBJECT BYTES 213
+# _
+16 42 kernel
+
+# _
+RESULT 19560594 2362200
+OUTPUT 549 9145ab634bdb9945f1963ee698dbf8c37f31fb2b9fc37cfe33f250cc48dcb837

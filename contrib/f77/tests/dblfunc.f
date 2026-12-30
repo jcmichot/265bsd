@@ -1,0 +1,11 @@
+      PROGRAM DFUN
+      DOUBLE PRECISION A,B,F,C
+      A=16777216D0
+      B=1D0
+      C=F(A,B)
+      PRINT *,C-A
+      END
+      DOUBLE PRECISION FUNCTION F(X,Y)
+      DOUBLE PRECISION X,Y
+      F=X+Y
+      END

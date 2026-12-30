@@ -1,0 +1,4 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts,v7,network,calls,reads,writes,superWrites,commits
+wget -O src http://127.0.0.1/f32,,,,4737379,,{},,,,,,,
+ftp 127.0.0.1 put src uploaded,ftp-put,,32768,2973512,10.7617,"{""STOR"": 1}",0,595926,0,98,0,,0
+fsck,,,,106428990,,{},,,,,,,

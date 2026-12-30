@@ -1,0 +1,16 @@
+out/process.s(4296): Error: '.LSWITCH' is not a recognized control command
+out/process.s(4296): Error: '.TABLE' is not a recognized control command
+out/process.s(4296): Error: '.HANDLERINDEX' is not a recognized control command
+out/process.s(4296): Error: Syntax error
+out/process.s(4296): Error: Unexpected trailing garbage characters
+Routines mutualisées 4
+kernel {}
+v7 {'"CODE"': 22}
+Traceback (most recent call last):
+  File "/mnt/data/t9/build/w/relax.py", line 55, in <module>
+    assemble(unit)
+  File "/mnt/data/t9/build/w/relax.py", line 21, in assemble
+    subprocess.run(['ca65','-t','none','--cpu','65c02','-l',str(listing),
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ca65', '-t', 'none', '--cpu', '65c02', '-l', 'out/process.lst', '-o', 'process.o', 'out/process.s']' returned non-zero exit status 1.

@@ -1,0 +1,8 @@
+[
+{"cmd":"mkdir /nfs"},
+{"cmd":"mount -t nfs -o ro 127.0.0.1:20048@export /nfs"},
+{"cmd":"ls /nfs","expect":"small47"},
+{"cmd":"cat /nfs/sub/hello","expect":"NESTED OK"},
+{"cmd":"cp /nfs/f256 /copy","target":"copy","file":"f256"},
+{"cmd":"umount /nfs"}
+]

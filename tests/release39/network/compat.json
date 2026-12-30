@@ -1,0 +1,18 @@
+[
+  {"cmd":"mkdir /nfs"},
+  {"cmd":"mount -t nfs -o ro 127.0.0.1:892:@export /bin/", "expect":"invalid","offline":true},
+  {"cmd":"mount -t nfs -o ro 127.0.0.1:@export /./lib", "expect":"invalid","offline":true},
+  {"cmd":"mount -t smbxfs //127.0.0.1/public /bin/", "expect":"invalid","offline":true},
+  {"cmd":"mount -t smbxfs //127.0.0.1/public /./lib", "expect":"invalid","offline":true},
+  {"cmd":"mount -t nfs -o ro 127.0.0.1:892:@export /nfs", "expect":"/nfs mounted ro","mountd":892},
+  {"cmd":"ls /nfs", "expect":"f16"},
+  {"cmd":"cat /nfs/note", "expect":"WIP3 NOTE","mountd":892},
+  {"cmd":"umount /nfs", "expect":"unmounted"},
+  {"cmd":"mount -t nfs -o ro 127.0.0.1:@export /nfs", "expect":"/nfs mounted ro","mountd":20048},
+  {"cmd":"cat /nfs/sub/hello", "expect":"NESTED OK","mountd":20048},
+  {"cmd":"umount /nfs", "expect":"unmounted"},
+  {"cmd":"mount -t nfs -o ro 127.0.0.1:20048@export /nfs", "expect":"/nfs mounted ro","mountd":20048},
+  {"cmd":"cat /nfs/note", "expect":"WIP3 NOTE","mountd":20048},
+  {"cmd":"umount /nfs", "expect":"unmounted"},
+  {"cmd":"fsck", "expect":"FSCK OK"}
+]

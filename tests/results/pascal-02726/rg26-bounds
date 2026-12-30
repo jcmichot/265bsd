@@ -1,0 +1,20 @@
+SmartPort card
+reset
+ROM RESET => . Project: https://github.com/jcmichot/265bsd
+mem => 1 AUX BANKS / 128 KIB
+uname -v => 2.65BSD 0.27.26 APPLE2E
+man pc => See /usr/local/pascal/README, man pix, man pxp and man ld.
+pc -s -o /pbounds bounds.p => PC DRIVER OK
+file /pbounds => /pbounds: BSD65 a.out 0407 65C02 executable
+/pbounds => Pascal: array index
+BENCH bounds 128 79969183 956718
+PASS bounds Pascal: array index
+pc -o /pwidefor widefor.p => PC DRIVER OK
+file /pwidefor => /pwidefor: BSD65 a.out 0407 65C02 executable
+/pwidefor => 5050
+BENCH widefor 128 153568636 9547276
+PASS widefor 5050
+fsck => FSCK OK
+bounds 5756 bytes x80
+widefor 6955 bytes x80
+PASS 128 KiB, BRK32 inactive, temporary files removed

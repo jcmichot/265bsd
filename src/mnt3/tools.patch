@@ -1,0 +1,83 @@
+--- a/x80/tools.c
++++ b/x80/tools.c
+@@ -18,9 +18,12 @@
+ #if defined(CMD_mount) || defined(CMD_df) || defined(CMD_umount)
+ #include "media.h"
+ #include "multi.h"
++/* Neither type has a disk selector. Only the VFS may read its blocks. */
++#define REMOTE_SLOT(i) (MKIND[i]==5 || MKIND[i]==6)
+ static char *proName(void){
+     static char name[]="/dev/fds1d1";
+     static char hd[]="/dev/hd2";
++    if(REMOTE_SLOT(MSLOT))return MKIND[MSLOT]==5?"smbxfs":"nfs";
+     if(proDrive<64||proDrive==128){
+         hd[7]=proDrive==128?'2':'2'+proDrive;
+         return hd;
+@@ -183,7 +186,13 @@
+     if(all||root)result|=volume("/dev/hd1","/",0,0);
+     for(mi=0;mi<MCOUNT;mi++)if((all||selected[mi])&&MROOT[mi]){
+         if(!loadPoint(mi)){puts80("df: mount table read error");result=1;}
+-        else result|=volume(proName(),os->point,proDrive,*os->proMounted);
++        else if(REMOTE_SLOT(mi)){
++            /* No filesystem-wide capacity negotiated by the read-only clients. */
++            field(proName(),12);
++            if(h||!inodes)text("        -        -        -    -");
++            if(inodes)text("      -     -     -    -");
++            emit(' ');puts80(os->point);
++        }else result|=volume(proName(),os->point,proDrive,*os->proMounted);
+     }
+     if(all||aux)poolInfo();
+     return result;
+@@ -245,14 +254,18 @@
+ #elif defined(CMD_umount)
+     MREPLAY=0;
+     for(mi=0;mi<MCOUNT;mi++)
+-        if(loadPoint(mi)&&(!strcmp(arg,os->point)||!strcmp(arg,proName())))break;
++        if(loadPoint(mi)&&(!strcmp(arg,os->point)||
++           (!REMOTE_SLOT(mi)&&!strcmp(arg,proName()))))break;
+     if(mi==MCOUNT){puts80("not mounted");return 1;}
+     if((*os->cwd>16384&&MSERIAL(*os->cwd)==mi)||groupPresent()){
+         puts80("device busy");return 1;
+     }
+     MROOT[mi]=MEND[mi]=0;
+     *os->secondEnd=0;*os->proMounted=0;
+-    remember(0,os->point,0,0);
++    /* Remote sessions are volatile and are never replayed from /etc/mtab. */
++    if(REMOTE_SLOT(mi)){
++        MBASE[mi]=0;MKIND[mi]=MDRIVE[mi]=0;
++    }else remember(0,os->point,0,0);
+     puts80("unmounted");
+ #elif defined(CMD_mount)
+     u8 *b=(u8*)0xb600,rw=0;
+@@ -268,6 +281,21 @@
+     if(!strncmp(arg,"-t ",3))arg+=3;
+     if(!strncmp(arg,"-o ro -t dos33 ",15))arg+=9;
+     if(!strncmp(arg,"-o rw -t dos33 ",15))memcpy(arg,"dos33 -o rw    ",15);
++    /* Keep the legacy NFS invocation (host port /export) for /net.
++     * With a network path, chain to the X80 mount helper in a new window.
++     * Both the arguments and executable name must survive this replacement. */
++    if(!strncmp(arg,"smbxfs ",7)||
++       (!strncmp(arg,"nfs ",4)&&(strchr(arg,':')||arg[4]=='-'))){
++        u8 smb=*arg=='s';
++        arg+=smb?7:4;
++        if(!*arg||strlen(arg)>=160)return 2;
++        memmove((char*)0x7100,arg,strlen(arg)+1);
++        strcpy((char*)0x71a0,smb?"/bin/smbmount":"/bin/nfsmount");
++        os->arguments=(char*)0x7100;
++        os->command=(char*)0x71a0;
++        os->monitor->m->refresh=7;
++        return 0;
++    }
+     if(!strncmp(arg,"dos33 ",6)){
+         arg+=6;
+         if(!strncmp(arg,"-o ro ",6))arg+=6;
+@@ -325,7 +353,8 @@
+     poolInfo();
+     for(mi=0;mi<MCOUNT;mi++)if(loadPoint(mi)){
+         field(proName(),13);
+-        field(MKIND[mi]==4?"dos33":*os->proMounted?"prodos":"v7",8);
++        field(REMOTE_SLOT(mi)?proName():
++              MKIND[mi]==4?"dos33":*os->proMounted?"prodos":"v7",8);
+         field(os->point,6);puts80((MKIND[mi]==2||MKIND[mi]==3||(MKIND[mi]==4&&MEND[mi]==995+INDEXSPAN))?" rw":" ro");
+     }
+     if(*os->nfsMounted)puts80("nfs          nfs     /net   ro");

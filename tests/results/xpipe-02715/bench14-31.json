@@ -1,0 +1,150 @@
+{
+  "image": "265bsd-02714.po",
+  "kib": 2048,
+  "trials": [
+    {
+      "cmd": "ret16",
+      "run": 1,
+      "total": 962427,
+      "body": 8
+    },
+    {
+      "cmd": "ret16",
+      "run": 2,
+      "total": 805675,
+      "body": 8
+    },
+    {
+      "cmd": "ret16",
+      "run": 3,
+      "total": 805674,
+      "body": 8
+    },
+    {
+      "cmd": "win16 a",
+      "run": 1,
+      "total": 4908783,
+      "body": 3989563
+    },
+    {
+      "cmd": "win16 b",
+      "run": 2,
+      "total": 4888103,
+      "body": 3989397
+    },
+    {
+      "cmd": "win16 c",
+      "run": 3,
+      "total": 4888126,
+      "body": 3989415
+    },
+    {
+      "cmd": "ret20",
+      "run": 1,
+      "total": 1128676,
+      "body": 8,
+      "enter": 361856,
+      "leave": 83126,
+      "gate": 444982,
+      "parts": {
+        "move": 126899,
+        "vars": 29332,
+        "read": 20887,
+        "io": 10887,
+        "fill": 0,
+        "afterRead": 229656,
+        "other": 27321
+      }
+    },
+    {
+      "cmd": "ret20",
+      "run": 2,
+      "total": 1153294,
+      "body": 8,
+      "enter": 361973,
+      "leave": 83010,
+      "gate": 444983,
+      "parts": {
+        "move": 126900,
+        "vars": 29332,
+        "read": 21109,
+        "io": 10782,
+        "fill": 0,
+        "afterRead": 229656,
+        "other": 27204
+      }
+    },
+    {
+      "cmd": "ret20",
+      "run": 3,
+      "total": 1153293,
+      "body": 8,
+      "enter": 361866,
+      "leave": 83001,
+      "gate": 444867,
+      "parts": {
+        "move": 126900,
+        "vars": 29215,
+        "read": 21102,
+        "io": 10899,
+        "fill": 0,
+        "afterRead": 229664,
+        "other": 27087
+      }
+    },
+    {
+      "cmd": "win20 a",
+      "run": 1,
+      "total": 5251584,
+      "body": 4001898,
+      "enter": 433769,
+      "leave": 83001,
+      "gate": 516770,
+      "parts": {
+        "move": 126891,
+        "vars": 29215,
+        "read": 117915,
+        "io": 10782,
+        "fill": 0,
+        "afterRead": 204646,
+        "other": 27321
+      }
+    },
+    {
+      "cmd": "win20 b",
+      "run": 2,
+      "total": 5251548,
+      "body": 4001987,
+      "enter": 433769,
+      "leave": 83127,
+      "gate": 516896,
+      "parts": {
+        "move": 126909,
+        "vars": 29332,
+        "read": 118023,
+        "io": 10782,
+        "fill": 0,
+        "afterRead": 204529,
+        "other": 27321
+      }
+    },
+    {
+      "cmd": "win20 c",
+      "run": 3,
+      "total": 5251557,
+      "body": 4001888,
+      "enter": 433893,
+      "leave": 83118,
+      "gate": 517011,
+      "parts": {
+        "move": 126891,
+        "vars": 29341,
+        "read": 118030,
+        "io": 10899,
+        "fill": 0,
+        "afterRead": 204646,
+        "other": 27204
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts
+mkdir /smb,,,,1247871,,{}
+mkdir /nfs,,,,1235637,,{}
+"mount -t smbxfs -o ro,guest //127.0.0.1/public /smb",,,,5220077,,"{""SMB0"": 1, ""SMB1"": 2, ""SMB14"": 4, ""SMB3"": 1, ""SMB5"": 2, ""SMB6"": 2}"
+mount -t nfs -o ro 127.0.0.1:20048@export /nfs,,,,5315720,,"{""MOUNT"": 1, ""NFS16"": 2, ""NFS3"": 6, ""mountd:20048"": 1}"
+mount,,,,1451260,,{}
+df,,,,1278332,,{}
+smbprobe 127.0.0.1 public,,,,1325551,,"{""SMB0"": 1, ""SMB1"": 2, ""SMB3"": 1}"
+smb ls 127.0.0.1 public,,,,1510876,,"{""SMB0"": 1, ""SMB1"": 2, ""SMB14"": 2, ""SMB3"": 1, ""SMB5"": 1, ""SMB6"": 1}"
+smb cat 127.0.0.1 public sub/hello,,,,1331083,,"{""SMB0"": 1, ""SMB1"": 2, ""SMB3"": 1, ""SMB5"": 1, ""SMB6"": 1, ""SMB8"": 1}"
+nfs 127.0.0.1 20048 @export,,,,1257862,,"{""MOUNT"": 1, ""mountd:20048"": 1}"
+ls /smb,,,,1146491,,{}
+cat /smb/note,,,,2038049,,"{""SMB0"": 1, ""SMB1"": 2, ""SMB3"": 1, ""SMB5"": 1, ""SMB6"": 1, ""SMB8"": 1}"
+cd /smb/sub,,,,367007,,{}
+pwd,,,,981908,,{}
+cat hello,,,,1957673,,"{""SMB0"": 1, ""SMB1"": 2, ""SMB3"": 1, ""SMB5"": 1, ""SMB6"": 1, ""SMB8"": 1}"
+cd /,,,,321302,,{}
+ls /nfs,,,,1146763,,{}
+cat /nfs/note,,,,1933641,,"{""MOUNT"": 1, ""NFS3"": 1, ""NFS6"": 1, ""mountd:20048"": 1}"
+cd /nfs/sub,,,,367060,,{}
+pwd,,,,975267,,{}
+cat hello,,,,1901913,,"{""MOUNT"": 1, ""NFS3"": 2, ""NFS6"": 1, ""mountd:20048"": 1}"
+cd /,,,,321300,,{}
+smb get 127.0.0.1 public f16 /sget16,smb,get,16384,6480098,2.4691,"{""SMB0"": 1, ""SMB1"": 2, ""SMB3"": 1, ""SMB5"": 1, ""SMB6"": 1, ""SMB8"": 16}"
+nfs get /net/f16 /nget16,nfs,get,16384,6311051,2.5352,"{""NFS3"": 1, ""NFS6"": 16}"
+cp /smb/f16 /smb16a,smb,cold,16384,9499970,1.6842,"{""SMB0"": 1, ""SMB1"": 2, ""SMB3"": 1, ""SMB5"": 1, ""SMB6"": 1, ""SMB8"": 16}"
+cp /smb/f16 /smb16b,smb,warm,16384,7070948,2.2628,{}
+cp /nfs/f16 /nfs16a,nfs,cold,16384,9438532,1.6952,"{""MOUNT"": 1, ""NFS3"": 1, ""NFS6"": 16, ""mountd:20048"": 1}"
+cp /nfs/f16 /nfs16b,nfs,warm,16384,7055726,2.2677,{}
+wget -O ftp16 ftp://127.0.0.1/f16,ftp,get,16384,7268805,2.2012,"{""RETR"": 1}"
+smb get 127.0.0.1 public f32 /sget32,smb,get,32768,11847978,2.7009,"{""SMB0"": 1, ""SMB1"": 2, ""SMB3"": 1, ""SMB5"": 1, ""SMB6"": 1, ""SMB8"": 32}"
+nfs get /net/f32 /nget32,nfs,get,32768,11639530,2.7493,"{""NFS3"": 1, ""NFS6"": 32}"
+cp /smb/f32 /smb32a,smb,cold,32768,17567967,1.8215,"{""SMB0"": 1, ""SMB1"": 2, ""SMB3"": 1, ""SMB5"": 1, ""SMB6"": 1, ""SMB8"": 32}"
+cp /smb/f32 /smb32b,smb,warm,32768,13511715,2.3683,{}
+cp /nfs/f32 /nfs32a,nfs,cold,32768,17483624,1.8303,"{""MOUNT"": 1, ""NFS3"": 1, ""NFS6"": 32, ""mountd:20048"": 1}"
+cp /nfs/f32 /nfs32b,nfs,warm,32768,13526539,2.3657,{}
+wget -O ftp32 ftp://127.0.0.1/f32,ftp,get,32768,13389375,2.39,"{""RETR"": 1}"
+nfs umount,,,,1127863,,{}
+umount /smb,,,,940343,,{}
+ls /smb,,,,1015278,,{}
+umount /nfs,,,,950121,,{}
+ls /nfs,,,,1008682,,{}
+fsck,,,,105667359,,{}

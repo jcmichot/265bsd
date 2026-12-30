@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/mnt/data/t9/build/w/tight.py", line 22, in <module>
+    t=t[:t.index('coreBB1_32:')]+'''coreBB1_32:
+         ^^^^^^^^^^^^^^^^^^^^^^
+ValueError: substring not found

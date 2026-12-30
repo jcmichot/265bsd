@@ -1,0 +1,15 @@
+PIX(1)                      2.65BSD
+
+pix [-s|-w] source.p
+
+Compile and run a Pascal program. The temporary X80 executable
+/tmp/pxrun is removed after a successful run. Use pc to keep it.
+-s forces the classic model. -w selects the numeric model.
+Without either option, the driver selects passes from the source.
+
+  cd /usr/local/pascal
+  pix hello.p
+  pix -w numforce.p
+
+The examples print Result = 42 and 120000 respectively.
+One job at a time can use /tmp/pcjob. See man pc and man pxp.

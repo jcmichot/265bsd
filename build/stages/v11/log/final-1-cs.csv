@@ -1,0 +1,8 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts,v7,network,calls,reads,writes,superWrites,commits
+nfs get 127.0.0.1 @export f32 nf,nfs,,32768,7486665,4.2743,"{""UDP20048"": 1, ""UDP2049"": 33, ""framesRx"": 34, ""framesTx"": 35}",2268995,0,8,207,96,11,9
+smb get 127.0.0.1 public f32 sm,smb,,32768,7463589,4.2875,"{""framesRx"": 47, ""framesTx"": 64}",2303293,0,8,214,97,12,9
+wget -O wg http://127.0.0.1/f32,wget,,32768,6552330,4.8838,"{""framesRx"": 34, ""framesTx"": 38}",2237998,0,7,211,93,10,8
+ftp 127.0.0.1 get f32 ft,ftp,,32768,6810073,4.6989,"{""framesRx"": 41, ""framesTx"": 51}",2397899,0,7,220,101,19,8
+ftp 127.0.0.1 put ft uploaded,ftp-put,,32768,4752948,6.7327,"{""framesRx"": 41, ""framesTx"": 51}",0,0,0,177,0,,0
+wget -O wf ftp://127.0.0.1/f32,wf,,32768,6617932,4.8353,"{""framesRx"": 41, ""framesTx"": 51}",2146047,0,7,212,92,10,8
+fsck,,,,106062395,,{},,,,,,,

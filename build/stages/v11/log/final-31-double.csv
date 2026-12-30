@@ -1,0 +1,4 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts,v7,network,calls,reads,writes,superWrites,commits
+cp /nf /copy,cp-double,,145415,17117934,8.2958,{},10560196,0,29,745,410,45,30
+dd if=/nf of=/second bs=4096,dd-double,,145415,18055028,7.8652,{},10988565,0,36,755,423,46,37
+fsck,,,,106417437,,{},,,,,,,

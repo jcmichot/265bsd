@@ -1,4 +1,4 @@
-"""Verify all eight loads in the common 0.25 kernel copy loop."""
+"""Verify all eight loads in the common 0.27.3 kernel copy loop."""
 from collections import Counter
 import csv
 import sys

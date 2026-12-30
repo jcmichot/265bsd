@@ -160,6 +160,8 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
                     if(process.env.BADYEAR)digits[12]=Number(process.env.BADYEAR);
                     if(pia[2]>=48&&pia[2]<=60)return digits[pia[2]-48];
                 }
+                // Report an asserted PIA IRQ until the guest reads port A.
+                if(o===0xc1 && enabled && cpu.getCycles()>=deadline)return 0x85;
                 return pia[o-0xc0];
             }
             if(peripherals && o>=0xa8 && o<=0xab) {
@@ -263,7 +265,7 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         }
         throw Error('timeout '+cmd+' PC='+cpu.getPC().toString(16)+'\n'+screen());
     }
-    await until('','Cards: last scan');
+    await until('','Welcome to 2.65BSD');
     assert.equal(seen.size,3);
     if(process.argv.includes('--console')) {
         if(process.stdin.isTTY && process.stdout.isTTY) {
@@ -827,7 +829,7 @@ async function boot(nb,card,slot=Number(process.env.SLOT||3),quick=false) {
         // Nouvelle exécution de la ROM, même disque, RAM utilisateur effacée.
         for(let page=0;page<192;page++)for(let i=0;i<256;i++)main.write(page,i,0);
         active=false;mmu.reset();cpu.reset();
-        await until('','Cards: last scan');
+        await until('','Welcome to 2.65BSD');
         await until('wc /tmp/work/long','100 100 6100');
         await until('tail /tmp/work/long','\nZ'+'x'.repeat(59));
         await until('rm /tmp/work/long; rmdir /tmp/work; df','V7 BLOCKS');

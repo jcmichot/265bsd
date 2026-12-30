@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory() as work:
     folder=Path(work)
     (folder/'deps').symlink_to(Path(sys.argv[1]).resolve())
     (folder/'boot.cjs').write_text(src.replace(mark,mark+probe))
-    image=Path('265bsd-025.po').resolve()
+    image=Path('265bsd-02716.po').resolve()
     for cold in ['', 'yes']:
         subprocess.run(['node','boot.cjs','--console'],cwd=work,check=True,timeout=420,
             env=dict(os.environ,BANKS=sys.argv[2],TIMER='2',MB_SLOT='1',

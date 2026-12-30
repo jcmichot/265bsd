@@ -3,9 +3,9 @@
 set -eu
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-cp run.sh "$tmp"
+cp mame-run.sh "$tmp"
 cd "$tmp"
-touch 265bsd-025.po
+touch 265bsd-02743.po
 cat >mame <<'PY'
 #!/usr/bin/env python3
 import os,sys
@@ -37,25 +37,25 @@ if os.getenv('APPLEMOUSE')=='1' or os.getenv('EVENTTIMER')=='mouse':
 print('MAME CLI PASS')
 PY
 chmod +x mame
-PHASOR=1 EVENTTIMER=via PATH="$tmp:$PATH" sh run.sh
-if PHASOR=1 RTC_SLOT=1 PATH="$tmp:$PATH" sh run.sh; then exit 1; fi
-PATH="$tmp:$PATH" sh run.sh
-MOCKINGBOARD=0 PATH="$tmp:$PATH" sh run.sh
-UTHERNET=0 PATH="$tmp:$PATH" sh run.sh
+PHASOR=1 EVENTTIMER=via PATH="$tmp:$PATH" sh mame-run.sh
+if PHASOR=1 RTC_SLOT=1 PATH="$tmp:$PATH" sh mame-run.sh; then exit 1; fi
+PATH="$tmp:$PATH" sh mame-run.sh
+MOCKINGBOARD=0 PATH="$tmp:$PATH" sh mame-run.sh
+UTHERNET=0 PATH="$tmp:$PATH" sh mame-run.sh
 
-RTC=nsc PATH="$tmp:$PATH" sh run.sh
+RTC=nsc PATH="$tmp:$PATH" sh mame-run.sh
 for card in thclock tm2ho; do
     for slot in 1 2 3 4 5 6 7; do
-        RTC="$card" RTC_SLOT="$slot" PATH="$tmp:$PATH" sh run.sh
+        RTC="$card" RTC_SLOT="$slot" PATH="$tmp:$PATH" sh mame-run.sh
     done
 done
-DISKII=1 PATH="$tmp:$PATH" sh run.sh
-DISKII=2 PATH="$tmp:$PATH" sh run.sh
-APPLEMOUSE=1 PATH="$tmp:$PATH" sh run.sh
-EVENTTIMER=mouse MOUSE_HZ=50 PATH="$tmp:$PATH" sh run.sh
-EVENTTIMER=mouse MOUSE_HZ=60 MOCKINGBOARD=0 PATH="$tmp:$PATH" sh run.sh
+DISKII=1 PATH="$tmp:$PATH" sh mame-run.sh
+DISKII=2 PATH="$tmp:$PATH" sh mame-run.sh
+APPLEMOUSE=1 PATH="$tmp:$PATH" sh mame-run.sh
+EVENTTIMER=mouse MOUSE_HZ=50 PATH="$tmp:$PATH" sh mame-run.sh
+EVENTTIMER=mouse MOUSE_HZ=60 MOCKINGBOARD=0 PATH="$tmp:$PATH" sh mame-run.sh
 for invalid in DISKII=1 RTC_SLOT=6 RTC_SLOT=7 MOUSE_HZ=55 EVENTTIMER=invalid; do
-    if env APPLEMOUSE=1 "$invalid" PATH="$tmp:$PATH" sh run.sh; then
+    if env APPLEMOUSE=1 "$invalid" PATH="$tmp:$PATH" sh mame-run.sh; then
         echo "Option invalide acceptée $invalid" >&2
         exit 1
     fi

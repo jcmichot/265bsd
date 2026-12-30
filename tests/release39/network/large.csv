@@ -1,0 +1,7 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts
+nfs 127.0.0.1 20048 @export,,,,1257860,,"{""MOUNT"": 1, ""mountd:20048"": 1}"
+nfs get /net/f256 /nget256,nfs,get,262144,88433116,2.8948,"{""NFS3"": 1, ""NFS6"": 256}"
+smb get 127.0.0.1 public f256 /sget256,smb,get,262144,90622155,2.8249,"{""SMB0"": 1, ""SMB1"": 2, ""SMB3"": 1, ""SMB5"": 1, ""SMB6"": 1, ""SMB8"": 256}"
+wget -O ftp256 ftp://127.0.0.1/f256,ftp,get,262144,102419158,2.4995,"{""RETR"": 1}"
+nfs umount,,,,1127851,,{}
+fsck,,,,105377942,,{}

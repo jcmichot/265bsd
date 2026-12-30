@@ -4,19 +4,21 @@
 
 The system boots from a Unix V7 filesystem, runs a shell on an 80-column console, and includes `vi`, Unix utilities and a native K&R C toolchain. The project's own kernel runs on a 65C02 with **128 KiB of RAM**. RAMWorks adds space for process images, disk caching and large builds.
 
-[Release notes](docs/UPDATE.md)
+The system also includes native compilers for C89, Pascal and Fortran 77, the Applesoft BASIC interpreter and a RAMWorks-backed `/tmp` filesystem.
+
+[Release notes](docs/RELEASE.md)
 
 [Technical documentation](docs/TECH.md)
 
 ## Download image
 
-[**Download 265bsd-025.po**](https://raw.githubusercontent.com/jcmichot/265bsd/HEAD/265bsd-025.po) (32 MiB) — bootable disk image for the Apple //e Enhanced, Apple2js and MAME.
+[**Download 265bsd-02743.po**](https://raw.githubusercontent.com/jcmichot/265bsd/HEAD/265bsd-02743.po) (32 MiB) — bootable disk image for the Apple //e Enhanced, Apple2js and MAME.
 
 Keep the original image as a backup and boot from a writable copy.
 
 - **Apple //e Enhanced** — use a compatible hard disk controller such as BOOTi and select the image as the boot disk.
 - **[Apple2js](https://www.scullinsteel.com/apple//e)** — load the image as the first SmartPort hard disk and reset the emulator.
-- **MAME** — place `265bsd-025.po` next to `run.sh` in the [project directory](https://github.com/jcmichot/265bsd). The script creates `work.po` on first launch. See [EMULATORS.md](docs/EMULATORS.md) for details.
+- **MAME** — place `265bsd-02743.po` next to `mame-run.sh` in the [project directory](https://github.com/jcmichot/265bsd). The script creates `work.po` on first launch. See [EMULATORS.md](docs/EMULATORS.md) for details.
 
 ## Processes and scheduling
 
@@ -38,6 +40,33 @@ Boot always uses the built-in 80-column display. Run `cards` to check the ROM pr
 **Telnet gives the peer control of the shell without authentication or encryption.** Use only on an isolated network. No listener starts at boot. See `man console` and [TECH.md](docs/TECH.md#console-and-pipes).
 
 Both interactive shells set `COLUMNS`, `LINES` and `TERM`. The editor, system monitor, column listing and pager use the active size. Native C programs can use `ioctl(1, TIOCGWINSZ, &ws)` or the single-screen curses subset. See `man curses`.
+
+## File transfers on the W5100
+
+Use an isolated network with trusted servers. Configure the card with
+`dhcp` or `ifconfig`. Use existing local directories as mount points.
+
+```sh
+dhcp
+mkdir /smb
+mkdir /nfs
+mount -t smbxfs -o ro,guest //192.0.2.10/public /smb
+mount -t nfs -o ro 192.0.2.11:892/export /nfs
+ls -la /smb
+cd /nfs/sub
+cat hello
+cd /
+cp /smb/note /copy
+umount /nfs
+umount /smb
+rsync --list-only 192.0.2.12::pub/
+```
+
+The mount indexes names and sizes, then reads contents on demand.
+Remount after server changes. SMB requires unsigned guest or anonymous
+access. NFSv3 uses UDP and AUTH_SYS. The separate `rsync` client pulls
+files over plain TCP from anonymous protocol 29 modules.
+See `man mount`, `man smb`, `man nfs` and `man rsync`.
 
 ## Storage
 
@@ -131,124 +160,64 @@ Plain ASCII copies of all four documents are installed in `/usr/local/265BSD` as
 
 See [TECH.md](docs/TECH.md) for the architecture, hardware support and known compiler limitations.
 
-## Apple2js console — 0.25-alpha
+## Installed commands
 
-![265BSD running in Apple2js with a ProDOS floppy mounted on /prodos](docs/apple2js.webp)
+The listing shows the public command names. The shell is listed under
+its standard alias. Run `ls -FCa /bin` for all names on the disk.
 
-*265BSD 0.25-alpha running in Apple2js on an emulated Apple //e Enhanced with 128 KiB of RAM. The 80-column display shows the output of the pipeline on the first line.*
-
-### Reproduce the session on 0.25-alpha
-
-In [Apple2js](https://www.scullinsteel.com/apple//e), insert a ProDOS floppy in Disk II drive 2. With the controller in slot 6, the drive appears as `/dev/fds6d2`. Create `/prodos` once and make sure it is free before mounting the floppy.
-
-```sh
-mkdir /prodos
-clear
-produce | consume
-ls /dev
-mount -t prodos /dev/fds6d2 /prodos
-df -hi
-dmesg | head
-uptime
+```text
+./             cut*           join*          pccframe*      su*
+../            date*          kill*          pccg16*        sum*
+append*        dd*            killall*       pccpack*       swap*
+applesoft*     df*            ld*            pccrec*        sync*
+ar*            dhcp*          ld32*          pcctypes*      sysctl*
+as*            dirname*       less*          pccw*          systat*
+awk*           disk*          let*           pccx*          tac*
+basename*      diskcheck*     lex*           ping*          tail*
+bash*          diskerr*       listen*        pix*           tar*
+basic*         dmesg*         ln*            primes*        tcp*
+benchmark*     dns*           login*         printenv*      tee*
+bld*           dos33*         look*          printf*        telnet*
+c4*            du*            ls*            ps*            telnetd*
+cache*         echo*          make*          pwd*           test*
+cal*           ed*            man*           pxp*           ticks*
+cards*         ee*            mem*           random*        time*
+cat*           egrep*         mkdir*         ranlib*        tmpboot*
+cc*            env*           mkfifo*        reboot*        tmptest*
+cc1*           expr*          mkfile*        renice*        top*
+cgen*          f77*           more*          rev*           touch*
+checkeq*       factor*        mount*         rm*            tr*
+chgrp*         false*         mv*            rmdir*         true*
+chmod*         fgrep*         nano*          rsync*         tsort*
+chown*         file*          netindex*      save*          tty*
+cksum*         find*          netstat*       sed*           udp*
+clear*         free*          newfs*         sed.ov         ue*
+clocktest*     fsck*          nfs*           selnfs*        umount*
+cmp*           ftp*           nfsmount*      selsmb*        uname*
+comm*          ftpcli*        nice*          sh*            uniq*
+console*       ftpd*          nl*            sha1*          uptime*
+cp*            getty*         nm*            sha256*        vi*
+cpp*           grep*          nslookup*      size*          vi0*
+csdiag*        hd*            od*            sleep*         video*
+csget*         head*          osplit*        smb*           vmstat*
+csindex*       help*          passwd*        smbmount*      wc*
+csnfs*         hostname*      pc*            smbprobe*      wget*
+csnfsmnt*      id*            pcc*           sort*          write*
+cssmb*         ifconfig*      pcc1*          split*         yacc*
+cssmbmnt*      iostat*        pcc16*         strings*       yes*
+csudp*         jobs*          pcc2*          strip*
 ```
 
-`STREAM OK` confirms that the pipe transferred all 2,048 bytes. The floppy mounts read-only. Look for `/dev/fds6d2` on `/prodos` in the output of `df -hi`. The V7 floppy in the storage example above uses the same drive with different media.
+## Games and local tools
 
-## A session on 265BSD 0.25
+Run /usr/local/bin/hack to play Hack or /usr/local/bin/mystery to start
+Mystery House. Hack requires a 4 MiB RAMWorks card. Start a fighter with
+`hack -F`, press `i` for inventory and `S` to save. Run `hack` again to
+resume. Press Ctrl-C to leave Mystery House.
 
-In this boot, the TimeMaster in slot 4 supplies the calendar clock. The Mockingboard in slot 1 supplies the scheduler IRQ. The first command sends 2,048 bytes through a pipe. `consume` prints `STREAM OK` after checking every byte and reaching end of file.
-
-```console
-2.65BSD 0.25 APPLE2E 65C02
-Cards: last scan
-Boot controller: found slot 7
-Auxiliary RAM: 64 banks, total 4160 KiB
-Videx UltraTerm tested [1,2,3,4,5,6] not found
-Super Serial Card (SSC) tested [1,2,3,4,5,6] not found
-TimeMaster II H.O. tested [1,2,3,4,5,6] found slot 4
-No-Slot Clock: not probed (slot clock active)
-AppleMouse II tested [1,2,3,4,5,6] not found
-VIA 6522 at +00 tested [1,2,5] found slot 1
-Mockingboard/Phasor tested [1] found slot 1
-VIA T1 IRQ: verified
-Timer: Mockingboard/Phasor slot 1 IRQ 128 Hz
-Quantum 62.5 ms
-Disk II tested [1,2,3,4,5,6] found slot 6
-Uthernet II W5100 tested [2,3,5] not found
-Uthernet CS8900A tested [2,3,5] not found
-Welcome to 2.65BSD
-Documentation is installed in /usr/local/265BSD.
-. The K&R C compiler (cc) for the 65C02 is based on PCC.
-. Up to 16 secondary volumes can be mounted.
-. Run /bin/cards to list detected hardware.
-. Project: https://github.com/jcmichot/265bsd
-# produce | consume
-STREAM OK
-# uptime
-12:00AM  up 00:00:15  load averages: 0.26, 0.05, 0.01
-# ls -la /
-total 67
-drwxr-xr-x 12 root       208                - .
-drwxr-xr-x 12 root       208                - ..
-drwxr-xr-x  2 root      2080                - bin
-dr-xr-xr-x  2 root        32                - dev
-drwxr-xr-x  2 root        96                - etc
-drwxr-xr-x  2 root        32                - home
-drwxr-xr-x  2 root       256                - lib
-drwxr-xr-x  2 root        32                - lost+found
-drwxr-xr-x  2 root        32                - ram
-drwxr-xr-x  2 root        32                - root
-drwxr-xr-x  2 root        32                - tmp
--r--r--r--  1 root     26112                - unix
-drwxr-xr-x  7 root       112                - usr
-drwxr-xr-x  3 root        48                - var
-# ls -FCa /bin
-./            date*         jobs*         pcc1*         swap*
-../           dd*           join*         pcc16*        sync*
-../           dhcp*         kill*         pcc2*         sysctl*
-append*       dirname*      killall*      pccg16*       systat*
-ar*           disk*         ld*           pccpack*      tac*
-as*           diskcheck*    less*         pccw*         tail*
-awk*          diskerr*      let*          pccx*         tar*
-basename*     dmesg*        lex*          ping*         tcp*
-bash*         dns*          listen*       primes*       tee*
-bash-1.14.7*  du*           ln*           printenv*     telnet*
-bash-2.05b*   echo*         look*         printf*       telnetd*
-benchmark*    ed*           ls*           ps*           test*
-bld*          egrep*        make*         pwd*          ticks*
-c4*           env*          man*          random*       time*
-cache*        expr*         mem*          ranlib*       top*
-cal*          factor*       mkdir*        reboot*       touch*
-cards*        false*        mkfifo*       renice*       tr*
-cat*          fgrep*        mkfile*       rev*          true*
-cc*           file*         more*         rm*           tsort*
-cc1*          find*         mount*        rmdir*        tty*
-cgen*         free*         mv*           save*         udp*
-checkeq*      fsck*         netstat*      sed*          umount*
-cksum*        ftp*          newfs*        sh*           uname*
-clear*        ftpd*         nfs*          sha1*         uniq*
-clocktest*    grep*         nice*         sha256*       uptime*
-cmp*          hd*           nl*           size*         vi*
-comm*         head*         nm*           sleep*        vmstat*
-console*      help*         nslookup*     sort*         wc*
-cp*           hostname*     od*           split*        write*
-cpp*          ifconfig*     osplit*       strip*        yacc*
-cut*          iostat*       pcc*          sum*          yes*
-#
-```
-
-### Disk usage with four secondary volumes
-
-After mounting the sample disks shown above, `df -hi` reports both space and inode usage. ProDOS has no Unix inode table, so its inode columns contain dashes. The final AUX line shows the memory pool shared by `/ram` and `/tmp`. Use `df / /home` to select just those filesystems. Files and relative paths work too. Each volume appears once.
-
-```console
-# df -hi
-Filesystem       Size     Used    Avail Use% Inodes IUsed IFree  IU% Mount
-/dev/hd1      30.1MiB   1.8MiB  28.3MiB   7%   8192   505  7687   7% /
-/dev/hd3      16.0MiB  65.5KiB  15.9MiB   1%   1016     3  1013   1% /home
-/dev/hd4       8.0MiB  65.5KiB   7.9MiB   1%   1016     3  1013   1% /opt
-/dev/hd2      32.0KiB   8.0KiB  24.0KiB  25%      -     -     -    - /prodos
-/dev/fds6d2  140.0KiB   4.5KiB 135.5KiB   4%     40     3    37   8% /floppy
-AUX /ram + /tmp: 0/2039 pages (512 B), /tmp overflow on V7
-#
+```text
+$ ls /usr/local/bin
+arithmetic  b2e       backgammon  br32     br32ov
+chess       fish      fortune     hack     hangman
+lantern     mbtest    mpcheck     mystery  quiz
 ```

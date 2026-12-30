@@ -1,0 +1,16 @@
+Routines mutualisées 4
+kernel {}
+v7 {'"CODE"': 22}
+process {'"PROC"': 24, '"CLOCK"': 2, '"RELOC"': 4, '"POSIX"': 8, '"LEASE"': 2}
+clock {'"CLOCK"': 3}
+tty {}
+shell {'"DIAG"': 1, '"SH"': 39, '"SHX"': 9, '"CODE"': 1}
+memory {'"FAULT"': 1}
+hw.s(1391): Warning: No reference to unnamed label
+wide.inc(85): Warning: Didn't use zeropage addressing for 'sp'
+ld65: Warning: bsd.cfg(156): Segment 'UNIX' does not exist
+ld65: Warning: bsd.cfg(156): Segment 'UNIXR' does not exist
+ld65: Warning: bsd.cfg(156): Segment 'UTIL' does not exist
+ld65: Warning: bsd.cfg(156): Segment 'UTILR' does not exist
+ld65: Warning: bsd.cfg(60): Segment 'BSS' overflows memory area 'MAIN' by 167 bytes
+ld65: Error: Cannot generate most of the files due to memory area overflow 

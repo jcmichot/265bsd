@@ -1,0 +1,28 @@
+PASS map 393216
+PASS transfer 262144
+PASS V7 direct, single, double and triple 65536
+PASS EOF and space 1488
+PASS exec clear 30
+PASS triple tree postorder [ 2030, 2010, 2040, 2011, 2000 ] reads 5
+PASS 128 indirect indices, allocation, refill, invalid counts and read failure
+PASS swap plans 1520
+PASS cache invalidation, uncached writes, 1024 single-byte readback faults
+PASS direct initialization and five fallback cases
+COPY 0 64 1003
+COPY 0 128 1883
+COPY 0 256 3655
+COPY 0 512 7193
+COPY 1 64 1006
+COPY 1 128 1950
+COPY 1 256 3850
+COPY 1 512 7625
+PASS 1026 V7 copies
+SAVE 737
+RESTORE 593
+FORK_TASK 545
+EXEC_CLEAR_8192 53487
+PASS 2304 BRK returns
+PASS 1024 descriptor dispatches
+cycles 1 399 6417
+cycles 31 399 6417
+PASS cache invalidation, uncached writes, 1024 single-byte readback faults

@@ -1,0 +1,12 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts,v7,network,calls,reads,writes,superWrites,commits
+mkdir /nfs,,,,1305842,,{},,,,,,,
+mkdir /smb,,,,1286799,,{},,,,,,,
+mount -t nfs -o ro 127.0.0.1:20048@export /nfs,,,,5481990,,"{""UDP20048"": 1, ""UDP2049"": 9, ""framesRx"": 10, ""framesTx"": 11}",,,,,,,
+"mount -t smbxfs -o ro,guest //127.0.0.1/public /smb",,,,5627510,,"{""framesRx"": 13, ""framesTx"": 28}",,,,,,,
+cp /nfs/big /big1,nfs-long,,73735,19237125,3.7431,"{""UDP20048"": 1, ""UDP2049"": 74, ""framesRx"": 75, ""framesTx"": 76}",5562607,0,19,800,396,24,20
+cp /smb/big /big2,smb-long,,73735,21395999,3.3654,"{""framesRx"": 98, ""framesTx"": 126}",5958307,0,19,836,402,27,20
+umount /nfs,,,,982393,,{},,,,,,,
+umount /smb,,,,848270,,{},,,,,,,
+cp /big1 /big3,cp-long,,73735,7526901,9.5666,{},4990229,0,15,437,203,20,16
+dd if=/big1 of=/big4 bs=2048,dd-long,,73735,10675756,6.7449,{},7457222,0,37,520,271,42,38
+fsck,,,,106184044,,{},,,,,,,

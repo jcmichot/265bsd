@@ -52,7 +52,7 @@ probe=r"""
     await until("ed rows\r/^bl.*2$/\rs/^bl.*/changed/\rw\rq","");
 
     await check("cat rows","red 11\nchanged\nred 33");
-    await until("vi rows\r/^ch[a-z]*$/\rrC:wq","VI EXIT");
+    await until("vi rows\r/^ch[a-z]*$\rrC:wq","VI EXIT");
     await check("cat rows","red 11\nChanged\nred 33");
     await until("vi rows\r:%s/^r.d/ok/g\r:wq","VI EXIT");
     await check("cat rows","ok 11\nChanged\nok 33");
@@ -63,7 +63,7 @@ probe=r"""
 with tempfile.TemporaryDirectory() as work:
     folder=Path(work)
     (folder/'deps').symlink_to(Path(sys.argv[1]).resolve())
-    v=Volume(bytearray(Path('265bsd-025.po').read_bytes()))
+    v=Volume(bytearray(Path('265bsd-02716.po').read_bytes()))
     fixtures={'empty':b'','pats':b'blue\n33\n','rows':b'red 11\nblue 22\nred 33\n','big':b'0123456789\n'*5000,
               'last':b'red','edge':b'a'*1024+b'\n','over':b'a'*1025+b'\n',
               }

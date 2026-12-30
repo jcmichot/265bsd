@@ -15,3 +15,11 @@ __pycache__/
 *.pyc
 /cycle-current/
 /repeat-current/
+/base39.po
+/suites/*.tmp
+/suites/work/
+/net3/out/
+/net3/gate.o
+/nfs3/out/
+/mnt3/out/
+/rsync/cc/

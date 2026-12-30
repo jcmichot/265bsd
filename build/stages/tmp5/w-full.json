@@ -1,0 +1,1 @@
+[{"cmd":"df -i /tmp"},{"cmd":"tmptest","proto":"stress","expect":"TMPTEST PASS"},{"cmd":"df /tmp"},{"cmd":"fsck","expect":"FSCK OK"}]

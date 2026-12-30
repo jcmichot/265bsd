@@ -1,0 +1,2544 @@
+{
+  "02718-128-poll": {
+    "compile": 190396303,
+    "runs": [
+      {
+        "command": 6621172,
+        "shell_load": 1619651,
+        "program": 4648322,
+        "shell_return": 353199,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 381281,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 1641621,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 378426,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 390240,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 532781,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 553337,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 733339,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 4611025,
+        "workers_user": 4611025
+      },
+      {
+        "command": 6584380,
+        "shell_load": 1582854,
+        "program": 4648322,
+        "shell_return": 353204,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 381281,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 1641621,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 378426,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 390240,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 532781,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 553337,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 733339,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 4611025,
+        "workers_user": 4611025
+      },
+      {
+        "command": 6584383,
+        "shell_load": 1582856,
+        "program": 4648322,
+        "shell_return": 353205,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 381281,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 1641621,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 378426,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 390240,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 532781,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 553337,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 733339,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 4611025,
+        "workers_user": 4611025
+      }
+    ],
+    "kib": 128,
+    "model": "brk",
+    "irq": false,
+    "size": 5379,
+    "image_sha256": "980fe12c28826d52748b1ac7b85e8871f0fc6e2f28fda731788bab7be86cabf0",
+    "sha256": "117cf4d4ab7b67e36a86f34ad7bbd75f3d73c5848526f82ba0449af046e0ba63",
+    "source_sha256": "a8200565a2cb508ba6be8a0853a6796f6afed056c1789fa6b7f9e83b7c0492fa",
+    "median": {
+      "program": 4648322,
+      "workers": 4611025,
+      "workers_user": 4611025,
+      "command": 6584383
+    }
+  },
+  "02718-128-irq": {
+    "compile": 193253094,
+    "runs": [
+      {
+        "command": 31502176,
+        "shell_load": 3991149,
+        "program": 27153209,
+        "shell_return": 357818,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 2086275,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 9673049,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 2314994,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 2342847,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 3031944,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 3317120,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 4349529,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 27115758,
+        "workers_user": 4611025
+      },
+      {
+        "command": 29153411,
+        "shell_load": 1634274,
+        "program": 27164387,
+        "shell_return": 354750,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 2058570,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 9686423,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 2332097,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 2057196,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 3312870,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 3321201,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 4358411,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 27126768,
+        "workers_user": 4611025
+      },
+      {
+        "command": 28862837,
+        "shell_load": 1634324,
+        "program": 26873963,
+        "shell_return": 354550,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 2039775,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 9672149,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 2305131,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 2343748,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 3038244,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 3061255,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 4376210,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 26836512,
+        "workers_user": 4611025
+      }
+    ],
+    "kib": 128,
+    "model": "brk",
+    "irq": true,
+    "size": 5379,
+    "image_sha256": "980fe12c28826d52748b1ac7b85e8871f0fc6e2f28fda731788bab7be86cabf0",
+    "sha256": "117cf4d4ab7b67e36a86f34ad7bbd75f3d73c5848526f82ba0449af046e0ba63",
+    "source_sha256": "a8200565a2cb508ba6be8a0853a6796f6afed056c1789fa6b7f9e83b7c0492fa",
+    "median": {
+      "program": 27153209,
+      "workers": 27115758,
+      "workers_user": 4611025,
+      "command": 29153411
+    }
+  },
+  "02718-512-poll": {
+    "compile": 158954925,
+    "runs": [
+      {
+        "command": 6515376,
+        "shell_load": 1495777,
+        "program": 4648322,
+        "shell_return": 371277,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 381281,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 1641621,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 378426,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 390240,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 532781,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 553337,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 733339,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 4611025,
+        "workers_user": 4611025
+      },
+      {
+        "command": 6464794,
+        "shell_load": 1445193,
+        "program": 4648322,
+        "shell_return": 371279,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 381281,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 1641621,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 378426,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 390240,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 532781,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 553337,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 733339,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 4611025,
+        "workers_user": 4611025
+      },
+      {
+        "command": 6464796,
+        "shell_load": 1445199,
+        "program": 4648322,
+        "shell_return": 371275,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 381281,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 1641621,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 378426,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 390240,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 532781,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 553337,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 733339,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 4611025,
+        "workers_user": 4611025
+      }
+    ],
+    "kib": 512,
+    "model": "brk",
+    "irq": false,
+    "size": 5379,
+    "image_sha256": "980fe12c28826d52748b1ac7b85e8871f0fc6e2f28fda731788bab7be86cabf0",
+    "sha256": "117cf4d4ab7b67e36a86f34ad7bbd75f3d73c5848526f82ba0449af046e0ba63",
+    "source_sha256": "a8200565a2cb508ba6be8a0853a6796f6afed056c1789fa6b7f9e83b7c0492fa",
+    "median": {
+      "program": 4648322,
+      "workers": 4611025,
+      "workers_user": 4611025,
+      "command": 6464796
+    }
+  },
+  "02718-512-irq": {
+    "compile": 161338927,
+    "runs": [
+      {
+        "command": 25584575,
+        "shell_load": 3489796,
+        "program": 21718464,
+        "shell_return": 376315,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 1604378,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 7769620,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 1771494,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 1977272,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 2313110,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 2732447,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 3512524,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 21680845,
+        "workers_user": 4611025
+      },
+      {
+        "command": 23566631,
+        "shell_load": 1500855,
+        "program": 21687964,
+        "shell_return": 377812,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 1769599,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 7575266,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 1771117,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 1977016,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 2506196,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 2539256,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 3511895,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 21650345,
+        "workers_user": 4611025
+      },
+      {
+        "command": 23566701,
+        "shell_load": 1500557,
+        "program": 21688515,
+        "shell_return": 377629,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 1770039,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 7575622,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 1770901,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 1977084,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 2313184,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 2731671,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 3512563,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 21651064,
+        "workers_user": 4611025
+      }
+    ],
+    "kib": 512,
+    "model": "brk",
+    "irq": true,
+    "size": 5379,
+    "image_sha256": "980fe12c28826d52748b1ac7b85e8871f0fc6e2f28fda731788bab7be86cabf0",
+    "sha256": "117cf4d4ab7b67e36a86f34ad7bbd75f3d73c5848526f82ba0449af046e0ba63",
+    "source_sha256": "a8200565a2cb508ba6be8a0853a6796f6afed056c1789fa6b7f9e83b7c0492fa",
+    "median": {
+      "program": 21688515,
+      "workers": 21651064,
+      "workers_user": 4611025,
+      "command": 23566701
+    }
+  },
+  "02718-2048-poll": {
+    "compile": 155502143,
+    "runs": [
+      {
+        "command": 6559846,
+        "shell_load": 1496880,
+        "program": 4648322,
+        "shell_return": 414644,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 381281,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 1641621,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 378426,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 390240,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 532781,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 553337,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 733339,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 4611025,
+        "workers_user": 4611025
+      },
+      {
+        "command": 6522966,
+        "shell_load": 1460000,
+        "program": 4648322,
+        "shell_return": 414644,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 381281,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 1641621,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 378426,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 390240,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 532781,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 553337,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 733339,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 4611025,
+        "workers_user": 4611025
+      },
+      {
+        "command": 6522964,
+        "shell_load": 1459998,
+        "program": 4648322,
+        "shell_return": 414644,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 381281,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 1641621,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 378426,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 390240,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 532781,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 553337,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 733339,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 4611025,
+        "workers_user": 4611025
+      }
+    ],
+    "kib": 2048,
+    "model": "brk",
+    "irq": false,
+    "size": 5379,
+    "image_sha256": "980fe12c28826d52748b1ac7b85e8871f0fc6e2f28fda731788bab7be86cabf0",
+    "sha256": "117cf4d4ab7b67e36a86f34ad7bbd75f3d73c5848526f82ba0449af046e0ba63",
+    "source_sha256": "a8200565a2cb508ba6be8a0853a6796f6afed056c1789fa6b7f9e83b7c0492fa",
+    "median": {
+      "program": 4648322,
+      "workers": 4611025,
+      "workers_user": 4611025,
+      "command": 6522966
+    }
+  },
+  "02718-2048-irq": {
+    "compile": 158071652,
+    "runs": [
+      {
+        "command": 25537920,
+        "shell_load": 3461979,
+        "program": 21660778,
+        "shell_return": 415163,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 1730173,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 7718062,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 1905433,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 1707136,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 2713084,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 2498559,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 3350880,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 21623327,
+        "workers_user": 4611025
+      },
+      {
+        "command": 23555622,
+        "shell_load": 1516668,
+        "program": 21622980,
+        "shell_return": 415974,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 1694296,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 7718557,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 1905102,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 1706918,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 2478326,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 2731672,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 3350644,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 21585515,
+        "workers_user": 4611025
+      },
+      {
+        "command": 23765857,
+        "shell_load": 1516529,
+        "program": 21833324,
+        "shell_return": 416004,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 1694216,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 7717881,
+            "user": 1641621,
+            "instructions": 483145,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 1905218,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 1707004,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 2479975,
+            "user": 532781,
+            "instructions": 159093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 2731774,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 3350219,
+            "user": 733339,
+            "instructions": 244497,
+            "jsr": 2970
+          }
+        },
+        "workers": 21586287,
+        "workers_user": 4611025
+      }
+    ],
+    "kib": 2048,
+    "model": "brk",
+    "irq": true,
+    "size": 5379,
+    "image_sha256": "980fe12c28826d52748b1ac7b85e8871f0fc6e2f28fda731788bab7be86cabf0",
+    "sha256": "117cf4d4ab7b67e36a86f34ad7bbd75f3d73c5848526f82ba0449af046e0ba63",
+    "source_sha256": "a8200565a2cb508ba6be8a0853a6796f6afed056c1789fa6b7f9e83b7c0492fa",
+    "median": {
+      "program": 21660778,
+      "workers": 21586287,
+      "workers_user": 4611025,
+      "command": 23765857
+    }
+  },
+  "02719-128-poll": {
+    "command": "cc -kr -mbrk -o krperf krperf.c",
+    "compile": 162975540,
+    "runs": [
+      {
+        "command": 2890542,
+        "shell_load": 1430849,
+        "program": 1108398,
+        "shell_return": 351295,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 57306,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 228620,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 83888,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 100502,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 168620,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 118100,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 314254,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 1071290,
+        "workers_user": 1071290
+      },
+      {
+        "command": 2853956,
+        "shell_load": 1394261,
+        "program": 1108398,
+        "shell_return": 351297,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 57306,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 228620,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 83888,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 100502,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 168620,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 118100,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 314254,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 1071290,
+        "workers_user": 1071290
+      },
+      {
+        "command": 2853958,
+        "shell_load": 1394267,
+        "program": 1108398,
+        "shell_return": 351293,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 57306,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 228620,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 83888,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 100502,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 168620,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 118100,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 314254,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 1071290,
+        "workers_user": 1071290
+      }
+    ],
+    "kib": 128,
+    "model": "brk",
+    "irq": false,
+    "size": 2909,
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "sha256": "827a7d7880c56ce5d0a9fbe8e3582bef3e86845700aab6d728ab45b751b2bfe1",
+    "source_sha256": "a8200565a2cb508ba6be8a0853a6796f6afed056c1789fa6b7f9e83b7c0492fa",
+    "median": {
+      "program": 1108398,
+      "workers": 1071290,
+      "workers_user": 1071290,
+      "command": 2853958
+    }
+  },
+  "02719-128-irq": {
+    "command": "cc -kr -mbrk -o krperf krperf.c",
+    "compile": 164994656,
+    "runs": [
+      {
+        "command": 8106884,
+        "shell_load": 3462697,
+        "program": 4288175,
+        "shell_return": 356012,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 247670,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 897195,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 245073,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 425289,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 670637,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 441755,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 1323126,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 4250745,
+        "workers_user": 1071290
+      },
+      {
+        "command": 6060244,
+        "shell_load": 1419280,
+        "program": 4283456,
+        "shell_return": 357508,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 58434,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 1060345,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 250502,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 432398,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 676524,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 444030,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 1145500,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 4067733,
+        "workers_user": 1071290
+      },
+      {
+        "command": 6032364,
+        "shell_load": 1419439,
+        "program": 4260927,
+        "shell_return": 351998,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 235405,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 883784,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 260321,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 423238,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 674686,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 444023,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 1143535,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 4064992,
+        "workers_user": 1071290
+      }
+    ],
+    "kib": 128,
+    "model": "brk",
+    "irq": true,
+    "size": 2909,
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "sha256": "827a7d7880c56ce5d0a9fbe8e3582bef3e86845700aab6d728ab45b751b2bfe1",
+    "source_sha256": "a8200565a2cb508ba6be8a0853a6796f6afed056c1789fa6b7f9e83b7c0492fa",
+    "median": {
+      "program": 4283456,
+      "workers": 4067733,
+      "workers_user": 1071290,
+      "command": 6060244
+    }
+  },
+  "02719-512-poll": {
+    "command": "cc -kr -mbrk -o krperf krperf.c",
+    "compile": 133128330,
+    "runs": [
+      {
+        "command": 2825681,
+        "shell_load": 1350332,
+        "program": 1108398,
+        "shell_return": 366951,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 57306,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 228620,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 83888,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 100502,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 168620,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 118100,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 314254,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 1071290,
+        "workers_user": 1071290
+      },
+      {
+        "command": 2761196,
+        "shell_load": 1285847,
+        "program": 1108398,
+        "shell_return": 366951,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 57306,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 228620,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 83888,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 100502,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 168620,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 118100,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 314254,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 1071290,
+        "workers_user": 1071290
+      },
+      {
+        "command": 2761198,
+        "shell_load": 1285849,
+        "program": 1108398,
+        "shell_return": 366951,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 57306,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 228620,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 83888,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 100502,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 168620,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 118100,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 314254,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 1071290,
+        "workers_user": 1071290
+      }
+    ],
+    "kib": 512,
+    "model": "brk",
+    "irq": false,
+    "size": 2909,
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "sha256": "827a7d7880c56ce5d0a9fbe8e3582bef3e86845700aab6d728ab45b751b2bfe1",
+    "source_sha256": "a8200565a2cb508ba6be8a0853a6796f6afed056c1789fa6b7f9e83b7c0492fa",
+    "median": {
+      "program": 1108398,
+      "workers": 1071290,
+      "workers_user": 1071290,
+      "command": 2761198
+    }
+  },
+  "02719-512-irq": {
+    "command": "cc -kr -mbrk -o krperf krperf.c",
+    "compile": 135107869,
+    "runs": [
+      {
+        "command": 6865249,
+        "shell_load": 3023334,
+        "program": 3465409,
+        "shell_return": 376506,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 58426,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 859948,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 205318,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 357374,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 530101,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 358623,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 1058173,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 3427963,
+        "workers_user": 1071290
+      },
+      {
+        "command": 5149400,
+        "shell_load": 1326715,
+        "program": 3450312,
+        "shell_return": 372373,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 58426,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 844991,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 205315,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 357328,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 530027,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 358637,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 1058158,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 3412882,
+        "workers_user": 1071290
+      },
+      {
+        "command": 5149410,
+        "shell_load": 1326827,
+        "program": 3450031,
+        "shell_return": 372552,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 177494,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 725838,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 205147,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 342050,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 545484,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 358631,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 1058125,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 3412769,
+        "workers_user": 1071290
+      }
+    ],
+    "kib": 512,
+    "model": "brk",
+    "irq": true,
+    "size": 2909,
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "sha256": "827a7d7880c56ce5d0a9fbe8e3582bef3e86845700aab6d728ab45b751b2bfe1",
+    "source_sha256": "a8200565a2cb508ba6be8a0853a6796f6afed056c1789fa6b7f9e83b7c0492fa",
+    "median": {
+      "program": 3450312,
+      "workers": 3412882,
+      "workers_user": 1071290,
+      "command": 5149410
+    }
+  },
+  "02719-2048-poll": {
+    "command": "cc -kr -mbrk -o krperf krperf.c",
+    "compile": 130629880,
+    "runs": [
+      {
+        "command": 2856217,
+        "shell_load": 1337639,
+        "program": 1108398,
+        "shell_return": 410180,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 57306,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 228620,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 83888,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 100502,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 168620,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 118100,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 314254,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 1071290,
+        "workers_user": 1071290
+      },
+      {
+        "command": 2812435,
+        "shell_load": 1293854,
+        "program": 1108398,
+        "shell_return": 410183,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 57306,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 228620,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 83888,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 100502,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 168620,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 118100,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 314254,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 1071290,
+        "workers_user": 1071290
+      },
+      {
+        "command": 2812430,
+        "shell_load": 1293854,
+        "program": 1108398,
+        "shell_return": 410178,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 57306,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 228620,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 83888,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 100502,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 168620,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 118100,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 314254,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 1071290,
+        "workers_user": 1071290
+      }
+    ],
+    "kib": 2048,
+    "model": "brk",
+    "irq": false,
+    "size": 2909,
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "sha256": "827a7d7880c56ce5d0a9fbe8e3582bef3e86845700aab6d728ab45b751b2bfe1",
+    "source_sha256": "a8200565a2cb508ba6be8a0853a6796f6afed056c1789fa6b7f9e83b7c0492fa",
+    "median": {
+      "program": 1108398,
+      "workers": 1071290,
+      "workers_user": 1071290,
+      "command": 2812435
+    }
+  },
+  "02719-2048-irq": {
+    "command": "cc -kr -mbrk -o krperf krperf.c",
+    "compile": 132795947,
+    "runs": [
+      {
+        "command": 7265177,
+        "shell_load": 2995884,
+        "program": 3853785,
+        "shell_return": 415508,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 229972,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 801411,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 222035,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 399211,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 580434,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 392433,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 1190851,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 3816347,
+        "workers_user": 1071290
+      },
+      {
+        "command": 5570963,
+        "shell_load": 1337493,
+        "program": 3819013,
+        "shell_return": 414457,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 217792,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 778100,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 245555,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 375828,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 580858,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 415753,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 1167857,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 3781743,
+        "workers_user": 1071290
+      },
+      {
+        "command": 5565097,
+        "shell_load": 1349879,
+        "program": 3796016,
+        "shell_return": 419202,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 58426,
+            "user": 57306,
+            "instructions": 18068,
+            "jsr": 1
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 938033,
+            "user": 228620,
+            "instructions": 86537,
+            "jsr": 1
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 222209,
+            "user": 83888,
+            "instructions": 27268,
+            "jsr": 1
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 375825,
+            "user": 100502,
+            "instructions": 31072,
+            "jsr": 1
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 604107,
+            "user": 168620,
+            "instructions": 58037,
+            "jsr": 501
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 392433,
+            "user": 118100,
+            "instructions": 39991,
+            "jsr": 1
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 1167721,
+            "user": 314254,
+            "instructions": 113653,
+            "jsr": 565
+          }
+        },
+        "workers": 3758754,
+        "workers_user": 1071290
+      }
+    ],
+    "kib": 2048,
+    "model": "brk",
+    "irq": true,
+    "size": 2909,
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "sha256": "827a7d7880c56ce5d0a9fbe8e3582bef3e86845700aab6d728ab45b751b2bfe1",
+    "source_sha256": "a8200565a2cb508ba6be8a0853a6796f6afed056c1789fa6b7f9e83b7c0492fa",
+    "median": {
+      "program": 3819013,
+      "workers": 3781743,
+      "workers_user": 1071290,
+      "command": 5570963
+    }
+  },
+  "02719-O0-128-poll": {
+    "command": "cc -kr -mbrk -O0 -o krperf krperf.c",
+    "compile": 189037318,
+    "runs": [
+      {
+        "command": 5436272,
+        "shell_load": 1612918,
+        "program": 3471186,
+        "shell_return": 352168,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 381281,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 717229,
+            "user": 717229,
+            "instructions": 240493,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 378426,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 390240,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 330781,
+            "user": 330781,
+            "instructions": 110093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 553337,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 682651,
+            "user": 682651,
+            "instructions": 232465,
+            "jsr": 2970
+          }
+        },
+        "workers": 3433945,
+        "workers_user": 3433945
+      },
+      {
+        "command": 5413474,
+        "shell_load": 1590120,
+        "program": 3471186,
+        "shell_return": 352168,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 381281,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 717229,
+            "user": 717229,
+            "instructions": 240493,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 378426,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 390240,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 330781,
+            "user": 330781,
+            "instructions": 110093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 553337,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 682651,
+            "user": 682651,
+            "instructions": 232465,
+            "jsr": 2970
+          }
+        },
+        "workers": 3433945,
+        "workers_user": 3433945
+      },
+      {
+        "command": 5413477,
+        "shell_load": 1590121,
+        "program": 3471186,
+        "shell_return": 352170,
+        "calls": {
+          "counted": {
+            "value": 7468,
+            "cycles": 381281,
+            "user": 381281,
+            "instructions": 128093,
+            "jsr": 1002
+          },
+          "constants": {
+            "value": 7744,
+            "cycles": 717229,
+            "user": 717229,
+            "instructions": 240493,
+            "jsr": 2502
+          },
+          "indexed": {
+            "value": 3600,
+            "cycles": 378426,
+            "user": 378426,
+            "instructions": 128502,
+            "jsr": 1011
+          },
+          "pointers": {
+            "value": 3600,
+            "cycles": 390240,
+            "user": 390240,
+            "instructions": 129906,
+            "jsr": 1011
+          },
+          "calls": {
+            "value": 7766,
+            "cycles": 330781,
+            "user": 330781,
+            "instructions": 110093,
+            "jsr": 1502
+          },
+          "branches": {
+            "value": 4412,
+            "cycles": 553337,
+            "user": 553337,
+            "instructions": 186789,
+            "jsr": 2746
+          },
+          "sorting": {
+            "value": 460,
+            "cycles": 682651,
+            "user": 682651,
+            "instructions": 232465,
+            "jsr": 2970
+          }
+        },
+        "workers": 3433945,
+        "workers_user": 3433945
+      }
+    ],
+    "kib": 128,
+    "model": "brk",
+    "irq": false,
+    "size": 5520,
+    "image_sha256": "6dd4db8a37f1b54a7a048692d39599889f3b7850a31b53e67b6cd4ebf20fb12e",
+    "sha256": "39bd04c35c40f412f5c6df519aa30da900dfdeb644a9e15b7510bcae2a089c94",
+    "source_sha256": "a8200565a2cb508ba6be8a0853a6796f6afed056c1789fa6b7f9e83b7c0492fa",
+    "median": {
+      "program": 3471186,
+      "workers": 3433945,
+      "workers_user": 3433945,
+      "command": 5413477
+    }
+  }
+}

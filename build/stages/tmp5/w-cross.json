@@ -1,0 +1,14 @@
+[
+ {"cmd":"wget -O /tmp/wg http://127.0.0.1/f32","proto":"wget","file":"f32","expect":"SESSION OK"},
+ {"cmd":"cp /tmp/wg /tmp/a"},
+ {"cmd":"dd if=/tmp/wg of=/tmp/a bs=513 skip=2 seek=9 count=5 conv=notrunc"},
+ {"cmd":"dd if=/tmp/wg of=/tmp/a bs=513 skip=9 seek=9 count=5 conv=notrunc"},
+ {"cmd":"cp /tmp/a /out","proto":"cp","target":"out","file":"f32"},
+ {"cmd":"rm /tmp/a"},
+ {"cmd":"dd if=/tmp/wg of=/tmp/a bs=513"},
+ {"cmd":"cp /tmp/a /out2","proto":"cp","target":"out2","file":"f32"},
+ {"cmd":"rm /tmp/a"},
+ {"cmd":"rm /tmp/wg"},
+ {"cmd":"df /tmp"},
+ {"cmd":"fsck","expect":"FSCK OK"}
+]

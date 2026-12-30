@@ -1,19 +1,21 @@
-VI(1)    BSD65 0.22.3-alpa
+VI(1)    2.65BSD 0.27.40
 
-vi fichier
-Editeur plein ecran. Text capacity 65536 bytes, including line endings.
-RAMWorks with swap fallback.
+vi file - X80, 80x24, 256 KiB. Esc returns to normal mode.
 
-Dans vi,h, j, k, l deplacent le curseur, 0 et $ vont aux extremites, w et b
-changent de mot, gg et G vont au debut et a la fin. i, I, a, A passent en
-insertion, o et O ouvrent une ligne. Echap revient en mode commande. x
-supprime un caractere, r le remplace, D efface la fin de ligne, C la change,
-J joint deux lignes. yy copie une ligne, dd la coupe, p la colle, u annule.
-/texte recherche, n poursuit. Utiliser :N avec un numero pour aller a une
-ligne. :s/a/b/ remplace sur la ligne et :%s/a/b/ sur le texte. :w ecrit, :w
-nom enregistre sous un nom, :wq, :x ou ZZ enregistrent et quittent. :q
-quitte et :q! abandonne les changements. Valider chaque commande commencant
-par deux-points avec Entree.
+h j k l move. i a I A o O insert. x r D C J edit. u undoes one simple
+change. gg G 42G :42 move to a line. /pattern and n search.
 
-Search with /pattern and n. Substitution accepts V7 basic patterns and
-literal replacement text. Regex searches use lines up to 511 bytes.
+v characters, V lines, Ctrl-V rectangle. Move, then y copy or d cut. p P
+paste after or before. 3yy copies three lines, 2dd deletes two.
+
+:w save, :w name copy to new file, :q quit, :q! discard, :wq :x ZZ write and
+quit.
+
+:10,20 s/tag/sub/g substitutes on lines 10 to 20. :%s/tag/sub/g applies to
+all lines. Without g only the first match per line changes.
+
+Keep /lib/viex, /lib/vire and /lib/viblock with this build. See
+/usr/local/265BSD/EDITOR.TXT.
+
+Mounted SMB and NFS files are read-only. Use :w /copy to write a new local
+copy. The current buffer keeps its original name.

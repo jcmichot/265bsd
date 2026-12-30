@@ -11,7 +11,7 @@ parser.add_argument('--image',type=Path)
 parser.add_argument('--from-dir', type=Path, help='Use rebuilt NAME.bin files')
 parser.add_argument('--fast-copy', action='store_true')
 args=parser.parse_args()
-v=Volume(bytearray(Path('265bsd-025.po').read_bytes()))
+v=Volume(bytearray(Path('265bsd-02716.po').read_bytes()))
 commands=v.entries(2)['bin']
 for name in args.passes:
     if name not in ('pcc','pcc1','pcc2','pcc16','pccg16','pccpack','pccx','pccw'):

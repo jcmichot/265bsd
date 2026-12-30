@@ -1,0 +1,4 @@
+cmd,proto,state,size,cycles,KiBps_1MHz,counts,v7,network,calls,reads,writes,superWrites,commits
+nfs get 127.0.0.1 @export f32 nf,nfs,,32768,7187891,4.4519,"{""UDP20048"": 1, ""UDP2049"": 33, ""badNFS"": 1, ""framesRx"": 34, ""framesTx"": 35}",2250958,0,8,207,96,11,9
+smb get 127.0.0.1 public f32 sm,smb,,32768,7326312,4.3678,"{""badSMB"": 1, ""framesRx"": 47, ""framesTx"": 64}",2318389,0,8,215,97,12,9
+fsck,,,,106049830,,{},,,,,,,

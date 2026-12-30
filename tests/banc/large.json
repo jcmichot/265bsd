@@ -1,0 +1,8 @@
+[
+{"cmd":"nfs 127.0.0.1 20048 @export","expect":"NFS /net RO"},
+{"cmd":"nfs get /net/f256 /nget256","expect":"NFS GET OK","proto":"nfs","state":"get","target":"nget256","file":"f256"},
+{"cmd":"smb get 127.0.0.1 public f256 /sget256","expect":"SMB GET OK","proto":"smb","state":"get","target":"sget256","file":"f256"},
+{"cmd":"wget -O ftp256 ftp://127.0.0.1/f256","expect":"SESSION OK","proto":"ftp","state":"get","target":"ftp256","file":"f256"},
+{"cmd":"nfs umount","expect":"NFS OFF"},
+{"cmd":"fsck","expect":"FSCK OK"}
+]

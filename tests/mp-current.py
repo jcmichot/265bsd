@@ -46,7 +46,7 @@ with tempfile.TemporaryDirectory() as work:
     folder=Path(work)
     (folder/'deps').symlink_to(Path(sys.argv[1]).resolve())
     # Create a structurally valid V7 executable with a partial final bank.
-    v=Volume(bytearray(Path('265bsd-025.po').read_bytes()))
+    v=Volume(bytearray(Path('265bsd-02716.po').read_bytes()))
     subprocess.run([sys.executable,'bin-src/mp/build.py','--banks','257','-o',
                     folder/'wide','bin-src/mp/wide.c'],check=True)
     data=(folder/'wide').read_bytes()

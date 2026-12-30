@@ -25,7 +25,7 @@ probe=r"""
 with tempfile.TemporaryDirectory() as work:
     folder=Path(work)
     (folder/'deps').symlink_to(Path(sys.argv[1]).resolve())
-    v=Volume(bytearray(Path('265bsd-025.po').read_bytes()))
+    v=Volume(bytearray(Path('265bsd-02739.po').read_bytes()))
     data=(Path(sys.argv[3])/'banks/test.mp').read_bytes()
     v.file(2,'gnucheck',data,0o100555)
     v.file(2,'datacheck',(Path(sys.argv[3])/'banks/data.mp').read_bytes(),0o100555)

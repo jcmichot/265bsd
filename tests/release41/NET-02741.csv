@@ -1,0 +1,49 @@
+carte,Kio,volume,test,commande,octets,cycles,Kio_s_1MHz,lectures_SmartPort,ecritures_SmartPort
+W5100,128,/dev/null,null,wget -O /dev/null http://127.0.0.1/f32,32768,1890755,16.9245,88,0
+W5100,128,/,wget,wget -O wg http://127.0.0.1/f32,32768,4181746,7.6523,178,96
+W5100,128,/,ftp,ftp 127.0.0.1 get f32 ft,32768,4277279,7.4814,182,94
+W5100,128,/,ftp-put,ftp 127.0.0.1 put ft uploaded,32768,2506563,12.7665,150,0
+W5100,128,/,smb,smb get 127.0.0.1 public f32 sm,32768,4788908,6.6821,197,105
+W5100,128,/,nfs,nfs get /net/f32 nf,32768,5306822,6.03,179,96
+W5100,128,/,cp,cp wg copy,32768,3929676,8.1432,243,92
+W5100,128,/,dd4096,dd if=wg of=d4 bs=4096,32768,4508574,7.0976,258,95
+W5100,2048,/dev/null,null,wget -O /dev/null http://127.0.0.1/f32,32768,2336600,13.6951,36,0
+W5100,2048,/tmp,wget,wget -O /tmp/wg http://127.0.0.1/f32,32768,3649631,8.768,31,0
+W5100,2048,/tmp,ftp,ftp 127.0.0.1 get f32 /tmp/ft,32768,3758880,8.5132,34,0
+W5100,2048,/tmp,ftp-put,ftp 127.0.0.1 put /tmp/ft uploaded,32768,3064924,10.4407,31,0
+W5100,2048,/tmp,smb,smb get 127.0.0.1 public f32 /tmp/sm,32768,4120676,7.7657,35,0
+W5100,2048,/tmp,nfs,nfs get /net/f32 /tmp/nf,32768,4759400,6.7235,32,0
+W5100,2048,/tmp,cp,cp /tmp/wg /tmp/copy,32768,3763548,8.5026,36,0
+W5100,2048,/tmp,dd4096,dd if=/tmp/wg of=/tmp/d4 bs=4096,32768,4165130,7.6828,35,0
+CS8900A,128,/dev/null,null,wget -O /dev/null http://127.0.0.1/f32,32768,4121509,7.7641,110,0
+CS8900A,128,/,wget,wget -O wg http://127.0.0.1/f32,32768,6570421,4.8703,213,93
+CS8900A,128,/,ftp,ftp 127.0.0.1 get f32 ft,32768,6616258,4.8366,221,92
+CS8900A,128,/,ftp-put,ftp 127.0.0.1 put ft uploaded,32768,4723788,6.7742,177,0
+CS8900A,128,/,smb,smb get 127.0.0.1 public f32 sm,32768,7406527,4.3205,219,101
+CS8900A,128,/,nfs,nfs get 127.0.0.1 @export f32 nf,32768,7493701,4.2703,209,96
+CS8900A,128,/,cp,cp wg copy,32768,3929724,8.1431,243,92
+CS8900A,128,/,dd4096,dd if=wg of=d4 bs=4096,32768,4508579,7.0976,258,95
+CS8900A,2048,/dev/null,null,wget -O /dev/null http://127.0.0.1/f32,32768,4498956,7.1128,44,0
+CS8900A,2048,/tmp,wget,wget -O /tmp/wg http://127.0.0.1/f32,32768,5813499,5.5044,38,0
+CS8900A,2048,/tmp,ftp,ftp 127.0.0.1 get f32 /tmp/ft,32768,5912458,5.4123,39,0
+CS8900A,2048,/tmp,ftp-put,ftp 127.0.0.1 put /tmp/ft uploaded,32768,5282896,6.0573,38,0
+CS8900A,2048,/tmp,smb,smb get 127.0.0.1 public f32 /tmp/sm,32768,6637205,4.8213,43,0
+CS8900A,2048,/tmp,nfs,nfs get 127.0.0.1 @export f32 /tmp/nf,32768,6851218,4.6707,38,0
+CS8900A,2048,/tmp,cp,cp /tmp/wg /tmp/copy,32768,3756665,8.5182,35,0
+CS8900A,2048,/tmp,dd4096,dd if=/tmp/wg of=/tmp/d4 bs=4096,32768,4165131,7.6828,35,0
+LANceGS,128,/dev/null,null,wget -O /dev/null http://127.0.0.1/f32,32768,4087018,7.8297,110,0
+LANceGS,128,/,wget,wget -O wg http://127.0.0.1/f32,32768,6521931,4.9065,213,93
+LANceGS,128,/,ftp,ftp 127.0.0.1 get f32 ft,32768,6567715,4.8723,221,92
+LANceGS,128,/,ftp-put,ftp 127.0.0.1 put ft uploaded,32768,4514232,7.0887,177,0
+LANceGS,128,/,smb,smb get 127.0.0.1 public f32 sm,32768,7343924,4.3573,219,101
+LANceGS,128,/,nfs,nfs get 127.0.0.1 @export f32 nf,32768,7494245,4.2699,209,96
+LANceGS,128,/,cp,cp wg copy,32768,3929723,8.1431,243,92
+LANceGS,128,/,dd4096,dd if=wg of=d4 bs=4096,32768,4508580,7.0976,258,95
+LANceGS,2048,/dev/null,null,wget -O /dev/null http://127.0.0.1/f32,32768,4464466,7.1677,44,0
+LANceGS,2048,/tmp,wget,wget -O /tmp/wg http://127.0.0.1/f32,32768,5779008,5.5373,38,0
+LANceGS,2048,/tmp,ftp,ftp 127.0.0.1 get f32 /tmp/ft,32768,5877919,5.4441,39,0
+LANceGS,2048,/tmp,ftp-put,ftp 127.0.0.1 put /tmp/ft uploaded,32768,5241314,6.1053,38,0
+LANceGS,2048,/tmp,smb,smb get 127.0.0.1 public f32 /tmp/sm,32768,6588602,4.8569,43,0
+LANceGS,2048,/tmp,nfs,nfs get 127.0.0.1 @export f32 /tmp/nf,32768,6823761,4.6895,38,0
+LANceGS,2048,/tmp,cp,cp /tmp/wg /tmp/copy,32768,3756666,8.5182,35,0
+LANceGS,2048,/tmp,dd4096,dd if=/tmp/wg of=/tmp/d4 bs=4096,32768,4165130,7.6828,35,0

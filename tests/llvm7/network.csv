@@ -1,0 +1,17 @@
+KiB,commande,WIP6_us,WIP7_us,variation_pct
+128,dhcp,1564550,1562539,-0.13
+128,nslookup srv.test,1273670,1281083,0.58
+128,ftp srv.test get sample,2800677,2823320,0.81
+128,ftp srv.test put sample,1962591,1889559,-3.72
+128,wget -O web http://srv.test/sample,2984303,2942991,-1.38
+128,ftp srv.test put web,1935666,1856156,-4.11
+128,rm sample,1442719,1449296,0.46
+128,rm web,1260669,1275671,1.19
+2048,dhcp,2042552,2012806,-1.46
+2048,nslookup srv.test,1727384,1734920,0.44
+2048,ftp srv.test get sample,3261984,3249570,-0.38
+2048,ftp srv.test put sample,2396361,2337134,-2.47
+2048,wget -O web http://srv.test/sample,3425154,3376306,-1.43
+2048,ftp srv.test put web,2403915,2310092,-3.9
+2048,rm sample,2032779,2032174,-0.03
+2048,rm web,1782370,1831532,2.76

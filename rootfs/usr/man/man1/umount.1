@@ -1,4 +1,4 @@
-UMOUNT(1)    BSD65 0.22.3-alpa
+UMOUNT(1)    2.65BSD 0.27.40
 
 umount /chemin, umount /dev/hd2
 Detache le volume secondaire.
@@ -6,4 +6,9 @@ Detache le volume secondaire.
 umount /pro
 Detache /pro.
 
-Exemple : cd / puis umount /prodos. Voir man mount.
+umount /smb, umount /nfs
+Quitter le volume avec cd / avant de demonter par le chemin local. Le
+remontage actualise les noms, tailles et donnees en cache.
+
+Exemple avec cd / puis umount /prodos. Pour /net, utiliser nfs umount. Voir
+man mount.

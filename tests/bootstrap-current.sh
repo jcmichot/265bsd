@@ -4,7 +4,7 @@
 set -eu
 deps=$1
 out=$2
-boot=${BSD65_BOOT:-265bsd-025.po}
+boot=${BSD65_BOOT:-265bsd-02740.po}
 shift 2
 mkdir -p "$out"
 export PYTHONPATH=.
