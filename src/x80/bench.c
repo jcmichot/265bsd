@@ -117,6 +117,11 @@ static int wrapper(const char *name,int argc,char **argv){
     if(m->refresh==2){
         RTC->nextQuantum=0;
         if(EQ(name,"time")){
+            /* Keep timing diagnostics out of the child output stream. */
+            u16 output = *os->destination;
+            u8 *capture = *os->capture;
+            *os->destination = 0;
+            *os->capture = 0;
             /* Une RTC sans IRQ ne fournit que des secondes entieres.
              * Ne pas attribuer arbitrairement ce temps au noyau. */
             if(timed->source==2){
@@ -134,6 +139,8 @@ static int wrapper(const char *name,int argc,char **argv){
                 outs("  [RTC 1s, no CPU IRQ]");
             }else outs("time: no usable clock");
             putchar(10);
+            *os->destination = output;
+            *os->capture = capture;
         }
         return 0;
     }

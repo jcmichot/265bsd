@@ -1,5 +1,14 @@
-DHCP(1)    2.65BSD 0.27.33
+DHCP(1)
 
 dhcp [-r]
-Avec -r lit /etc/rc.conf au demarrage.  Configure IPv4 et enregistre le
-premier DNS de DHCP dans /etc/resolv.conf. Root uniquement.
+
+As root, use dhcp -r to apply /etc/rc.conf to the detected interface.
+Set ifconfig_default="inet 192.168.65.2 netmask 255.255.255.0" for all
+cards. An explicit ifconfig_ue0, ifconfig_cs0 or ifconfig_lg0 overrides
+the default. NO skips configuration. Set ifconfig_default="DHCP" for automatic addressing.
+Without -r, request a lease directly. Check the result with ifconfig.
+
+A finite lease renews automatically while the local login or shell
+prompt is idle. Leave the line empty. A running command can defer
+renewal. The client needs a working periodic IRQ. A static ifconfig
+assignment stops the timer. An infinite lease needs no renewal.

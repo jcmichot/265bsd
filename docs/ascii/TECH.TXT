@@ -5,81 +5,88 @@ Kernel / Compilers / Utilities
 
 CONTENTS                                        LINE
 ------------------------------------------------------------------------------
-Kernel and system architecture................    84
-  System limits...............................    87
-  Boot and initialization.....................   107
-  Console login...............................   142
-    Console...................................   151
-    Local verifier............................   177
-    Native libc...............................   196
-  User and group IDs..........................   223
-    Console groups and passwords..............   226
-    V7 permissions and kernel interface.......   249
-  Memory......................................   279
-    Bank discovery............................   287
-    Address map...............................   296
-  Processes...................................   318
-    Slots, PIDs and parentage.................   321
-    Execution modes...........................   339
-    Context switching.........................   351
-    Console and pipes.........................   373
-  Process services............................   418
-  Hardware and timing.........................   468
-    Calendar clock and scheduler..............   474
-    Phasor and Mockingboard...................   503
-    Ethernet..................................   533
-  Storage.....................................   554
-    Unix V7...................................   557
-    Secondary mounts..........................   588
-    SMB2 and NFSv3 mounts.....................   618
-    Temporary storage.........................   682
-    Devices and ProDOS........................   699
-  Disk II.....................................   718
-  Native memory allocation....................   736
-    Extended storage..........................   771
-    Memory checks without an MMU..............   819
-    Resident heap and overlay cache...........   884
-  X80 extended window.........................   924
-  R65B execution and memory requirements......   956
-  BRK32 and BRK32 overlays....................   980
-  Multi-bank programs.........................  1106
-    Hack and RAMWorks.........................  1109
-    Scheduled banked programs (MP1)...........  1128
-    Foreground banked programs (MB1)..........  1174
-Languages and development tools...............  1250
-  Native compilers............................  1255
-    C dialects and output models..............  1263
-    Overlay contract..........................  1297
-    K&R fast path.............................  1336
-  Native Fortran..............................  1354
-  Pascal X80..................................  1393
-    Running the examples......................  1409
-  Native toolchain............................  1425
-    Executable format.........................  1428
-    K&R C and PCC.............................  1449
-    Compiler passes...........................  1475
-    ABI and linking...........................  1502
-    Self-hosting..............................  1530
-  Extended native PCC declarations............  1548
-  Native PCC and BRK32........................  1561
-  Host linker policy..........................  1636
-  Dynamic X80 object handling.................  1658
-  X80 linkers and libc arenas.................  1690
-  X80 memory arenas...........................  1727
-  K&R compatibility...........................  1773
-  Reproducible disk images....................  1818
-Utilities and interactive programs............  1833
-  Shell and console...........................  1836
-    Native curses.............................  1855
-  Command search and games....................  1886
-  V7 regular expressions......................  1925
-  V7 stream editor............................  1972
-  Lex, yacc and awk...........................  1997
-  V7 utilities and libc.......................  2037
-  Network commands............................  2061
-    Pulling a directory with rsync............  2083
-  Applesoft and local video...................  2102
-Network transfer paths........................  2355
+Kernel and system architecture................    91
+  System limits...............................    94
+  Boot and initialization.....................   114
+  Console login...............................   149
+    Console...................................   158
+    Local verifier............................   184
+    Native libc...............................   203
+  User and group IDs..........................   230
+    Console groups and passwords..............   233
+    V7 permissions and kernel interface.......   256
+  Memory......................................   286
+    Bank discovery............................   294
+    Address map...............................   303
+  Processes...................................   325
+    Slots, PIDs and parentage.................   328
+    Execution modes...........................   346
+    Context switching.........................   358
+    Console and pipes.........................   380
+  Process services............................   425
+  Hardware and timing.........................   475
+    Calendar clock and scheduler..............   481
+    Phasor and Mockingboard...................   510
+    Ethernet..................................   540
+  Storage.....................................   561
+    Unix V7...................................   564
+    Secondary mounts..........................   595
+    SMB2 and NFSv3 mounts.....................   625
+    Temporary storage.........................   689
+    Devices and ProDOS........................   706
+  Disk II.....................................   725
+  Native memory allocation....................   743
+    Extended storage..........................   778
+    Memory checks without an MMU..............   826
+    Resident heap and overlay cache...........   891
+  X80 extended window.........................   931
+  R65B execution and memory requirements......   963
+  BRK32 and BRK32 overlays....................   987
+  Multi-bank programs.........................  1113
+    Hack and RAMWorks.........................  1116
+    Scheduled banked programs (MP1)...........  1135
+    Foreground banked programs (MB1)..........  1181
+Languages and development tools...............  1257
+  Native compilers............................  1262
+    C dialects and output models..............  1270
+    Overlay contract..........................  1304
+    K&R fast path.............................  1343
+  Native Fortran..............................  1361
+  Pascal X80..................................  1400
+    Running the examples......................  1416
+  Native toolchain............................  1432
+    Executable format.........................  1435
+    K&R C and PCC.............................  1456
+    C89 and ANSI C............................  1482
+    Compiler passes...........................  1525
+    ABI and linking...........................  1552
+    Self-hosting..............................  1580
+  Extended native PCC declarations............  1598
+  Native PCC and BRK32........................  1611
+  Host linker policy..........................  1686
+  Dynamic X80 object handling.................  1708
+  X80 linkers and libc arenas.................  1740
+  X80 memory arenas...........................  1777
+  K&R compatibility...........................  1823
+  Reproducible disk images....................  1868
+Utilities and interactive programs............  1883
+  Shell and console...........................  1886
+    Native curses.............................  1905
+  Command search and games....................  1936
+  V7 regular expressions......................  1975
+  V7 stream editor............................  2022
+  Lex, yacc and awk...........................  2047
+  V7 utilities and libc.......................  2087
+  Network commands............................  2111
+    Pulling a directory with rsync............  2133
+  Applesoft and local video...................  2152
+Network transfer paths........................  2405
+Object format.................................  2435
+  Executable format...........................  2438
+Console manual................................  2459
+Shell and console.............................  2470
+  Native curses...............................  2489
+Command search and games......................  2520
 
 KERNEL AND SYSTEM ARCHITECTURE
 ==============================================================================
@@ -127,7 +134,7 @@ The kernel writes boot records to /var/log/messages. Each boot starts with a
 required for wall-clock timestamps.
 
 At startup, /etc/rc runs mount -a, initializes temporary storage with
-/bin/tmpboot, then applies the W5100 policy with /bin/dhcp -r. The welcome
+/bin/tmpboot, then applies the network policy with /bin/dhcp -r. The welcome
 message lives in /etc/motd.
 
 cards
@@ -533,9 +540,15 @@ kernel sections remain protected during bank switches.
 Ethernet
 ------------------------------------------------------------------------------
 
-On a CS8900A or LANceGS, use ifconfig IP with a local address.
-The startup command dhcp -r returns silently when the W5100 configuration
-is missing or disabled. An explicit lease request requires a W5100.
+Set ifconfig_default in /etc/rc.conf for all cards. The matching
+ifconfig_ue0, ifconfig_cs0 or ifconfig_lg0 setting overrides the default.
+Use dhcp -r to reload the file and ifconfig to check the active address.
+All cards support DHCP, DNS, a subnet mask and a default gateway.
+The local login and command prompts service finite leases while idle.
+A periodic IRQ advances the clock. Network I/O runs outside the IRQ
+handler. Foreground operations and partially typed lines defer service.
+The resident deadline occupies $68DA through $68DC. The client name
+uses seven reserved clock bytes at $03D7. Static assignment disarms it.
 
 The network probe skips the boot controller and slots already claimed by other
 drivers. It first looks for a W5100. Only if that probe fails does it look for
@@ -545,9 +558,8 @@ Hardware | Network path
 Uthernet II, W5100 | Hardware TCP and UDP sockets. Commands include ifconfig,
   DHCP, DNS, Telnet and FTP. SMB2 and NFSv3 support read-only V7 mounts and
   direct downloads.
-Uthernet CS8900A and LANceGS | Software IPv4 on a local /24. FTP GET/PUT, wget
-  over HTTP/FTP, direct NFSv3 and SMB2 downloads and read-only mounts. Use
-  static IPv4.
+Uthernet CS8900A and LANceGS | Software IPv4 with routing. FTP GET/PUT, wget
+  over HTTP/FTP, direct NFSv3 and SMB2 downloads and read-only mounts.
 No card | Network modules remain unloaded. Local disk and console services
   remain available.
 
@@ -1250,7 +1262,7 @@ existing A_PROC binary or automatically widen C pointers.
 LANGUAGES AND DEVELOPMENT TOOLS
 ==============================================================================
 
-Toolchain / C and PCC / Fortran / Pascal / Assembler / Linker
+Toolchain / C and PCC / C89 / Fortran / Pascal / Assembler / Linker
 
 Native compilers
 ------------------------------------------------------------------------------
@@ -1266,7 +1278,7 @@ C dialects and output models
 /bin/cc and /bin/pcc are hard links. Ordinary cc invokes the K&R
 driver directly. The -kr switch is explicit. The -ansi switch selects
 PCC ANSI TRANSLATION-C89 under /lib/cca. -std=kr and -std=c89
-are alternate spellings. ANSI defines PCC_ANSI and searches
+are alternate spellings. ANSI defines __PCC_ANSI__ and searches
 /usr/include/ansi before /usr/include. It remains a C89 subset.
 Use separate -c invocations to mix translation units. Declare the same
 parameter widths in both units. Use -E for preprocessed text and -S
@@ -1471,6 +1483,49 @@ main()
 
 Run cc -o twice twice.c, then ./twice. The expected output is 42. Use -E to
 inspect preprocessed source, -S for assembly or -c for a relocatable object.
+
+C89 and ANSI C
+------------------------------------------------------------------------------
+
+Use c89 --ansi for typed function definitions and prototypes. The
+c89 driver selects ANSI mode by default, so --ansi is optional.
+The equivalent compiler commands are cc -ansi, cc -std=c89 and
+cc -std=c90. Plain cc and pcc continue to select K&R C.
+
+Save the following program as t.c. The prototype declares the argument
+and result types before the function is called. In this dialect,
+main(void) explicitly declares a function with no arguments.
+
+int add(int, int);
+
+int add(int x, int y)
+{
+    return x + y;
+}
+
+int main(void)
+{
+    if (add(20, 22) == 42)
+        puts("OK");
+    return 0;
+}
+
+c89 --ansi -o t t.c
+./t
+
+The expected output is OK. The ANSI preprocessor defines
+__PCC_ANSI__ and searches /usr/include/ansi before /usr/include
+for angle-bracket includes. This provides the target's limits.h,
+stddef.h and stdarg.h. Compile each translation unit separately
+with -c. Both dialects share the calling convention and object format.
+Match argument widths and return types across translation units.
+
+The compiler implements a subset of C89. Integers and pointers occupy
+16 bits, longs 32 bits and doubles 64 bits. Variadic arguments are
+limited to one machine word each. Complex declarators, aggregate
+initializers, macro rescanning and some conversions have restrictions.
+The preprocessor has a 512-byte logical line buffer. Selecting ANSI mode
+does not change the memory model or supply a complete hosted C library.
 
 Compiler passes
 ------------------------------------------------------------------------------
@@ -2381,3 +2436,127 @@ direct, single and double indirect addresses. V7 handles partial sectors,
 new branches and free list refills. The root superblock is saved in AUX
 during a RAM transaction and restored before returning to the caller.
 Use wget -O /dev/null to measure HTTP without file storage.
+
+OBJECT FORMAT
+==============================================================================
+
+Executable format
+------------------------------------------------------------------------------
+
+The 65C02 a.out header contains eight little-endian 16-bit words. In order,
+they hold the octal magic 0407, code size, data size, BSS size, symbol table
+size, entry point, relocation field and flags. The format is specific to the
+265BSD ABI.
+
+Flag | Loader action
+A_PROC | Create a BRK process context
+A_RELOC | Apply relocations before execution
+A_CALL | Call the command through the kernel service table
+A_CALL + A_BANKED | Install a resident runtime and load code into RAMWorks
+A_NET or A_SHELL | Select network or shell services
+A_VM | Load the runtime for the older c4 compiler
+
+A banked executable reserves $8000-$8FFF for the runtime, shared variables and
+entry points. The active code module occupies up to 12 KiB at $9000-$BFFF.
+Some passes reserve part of that window for buffers. The executable on disk
+can be much larger than the active module.
+
+CONSOLE MANUAL
+==============================================================================
+
+Log in at the console, then use id, pwd, ls -la, df -h and
+mount to check the session. Use man followed by a command name to
+read its manual. File names on V7 are limited to fourteen characters per
+component. Use ./program to run a binary in the current directory.
+
+See accounts, editors, storage,
+networking and programming tools.
+
+SHELL AND CONSOLE
+==============================================================================
+
+Interactive shells refresh three shell variables at line entry and submission.
+The default environment exports COLUMNS, LINES and TERM. BRK 54 with argument
+0 returns columns and rows at $9F80 and $9F81. Argument 1 takes a zero-based
+row and column in the same bytes and rejects off-screen coordinates. The libc
+wrapper accepts descriptors 0 through 2 for the shared console and reports
+zero pixel dimensions. There is no SIGWINCH.
+
+The interactive shells share line editing and history. Ctrl-P and Ctrl-N
+recall commands, Ctrl-A and Ctrl-E move to the ends of the line, and Tab
+completes names. Ctrl-K and Ctrl-O delete to the end of the line. At the end
+of a line, Ctrl-K retains the Apple keyboard's up-arrow function.
+
+Ctrl-D on an empty line leaves the current shell. A nested shell returns to
+its caller. Leaving the main shell ends the console session and triggers a
+restart by init.
+
+Native curses
+------------------------------------------------------------------------------
+
+The library provides immediate-mode output on one screen. There is no window
+tree, terminfo database, color API or deferred refresh. getch reads the
+console. refresh and endwin require no screen-buffer copy. Link with cc -c
+demo.c followed by cc -o demo demo.o -lcurses. The same routines are available
+through libc for single-source builds.
+
+#include <sys/ioctl.h>
+#include <curses.h>
+struct winsize ws;
+
+main()
+{
+    if (ioctl(1, TIOCGWINSZ, &ws) == ERR)
+        return 1;
+    initscr();
+    move(LINES / 2, COLS / 2 - 3);
+    addstr("265BSD");
+    refresh();
+    getch();
+    endwin();
+    return 0;
+}
+
+The tests in tests/console-current.py compile and execute a native program.
+tests/devices-current.py drives simulated slot ROMs, registers and socket
+rings. These tests do not verify electrical timing, analog video output,
+firmware variants or a physical network connection.
+
+COMMAND SEARCH AND GAMES
+==============================================================================
+
+Both shells start with PATH=/bin:/usr/bin:/usr/local/bin. Use Tab to
+complete a command. Optional programs live in /usr/local/bin. Data files
+for the games are under /usr/games. Press Escape to leave a game.
+
+echo $PATH
+ls /usr/local/bin
+arithmetic + 12
+quiz state capital
+man backgammon
+
+The process loader, the foreground loader and the pipe classifier
+share findCommand in kernel-src/hw.s. A slash bypasses PATH. The final
+variable slot holds PATH outside the scheduler scratch area. The value
+can contain up to 42 characters. After the listed directories, a bare
+name still falls back to the current directory for native build scripts.
+Use explicit paths in untrusted working directories. A new console
+shell gets the default PATH on respawn.
+
+Games are cross-built as individual 65C02 a.out commands. They need no
+host process at run time. The V7 reference files are in contrib/v7/games.
+The active ports and console adapter are in x80/games.
+
+- fish retains the V7 card logic and corrects the order of the mark arguments.
+- backgammon uses compact move records and examines up to 128 candidates.
+  It retains the V7 human move interface including voluntary passes.
+- arithmetic retains operand weighting. Enter q for counts. Timed scores
+  and floating point averages are omitted.
+- fortune uses integer reservoir sampling. hangman uses a 3866-word
+  subset of the V7 dictionary and accepts a custom word list.
+- quiz keeps the V7 answer grammar, including optional text and alternatives.
+  The supplied tables reflect 1979. The original index entry pointing
+  outside the distribution to a private German file has been removed.
+- chess uses V7 center weights with a new one-ply 65C02 engine. The
+  PDP-11 search routines, book, saved games and draw rules are absent.
+- lantern is an original exploration game. V7 wump is not included.

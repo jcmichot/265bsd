@@ -235,3 +235,28 @@ if os.getenv("BSD65_CAPS") ~= "1" then
         end)
     end
 end
+
+-- The accelerator owns the bus but the motherboard receives slot IRQs.
+-- Mirror the level, leaving masking, vector fetch and RTI to the W65C02.
+local accelerator = manager.machine.devices[":sl2:twarp:tw65c02"]
+if accelerator and emu.app_version() == "0.289" then
+    local function irq(device)
+        local id = device.items["0/m_irq_state"]
+        return id and emu.item(id)
+    end
+    local source = irq(manager.machine.devices[":maincpu"])
+    local target = irq(accelerator)
+    if source and target and source.size == 1 and target.size == 1 then
+        print("BSD65 Lua - TransWarp IRQ bridge")
+        local function forward()
+            while not bsd65_stop_irq do
+                local level = source:read(0)
+                target:write(0, level)
+                emu.wait(level == 0 and 0.00025 or 0.00001)
+            end
+        end
+        coroutine.wrap(forward)()
+    else
+        print("BSD65 Lua - TransWarp IRQ state unavailable")
+    end
+end

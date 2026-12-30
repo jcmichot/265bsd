@@ -307,6 +307,15 @@ static void listAlias(void){
 extern u16 stdinNode,fifoOut;
 #pragma code-name ("SH")
 #pragma code-name ("DIAG")
+static u8 expandArgument(char *s, char *out, u8 context)
+{
+    u8 result;
+    argumentContext = context;
+    result = expand(s, out);
+    argumentContext = 0;
+    return result;
+}
+
 static u8 redirectInput(void){
     u16 ino;
     char *space=strchr(line,' ');
@@ -336,7 +345,7 @@ static u8 dispatch(u8 a,u8 b,u8 async) {
             else {op=n;strcpy(outname,value);}
             continue;
         }
-        if(!expand(shellWords[a++],value)) return 1;
+        if(!expandArgument(shellWords[a++],value,1)) return 1;
         if(!used&&!shFile)listAlias();
         eq=strchr(value,'=');
         if(!used&&eq && alpha(*value)) {
@@ -464,7 +473,7 @@ static u8 pipeArgs(Tree *t){
     if(!streamTask(shellWords[i]))return 0;
     while(i<t->right){
         if(typ[i]!=COMMAND||strchr(shellWords[i],'`')||strstr(shellWords[i],"$(")||
-           !expand(shellWords[i],value)||strlen(line)+strlen(value)>155||strchr(value,30))return 0;
+           !expandArgument(shellWords[i],value,2)||strlen(line)+strlen(value)>155||strchr(value,30))return 0;
         /* Les montages externes et printf ont un traitement spécifique
          * dans simple(). Conserver ce chemin pour les formats cités. */
         if(!strncmp(value,"/net",4)||!strncmp(value,"/pro",4)||

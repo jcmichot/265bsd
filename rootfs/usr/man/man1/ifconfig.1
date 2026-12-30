@@ -1,4 +1,7 @@
-IFCONFIG(1)    BSD65 0.22.3-alpa
+IFCONFIG(1)
 
-ifconfig [ip masque passerelle]
-Affiche ou definit ensemble les trois adresses IPv4.
+ifconfig [interface] [inet] [address[/prefix] | address [netmask] mask [gateway]]
+
+Show the active card, slot and IPv4 configuration. Root can assign an
+address. A bare address uses /24. All cards accept a subnet mask and gateway.
+Use dhcp -r to restore the settings from /etc/rc.conf.

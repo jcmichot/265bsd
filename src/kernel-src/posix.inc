@@ -147,10 +147,12 @@ static u8 posixCall(void){
         else if(f->type<=WRITER)mode=0010600;
         else node=f->node;
         break;
+    case 12: /* raw directory batch */
     case 2: /* readdir. The offset is measured in V7 directory entries. */
         if(!validPath()||!(node=fs->find(PATH))||!(fs->mode(node)&DIR))return ERROR;
         offset=*(u32*)DATA;
         if(offset&15)return ERROR;
+        if(ARG==12)return fs->read(node,offset,DATA,128);
         while(offset<fs->size(node)){
             if(fs->read(node,offset,DATA+4,16)!=16)return ERROR;
             offset+=16;

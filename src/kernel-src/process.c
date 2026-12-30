@@ -342,6 +342,15 @@ static u8 stream(Handle *f,u8 put) {
     if(!n)return 0;
     if(n>128)return ERROR;
     if(f->type==OUTPUT&&put) {
+        /* Match the fixed-address handler installed by tools/redirect.s. */
+        if(output) {
+            if(failed || fs->write(output,writepos,DATA,n)!=n){
+                failed=1;
+                return ERROR;
+            }
+            writepos+=n;
+            return n;
+        }
         for(i=0;i<n;i++)emit(DATA[i]);
         return n;
     }
@@ -618,14 +627,18 @@ static u8 dispatchCall(void) {
         return ERROR;
     case 5: /* open en lecture ou création avec troncature */
         if(!validPath())return ERROR;
-        if(ARG>2)return ERROR;
+        if(ARG>3)return ERROR;
         ino=fs->find(PATH);
+        if(ARG==3&&!ino)return ERROR;
         if(ARG==2&&ino)return ERROR;
         /* Resolve once. The existing inode is also used for permission
          * checks, so a denied read fails at open, before descriptor allocation. */
         if(ino){
             u16 mode=fs->mode(ino);
-            if(mode&DIR)return ERROR;
+            if (mode & DIR) {
+                if (ARG != 3) return ERROR;
+                ARG = 0; /* Directory descriptors are always read-only. */
+            } else if (ARG == 3) return ERROR;
             if(ino<=8192&&!accessLocal(ino,ARG?2:4))return ERROR;
             if((mode&0170000)==0010000)return extraCall(5);
         }
@@ -854,6 +867,7 @@ resident:
             if(RTC->started||RTC->active)sampleClock();
             if(taskAlarm[pid]&&expired(pid)){
                 signalTask(pid,14);
+                progress=1; /* A terminating signal also advances the scheduler. */
                 if(SELF.state!=READY)continue;
             }
             if(SELF.pending && RESUME) {

@@ -33,6 +33,14 @@ signed char aflg, dflg, lflg, sflg, tflg, uflg, iflg, fflg, gflg, cflg;
 int	rflg	= 1;
 
 static struct lbuf pool[NFILES], *flist[NFILES];
+#ifdef ARG_INODES
+/* The result pool is unused during expansion. Each output index is
+ * strictly below the current input index, even after option parsing. */
+void argument_inode(unsigned index, u16 inode)
+{
+    if (index < NFILES) pool[index].lnum = inode <= 8192 ? inode : 0;
+}
+#endif
 static struct lbuf **firstp=flist, **lastp=flist;
 static int flags;
 static signed char statreq,Fflg,Cflg;
@@ -122,7 +130,11 @@ static struct lbuf *gstat(char *file,int argfl,u16 ino) {
         status=1;return 0;
     }
     rep=&pool[lastp-flist];
+#ifdef ARG_INODES
+    if(argfl && !ino)ino=vol->find(file);
+#else
     if(argfl)ino=vol->find(file);
+#endif
     rep->lnum=ino; rep->ltype='-';rep->lflags=0;
     if(argfl||statreq){
         if(ino>=32768u){
@@ -228,6 +240,10 @@ static void columns(struct lbuf **base) {
 }
 int program(int argc,char **argv){
     int i;
+#ifdef ARG_INODES
+    char **base = argv;
+    int original_count = argc;
+#endif
     struct lbuf *ep,**epp,**slastp;
     Cflg=!*os->destination&&!*os->capture;
     --argc;
@@ -300,7 +316,20 @@ int program(int argc,char **argv){
     if(argc==0){argc=1;argv[1]=".";}
     for(i=0;i<argc;i++){
         if(cancelled())return status;
+#ifdef ARG_INODES
+        ++argv;
+#endif
+#ifdef ARG_INODES
+        {
+            unsigned index = argv - base;
+            u16 hint = index < original_count && index < NFILES ? pool[index].lnum : 0;
+            /* A mount may hide a directory entry on the root volume. */
+            if (hint && (vol->mode(hint) & DIR)) hint = 0;
+            ep = gstat(*argv, 1, hint);
+        }
+#else
         ep=gstat(*++argv,1,0);
+#endif
         if(!ep)continue;
         ep->ln.namep=*argv;
         ep->lflags|=ISARG;

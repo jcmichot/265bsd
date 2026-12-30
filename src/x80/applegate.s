@@ -852,15 +852,26 @@ lastKey: .byte 0
 videoSwap:
         sta $c003
         sta $c005
-        ldx #0
-:       .repeat 4, page
-        lda $0400+page*$100,x
-        ldy $bc00+page*$100,x
-        sta $bc00+page*$100,x
-        tya
-        sta $0400+page*$100,x
-        .endrepeat
-        inx
+        ; Swap four pages using the zero-page scratch shared with exchange.
+        stz $70
+        stz $72
+        lda #4
+        sta $71
+        lda #$bc
+        sta $73
+        ldy #0
+:       lda ($70),y
+        tax
+        lda ($72),y
+        sta ($70),y
+        txa
+        sta ($72),y
+        iny
+        bne :-
+        inc $73
+        inc $71
+        lda $71
+        cmp #8
         bne :-
         sta $c004
         sta $c002
@@ -947,6 +958,25 @@ help:   .byte "265BSD APPLESOFT",13,"COPY AND TRAP FROM ROM",13
 .import _fileCommand
 .export _guestPage
 fileService:
+        ; Directory lookup can invoke the RAMWorks tmpfs driver.
+        ; Its STX $C073 at $100E must fetch the next opcode from MAIN.
+        ; Handle both cases of CAT/CATALOG and paginated replies.
+        lda _action
+        cmp #4
+        beq directory
+        lda _request
+        and #$df
+        cmp #'C'
+        bne auxPath
+directory:
+        jsr videoSwap
+        jsr exchange
+        jsr _fileCommand
+        sei
+        jsr mirror
+        jsr exchange
+        jmp videoSwap
+auxPath:
         jsr mirror
         sta $c003
         ldx #$bc
@@ -974,12 +1004,10 @@ transfer:
         stz $70
         sta $72
         ldy #0
-; Four bytes per branch, including display backup and command replies.
-:       .repeat 4
-        lda ($70),y
+; Keep the gate below the fixed $B7FA entry.
+:       lda ($70),y
         sta ($70),y
         iny
-        .endrepeat
         bne :-
         inc $71
         lda $71

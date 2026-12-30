@@ -17,9 +17,12 @@ static char rs_name[256];
 
 static void wr(u16 a,u8 value)
 {
+    /* Indexed stores on a 65C02 perform a dummy read. */
+    rs_io[4]=1;
     rs_io[5]=a>>8;
     rs_io[6]=a;
     rs_io[7]=value;
+    rs_io[4]=3;
 }
 static u16 word(u16 a)
 {
@@ -299,6 +302,7 @@ int program(int argc,char **argv)
     mon=os->monitor;
     if(!*mon->slot) goto offline;
     rs_io=(volatile u8*)(0xc080+16u*(*mon->slot));
+    rs_io[4]=3;
     if((rs_io[4]&3)!=3 || R(26)!=85 || R(27)!=85) goto offline;
     if(base){
         if(vol->find(scratch)) return 1;

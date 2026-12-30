@@ -42,7 +42,7 @@ nextpass:
     if(!executable(ino,&h)||!(h.flags&A_CALL))goto bad;
     /* Le module de pile logicielle reste sur disque avec un W5100. */
     if((h.flags&A_NET)&&csSlot){
-        ino=fs->find("/bin/ping");
+        ino=fs->find("/lib/csrt");
         if(!ino||!executable(ino,&h)||h.flags!=68)goto bad;
     }
     if(h.flags==68&&!csSlot)goto bad;

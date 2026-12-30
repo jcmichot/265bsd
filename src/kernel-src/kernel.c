@@ -383,6 +383,7 @@ int main(void){
         }
         if(!overlay(3)){text("EDITOR I/O ERROR");break;}
         text(bash.mode?"bash$ ":CURRENT.uid?"$ ":"# "); input();
+        if (!line[0]) continue; /* Keep readline resident on an empty line. */
         failed=0;
         if(!bash.mode&&eq("exit")){
             if(groupPresent()){text("Jobs active\n");continue;}

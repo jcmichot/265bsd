@@ -252,7 +252,7 @@ static void visual(void) {
         }
         switch(c) {
         case 'h':case 8: if(cur>bol(cur))cur--;break;
-        case 'l':case 21: if(cur<endline(cur))cur++;break;
+        case 'l':case ' ':case 21: if(cur<endline(cur))cur++;break;
         case 'j':case 10:vertical(0);break;
         case 'k':case 11:vertical(1);break;
         case '0':cur=bol(cur);break;

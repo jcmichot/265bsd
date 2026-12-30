@@ -1,19 +1,32 @@
-/* Les noms sont transmis au noyau par la fenêtre PATH. */
+/* Each path operation uses the kernel PATH window. Validate lengths before
+ * the first change so an oversized argument cannot truncate the list. */
 #include "io.h"
 extern u8 pathop(void);
-int entry(void) {
-    if(!*args||strlen(args)>47)error("BAD NAME");
-    strcpy(PATH,args);
 #ifdef CMD_mkdir
-    FD=1;
+#define PROGRAM_NAME "mkdir"
+#define OPERATION 1
 #elif defined(CMD_rmdir)
-    FD=2;
+#define PROGRAM_NAME "rmdir"
+#define OPERATION 2
 #else
-    FD=0;
+#define PROGRAM_NAME "rm"
+#define OPERATION 0
 #endif
-    if(pathop())error("READ ONLY");
+#include "argv.h"
+
+static int program(int argc, char **argv)
+{
+    int i;
+    if (argc < 2) error("BAD NAME");
+    for (i = 1; i < argc; ++i)
+        if (!*argv[i] || strlen(argv[i]) > 47) error("BAD NAME");
+    for (i = 1; i < argc; ++i) {
+        strcpy(PATH, argv[i]);
+        FD = OPERATION;
+        if (pathop()) error("READ ONLY");
+    }
 #ifdef CMD_rm
-    puts65("REMOVED");flush();
+    puts65("REMOVED");
 #endif
     return 0;
 }

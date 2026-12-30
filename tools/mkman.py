@@ -3,10 +3,10 @@ from pathlib import Path
 import html, re, textwrap, unicodedata
 from collections import defaultdict
 from aout import DEMOS
-doc=Path("manual.md").read_text()
+doc=Path("docs/TECH.md").read_text().split("## Console manual", 1)[1]
 pages=defaultdict(list)
 commands=({p.name for p in Path("out/bin").iterdir()}-{"prodos"})|set(DEMOS)|{"man","less"}
-for line in (doc.split("### Diagnostics")[0]+doc[doc.index("## Fichiers et parcours"):]).splitlines():
+for line in doc.splitlines():
     if not line.startswith("| `"): continue
     call,desc=line.strip("|").split("|",1)
     names=set()

@@ -12,6 +12,31 @@ the root volume. For floppy access, see [Disk II](TECH.md#disk-ii).
 
 ## MAME
 
+### Getting the ROMs
+
+Run [getrom.sh](../tools/mame/getrom.sh) from the project directory.
+It requires unzip and either FreeBSD's fetch or curl. Only download
+firmware you are entitled to use.
+
+    export ROMDIR="$HOME/roms"
+    sh tools/mame/getrom.sh
+
+The script retrieves enhanced Apple IIe system, keyboard and character
+ROMs, TimeMaster, Disk II, TransWarp, Votrax and AppleMouse firmware from
+the Asimov mirror and Internet Archive. It preserves existing files and
+selects the D4/D7-swapped Disk II P5 dump. If a mirror fails, check the
+reported file and run the script again.
+
+Supply the BOOTi firmware separately as "$ROMDIR/a2booti.zip".
+The supplied boot/START.PO is the boot disk. Verify the ROM set before
+starting the emulator.
+
+    for rom in apple2ee a2booti a2twarp a2tmstho votrsc01a; do
+        mame -rompath "$ROMDIR" -verifyroms "$rom" || break
+    done
+
+### Starting the emulator
+
 Extract the archive into a fresh directory. On first use the launcher
 copies the supplied disk to work.po. Set MAME to the executable and ROMDIR to the directory containing the ROMs.
 The launcher uses the apple2ee machine. BOOTi reads boot/START.PO and the
@@ -54,3 +79,28 @@ cd /tmp
 cc -o wide /usr/src/pcc/wide.c
 ./wide
 ```
+
+### TransWarp interrupts
+
+With the accelerator in slot 2, the Lua bridge forwards the motherboard
+IRQ level to the accelerator on the supported MAME build. The processor
+handles masking and interrupt entry. Check for "BSD65 Lua - TransWarp IRQ
+bridge" on the host and "VIA T1 IRQ: verified" at guest boot. Keep the
+Mockingboard enabled for the default timer. RTC polling alone does not
+provide alarms.
+
+## MII_EMU
+
+[Michel Pollet's MII emulator](https://github.com/buserror/mii_emu)
+supports 265BSD. Attach a writable copy of the supplied .po image as
+the first SmartPort disk and cold boot the enhanced Apple IIe.
+
+With expanded memory, check the RAM filesystem with df /tmp. Launch
+applesoft and enter the following commands at the BASIC prompt.
+
+    PREFIX /usr/local/applesoft
+    CAT
+    CATALOG
+
+Both listings should show the same directory. To test each command on
+first use, cold boot again and reverse the order. See [Applesoft](APPLESOFT.md).

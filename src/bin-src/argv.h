@@ -1,3 +1,14 @@
+#ifdef LONG_ARGS
+#include "longargs.h"
+static int program(int argc, char **argv);
+int entry(void) {
+    int rc;
+    if (!unpack(PROGRAM_NAME, args)) error("argument list too long");
+    rc = program(arg_count, words);
+    flush();
+    return rc;
+}
+#else
 /* Adaptateur pour les programmes qui préfèrent main(argc, argv).
  * Le shell a déjà aplati les arguments. Les espaces séparent les mots.
  * Le nom est fourni par l'exécutable pour cette première ABI. */
@@ -25,3 +36,4 @@ int entry(void) {
     flush();
     return rc;
 }
+#endif

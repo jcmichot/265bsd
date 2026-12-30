@@ -1,0 +1,12 @@
+ROUTE(1)
+
+route [show]
+route get address
+route add default gateway
+route add network/prefix gateway
+route delete network/prefix
+
+Root can add, replace or delete IPv4 routes. A bare destination is a host
+route. Use a gateway on the local link. The default is live until DHCP or
+ifconfig replaces it. The software next-hop table in /etc/routes holds
+eight entries. Hardware TCP and UDP use the W5100 default gateway.

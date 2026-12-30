@@ -1,6 +1,7 @@
 /* V7 getty role on the selected Apple console. The monitor supplies a
  * writable line buffer at boot and loads the login overlay on return. */
 #include "lib.h"
+#define GETTY_WAIT
 #include "console_auth.h"
 int program(int argc,char **argv)
 {

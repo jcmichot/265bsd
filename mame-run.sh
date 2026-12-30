@@ -3,7 +3,7 @@
 set -eu
 cd "$(dirname "$0")"
 if [ ! -e work.po ]; then
-    (set -C; cat 265bsd-02743.po >work.po)
+    (set -C; cat 265bsd-02749.po >work.po)
 fi
 if [ ! -w work.po ]; then
     echo "work.po non inscriptible" >&2

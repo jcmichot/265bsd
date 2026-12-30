@@ -17,7 +17,8 @@ from installbin import binaries
 def compile_command(src,dest,extra=()):
     # Extract the common library *before* replacing the bootstrap NFS
     # program. Never consume the previous release or the shipped disk.
-    disk = (ROOT / 'rebuilt.po').read_bytes()
+    base = '265bsd-02739.po' if '-DMOUNT_DIAGNOSTICS' in extra else 'rebuilt.po'
+    disk = (ROOT / base).read_bytes()
     common = dict(binaries(disk))['nfs'][16+0x2800:]
     if hashlib.sha256(common).hexdigest() != '3273f068021a057c6202964bf2d767b6fbbba65e7136901729afd8a3f30bbe30':
         raise ValueError('Unexpected NETLIB layout, check the X80 ABI')

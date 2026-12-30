@@ -10,6 +10,7 @@ when editing configuration files. Each editor uses the full screen.
 | Nano | `nano /note` | Ctrl-O then Enter | Ctrl-X |
 
 In vi, press i to insert text and Escape to return to command mode.
+In vi and vi0, Space moves one character right in command mode. In insert mode it inserts a space.
 Use `:wq` to save and exit or `:q!` to discard edits. Search with / followed
 by text and Enter. Use n to repeat a search. In MicroEMACS release Ctrl-X
 before pressing the next key. In Nano check the proposed filename before

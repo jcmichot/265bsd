@@ -9,6 +9,23 @@ static u8 read_field(char *s,u8 capacity,u8 echo)
         /* Apple80 uses the shell cursor. plot leaves the logical position
          * unchanged. Serial terminals handle their own cursor. */
         if(cursor)os->plot(0xdf);
+#ifdef GETTY_WAIT
+        /* Only leave an empty local login prompt. Never save credentials. */
+        if(cursor&&!n&&REG(0x68da)){
+            REG(0x311)=1;
+            while(!(REG(0xc000)&128)){
+                if((int)(*(volatile u16*)0x3e7-*(volatile u16*)0x68db)>=0){
+                    REG(0x311)=0;
+                    os->consoleLine[0]=0;
+                    os->arguments=os->consoleLine;
+                    os->command="/lib/d";
+                    os->monitor->m->refresh=7;
+                    return 0;
+                }
+            }
+            REG(0x311)=0;
+        }
+#endif
         c=os->getkey();
         if(cursor)os->plot(0xa0);
         if(c==13 || c==10)break;

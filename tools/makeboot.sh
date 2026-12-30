@@ -3,4 +3,4 @@
 set -eu
 cd "$(dirname "$0")/.."
 sh tools/logo/src/assemble.sh
-python3 tools/logo/install.py 265bsd-02743.po --launcher boot/START.PO
+python3 tools/logo/install.py 265bsd-02744.po --launcher boot/START.PO

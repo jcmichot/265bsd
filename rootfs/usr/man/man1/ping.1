@@ -1,4 +1,15 @@
-PING(1)    BSD65 0.22.3-alpa
+PING(1)
 
-ping adresse_IP
-Teste la connectivite ICMP du pilote CS8900A. Exemple : ping 192.168.65.1
+ping [-c count] [-i wait | -f] host
+
+Send five 56-byte ICMP echo requests one second apart by default.
+-c selects 1 to 255 requests. Ctrl-C interrupts the loop.
+-i accepts a positive number of seconds, including fractions. Only root
+can specify less than one second. Delays round up to a clock tick.
+-f requires root and cannot be combined with -i. Send on each reply or
+after a nominal 10 ms, whichever comes first. Report only the summary.
+Actual speed depends on the processor, IRQ clock and Ethernet interface.
+Use rapid probes only on an isolated test network.
+
+Replies received within one tick are marked with a less-than sign.
+On the W5100, socket 0 must be free.

@@ -8,12 +8,23 @@ python3 tmp3/build.py
 python3 tmp4/build.py
 python3 tmp5/build.py
 sha256sum -c tmp5/SHA256.txt
-python3 tools/release43.py rebuilt.po
+python3 tools/release44.py rebuilt.po
 python3 tools/fsck.py rebuilt.po
-python3 tests/release-check.py rebuilt.po 0.27.43
-python3 tests/release43/profile.py rebuilt.po
-python3 tests/release43/content.py rebuilt.po
-if [ -f 265bsd-02743.po ]; then
-    cmp rebuilt.po 265bsd-02743.po
-    echo 'PASS 0.27.43 identical image'
-fi
+python3 tests/release-check.py rebuilt.po 0.27.47
+python3 tests/release44/profile.py rebuilt.po
+python3 tests/release44/content.py rebuilt.po
+python3 tools/reference48.py network
+python3 lazy/build.py --smb-ctrl
+mv demand.po 265bsd-x80-net.po
+python3 lazy/build.py --multijob
+python3 tools/reference48.py final
+python3 tools/fsck.py rebuilt.po
+python3 tests/release-check.py rebuilt.po 0.27.48
+mv rebuilt.po 265bsd-02748.po
+python3 lazy/check.py
+python3 lazy/bgfix.py
+python3 lazy/netcd.py bg.po netcd.po
+python3 tools/reference49.py
+python3 tools/fsck.py rebuilt.po
+python3 tests/release-check.py rebuilt.po 0.27.49
+cmp rebuilt.po 265bsd-02749.po

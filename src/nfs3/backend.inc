@@ -80,10 +80,19 @@ static u16 n3Get(void) {
     }
     return n3Word(p + 2);
 }
+#ifdef MOUNT_DIAGNOSTICS
+/* Retain the last operation even after the socket has been closed. */
+static u16 mountPort, mountStatus;
+static const char *mountIssue;
+#endif
 static u8 n3RPC(u16 port, u16 cap) {
     u16 count, t = POLLS, n;
     if (n3Error)
         return 0;
+#ifdef MOUNT_DIAGNOSTICS
+    mountPort = port;
+    mountIssue = "send failed";
+#endif
     ++n3Xid;
     N3_TX[2] = n3Xid >> 8;
     N3_TX[3] = n3Xid;
@@ -93,12 +102,18 @@ static u8 n3RPC(u16 port, u16 cap) {
     }
     if (!sendbuf(CTRL, N3_TX, n3Length))
         return 0;
+#ifdef MOUNT_DIAGNOSTICS
+    mountIssue = "timeout";
+#endif
     /* UDP delivers the header and payload atomically. Read them together. */
     while (--t && !stable(CTRL + 38)) {
     }
     if (!t)
         return 0;
     count = recvbuf(CTRL, PACKET, cap);
+#ifdef MOUNT_DIAGNOSTICS
+    mountIssue = "invalid RPC reply";
+#endif
     if (count < 36 || count - 8 != n3Word(PACKET + 6) || memcmp(PACKET, n3Host, 4) ||
         n3Word(PACKET + 4) != port || memcmp(PACKET + 8, N3_TX, 4))
         return 0;
@@ -111,7 +126,22 @@ static u8 n3RPC(u16 port, u16 cap) {
     if (n > 400)
         return 0;
     n3Take((n + 3) & ~3u);
+#ifdef MOUNT_DIAGNOSTICS
+    mountStatus = n3Get();
+    if (mountStatus || n3Error) {
+        mountIssue = "RPC failure";
+        return 0;
+    }
+    mountStatus = n3Get();
+    if (n3Error)
+        return 0;
+    mountIssue = mountStatus == 13 ? "access denied" :
+                 mountStatus == 2 ? "not found" :
+                 mountStatus ? "server error" : "index or reply error";
+    return !mountStatus;
+#else
     return !n3Get() && !n3Get() && !n3Error;
+#endif
 }
 static u8 n3Handle(u8 *out) {
     u16 n = n3Get();

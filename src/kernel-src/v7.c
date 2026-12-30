@@ -148,7 +148,8 @@ u8 inode(u16 ino,u8 *node,u8 put) {
     if(!ptr)return 0;
     if(!put){memcpy(node,ptr,64);return 1;}
     if(MODE(node)&DIR)invalidateNames();
-    stamp(node);
+    /* Operation 2 writes an explicit timestamp supplied by the caller. */
+    if(put!=2)stamp(node);
     memcpy(ptr,node,64);
     return joinSector || syncblk();
 }

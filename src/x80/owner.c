@@ -31,8 +31,15 @@ int program(int argc,char **argv)
     putchar(10);
     return 0;
 #else
+#ifdef LONG_ARGS
+    int index;
+    if(argc<3){puts80("expected number and path");return 1;}
+    for(index=2;index<argc;index++){
+        ino=vol->find(argv[index]);
+#else
     if(argc!=3){puts80("expected number and path");return 1;}
     ino=vol->find(argv[2]);
+#endif
     if(!ino||ino>8192||!os->getinode(ino,(u8*)node,0))goto error;
 #ifdef CMD_chmod
     if(me->uid && me->uid!=node[2])goto error;
@@ -47,7 +54,13 @@ int program(int argc,char **argv)
 #endif
     node[0]&=~06000;
 #endif
+#ifdef LONG_ARGS
+        if(!os->getinode(ino,(u8*)node,1))goto error;
+    }
+    return 0;
+#else
     if(os->getinode(ino,(u8*)node,1))return 0;
+#endif
 error:
     puts80("invalid argument or permission denied");
     return 1;

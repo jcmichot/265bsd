@@ -1,0 +1,10 @@
+RSYNC(1)    2.65BSD 0.27.40
+Anonymous protocol 29 pull on a trusted network, all Ethernet cards, plain TCP.
+rsync --list-only 192.0.2.1::pub/
+rsync -vv --whole-file 192.0.2.1::pub/file /file
+rsync -v --verify-disk -rtp 192.0.2.1::pub/ /mirror
+Use IP:port:module/ for a custom port. -vv or --progress reports every
+16 KiB. MD4 is checked during reception. --verify-disk adds a V7 reread.
+-rtp copies whole changed files by size and mtime and preserves rwx and
+mtime. No deletion. Use a dedicated V7 directory and names up to 14 bytes.
+Requires write access to /.rs65-list for recursive mode.

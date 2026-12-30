@@ -16,13 +16,13 @@ The system also includes native compilers for C89, Pascal and Fortran 77, the Ap
 
 ## Download image
 
-[**Download 265bsd-02743.po**](https://raw.githubusercontent.com/jcmichot/265bsd/HEAD/265bsd-02743.po) (32 MiB) — bootable disk image for the Apple //e Enhanced, Apple2js and MAME.
+[**Download 265bsd-02749.po**](https://raw.githubusercontent.com/jcmichot/265bsd/HEAD/265bsd-02749.po) (32 MiB) — bootable disk image for the Apple //e Enhanced, Apple2js and MAME.
 
 Keep the original image as a backup and boot from a writable copy.
 
 - **Apple //e Enhanced** — use a compatible hard disk controller such as BOOTi and select the image as the boot disk.
 - **[Apple2js](https://www.scullinsteel.com/apple//e)** — load the image as the first SmartPort hard disk and reset the emulator.
-- **MAME** — place `265bsd-02743.po` next to `mame-run.sh` in the [project directory](https://github.com/jcmichot/265bsd). The script creates `work.po` on first launch. See [EMULATORS.md](docs/EMULATORS.md) for details.
+- **MAME** — place `265bsd-02749.po` next to `mame-run.sh` in the [project directory](https://github.com/jcmichot/265bsd). The script creates `work.po` on first launch. See [EMULATORS.md](docs/EMULATORS.md) for details.
 
 ## Processes and scheduling
 
@@ -45,10 +45,9 @@ Boot always uses the built-in 80-column display. Run `cards` to check the ROM pr
 
 Both interactive shells set `COLUMNS`, `LINES` and `TERM`. The editor, system monitor, column listing and pager use the active size. Native C programs can use `ioctl(1, TIOCGWINSZ, &ws)` or the single-screen curses subset. See `man curses`.
 
-## File transfers on the W5100
+## Network configuration and file transfers
 
-Use an isolated network with trusted servers. Configure the card with
-`dhcp` or `ifconfig`. Use existing local directories as mount points.
+Use an isolated network with trusted servers. DHCP runs at boot by default. See [Networking](docs/NET.md) for per-card overrides, `route`, `arp`, `ping`, `traceroute` and `netstat`. Use existing local directories as mount points.
 
 ```sh
 dhcp
@@ -66,8 +65,8 @@ umount /smb
 rsync --list-only 192.0.2.12::pub/
 ```
 
-The mount indexes names and sizes, then reads contents on demand.
-Remount after server changes. SMB requires unsigned guest or anonymous
+Mounting opens the share. Names, metadata and data are read on demand.
+Use ls -la on one remote directory at a time. SMB requires unsigned guest or anonymous
 access. NFSv3 uses UDP and AUTH_SYS. The separate `rsync` client pulls
 files over plain TCP from anonymous protocol 29 modules.
 See `man mount`, `man smb`, `man nfs` and `man rsync`.
@@ -223,47 +222,47 @@ The listing omits one legacy shell alias.
 
 ```console
 # ls -FCa /bin
-./            csudp*        join*         pccg16*       swap*
-../           cut*          kill*         pccpack*      sync*
-append*       date*         killall*      pccrec*       sysctl*
-applesoft*    dd*           ld*           pcctypes*     systat*
-ar*           df*           ld32*         pccw*         tac*
-as*           dhcp*         less*         pccx*         tail*
-awk*          dirname*      let*          ping*         tar*
-basename*     disk*         lex*          pix*          tcp*
-bash*         diskcheck*    listen*       primes*       tee*
-bash-1.14.7*  diskerr*      ln*           printenv*     telnet*
-              dmesg*        login*        printf*       telnetd*
-basic*        dns*          look*         ps*           test*
-benchmark*    dos33*        ls*           pwd*          ticks*
-bld*          du*           make*         pxp*          time*
-c4*           echo*         man*          random*       tmpboot*
-cache*        ed*           mem*          ranlib*       tmptest*
-cal*          ee*           mkdir*        reboot*       top*
-cards*        egrep*        mkfifo*       renice*       touch*
-cat*          env*          mkfile*       rev*          tr*
-cc*           expr*         more*         rm*           true*
-cc1*          f77*          mount*        rmdir*        tsort*
-cgen*         factor*       mv*           rsync*        tty*
-checkeq*      false*        nano*         save*         udp*
-chgrp*        fgrep*        netindex*     sed*          ue*
-chmod*        file*         netstat*      sed.ov        umount*
-chown*        find*         newfs*        selnfs*       uname*
-cksum*        free*         nfs*          selsmb*       uniq*
-clear*        fsck*         nfsmount*     sh*           uptime*
-clocktest*    ftp*          nice*         sha1*         vi*
-cmp*          ftpcli*       nl*           sha256*       vi0*
-comm*         ftpd*         nm*           size*         video*
-console*      getty*        nslookup*     sleep*        vmstat*
-cp*           grep*         od*           smb*          wc*
-cpp*          hd*           osplit*       smbmount*     wget*
-csdiag*       head*         passwd*       smbprobe*     write*
-csget*        help*         pc*           sort*         yacc*
-csindex*      hostname*     pcc*          split*        yes*
-csnfs*        id*           pcc1*         strings*
-csnfsmnt*     ifconfig*     pcc16*        strip*
-cssmb*        iostat*       pcc2*         su*
-cssmbmnt*     jobs*         pccframe*     sum*
+./             cssmbmnt*      jobs*          pccframe*      su*
+../            csudp*         join*          pccg16*        sum*
+append*        cut*           kill*          pccpack*       swap*
+applesoft*     date*          killall*       pccrec*        sync*
+ar*            dd*            ld*            pcctypes*      sysctl*
+arp*           df*            ld32*          pccw*          systat*
+as*            dhcp*          less*          pccx*          tac*
+awk*           dirname*       let*           ping*          tail*
+basename*      disk*          lex*           pix*           tar*
+bash*          diskcheck*     listen*        primes*        tcp*
+bash-1.14.7*   diskerr*       ln*            printenv*      tee*
+basic*         dmesg*         login*         printf*        telnet*
+benchmark*     dns*           look*          ps*            telnetd*
+bld*           dos33*         ls*            pwd*           test*
+c4*            du*            make*          pxp*           ticks*
+c89*           echo*          man*           random*        time*
+cache*         ed*            mem*           ranlib*        tmpboot*
+cal*           ee*            mkdir*         reboot*        tmptest*
+cards*         egrep*         mkfifo*        renice*        top*
+cat*           env*           mkfile*        rev*           touch*
+cc*            expr*          more*          rm*            tr*
+cc1*           f77*           mount*         rmdir*         traceroute*
+cgen*          factor*        mv*            route*         true*
+checkeq*       false*         nano*          rsync*         tsort*
+chgrp*         fgrep*         netindex*      save*          tty*
+chmod*         file*          netstat*       sed*           udp*
+chown*         find*          newfs*         sed.ov         ue*
+cksum*         free*          nfs*           selnfs*        umount*
+clear*         fsck*          nfsmount*      selsmb*        uname*
+clocktest*     ftp*           nice*          sh*            uniq*
+cmp*           ftpcli*        nl*            sha1*          uptime*
+comm*          ftpd*          nm*            sha256*        vi*
+console*       getty*         nslookup*      size*          vi0*
+cp*            grep*          od*            sleep*         video*
+cpp*           hd*            osplit*        smb*           vmstat*
+csdiag*        head*          passwd*        smbmount*      wc*
+csget*         help*          pc*            smbprobe*      wget*
+csindex*       hostname*      pcc*           sort*          write*
+csnfs*         id*            pcc1*          split*         xj*
+csnfsmnt*      ifconfig*      pcc16*         strings*       yacc*
+cssmb*         iostat*        pcc2*          strip*         yes*
 ```
 
 ## Games and local tools
@@ -278,3 +277,9 @@ arithmetic  br32        fish        hangman     mpcheck
 b2e         br32ov      fortune     lantern     mystery
 backgammon  chess       hack        mbtest      quiz
 ```
+
+## Networking with MII
+
+This [MII emulator](https://github.com/buserror/mii_emu) session shows a CS8900A Ethernet card in slot 3. DHCP configures `cs0`. The console shows the interface address, ARP entries, five replies from `www.free.fr` and the routing table.
+
+![MII console showing DHCP, ifconfig, arp, ping and route show on the Apple IIe](docs/mii_network.webp)

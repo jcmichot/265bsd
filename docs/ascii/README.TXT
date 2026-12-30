@@ -71,7 +71,7 @@ monitor, column listing and pager use the active size. Native C programs can
 use ioctl(1, TIOCGWINSZ, &ws) or the single-screen curses subset. See man
 curses.
 
-## File transfers on the W5100
+## File transfers
 
 Use an isolated network with trusted servers. Configure the card with
 dhcp or ifconfig. Use existing local directories as mount points.
@@ -269,3 +269,9 @@ arithmetic  b2e       backgammon  br32     br32ov
 chess       fish      fortune     hack     hangman
 lantern     mbtest    mpcheck     mystery  quiz
 ```
+
+## Networking with MII
+
+For a CS8900A card in slot 3, use ifconfig to check the address assigned
+by DHCP. Run arp, ping www.free.fr and route show to inspect the network.
+The illustrated example is in the project README.

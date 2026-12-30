@@ -34,7 +34,7 @@ The boot loader reads 45 sectors of kernel code and data into main RAM\. The ker
 
 The kernel writes boot records to `/var/log/messages`\. Each boot starts with a `***BOOT***` marker\. `dmesg` reads the file from disk\. A valid calendar clock is required for wall\-clock timestamps\.
 
-At startup, `/etc/rc` runs `mount -a`, initializes temporary storage with `/bin/tmpboot`, then applies the W5100 policy with `/bin/dhcp -r`\. The welcome message lives in `/etc/motd`\.
+At startup, `/etc/rc` runs `mount -a`, initializes temporary storage with `/bin/tmpboot`, then applies the network policy with `/bin/dhcp -r`\. The welcome message lives in `/etc/motd`\.
 
 ```sh
 cards
@@ -281,6 +281,29 @@ five auxiliary banks, verified preloads use $B200\-$BFFF of logical
 bank 3 and the existing PROC snapshot in bank 4\. On smaller systems
 the gate reads EXSYS and restores PROC from disk\. No MMU is required\.
 
+### X80 console jobs
+
+Press Ctrl-Z while a command runs to save its state. Up to four jobs
+can be held at once. Use `jobs`, `bg 1` or `fg %2`. Omitting the
+number selects the highest occupied slot. Return to the original
+directory and login identity before resuming. While X80 slots are
+occupied these console commands select X80 jobs. Otherwise the shell
+uses the native process table.
+
+The timer IRQ checks the interrupted PC in the classic and wide command
+regions. A stop may wait for a kernel operation or network read to finish.
+The console runs background jobs in rotation while the input line is
+empty. A pending key hands control back to the shell. Foreground programs
+and background programs share the console and hardware.
+
+The disk holds command memory, zero page workspace, hardware and software
+stacks, command arguments and descriptor records. Keep the fixed extents
+in `/lib/.gate` and `/lib/.ctx0` through `/lib/.ctx3` intact. They
+may contain private data after exit. A reboot discards the job table.
+Use ordinary file arguments. Shell output redirection inhibits stopping.
+Pipelines, interactive devices, shared network sockets and external
+overlays are outside the saved context.
+
 A native pipe pair shares a PGID\. fork inherits it and exec preserves
 it\. jobs prints PID, PPID, state, PGID and turns\. fg, bg and wait
 accept a live member PID\. kill \-TERM \-12 addresses group 12\. Native
@@ -336,16 +359,22 @@ With a working timer, `sleep` and `uptime` can operate without a calendar clock\
 
 #### Ethernet
 
-On a CS8900A or LANceGS, use `ifconfig IP` with a local address.
-The startup command `dhcp -r` returns silently when the W5100 configuration
-is missing or disabled. An explicit lease request requires a W5100.
+Set ifconfig_default in /etc/rc.conf for all cards. The matching
+ifconfig_ue0, ifconfig_cs0 or ifconfig_lg0 setting overrides the default.
+Use dhcp -r to reload the file and ifconfig to check the active address.
+All cards support DHCP, DNS, a subnet mask and a default gateway.
+The local login and command prompts service finite leases while idle.
+A periodic IRQ advances the clock. Network I/O runs outside the IRQ
+handler. Foreground operations and partially typed lines defer service.
+The resident deadline occupies $68DA through $68DC. The client name
+uses seven reserved clock bytes at $03D7. Static assignment disarms it.
 
 The network probe skips the boot controller and slots already claimed by other drivers\. It first looks for a W5100\. Only if that probe fails does it look for a CS8900A or LANceGS\.
 
 |Hardware                 |Network path                                                                                                                                                                        |
 |-------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 |Uthernet II, W5100       |Hardware TCP and UDP sockets. Commands include `ifconfig`, DHCP, DNS, Telnet and FTP. SMB2 and NFSv3 support read-only V7 mounts and direct downloads.|
-|Uthernet CS8900A and LANceGS|Software IPv4 on a local /24. FTP GET/PUT, wget over HTTP/FTP, direct NFSv3 and SMB2 downloads and read-only mounts. Use static IPv4.|
+|Uthernet CS8900A and LANceGS|Software IPv4 with routing. FTP GET/PUT, wget over HTTP/FTP, direct NFSv3 and SMB2 downloads and read-only mounts.|
 |No card             |Network modules remain unloaded. Local disk and console services remain available.                                                                                                  |
 
 ### Storage
@@ -434,22 +463,12 @@ The disk space reserved for each secondary slot holds 336 sectors.
 |140-171, 172-203|Protocol reader and saved foreground program|
 |208-335|One 64 KiB data window|
 
-A read outside the current window saves the caller's X80 area, loads
-the reader and opens a session on W5100 socket 0. The reader fetches
-up to 64 KiB from the aligned file offset and writes the data to disk.
-The kernel restores the caller before returning. A second window or
-another file replaces the cached data for that mount. Avoid concurrent
-network activity and changes on the server. Unmount and remount to
-refresh names, sizes and cached bytes. Unmounting leaves residual data
-and saved program pages on the working disk.
-
-A mount can hold 117 entries below its root. Each name may contain up
-to 14 printable ASCII bytes. Avoid spaces. Backslashes, colons, asterisks
-and question marks are rejected. The relative path limit is 57 bytes.
-The absolute local mount point may use 45 bytes. NFS symbolic links
-and SMB reparse points are skipped. A file can use up to 6 MiB, subject
-to the shared limits of 120 virtual 128 KiB ranges and 107 directory
-and indirection sectors. Exceeding a limit aborts the mount.
+On a miss the kernel saves the caller, loads the network reader and
+restores the command after the transfer. NFS fills up to 64 KiB and
+SMB fills an aligned 8 KiB portion of the same disk area. Directory
+lookups are demand-driven. See [NET.md](NET.md) for path limits,
+cache behavior and SMB diagnostics. Unmounting leaves cached data
+and saved program pages on disk.
 
 SMB negotiates the dialect over TCP port 445. It uses anonymous
 NTLMSSP without SPNEGO or passwords and accepts guest or null sessions.
@@ -920,7 +939,7 @@ existing A\_PROC binary or automatically widen C pointers\.
 
 Interactive shells refresh three shell variables at line entry and submission\. The default environment exports COLUMNS, LINES and TERM\. BRK 54 with argument 0 returns columns and rows at $9F80 and $9F81\. Argument 1 takes a zero\-based row and column in the same bytes and rejects off\-screen coordinates\. The libc wrapper accepts descriptors 0 through 2 for the shared console and reports zero pixel dimensions\. There is no SIGWINCH\.
 
-The interactive shells share line editing and history\. Ctrl\-P and Ctrl\-N recall commands, Ctrl\-A and Ctrl\-E move to the ends of the line, and Tab completes names\. Ctrl\-K and Ctrl\-O delete to the end of the line\. At the end of a line, Ctrl\-K retains the Apple keyboard’s up\-arrow function\.
+The interactive shells share line editing and history\. Typing over existing text replaces one character at a time and typing at the end appends characters\. Ctrl\-P and Ctrl\-N recall commands, Ctrl\-A and Ctrl\-E move to the ends of the line, and Tab completes names\. Within a name, a unique match replaces the remaining component and keeps the following path and arguments\. The native cursor highlights the character under it\. Ctrl\-K and Ctrl\-O delete to the end of the line\. At the end of a line, Ctrl\-K retains the Apple keyboard’s up\-arrow function\.
 
 Ctrl\-D on an empty line leaves the current shell\. A nested shell returns to its caller\. Leaving the main shell ends the console session and triggers a restart by `init`\.
 
@@ -1402,3 +1421,103 @@ direct, single and double indirect addresses. V7 handles partial sectors,
 new branches and free list refills. The root superblock is saved in AUX
 during a RAM transaction and restored before returning to the caller.
 Use wget -O /dev/null to measure HTTP without file storage.
+
+## Object format
+
+### Executable format
+
+The 65C02 `a.out` header contains eight little\-endian 16\-bit words\. In order, they hold the octal magic `0407`, code size, data size, BSS size, symbol table size, entry point, relocation field and flags\. The format is specific to the 265BSD ABI\.
+
+|Flag                |Loader action                                         |
+|--------------------|------------------------------------------------------|
+|`A_PROC`            |Create a BRK process context                          |
+|`A_RELOC`           |Apply relocations before execution                    |
+|`A_CALL`            |Call the command through the kernel service table     |
+|`A_CALL + A_BANKED` |Install a resident runtime and load code into RAMWorks|
+|`A_NET` or `A_SHELL`|Select network or shell services                      |
+|`A_VM`              |Load the runtime for the older `c4` compiler          |
+
+A banked executable reserves `$8000–$8FFF` for the runtime, shared variables and entry points\. The active code module occupies up to 12 KiB at `$9000–$BFFF`\. Some passes reserve part of that window for buffers\. The executable on disk can be much larger than the active module\.
+
+## Console manual
+
+Log in at the console, then use `id`, `pwd`, `ls -la`, `df -h` and
+`mount` to check the session. Use `man` followed by a command name to
+read its manual. File names on V7 are limited to fourteen characters per
+component. Use `./program` to run a binary in the current directory.
+
+See [accounts](TECH.md#console-login), [editors](editor.md), [storage](TECH.md#storage),
+[networking](NET.md) and [programming tools](LANGUAGES.md#native-compilers).
+
+## Shell and console
+
+Interactive shells refresh three shell variables at line entry and submission\. The default environment exports COLUMNS, LINES and TERM\. BRK 54 with argument 0 returns columns and rows at $9F80 and $9F81\. Argument 1 takes a zero\-based row and column in the same bytes and rejects off\-screen coordinates\. The libc wrapper accepts descriptors 0 through 2 for the shared console and reports zero pixel dimensions\. There is no SIGWINCH\.
+
+The interactive shells share line editing and history\. Typing over existing text replaces one character at a time and typing at the end appends characters\. Ctrl\-P and Ctrl\-N recall commands, Ctrl\-A and Ctrl\-E move to the ends of the line, and Tab completes names\. Within a name, a unique match replaces the remaining component and keeps the following path and arguments\. The native cursor highlights the character under it\. Ctrl\-K and Ctrl\-O delete to the end of the line\. At the end of a line, Ctrl\-K retains the Apple keyboard’s up\-arrow function\.
+
+Ctrl\-D on an empty line leaves the current shell\. A nested shell returns to its caller\. Leaving the main shell ends the console session and triggers a restart by `init`\.
+
+### Native curses
+
+The library provides immediate\-mode output on one screen\. There is no window tree, terminfo database, color API or deferred refresh\. `getch` reads the console\. `refresh` and `endwin` require no screen\-buffer copy\. Link with `cc -c demo.c` followed by `cc -o demo demo.o -lcurses`\. The same routines are available through libc for single\-source builds\.
+
+```c
+#include <sys/ioctl.h>
+#include <curses.h>
+struct winsize ws;
+
+main()
+{
+    if (ioctl(1, TIOCGWINSZ, &ws) == ERR)
+        return 1;
+    initscr();
+    move(LINES / 2, COLS / 2 - 3);
+    addstr("265BSD");
+    refresh();
+    getch();
+    endwin();
+    return 0;
+}
+```
+
+The tests in `tests/console-current.py` compile and execute a native program\. `tests/devices-current.py` drives simulated slot ROMs, registers and socket rings\. These tests do not verify electrical timing, analog video output, firmware variants or a physical network connection\.
+
+## Command search and games
+
+Both shells start with PATH=/bin:/usr/bin:/usr/local/bin\. Use Tab to
+complete a command\. Optional programs live in /usr/local/bin\. Data files
+for the games are under /usr/games\. Press Escape to leave a game\.
+
+```
+echo $PATH
+ls /usr/local/bin
+arithmetic + 12
+quiz state capital
+man backgammon
+```
+
+The process loader, the foreground loader and the pipe classifier
+share findCommand in kernel\-src/hw\.s\. A slash bypasses PATH\. The final
+variable slot holds PATH outside the scheduler scratch area\. The value
+can contain up to 42 characters\. After the listed directories, a bare
+name still falls back to the current directory for native build scripts\.
+Use explicit paths in untrusted working directories\. A new console
+shell gets the default PATH on respawn\.
+
+Games are cross\-built as individual 65C02 a\.out commands\. They need no
+host process at run time\. The V7 reference files are in contrib/v7/games\.
+The active ports and console adapter are in x80/games\.
+
+- fish retains the V7 card logic and corrects the order of the mark arguments\.
+- backgammon uses compact move records and examines up to 128 candidates\.
+  It retains the V7 human move interface including voluntary passes\.
+- arithmetic retains operand weighting\. Enter q for counts\. Timed scores
+  and floating point averages are omitted\.
+- fortune uses integer reservoir sampling\. hangman uses a 3866\-word
+  subset of the V7 dictionary and accepts a custom word list\.
+- quiz keeps the V7 answer grammar, including optional text and alternatives\.
+  The supplied tables reflect 1979\. The original index entry pointing
+  outside the distribution to a private German file has been removed\.
+- chess uses V7 center weights with a new one\-ply 65C02 engine\. The
+  PDP\-11 search routines, book, saved games and draw rules are absent\.
+- lantern is an original exploration game\. V7 wump is not included\.

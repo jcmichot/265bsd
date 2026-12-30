@@ -1,12 +1,20 @@
-# 2.65BSD — Programs added between 0.25 and 0.27.43
+# 2.65BSD — Programs added between 0.25 and 0.27.49
 
-The 0.27.43 disk adds 45 executable names in `/bin` and three in `/usr/local/bin` compared with 0.25. The tables group aliases and separate interactive commands from internal tools.
+The 0.27.49 disk adds 50 executable names in `/bin` and three in `/usr/local/bin` compared with 0.25. The tables group aliases and separate interactive commands from internal tools.
+
+## Maintenance changes
+
+- Shell completion keeps long NFS and SMB names clear of executable memory.
+- Background checksums can read remote files.
+- Native fsck supports read-only checks of the root filesystem.
+- Remote files over 32 MiB produce an explicit size diagnostic.
 
 ## Languages and development tools
 
 | Command | Purpose |
 | --- | --- |
 | `applesoft`, `basic` | Start the Apple II ROM BASIC interpreter or run a BASIC program with access to files through the operating system. |
+| `c89` | Compile C with the ANSI front end. |
 | `pc` | Compile Pascal source into a native executable. |
 | `pix` | Compile and run a Pascal program in one step, then remove the temporary executable. |
 | `pxp` | Run a Pascal program and report how often each instrumented statement executed. |
@@ -41,8 +49,11 @@ The existing `cc` driver also gained a C89 front end through `cc -ansi`. The new
 
 | Command | Purpose |
 | --- | --- |
+| `arp` | Display link addresses and query an on-link peer. |
+| `route` | Manage IPv4 routes and inspect the next hop. |
+| `traceroute` | Trace an IPv4 path with increasing ICMP hop limits. |
 | `wget` | Download files over HTTP or FTP. Use `-O` to select the destination, including `/dev/null`. |
-| `rsync` | List or retrieve files from an anonymous rsync daemon over the W5100 interface. |
+| `rsync` | List or retrieve files from an anonymous rsync daemon over Uthernet, Uthernet II or LANceGS. |
 | `smb` | Browse directories and read files on an SMB share without mounting it. |
 | `smbprobe` | Check SMB negotiation, session setup and access to a share. |
 
@@ -75,3 +86,27 @@ These programs are normally invoked by the compiler, startup scripts or other co
 | `csget` | Handle HTTP and FTP downloads on that stack. |
 | `csnfs`, `cssmb` | Provide NFS and SMB client operations on that stack. |
 | `csnfsmnt`, `cssmbmnt`, `csindex` | Mount NFS and SMB shares and index their contents on that stack. |
+
+## Runtime changes
+
+The MAME bridge routes slot interrupts to the TransWarp processor.
+The shell retains its input overlay on empty lines. The echo command
+streams wildcard matches from V7 directories. Applesoft preserves the
+display during directory operations with a RAM-backed temporary filesystem.
+
+## Updates to existing network commands
+
+- The FTP client supports wildcard transfers with `mget` and `mput`, restart with `reget`, and active transfers with `PORT`.
+- The rsync client supports recursive downloads, file verification and skipping unchanged files across all three Ethernet interfaces.
+- By default, `ping` sends five requests one second apart. Use `-i` for fractional intervals or `-f` for flood mode. Flood mode and intervals below one second require root.
+- The LANceGS driver checks the receive FIFO directly. Flood tests in MAME still show intermittent packet loss.
+
+## Console and network changes
+
+- `xj` is the internal helper for X80 job control. Use Ctrl-Z, `jobs`,
+  `fg` and `bg` from the shell. Four jobs can share the console.
+- SMBxFS uses 8 KiB read windows and reports the failed command, status
+  and byte offset. NFS and SMB listings show modification times.
+- `ls -lh` displays readable sizes. `dd status=progress` updates one line.
+- Shell completion accepts long remote names. See TECH.md for job
+  limits and NET.md for remote filesystem behavior.

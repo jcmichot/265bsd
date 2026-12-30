@@ -13,7 +13,7 @@ typedef unsigned long u32;
 extern u8 getfd(void),putfd(void),openfd(void),touchfd(void);
 extern void __fastcall__ leave(u8 code);
 static u8 used;
-static char output[96];
+static char output[128];
 static void flush(void) {
     u8 n,i=0;
     while(i<used) {
@@ -52,3 +52,19 @@ static char *split(char *s) {
     while(*s==' ')*s++=0;
     return s;
 }
+
+#ifdef FLAT_ARGS
+#include "longargs.h"
+static int flat_program(void);
+int entry(void)
+{
+    char *scan = args;
+    while (*scan && !((u8)*scan & 128)) ++scan;
+    if (!*scan) { words = (char **)args; return flat_program(); }
+    if (!unpack(0, args)) error("argument list too long");
+    return flat_program();
+}
+#undef args
+#define args ((char *)words)
+#define entry flat_program
+#endif

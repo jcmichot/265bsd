@@ -1,7 +1,6 @@
 /* UNIX V7, voir contrib/v7 et LICENSE-Caldera.txt */
 #include "io.h"
 #define PROGRAM_NAME "echo"
-#define MAX_ARGS 41
 #include "argv.h"
 static int program(int argc,char **argv)
 {

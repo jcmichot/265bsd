@@ -1,6 +1,6 @@
 # Languages and development tools
 
-[Toolchain](#native-compilers) · [C and PCC](#kr-c-and-pcc) · [Fortran](#native-fortran) · [Pascal](#pascal-x80) · [Assembler](#abi-and-linking) · [Linker](#host-linker-policy)
+[Toolchain](#native-compilers) · [C and PCC](#kr-c-and-pcc) · [C89](#c89-and-ansi-c) · [Fortran](#native-fortran) · [Pascal](#pascal-x80) · [Assembler](#abi-and-linking) · [Linker](#host-linker-policy)
 
 ## Native compilers
 
@@ -14,7 +14,7 @@ paths and memory windows\.
 /bin/cc and /bin/pcc are hard links\. Ordinary cc invokes the K&R
 driver directly\. The \-kr switch is explicit\. The \-ansi switch selects
 PCC ANSI TRANSLATION\-C89 under /lib/cca\. \-std=kr and \-std=c89
-are alternate spellings\. ANSI defines **PCC\_ANSI** and searches
+are alternate spellings\. ANSI defines `__PCC_ANSI__` and searches
 /usr/include/ansi before /usr/include\. It remains a C89 subset\.
 Use separate \-c invocations to mix translation units\. Declare the same
 parameter widths in both units\. Use \-E for preprocessed text and \-S
@@ -213,6 +213,52 @@ main()
 ```
 
 Run `cc -o twice twice.c`, then `./twice`\. The expected output is `42`\. Use `-E` to inspect preprocessed source, `-S` for assembly or `-c` for a relocatable object\.
+
+### C89 and ANSI C
+
+Use `c89 --ansi` for typed function definitions and prototypes. The
+`c89` driver selects ANSI mode by default, so `--ansi` is optional.
+The equivalent compiler commands are `cc -ansi`, `cc -std=c89` and
+`cc -std=c90`. Plain `cc` and `pcc` continue to select K&R C.
+
+Save the following program as `t.c`. The prototype declares the argument
+and result types before the function is called. In this dialect,
+`main(void)` explicitly declares a function with no arguments.
+
+```c
+int add(int, int);
+
+int add(int x, int y)
+{
+    return x + y;
+}
+
+int main(void)
+{
+    if (add(20, 22) == 42)
+        puts("OK");
+    return 0;
+}
+```
+
+```sh
+c89 --ansi -o t t.c
+./t
+```
+
+The expected output is `OK`. The ANSI preprocessor defines
+`__PCC_ANSI__` and searches `/usr/include/ansi` before `/usr/include`
+for angle-bracket includes. This provides the target's `limits.h`,
+`stddef.h` and `stdarg.h`. Compile each translation unit separately
+with `-c`. Both dialects share the calling convention and object format.
+Match argument widths and return types across translation units.
+
+The compiler implements a subset of C89. Integers and pointers occupy
+16 bits, longs 32 bits and doubles 64 bits. Variadic arguments are
+limited to one machine word each. Complex declarators, aggregate
+initializers, macro rescanning and some conversions have restrictions.
+The preprocessor has a 512-byte logical line buffer. Selecting ANSI mode
+does not change the memory model or supply a complete hosted C library.
 
 ### Compiler passes
 

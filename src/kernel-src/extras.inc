@@ -33,11 +33,47 @@ static u8 matches(char *pat,char *word) {
     while(*pat=='*')pat++;
     return !*pat;
 }
+/* Reference implementation of the shell-fast.s capability check.
+ * The file starts with a 16-byte a.out header and a three-byte jump.
+ * A program with the common startup can build its own argument vector. */
+static u8 argumentContext;
+static u8 acceptsPatterns(void)
+{
+    char *command = line, *end, tag[3], savedByte;
+    u16 node;
+    if (!argumentContext) return 0;
+    if (argumentContext == 2) {
+        command = strchr(line, 30);
+        command = command ? command + 1 : line + 5;
+    }
+    while (*command) {
+        end = command;
+        while (*end && *end != ' ') ++end;
+        savedByte = *end;
+        *end = 0;
+        node = findCommand(command);
+        *end = savedByte;
+        if (!node || fs->read(node, 19, tag, 3) != 3) return 0;
+        if (!memcmp(tag, "AV1", 3)) return 1;
+        if (memcmp(tag, "AVW", 3) || !savedByte) return 0;
+        command = end + 1;
+        if (*command == '-') {
+            if (!strncmp(command, "-n ", 3)) command += 3;
+            while (*command && *command != ' ') ++command;
+            if (*command) ++command;
+        }
+    }
+    return 0;
+}
 /* Expansion de la dernière composante dans un répertoire V7. */
 static u8 glob(char *arg,char *result) {
     char entry[17],*pat=strrchr(arg,'/');
     u16 off=0,dir=cwd;
     u8 prefix=0,used=0,n;
+    if (acceptsPatterns()) {
+        *arg |= 128;
+        return 0;
+    }
     if(pat) {
         *pat=0;
         dir=fs->find(*arg?arg:"/");

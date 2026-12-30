@@ -139,7 +139,47 @@ u8 client(Xapi *os) {
     remoteStop();
     if (!ok) {
         MBASE[i] = 0;
+#ifdef MOUNT_DIAGNOSTICS
+        if (tooBig) {
+            text("mount: V7 name, size or index limit");
+        } else {
+#ifdef SMB
+            text("mount: SMB2 TCP 445 ");
+            if (!dialect)
+                text("connection or negotiation failed");
+            else if (commandId == 1)
+                text("guest session failed");
+            else if (commandId == 3)
+                text("share connection failed");
+            else
+                text("directory index failed");
+            if (status && status != 0xc0000016UL) {
+                u8 digit;
+                text(" status 0x");
+                for (digit = 0; digit < 8; digit++) {
+                    emit("0123456789ABCDEF"[status >> 28]);
+                    status <<= 4;
+                }
+            }
+#else
+            text("mount: NFS ");
+            if (!mountPort) {
+                text("check address, path and UDP socket");
+            } else {
+                text(N3_TX[15] == 0xa5 ? "MOUNT" :
+                     N3_TX[23] == 16 ? "READDIR" :
+                     N3_TX[23] == 3 ? "LOOKUP" : "GETATTR");
+                text(" UDP ");number(mountPort);text(": ");text(mountIssue);
+                if (mountStatus) {
+                    text(" status ");number(mountStatus);
+                }
+            }
+#endif
+        }
+        emit(10);
+#else
         text(tooBig ? "mount: V7 size or name limit\n" : "mount: remote index failed\n");
+#endif
         return 1;
     }
     /* The small index builder shares neither stack nor code with the client. */

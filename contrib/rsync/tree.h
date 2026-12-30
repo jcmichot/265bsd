@@ -59,7 +59,7 @@ static u8 attributes65(u16 ino)
     inodeWords[0]=(inodeWords[0]&~0777)|(item.mode&0777);
     inodeWords[28]=item.stamp>>16;
     inodeWords[29]=item.stamp;
-    return os->getinode(ino,(u8*)inodeWords,1);
+    return os->getinode(ino,(u8*)inodeWords,2);
 }
 /* Protocol 29 lists parents before their children. Restore directory
  * timestamps in reverse order after all links have been installed. */

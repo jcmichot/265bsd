@@ -1,4 +1,8 @@
-NETSTAT(1)    BSD65 0.22.3-alpa
+NETSTAT(1)
 
-netstat
-Etat du W5100 et de ses sockets.
+netstat [-an | -l | -rn]
+
+Show active endpoints, TCP listeners and bound UDP sockets. Use -l for
+listeners and datagram endpoints or -rn for routes. Software-stack sockets
+close when their foreground command exits. UDP has no TCP LISTEN state.
+On cs0 or lg0 press Ctrl-T during a foreground session to inspect it.

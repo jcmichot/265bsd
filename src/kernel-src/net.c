@@ -21,8 +21,8 @@ u8 slot,csSlot;
 #define RX_RD 0x428
 #define MASK 2047
 #define LIMIT 12000u
-/* Modifier avant utilisation, ou lancer IFCONFIG avant chaque session. */
-u8 ip[4]={192,168,1,65}, gw[4]={192,168,1,1}, mask[4]={255,255,255,0};
+/* Never advertise an address before rc.conf or an explicit assignment. */
+u8 ip[4]={0}, gw[4]={0}, mask[4]={0};
 u8 mac[6]={2,0x65,0x02,0,0,0x65};
 u16 source=49152u;
 #pragma code-name ("CODE")

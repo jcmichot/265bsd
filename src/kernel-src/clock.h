@@ -15,7 +15,8 @@ typedef struct {
     u16 passes;
     u8 lastJob;
     u32 adjustment; /* UTC offset for the physical calendar, modulo 2^32. */
-    u8 spare[7],nextQuantum,bridge,readWall;
+    char leaseClient[7]; /* Name of the cooperative DHCP overlay. */
+    u8 nextQuantum,bridge,readWall;
     u32 wall; /* Dernière relecture explicite par date et uptime. */
 } Clock;
 #define RTC ((volatile Clock*)0x310)

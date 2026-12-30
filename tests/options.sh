@@ -5,7 +5,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cp mame-run.sh "$tmp"
 cd "$tmp"
-touch 265bsd-02743.po
+touch 265bsd-02744.po
 cat >mame <<'PY'
 #!/usr/bin/env python3
 import os,sys

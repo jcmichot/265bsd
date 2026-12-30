@@ -19,9 +19,15 @@
 #include "media.h"
 #include "multi.h"
 #include "tmpfs.h"
+#ifdef VFS_REMOTE
+#define REMOTE_SLOT(i) (MKIND[i]==5 || MKIND[i]==6)
+#endif
 static char *proName(void){
     static char name[]="/dev/fds1d1";
     static char hd[]="/dev/hd2";
+#ifdef VFS_REMOTE
+    if(REMOTE_SLOT(MSLOT))return MKIND[MSLOT]==5?"smbxfs":"nfs";
+#endif
     if(proDrive==127)return "tmpfs";
     if(proDrive<64||proDrive==128){
         hd[7]=proDrive==128?'2':'2'+proDrive;
@@ -187,6 +193,15 @@ int program(int argc,char **argv){
     if(all||root)result|=volume("/dev/hd1","/",0,0);
     for(mi=0;mi<MCOUNT;mi++)if((all||selected[mi])&&MROOT[mi]){
         if(!loadPoint(mi)){puts80("df: mount table read error");result=1;}
+#ifdef VFS_REMOTE
+        else if(REMOTE_SLOT(mi)){
+            /* No capacity query is available for the read-only index. */
+            field(proName(),12);
+            if(h||!inodes)text("        -        -        -    -");
+            if(inodes)text("      -     -     -    -");
+            emit(' ');puts80(os->point);
+        }
+#endif
         else result|=volume(proName(),os->point,proDrive,*os->proMounted);
     }
     if(all||aux)poolInfo();
@@ -249,7 +264,12 @@ bad:
 #elif defined(CMD_umount)
     MREPLAY=0;
     for(mi=0;mi<MCOUNT;mi++)
+#ifdef VFS_REMOTE
+        if(loadPoint(mi)&&(!strcmp(arg,os->point)||
+           (!REMOTE_SLOT(mi)&&!strcmp(arg,proName()))))break;
+#else
         if(loadPoint(mi)&&(!strcmp(arg,os->point)||!strcmp(arg,proName())))break;
+#endif
     if(mi==MCOUNT){puts80("not mounted");return 1;}
     if(MDRIVE[mi]==127){puts80("tmpfs: busy");return 1;}
     if((*os->cwd>16384&&MSERIAL(*os->cwd)==mi)||groupPresent()){
@@ -257,6 +277,11 @@ bad:
     }
     MROOT[mi]=MEND[mi]=0;
     *os->secondEnd=0;*os->proMounted=0;
+#ifdef VFS_REMOTE
+    if(REMOTE_SLOT(mi)){
+        MBASE[mi]=0;MKIND[mi]=MDRIVE[mi]=0;
+    }else
+#endif
     remember(0,os->point,0,0);
     puts80("unmounted");
 #elif defined(CMD_mount)
@@ -273,6 +298,31 @@ bad:
     if(!strncmp(arg,"-t ",3))arg+=3;
     if(!strncmp(arg,"-o ro -t dos33 ",15))arg+=9;
     if(!strncmp(arg,"-o rw -t dos33 ",15))memcpy(arg,"dos33 -o rw    ",15);
+#ifdef VFS_REMOTE
+    if(!strcmp(arg,"smbxfs")||!strcmp(arg,"nfs")){
+        puts80(*arg=='s'?"usage: mount -t smbxfs -o ro,guest //host/share /smb":
+                         "usage: mount -t nfs -o ro host:port/export /nfs");
+        return 2;
+    }
+    /* The selector chooses the Ethernet backend. Both strings must
+     * survive replacement of the X80 command. Keep "host port /path"
+     * as the legacy /net syntax. */
+    if(!strncmp(arg,"smbxfs ",7)||
+       (!strncmp(arg,"nfs ",4)&&(strchr(arg,':')||arg[4]=='-'))){
+        u8 smb=*arg=='s';
+        arg+=smb?7:4;
+        if(!*arg||strlen(arg)>=160){
+            puts80("mount: missing or oversized network arguments");
+            return 2;
+        }
+        memmove((char*)0x7100,arg,strlen(arg)+1);
+        strcpy((char*)0x71a0,smb?"/bin/selsmb":"/bin/selnfs");
+        os->arguments=(char*)0x7100;
+        os->command=(char*)0x71a0;
+        os->monitor->m->refresh=7;
+        return 0;
+    }
+#endif
     if(!strncmp(arg,"dos33 ",6)){
         arg+=6;
         if(!strncmp(arg,"-o ro ",6))arg+=6;
@@ -330,6 +380,10 @@ bad:
     poolInfo();
     for(mi=0;mi<MCOUNT;mi++)if(loadPoint(mi)){
         field(proName(),13);
+#ifdef VFS_REMOTE
+        if(REMOTE_SLOT(mi))field(proName(),8);
+        else
+#endif
         field(MKIND[mi]==4?"dos33":*os->proMounted?"prodos":"v7",8);
         field(os->point,6);puts80((MKIND[mi]==2||MKIND[mi]==3||(MKIND[mi]==4&&MEND[mi]==995+INDEXSPAN))?" rw":" ro");
     }

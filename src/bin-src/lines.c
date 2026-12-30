@@ -12,10 +12,10 @@ static void saveLine(void) {
     if(++index==count)index=0;
 }
 #endif
-#define block args  /* Reuse the argument area once openfile has returned. */
+#define block ((char*)0x9d00)  /* Reuse the argument area once openfile has returned. */
 
 int entry(void) {
-    static char *file=args,*p=args;
+    char *file=args,*p=args;
 #ifndef CMD_tail
     static u16 count=10;
 #endif
