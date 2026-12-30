@@ -160,64 +160,111 @@ Plain ASCII copies of all four documents are installed in `/usr/local/265BSD` as
 
 See [TECH.md](docs/TECH.md) for the architecture, hardware support and known compiler limitations.
 
+## A session on 265BSD
+
+This Apple //e Enhanced boot in MAME uses RAMWorks, a Mockingboard in slot 1,
+a TimeMaster in slot 4, Uthernet in slot 5 and BOOTi in slot 7.
+
+![Hardware detection and login prompt on an Apple IIe Enhanced](docs/boot.png)
+
+After login, `produce` sends 2,048 bytes through a pipe. `consume` checks each
+byte and prints `STREAM OK` when it reaches the end of the stream.
+
+```console
+login: root
+Password:
+Welcome to 2.65BSD
+Documentation is installed in /usr/local/265BSD.
+. Manual pages are available for all commands. Type man command or man -k.
+. The K&R C compiler (cc) for the 65C02 is based on PCC.
+. Up to 16 secondary volumes can be mounted.
+. Run /bin/cards to list detected hardware.
+. Project: https://github.com/jcmichot/265bsd
+# produce | consume
+STREAM OK
+# uptime
+4:32AM  up 00:00:16  load averages: 0.23, 0.04, 0.01
+# ls -la /
+total 74
+drwxr-xr-x 13 root       368                - .
+drwxr-xr-x 13 root       368                - ..
+drwxr-xr-x  2 root      3216                - bin
+dr-xr-xr-x  2 root        32                - dev
+drwxr-xr-x  2 root       176                - etc
+drwxr-xr-x  3 root        48                - home
+drwxr-xr-x  2 root      2352                - lib
+drwxr-xr-x  2 root        32                - lost+found
+drwxr-xr-x  2 root        32                - ram
+drwx------  2 root        32                - root
+drwxrwxrwx  2 root        32                - tmp
+-r--r--r--  1 root     26112                - unix
+drwxr-xr-x  9 root       144                - usr
+drwxr-xr-x  3 root        48                - var
+# df -hi
+Filesystem       Size     Used    Avail Use% Inodes IUsed IFree  IU% Mount
+/dev/hd1      27.9MiB   7.7MiB  20.2MiB  28%   8192  1343  6849  17% /
+tmpfs          1.0MiB  33.5KiB   1.0MiB   4%    512     2   510   1% /tmp
+AUX /ram: 5/1079 pages
+```
+
 ## Installed commands
 
-The listing shows the public command names. The shell is listed under
-its standard alias. Run `ls -FCa /bin` for all names on the disk.
+The listing omits one legacy shell alias.
 
-```text
-./             cut*           join*          pccframe*      su*
-../            date*          kill*          pccg16*        sum*
-append*        dd*            killall*       pccpack*       swap*
-applesoft*     df*            ld*            pccrec*        sync*
-ar*            dhcp*          ld32*          pcctypes*      sysctl*
-as*            dirname*       less*          pccw*          systat*
-awk*           disk*          let*           pccx*          tac*
-basename*      diskcheck*     lex*           ping*          tail*
-bash*          diskerr*       listen*        pix*           tar*
-basic*         dmesg*         ln*            primes*        tcp*
-benchmark*     dns*           login*         printenv*      tee*
-bld*           dos33*         look*          printf*        telnet*
-c4*            du*            ls*            ps*            telnetd*
-cache*         echo*          make*          pwd*           test*
-cal*           ed*            man*           pxp*           ticks*
-cards*         ee*            mem*           random*        time*
-cat*           egrep*         mkdir*         ranlib*        tmpboot*
-cc*            env*           mkfifo*        reboot*        tmptest*
-cc1*           expr*          mkfile*        renice*        top*
-cgen*          f77*           more*          rev*           touch*
-checkeq*       factor*        mount*         rm*            tr*
-chgrp*         false*         mv*            rmdir*         true*
-chmod*         fgrep*         nano*          rsync*         tsort*
-chown*         file*          netindex*      save*          tty*
-cksum*         find*          netstat*       sed*           udp*
-clear*         free*          newfs*         sed.ov         ue*
-clocktest*     fsck*          nfs*           selnfs*        umount*
-cmp*           ftp*           nfsmount*      selsmb*        uname*
-comm*          ftpcli*        nice*          sh*            uniq*
-console*       ftpd*          nl*            sha1*          uptime*
-cp*            getty*         nm*            sha256*        vi*
-cpp*           grep*          nslookup*      size*          vi0*
-csdiag*        hd*            od*            sleep*         video*
-csget*         head*          osplit*        smb*           vmstat*
-csindex*       help*          passwd*        smbmount*      wc*
-csnfs*         hostname*      pc*            smbprobe*      wget*
-csnfsmnt*      id*            pcc*           sort*          write*
-cssmb*         ifconfig*      pcc1*          split*         yacc*
-cssmbmnt*      iostat*        pcc16*         strings*       yes*
-csudp*         jobs*          pcc2*          strip*
+```console
+# ls -FCa /bin
+./            csudp*        join*         pccg16*       swap*
+../           cut*          kill*         pccpack*      sync*
+append*       date*         killall*      pccrec*       sysctl*
+applesoft*    dd*           ld*           pcctypes*     systat*
+ar*           df*           ld32*         pccw*         tac*
+as*           dhcp*         less*         pccx*         tail*
+awk*          dirname*      let*          ping*         tar*
+basename*     disk*         lex*          pix*          tcp*
+bash*         diskcheck*    listen*       primes*       tee*
+bash-1.14.7*  diskerr*      ln*           printenv*     telnet*
+              dmesg*        login*        printf*       telnetd*
+basic*        dns*          look*         ps*           test*
+benchmark*    dos33*        ls*           pwd*          ticks*
+bld*          du*           make*         pxp*          time*
+c4*           echo*         man*          random*       tmpboot*
+cache*        ed*           mem*          ranlib*       tmptest*
+cal*          ee*           mkdir*        reboot*       top*
+cards*        egrep*        mkfifo*       renice*       touch*
+cat*          env*          mkfile*       rev*          tr*
+cc*           expr*         more*         rm*           true*
+cc1*          f77*          mount*        rmdir*        tsort*
+cgen*         factor*       mv*           rsync*        tty*
+checkeq*      false*        nano*         save*         udp*
+chgrp*        fgrep*        netindex*     sed*          ue*
+chmod*        file*         netstat*      sed.ov        umount*
+chown*        find*         newfs*        selnfs*       uname*
+cksum*        free*         nfs*          selsmb*       uniq*
+clear*        fsck*         nfsmount*     sh*           uptime*
+clocktest*    ftp*          nice*         sha1*         vi*
+cmp*          ftpcli*       nl*           sha256*       vi0*
+comm*         ftpd*         nm*           size*         video*
+console*      getty*        nslookup*     sleep*        vmstat*
+cp*           grep*         od*           smb*          wc*
+cpp*          hd*           osplit*       smbmount*     wget*
+csdiag*       head*         passwd*       smbprobe*     write*
+csget*        help*         pc*           sort*         yacc*
+csindex*      hostname*     pcc*          split*        yes*
+csnfs*        id*           pcc1*         strings*
+csnfsmnt*     ifconfig*     pcc16*        strip*
+cssmb*        iostat*       pcc2*         su*
+cssmbmnt*     jobs*         pccframe*     sum*
 ```
 
 ## Games and local tools
 
-Run /usr/local/bin/hack to play Hack or /usr/local/bin/mystery to start
-Mystery House. Hack requires a 4 MiB RAMWorks card. Start a fighter with
-`hack -F`, press `i` for inventory and `S` to save. Run `hack` again to
-resume. Press Ctrl-C to leave Mystery House.
+Run `hack -F` to start a fighter, press `i` for inventory and `S` to save.
+Run `hack` again to resume. Hack borrows 28 RAMWorks banks while it runs.
+Start Mystery House with `mystery` and press Ctrl-C to leave the game.
 
-```text
-$ ls /usr/local/bin
-arithmetic  b2e       backgammon  br32     br32ov
-chess       fish      fortune     hack     hangman
-lantern     mbtest    mpcheck     mystery  quiz
+```console
+# ls /usr/local/bin
+arithmetic  br32        fish        hangman     mpcheck
+b2e         br32ov      fortune     lantern     mystery
+backgammon  chess       hack        mbtest      quiz
 ```

@@ -1,6 +1,6 @@
-# 2.65BSD — Programs added since 0.25
+# 2.65BSD — Programs added between 0.25 and 0.27.43
 
-The 0.27.42 disk adds 45 executable names in `/bin` and three in `/usr/local/bin` compared with 0.25. The tables group aliases and separate interactive commands from internal tools.
+The 0.27.43 disk adds 45 executable names in `/bin` and three in `/usr/local/bin` compared with 0.25. The tables group aliases and separate interactive commands from internal tools.
 
 ## Languages and development tools
 

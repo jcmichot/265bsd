@@ -73,12 +73,18 @@ print('PASS network clients, readers, manuals, aliases, ASCII guides, clean root
 import re
 for guide in [Path('README.md'), *Path('docs').rglob('*.md'), *Path('docs/ascii').glob('*.TXT')]:
     text = Path(guide).read_text().replace(chr(92), '')
+    if guide == Path('docs/RELEASE.md'):
+        # The release comparison explicitly names its two endpoints.
+        assert '0.27.43' in text and '0.25' in text
+        text = text.replace('0.27.43', '').replace('0.25', '')
     if guide == Path('README.md'):
         # The download link and the MAME instructions name the shipped disk.
         disk_name = '265bsd-02743.po'
         assert 'HEAD/' + disk_name + ')' in text
         assert '## Booting' not in text and '## Source tree' not in text
         text = text.replace(disk_name, '')
+        # Load averages in a captured uptime line are decimal numbers.
+        text = re.sub(r'(?m)(load averages: )[0-9.]+, [0-9.]+, [0-9.]+$', r'\1', text)
     assert not re.search(r'(?i)\b(?:WIP\s*\d+|(?<![.])0\.\d+|265bsd-\d+|2\.65BSD\s+v?\d+\.)', text), guide
 print('PASS independent technical guides')
 
