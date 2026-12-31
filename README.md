@@ -14,15 +14,15 @@ The system also includes native compilers for C89, Pascal and Fortran 77, the Ap
 
 [Technical documentation](docs/TECH.md)
 
-## Download image
+## Disk image
 
-[**Download 265bsd-02749.po**](https://raw.githubusercontent.com/jcmichot/265bsd/HEAD/265bsd-02749.po) (32 MiB) — bootable disk image for the Apple //e Enhanced, Apple2js and MAME.
+[**265bsd-02750.po**](265bsd-02750.po) (32 MiB) — bootable disk image for the Apple //e Enhanced, Apple2js and MAME.
 
 Keep the original image as a backup and boot from a writable copy.
 
 - **Apple //e Enhanced** — use a compatible hard disk controller such as BOOTi and select the image as the boot disk.
 - **[Apple2js](https://www.scullinsteel.com/apple//e)** — load the image as the first SmartPort hard disk and reset the emulator.
-- **MAME** — place `265bsd-02749.po` next to `mame-run.sh` in the [project directory](https://github.com/jcmichot/265bsd). The script creates `work.po` on first launch. See [EMULATORS.md](docs/EMULATORS.md) for details.
+- **MAME** — place `265bsd-02750.po` next to `mame-run.sh` in the [project directory](https://github.com/jcmichot/265bsd). The script creates `work.po` on first launch. See [EMULATORS.md](docs/EMULATORS.md) for details.
 
 ## Processes and scheduling
 
@@ -47,7 +47,7 @@ Both interactive shells set `COLUMNS`, `LINES` and `TERM`. The editor, system mo
 
 ## Network configuration and file transfers
 
-Use an isolated network with trusted servers. DHCP runs at boot by default. See [Networking](docs/NET.md) for per-card overrides, `route`, `arp`, `ping`, `traceroute` and `netstat`. Use existing local directories as mount points.
+Use an isolated network with trusted servers. The detected interface (ue0, cs0 or lg0) requests DHCP at boot by default. Automatic renewal needs a periodic IRQ and an empty local login or shell prompt. See [Networking](docs/NET.md) for per-card overrides, `route`, `arp`, `ping`, `traceroute` and `netstat`. Use existing local directories as mount points.
 
 ```sh
 dhcp

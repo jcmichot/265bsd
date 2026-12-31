@@ -28,7 +28,7 @@ authentication and displays the contents of `/etc/motd`.
 
 
 
-Boot a writable copy of the reference disk image\. Escape skips the DHGR logo\. Keep `/etc/bootlogo.rle` and the matching `boot/START.PO` together\.
+Boot a writable copy of the reference disk image\. Escape skips the DHGR logo\. Keep `/etc/bootlogo.rle` on its original blocks. The MAME launcher creates a temporary BOOTi disk from the working image\.
 
 The boot loader reads 45 sectors of kernel code and data into main RAM\. The kernel identifies the boot controller, probes memory and expansion slots, selects a timer and checks the V7 superblock and root directory\. The boot banner is followed by the hardware inventory from `cards`\.
 
@@ -241,7 +241,7 @@ The loader reserves four 512\-byte blocks in AUX0 at $8800–$8FFF, outside the 
 
 - **UltraTerm** uses the Videx ROM signature $38, $18, $01, $87 at slot offsets 5, 7, 11 and 12\. The probe temporarily exposes the slot 3 ROM when necessary\. It skips the boot slot\. Only `console ultraterm` programs the CRTC and switches video\. The experimental mode uses 132 visible cells per row, 24 rows, a 4 KiB circular screen and the $CC00 page window\. ROM variants with a different signature will not match\.
 - **Serial** uses an SSC at 9600 8N1 with a VT100\-compatible peer\. Supply columns and rows together\. Defaults are 80 and 24\. Supported ranges are 40–132 columns and 12–60 rows\.
-- **Telnet** uses W5100 socket 3\. First configure the interface, for example `ifconfig 192.0.2.65 255.255.255.0 192.0.2.1`\. Then run `console telnet 192.0.2.10 2323 100 30` with the actual address and port of a trusted terminal peer\. The Apple opens the connection and the peer controls the shell\. This requires a terminal peer, not a remote login server\. The connection is cleartext and unauthenticated\. Use an isolated network\. The driver accepts Telnet NAWS within the same limits as serial and falls back to Apple80 on disconnect\. The CS8900A stack does not support this console\. Socket polling and SEND completion can delay interrupts\. The existing `telnet` client and `telnetd` command are separate\.
+- **Telnet** uses W5100 socket 3\. First configure the interface, for example `ifconfig 192.0.2.65 255.255.255.0 192.0.2.1`\. Then run `console telnet 192.0.2.10 2323 100 30` with the actual address and port of a trusted terminal peer\. The Apple opens the connection and the peer controls the shell\. This requires a terminal peer, not a remote login server\. The connection is cleartext and unauthenticated\. Use an isolated network\. The driver accepts Telnet NAWS within the same limits as serial and falls back to Apple80 on disconnect\. Only the W5100 supports this console\. Socket polling and SEND completion can delay interrupts\. The existing `telnet` client and `telnetd` command are separate\.
 
 Two compatible BRK processes can stream through a 128\-byte ring buffer\. In `cat file | wc -c`, the producer waits when the buffer fills and the consumer waits when it empties\. The buffer size does not limit the total stream length\.
 
@@ -359,13 +359,21 @@ With a working timer, `sleep` and `uptime` can operate without a calendar clock\
 
 #### Ethernet
 
-Set ifconfig_default in /etc/rc.conf for all cards. The matching
-ifconfig_ue0, ifconfig_cs0 or ifconfig_lg0 setting overrides the default.
-Use dhcp -r to reload the file and ifconfig to check the active address.
-All cards support DHCP, DNS, a subnet mask and a default gateway.
-The local login and command prompts service finite leases while idle.
-A periodic IRQ advances the clock. Network I/O runs outside the IRQ
-handler. Foreground operations and partially typed lines defer service.
+At boot, /etc/rc runs dhcp -r. The supplied /etc/rc.conf sets
+ifconfig_default="DHCP" for ue0 (W5100), cs0 (CS8900A) and lg0 (LANceGS).
+The matching ifconfig_ue0, ifconfig_cs0 or ifconfig_lg0 takes precedence.
+NO or an empty value leaves the current configuration and timer alone.
+As root, run dhcp -r to reload the file or dhcp to bypass it.
+
+All three cards support DHCP and static IPv4 with a configurable mask,
+default gateway and DNS server. Check the address with ifconfig, the
+routes with route show and the resolver with dns.
+
+Automatic renewal of finite leases requires a periodic IRQ and an empty
+local login or shell prompt. The client tries the server at T1 and
+broadcasts at T2. Foreground work can defer service past expiry.
+Static assignment cancels renewal. Infinite leases have no timer.
+
 The resident deadline occupies $68DA through $68DC. The client name
 uses seven reserved clock bytes at $03D7. Static assignment disarms it.
 
@@ -426,7 +434,7 @@ Secondary mounts default to read\-only\. If `fstab` has no secondary entries, `m
 
 #### SMB2 and NFSv3 mounts
 
-Configure the W5100 and use a writable V7 boot disk. The two examples
+Use a writable V7 boot disk and any supported card. The two examples
 below use different servers on a trusted network. Create the local
 directories once, then mount from outside those directories.
 
@@ -1103,7 +1111,7 @@ Use fgrep for literal patterns\. The combined pattern limit is 1024 bytes includ
 
 ### Network commands
 
-On the W5100, run `dhcp` to request a lease or `dhcp -r` to use the startup settings.
+On any supported card, run `dhcp` to request a lease or `dhcp -r` to use the startup settings.
 Use `ftp` for interactive transfers. For a single download to a new V7
 file, `smb get` and `nfs get` bypass the mount index and disk window.
 

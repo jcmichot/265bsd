@@ -5,8 +5,12 @@ segment and trusted peers. The FTP and HTTP examples send data in clear text.
 
 ## Interface configuration
 
-At boot, /etc/rc runs `dhcp -r` for the detected card. Set one address
-in /etc/rc.conf to keep it when changing cards. For example, on an
+At boot, `/etc/rc` runs `dhcp -r`. The supplied `/etc/rc.conf` sets
+`ifconfig_default="DHCP"` for whichever card is detected. With no
+Ethernet card, `dhcp -r` exits silently.
+
+For a fixed address across card changes, replace the common setting
+and set the router and resolver in `/etc/rc.conf`. For example, on an
 isolated network with a host at 192.168.65.1 use
 
 ```sh
@@ -28,21 +32,28 @@ resolves the gateway while the IP packet retains the destination address.
 
 An interface override takes priority over `ifconfig_default` regardless
 of line order. The last assignment to the same key wins. An empty value
-or `NO` skips configuration and keeps the current state. The supplied
-image requests DHCP at boot. Remove an old interface-specific `NO` to
-let that card inherit the common address.
+or `NO` leaves the current address and any renewal timer untouched.
+Remove the override to inherit the common setting. A static assignment
+cancels renewal. A bare address defaults to /24. Use a prefix from /1
+through /32 or a contiguous netmask. Set `defaultrouter` for static
+IPv4 only.
 
-Set `ifconfig_default="DHCP"` to request an address on any card.
-All three drivers obtain the subnet mask, router and DNS server
-from DHCP options 1, 3 and 6. A nonempty `nameserver` address overrides
-the DHCP resolver when loading rc.conf. A direct `dhcp`
-ignores rc.conf. A finite lease arms a cooperative renewal timer.
+As root, run `dhcp -r` to reload the file or `dhcp` to request a lease
+without reading it. All three interfaces request the subnet mask, router
+and DNS server (options 1, 3 and 6). An explicit IPv4 `nameserver` in
+the file overrides DHCP DNS through renewal when using `dhcp -r`.
+An empty value or `NO` allows DHCP DNS.
+
+### Lease renewal
+
+A finite lease arms a cooperative renewal timer.
 The client uses DHCP options 51, 58 and 59 for the lifetime, renewal
 time (T1) and rebinding time (T2). Without explicit timers it uses half
 and seven eighths of the lifetime. At T1 the client sends DHCPREQUEST
-directly to the server. At T2 it broadcasts the request. A negative
-acknowledgement or expiry invalidates the address and starts discovery
-again. Static assignment cancels the timer.
+directly to the server. At T2 it broadcasts the request. When the client
+detects expiry, it drops the address and restarts discovery. A negative
+acknowledgement also invalidates the address, with discovery scheduled
+for a later service pass.
 
 Automatic service requires periodic interrupts and an empty local login
 or shell prompt. A running application, a partially typed command, serial
@@ -57,8 +68,10 @@ root and `nslookup host.example` to request an IPv4 address. The software
 resolver uses UDP and the first nameserver in /etc/resolv.conf. It does
 not retry truncated responses over TCP. Use numeric addresses for mounts.
 
-Run `dhcp -r` as root to reload the file. Check the result with
-`ifconfig`. A manual assignment lasts until the next change or reboot.
+### Manual configuration
+
+The following example replaces any lease and clears the gateway.
+Use it for a local test. Run `dhcp -r` to reapply the boot settings.
 
 ```sh
 ifconfig 192.168.65.2/24
@@ -95,7 +108,8 @@ Root can replace the active default route. A later DHCP lease or static
 interface assignment can replace it again. The software routing table
 stores eight network or host routes in /etc/routes. A bare destination
 means a single host. The longest matching entry with an on-link gateway
-wins. The ICMP tools use this table on all cards. The W5100 hardware
+wins. Use `route show` to spot inactive entries after a subnet change.
+The ICMP tools use this table on all cards. The W5100 hardware
 transport and compact mounted-file readers use the interface default
 gateway. ARP queries are active. With -a the tool shows the local MAC
 and requests the gateway MAC.
@@ -173,9 +187,41 @@ Fractional seconds reflect the resolution of the system clock.
 The timer starts after opening the files. A transfer shorter than one
 timer tick cannot yield a rate.
 
-Use a file larger than the 64 KiB read window and remount between runs
-to avoid measuring a warm window. The result includes network protocol
-processing and local staging. It measures application throughput.
+#### Measuring sustained reads
+
+Use the same file on both mounts. Choose several complete 64 KiB windows
+and leave enough space in the RAM-backed part of `/tmp`. A 256 KiB file
+works well. Remount between trials to avoid a warm window. Start with
+unused destination names.
+
+```sh
+dd if=/smb/sample of=/dev/null bs=1m status=progress
+dd if=/nfs/sample of=/dev/null bs=1m status=progress
+dd if=/smb/sample of=/tmp/smb.out bs=1m status=progress
+dd if=/nfs/sample of=/tmp/nfs.out bs=1m status=progress
+cksum /tmp/smb.out
+cksum /tmp/nfs.out
+```
+
+Compare the final byte counts and checksums with the original on the
+server. A successful mount only confirms that the share is accessible.
+
+With equal input and output record sizes and no conversion, `dd` can
+discard complete, aligned network windows destined for `/dev/null`.
+The reader receives and validates the entire response, stages the first
+sector for the filesystem and invalidates the discarded window. A short
+tail follows the normal read path. This test measures receive throughput.
+
+A copy to `/tmp` also pays for staging, V7 allocation and writes. Regular
+file reads in `dd` request up to 2 KiB in one filesystem call, bounded by
+the record and EOF. Physical disks and pipes retain sector-sized reads.
+Check free space before interpreting a result as RAM throughput. A copy
+that spills onto the root disk measures a different workload.
+
+On the LANceGS, repeated requests can make stored copies substantially
+slower even when the file is correct. Compare several runs. A repeated
+SMB READ at an earlier offset can indicate a window restart. Results
+from a simulated peer may differ from a NAS on a physical LAN.
 
 #### SMB2 and NFSv3 mounts
 
@@ -238,9 +284,35 @@ streamed ls command does not use this window.
 | 172-203 | Suspended foreground program |
 | 208-335 | One 64 KiB data window |
 
-A data miss saves the caller's X80 area, opens a session on the configured
-interface and fetches up to 64 KiB for NFS or 8 KiB for SMB. Unmounting leaves
-cached bytes and saved program pages on the working disk.
+#### Sequential reads and receive buffers
+
+A cache miss saves the caller's X80 area and fetches up to 64 KiB on
+either protocol. The window size and the wire request size differ.
+
+| Interface | Maximum SMB READ | Maximum NFS READ |
+|---|---:|---:|
+| Uthernet II (W5100) | 8 KiB | 1 KiB |
+| Uthernet (CS8900A) | 4 KiB | 1 KiB |
+| LANceGS | 4 KiB | 1 KiB |
+
+SMB reuses the session and open file identifier across adjacent windows.
+It closes the file at EOF. Seeking or interrupting a transfer may leave
+the old session waiting for server cleanup. The client advertises the
+remaining byte count as a read-ahead hint. The server may ignore it.
+Only one SMB request is outstanding at a time.
+
+The W5100 handles TCP in hardware. The SMB receiver consumes the known
+unread bytes in the socket ring before sampling the receive count again.
+Full pages use auto-increment and an unrolled loop. On the CS8900A and
+LANceGS the CPU handles TCP. After checking the SMB header, the reader
+passes subsequent payload fragments directly from the receive frame to
+the sector writer before sending the ACK. This saves an intermediate
+copy. The LANceGS allows extra polling time before retransmission.
+
+NFS uses UDP and retains the file handle between windows. A failed
+cached-handle read can trigger a fresh pathname lookup. On the W5100 the
+client sends the next READ before staging the previous validated reply.
+Unmounting leaves staged bytes and saved program pages on the working disk.
 
 A listing can include names up to 255 bytes. SMB names must be printable
 ASCII. The remote lookup buffer holds 247 bytes for the relative path.
@@ -254,9 +326,7 @@ Choose a short destination name for a local copy.
 Each mount has twelve directory slots and sixteen file slots.
 A file slot identifies an open object independently of its length. The
 client uses the high 16 bits of the byte offset to fetch the required
-64 KiB region. SMB also checks bits 13 through 15 of the byte offset
-to select the current 8 KiB window. This removes the
-pool of contiguous virtual sectors. NFS and SMB file opens accept up to
+64 KiB region. NFS and SMB file opens accept up to
 32 MiB (33,554,432 bytes) inclusive. Larger files are rejected at open
 rather than presented as truncated copies. This limit does not affect
 the capacity returned by df. Avoid concurrent changes during reads.
@@ -267,10 +337,8 @@ in 155 characters. Use ls -lah to show sizes in binary units. Plain
 ls -l keeps byte counts. NFS mtime and SMB LastWriteTime are displayed
 in UTC. A dash indicates missing or unrepresentable metadata.
 
-SMB file reads request up to 1,024 bytes. The client handles an interim
-STATUS_PENDING reply and checks the asynchronous identifier on the
-final response. On failure it retries the window once in a new session
-using 512-byte requests. Ctrl-C cancels
+The SMB reader accepts an interim STATUS_PENDING reply and checks the
+asynchronous identifier on the final response. Ctrl-C cancels
 cksum at a packet or processing boundary without printing a partial
 checksum. A pending network transaction can delay the return to the shell.
 
@@ -293,7 +361,7 @@ MOUNT v3 on the specified UDP port and NFSv3 on UDP 2049, with source
 port 900 and AUTH_SYS UID and GID 65534. The mount forms
 `192.0.2.11:892/export` and `192.0.2.11:892:/export` both select
 mountd port 892. The short form `192.0.2.11:/export` uses port 20048.
-Failed UDP requests are not retried. Use both protocols only for public files on a trusted network.
+Use both protocols only for public files on a trusted network.
 
 ### Network commands
 
@@ -351,8 +419,12 @@ leaves extra local files in place. The receiver checks the MD4 digest.
 
 ### SMB read errors
 
-The mounted reader retries a failed window once, reconnecting with
-512-byte requests instead of 1024-byte requests. After the last failure,
+When a session fails, the mounted reader reopens the file and restarts
+the affected window. It reduces the request size in steps down to 512
+bytes. A retry can repeat data already received in that window. Avoid
+modifying the source file during a copy.
+
+After the last failure,
 `SMB 08 C0000022 00002000` reports the command (08 means READ), NT
 status (access denied here) and the first incomplete sector's byte
 offset, all in hexadecimal. FFFFFFFF in the status field indicates

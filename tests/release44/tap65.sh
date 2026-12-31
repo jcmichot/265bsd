@@ -18,6 +18,8 @@ for card in uthernet lancegs; do
     for aux in ext80 rw3; do
         for cpu in '' twarp; do
             cp "$image" "$dir/work.po"
+            share=$(mktemp -d "$dir/boot.XXXXXXXX")
+            sh "$root/tools/makeboot.sh" "$dir/work.po" "$share"
             cat >"$dir/cfg/apple2ee.cfg" <<XML
 <mameconfig version="10"><system name="apple2ee"><network>
 <device tag=":sl5:$card:$chip" interface="0" />
@@ -26,7 +28,7 @@ XML
             echo "$card $aux ${cpu:-native} - run dhcp, ifconfig, dns, nslookup and ping"
             (cd "$dir" && "${MAME:-mame}" apple2ee -rompath "$ROMDIR" -window \
                 -aux "$aux" -sl1 mockingboard -sl2 "$cpu" -sl4 tm2ho -sl5 "$card" \
-                -sl6 '' -sl7 booti -share_directory "$root/boot" -verbose \
+                -sl6 '' -sl7 booti -share_directory "$share" -verbose \
                 -autoboot_delay 1 -autoboot_script "$root/tools/mame/block.lua")
         done
     done

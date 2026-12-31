@@ -21,9 +21,20 @@ With enough RAMWorks memory the system mounts a volatile V7 filesystem
 on /tmp. Check df /tmp before copying data. Store permanent files on
 the root disk or a writable secondary volume.
 
-The W5100 supports DHCP. The Uthernet CS8900A and LANceGS use static
-IPv4 addresses on the local subnet. A disabled startup setting leaves
-the interface untouched. Use cards and ifconfig to inspect the hardware.
+At boot, /etc/rc runs dhcp -r. The supplied /etc/rc.conf sets
+ifconfig_default="DHCP" for ue0 (W5100), cs0 (CS8900A) and lg0 (LANceGS).
+The matching ifconfig_ue0, ifconfig_cs0 or ifconfig_lg0 takes precedence.
+NO or an empty value leaves the current configuration and timer alone.
+As root, run dhcp -r to reload the file or dhcp to bypass it.
+
+All three cards support DHCP and static IPv4 with a configurable mask,
+default gateway and DNS server. Check the address with ifconfig, the
+routes with route show and the resolver with dns.
+
+Automatic renewal of finite leases requires a periodic IRQ and an empty
+local login or shell prompt. The client tries the server at T1 and
+broadcasts at T2. Foreground work can defer service past expiry.
+Static assignment cancels renewal. Infinite leases have no timer.
 
 ## Rebuilding
 

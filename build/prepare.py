@@ -23,7 +23,7 @@ def install(source, name=None):
 for folder in ('src', 'build/base', 'build/stages'):
     for path in (root / folder).iterdir():
         install(path)
-for source in ('README.md', 'boot', 'rootfs', 'tools', 'docs', 'tests', 'contrib',
+for source in ('README.md', 'rootfs', 'tools', 'docs', 'tests', 'contrib',
                'build/build-reference.sh', 'build/rebuild40.sh',
                'tools/logo', 'tools/mame/block.lua', 'tools/mame/netlab',
                'tools/mame/freebsd', 'tests/banc', 'tests/suites'):
@@ -37,3 +37,19 @@ for name in ('ansi', 'f77', 'hack', 'pascal'):
     install('contrib/' + name, 'ports/' + name)
 for image in root.glob('265bsd-*.po'):
     install(image)
+
+# Older stage tests check the loader in the isolated build directory.
+import subprocess
+(target / 'boot').mkdir()
+subprocess.run(['sh', str(target / 'tools/makeboot.sh'),
+                str(target / '265bsd-02750.po'), str(target / 'boot')], check=True)
+
+# Earlier stages verify the historical disk byte for byte. Keep the current
+# guides separate until the final image has passed those checks.
+from zipfile import ZipFile
+with ZipFile(root / 'build/legacy-guides.zip') as archive:
+    for name in archive.namelist():
+        current = target / 'current' / name
+        current.parent.mkdir(parents=True, exist_ok=True)
+        copy2(root / name, current)
+        (target / name).write_bytes(archive.read(name))

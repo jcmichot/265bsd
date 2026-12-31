@@ -151,7 +151,8 @@ TIMER=2 node bridge.cjs --console
 if [ -n "${MIGRATE:-}" ]; then
     python3 "$base/upgrade.py" work.po new.po --template "$base/265bsd-02716.po"
     mv new.po work.po
-    cp "$base/boot/START.PO" boot/
+    rm -f boot/START.PO
+    sh "$base/tools/makeboot.sh" work.po boot
     cp "$base/block.lua" .
 fi
 TIMER=2 REOPEN=1 node bridge.cjs --console

@@ -2,8 +2,21 @@
 # À lancer depuis le répertoire extrait. Ne jamais lancer deux instances.
 set -eu
 cd "$(dirname "$0")"
+if ! mkdir -m 700 .running; then
+    echo "Session active ? Vérifier avant de supprimer .running." >&2
+    exit 1
+fi
+# The lock doubles as a private BOOTi share for this session.
+cleanup() {
+    rm -f .running/START.PO .running/dd.err
+    rmdir .running
+}
+trap cleanup EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
 if [ ! -e work.po ]; then
-    (set -C; cat 265bsd-02749.po >work.po)
+    (set -C; cat 265bsd-02750.po >work.po)
 fi
 if [ ! -w work.po ]; then
     echo "work.po non inscriptible" >&2
@@ -17,11 +30,6 @@ for media in prodos.po hd[3-9].po fds[1-7]d[12].po; do
         exit 1
     fi
 done
-if ! mkdir .running; then
-    echo "Session active ? Vérifier avant de supprimer .running." >&2
-    exit 1
-fi
-trap 'rmdir .running' EXIT
 # La carte d’origine utilise les seize ports du slot 5. Conserver
 # le profil précédent quand la variable UTHERNET vaut 0.
 if [ "${DISKII:-0}" = 2 ]; then UTHERNET=0; fi
@@ -101,6 +109,7 @@ if [ -n "${BSD65_NETLAB:-}" ] || [ "${BSD65_CS8900:-0}" = 1 ]; then
     sl2=""
     aux=ext80
 fi
+sh tools/makeboot.sh work.po "$PWD/.running"
 "${MAME:-mame}" apple2ee -rompath "${ROMDIR:-/home/vm/a2/roms}" -window -nomaximize -resolution 960x720 \
-    -aux "$aux" -sl2 "$sl2" -sl4 "$sl4" -sl6 "$sl6" -sl7 "$sl7" "$@" -verbose -share_directory "$PWD/boot" \
+    -aux "$aux" -sl2 "$sl2" -sl4 "$sl4" -sl6 "$sl6" -sl7 "$sl7" "$@" -verbose -share_directory "$PWD/.running" \
     -autoboot_delay 1 -autoboot_script "$PWD/tools/mame/block.lua"

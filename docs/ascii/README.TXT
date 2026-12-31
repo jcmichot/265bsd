@@ -73,8 +73,9 @@ curses.
 
 ## File transfers
 
-Use an isolated network with trusted servers. Configure the card with
-dhcp or ifconfig. Use existing local directories as mount points.
+Use an isolated network with trusted servers. By default, ue0, cs0 and
+lg0 request DHCP at boot. See man dhcp for overrides and renewal.
+Check with ifconfig. Use existing directories as mount points.
 
 
 dhcp

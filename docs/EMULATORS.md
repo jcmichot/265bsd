@@ -28,8 +28,15 @@ selects the D4/D7-swapped Disk II P5 dump. If a mirror fails, check the
 reported file and run the script again.
 
 Supply the BOOTi firmware separately as "$ROMDIR/a2booti.zip".
-The supplied boot/START.PO is the boot disk. Verify the ROM set before
-starting the emulator.
+On each launch, `mame-run.sh` creates a sparse 8 MiB BOOTi disk in
+`.running/START.PO`. It copies the 512-byte MAME loader from
+`tools/logo/bin/mame.bin` and takes the kernel sector count and logo
+table from the first block of `work.po`. No assembler is needed.
+The launcher removes the temporary disk on exit and keeps `work.po`.
+After a crash, check that MAME has stopped before removing a stale
+`.running` directory.
+
+Verify the ROM set before starting the emulator.
 
     for rom in apple2ee a2booti a2twarp a2tmstho votrsc01a; do
         mame -rompath "$ROMDIR" -verifyroms "$rom" || break
@@ -39,7 +46,7 @@ starting the emulator.
 
 Extract the archive into a fresh directory. On first use the launcher
 copies the supplied disk to work.po. Set MAME to the executable and ROMDIR to the directory containing the ROMs.
-The launcher uses the apple2ee machine. BOOTi reads boot/START.PO and the
+The launcher uses the apple2ee machine. BOOTi reads the temporary START.PO and the
 Lua bridge in tools/mame opens work.po. Move an old working copy aside
 before testing another image. Never open one writable disk twice.
 

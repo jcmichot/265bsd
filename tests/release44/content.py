@@ -82,12 +82,12 @@ for guide in [Path('README.md'), *Path('docs').rglob('*.md'), *Path('docs/ascii'
     text = Path(guide).read_text().replace(chr(92), '')
     if guide == Path('docs/RELEASE.md'):
         # The release comparison explicitly names its two endpoints.
-        assert '0.27.49' in text and '0.25' in text
-        text = text.replace('0.27.49', '').replace('0.25', '')
+        assert '0.27.50' in text and '0.25' in text
+        text = text.replace('0.27.50', '').replace('0.25', '')
     if guide == Path('README.md'):
         # The download link and the MAME instructions name the shipped disk.
-        disk_name = '265bsd-02749.po'
-        assert 'HEAD/' + disk_name + ')' in text
+        disk_name = '265bsd-02750.po'
+        assert '](' + disk_name + ')' in text
         assert '## Booting' not in text and '## Source tree' not in text
         text = text.replace(disk_name, '')
         # Load averages in a captured uptime line are decimal numbers.

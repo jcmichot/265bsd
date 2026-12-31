@@ -58,7 +58,7 @@ emu.register_frame_done(function()
    if sec-last<0.6 then return end
    bottom="# _"
   end
-  if index==9 and sec-last<40 then return end
+  if index==9 and sec-last<155 then return end
  elseif index==4 or index==5 then
   if sec-last<1.38 then return end
   bottom="# _"

@@ -1,8 +1,12 @@
-# 2.65BSD — Programs added between 0.25 and 0.27.49
+# 2.65BSD — Programs added between 0.25 and 0.27.50
 
-The 0.27.49 disk adds 50 executable names in `/bin` and three in `/usr/local/bin` compared with 0.25. The tables group aliases and separate interactive commands from internal tools.
+The 0.27.50 disk adds 50 executable names in `/bin` and three in `/usr/local/bin` compared with 0.25. The tables group aliases and separate interactive commands from internal tools.
 
 ## Maintenance changes
+ 
+- Mounted SMB and NFS reads reuse file handles across sequential windows.
+- TCP receive loops and regular-file reads in dd reduce copying.
+- The MAME launcher creates its private BOOTi image at startup.
 
 - Shell completion keeps long NFS and SMB names clear of executable memory.
 - Background checksums can read remote files.
@@ -85,7 +89,7 @@ These programs are normally invoked by the compiler, startup scripts or other co
 | `csdiag`, `csudp` | Run network diagnostics and UDP tests on the CS8900A stack. |
 | `csget` | Handle HTTP and FTP downloads on that stack. |
 | `csnfs`, `cssmb` | Provide NFS and SMB client operations on that stack. |
-| `csnfsmnt`, `cssmbmnt`, `csindex` | Mount NFS and SMB shares and index their contents on that stack. |
+| `csnfsmnt`, `cssmbmnt`, `csindex` | Mount NFS and SMB shares and look up files on demand. |
 
 ## Runtime changes
 

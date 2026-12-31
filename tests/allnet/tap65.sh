@@ -20,6 +20,8 @@ cleanup() {
 }
 trap cleanup EXIT
 cp "${IMAGE:-rebuilt.po}" "$work/work.po"
+mkdir "$work/boot"
+sh "$base/tools/makeboot.sh" "$work/work.po" "$work/boot"
 cd "$work"
 mkdir cfg
 cat > cfg/apple2ee.cfg <<XML
@@ -35,7 +37,7 @@ sed -e '/^local jobs={/a\
 python3 "$base/tests/allnet/tappeer.py" >wire &
 peer=$!
 "${MAME:-mame}" apple2ee -verbose -rompath "$ROMDIR" -aux "$2" -sl1 mockingboard \
-    -sl2 "${3:-}" -sl4 tm2ho -sl5 "$1" -sl6 '' -sl7 booti -share_directory "$base/boot" \
+    -sl2 "${3:-}" -sl4 tm2ho -sl5 "$1" -sl6 '' -sl7 booti -share_directory "$work/boot" \
     -window -skip_gameinfo -seconds_to_run 300 -autoboot_delay 1 \
     -autoboot_script "$work/trace.lua" >screen 2>&1 || { cat screen;exit 1; }
 cat screen wire

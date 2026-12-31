@@ -2,13 +2,22 @@ DHCP(1)
 
 dhcp [-r]
 
-As root, use dhcp -r to apply /etc/rc.conf to the detected interface.
-Set ifconfig_default="inet 192.168.65.2 netmask 255.255.255.0" for all
-cards. An explicit ifconfig_ue0, ifconfig_cs0 or ifconfig_lg0 overrides
-the default. NO skips configuration. Set ifconfig_default="DHCP" for automatic addressing.
-Without -r, request a lease directly. Check the result with ifconfig.
+As root, dhcp requests a lease and ignores /etc/rc.conf.
+Run dhcp -r to apply it as at boot. With no Ethernet card,
+dhcp -r exits silently.
 
-A finite lease renews automatically while the local login or shell
-prompt is idle. Leave the line empty. A running command can defer
-renewal. The client needs a working periodic IRQ. A static ifconfig
-assignment stops the timer. An infinite lease needs no renewal.
+The supplied ifconfig_default="DHCP" applies to ue0 (W5100), cs0
+(CS8900A) or lg0 (LANceGS). The matching ifconfig_ue0, ifconfig_cs0
+or ifconfig_lg0 overrides it regardless of order. The last value for
+each key wins. NO or an empty value preserves the lease.
+
+DHCP requests the mask, router and DNS server. An explicit nameserver
+address in rc.conf overrides DHCP DNS with -r and on renewal.
+For static IP use ifconfig_default="inet 192.168.65.2/24" and set
+defaultrouter as needed. Check with ifconfig, route show and dns.
+
+Finite leases need a periodic IRQ and an empty local login or shell
+prompt for automatic service. The client unicasts at T1 and broadcasts
+at T2. A running command or partial line can delay service past expiry.
+On expiry or NAK the client drops the address and retries
+discovery. Static IP stops renewal. Infinite leases have no timer.

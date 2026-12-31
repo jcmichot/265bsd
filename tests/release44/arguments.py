@@ -43,7 +43,7 @@ def verify(target, log):
     assert read(disk, 'counts2') == read(disk, 'counts')
     assert not {'aaa', 'bbb'}.intersection(disk.entries(2))
     remaining = set(disk.entries(disk.entries(2)['samples'])) - {'.', '..'}
-    assert remaining == {'note%d' % i for i in range(10, 20)}, remaining
+    assert remaining == {'aa'} | {'note%d' % i for i in range(10, 20)}, remaining
     assert 'no space' not in trace and 'argument list too long' not in trace
     expected = (' '.join(names) + '\n').encode()
     assert read(disk, 'list') == expected
@@ -58,7 +58,7 @@ def verify(target, log):
     assert './t|OK|' in trace and 'echo "/bin/*"|/bin/*|' in trace
     assert 'echo /bin/* | wc|1 %d %d|' % (len(names), len(expected)) in trace
     # Verify the extended input and repeated directory scans independently
-    # of terminal wrapping. The copy to a directory must have failed.
+    # of terminal wrapping. Copying into a directory preserves the basename.
     root = disk.entries(2)
     assert 'bb' not in root and root['aa'] == root['cc']
     for name in ('aa', 'cc', 'hh', 'dd'):
@@ -69,8 +69,9 @@ def verify(target, log):
     assert read(disk, 'ls3') == suffix.replace(b' ', b'\n')
     assert read(disk, 'last') == expected
     assert read(disk, 'diskuse').startswith(b'Filesystem')
-    assert read(disk, 'invalid') == b'NO FILE\n'
-    assert 'cp /aa /samples|FILE ERROR|' in trace
+    assert read(disk, 'invalid') == b''
+    assert '/samples: cannot open for reading' in trace
+    assert read(disk, 'samples/aa') == sample[10]
     assert 'echo /samples/note10/*|/samples/note10/*|' in trace
     assert 'echo /unknown/*|/unknown/*|' in trace
     assert 'COMPLETE' in trace

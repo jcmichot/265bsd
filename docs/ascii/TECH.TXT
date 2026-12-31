@@ -408,7 +408,7 @@ peer. The Apple opens the connection and the peer controls the shell. This
 requires a terminal peer, not a remote login server. The connection is
 cleartext and unauthenticated. Use an isolated network. The driver accepts
 Telnet NAWS within the same limits as serial and falls back to Apple80 on
-disconnect. The CS8900A stack does not support this console. Socket polling
+disconnect. Only the W5100 supports this console. Socket polling
 and SEND completion can delay interrupts. The existing telnet client and
 telnetd command are separate.
 
@@ -540,13 +540,21 @@ kernel sections remain protected during bank switches.
 Ethernet
 ------------------------------------------------------------------------------
 
-Set ifconfig_default in /etc/rc.conf for all cards. The matching
-ifconfig_ue0, ifconfig_cs0 or ifconfig_lg0 setting overrides the default.
-Use dhcp -r to reload the file and ifconfig to check the active address.
-All cards support DHCP, DNS, a subnet mask and a default gateway.
-The local login and command prompts service finite leases while idle.
-A periodic IRQ advances the clock. Network I/O runs outside the IRQ
-handler. Foreground operations and partially typed lines defer service.
+At boot, /etc/rc runs dhcp -r. The supplied /etc/rc.conf sets
+ifconfig_default="DHCP" for ue0 (W5100), cs0 (CS8900A) and lg0 (LANceGS).
+The matching ifconfig_ue0, ifconfig_cs0 or ifconfig_lg0 takes precedence.
+NO or an empty value leaves the current configuration and timer alone.
+As root, run dhcp -r to reload the file or dhcp to bypass it.
+
+All three cards support DHCP and static IPv4 with a configurable mask,
+default gateway and DNS server. Check the address with ifconfig, the
+routes with route show and the resolver with dns.
+
+Automatic renewal of finite leases requires a periodic IRQ and an empty
+local login or shell prompt. The client tries the server at T1 and
+broadcasts at T2. Foreground work can defer service past expiry.
+Static assignment cancels renewal. Infinite leases have no timer.
+
 The resident deadline occupies $68DA through $68DC. The client name
 uses seven reserved clock bytes at $03D7. Static assignment disarms it.
 
@@ -630,7 +638,7 @@ are accepted but ignored. The built-in fsck checks the root filesystem only.
 SMB2 and NFSv3 mounts
 ------------------------------------------------------------------------------
 
-Configure the W5100 and use a writable V7 boot disk. The two examples
+Use a writable V7 boot disk and any supported card. The two examples
 below use different servers on a trusted network. Create the local
 directories once, then mount from outside those directories.
 
@@ -2116,8 +2124,8 @@ output. Numeric factorization uses unsigned 32-bit values.
 Network commands
 ------------------------------------------------------------------------------
 
-On the W5100, run dhcp to request a lease or dhcp -r to use the startup
-settings.
+On any supported card, run dhcp to request a lease or dhcp -r to use
+the startup settings.
 Use ftp for interactive transfers. For a single download to a new V7
 file, smb get and nfs get bypass the mount index and disk window.
 

@@ -18,7 +18,9 @@ esac
 case "$script" in console|privileges|services|bulk|ftp|flood) ;; *) exit 2 ;; esac
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-cp "${IMAGE:-265bsd-02747.po}" "$work/work.po"
+cp "${IMAGE:-265bsd-02750.po}" "$work/work.po"
+mkdir "$work/boot"
+sh "$base/tools/makeboot.sh" "$work/work.po" "$work/boot"
 cd "$work"
 mkdir cfg
 cc -fPIC -shared -o mock.so "$fixture/mock.c" -ldl
@@ -42,7 +44,7 @@ if [ "$script" = services ] && [ -n "$tag" ];then export ACCEPT_TEST=1;fi
 export SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy
 python3 "$fixture/peer.py" env LD_PRELOAD="$work/mock.so" "${MAME:-mame}" \
     apple2ee -rompath "$ROMDIR" -aux "$ram" -sl1 mockingboard -sl2 "$cpu" \
-    -sl4 tm2ho -sl5 "$card" -sl6 '' -sl7 booti -share_directory "$base/boot" \
+    -sl4 tm2ho -sl5 "$card" -sl6 '' -sl7 booti -share_directory "$work/boot" \
     -video none -sound none "${PACE:--nothrottle}" -frameskip 10 -skip_gameinfo \
     -seconds_to_run 350 -autoboot_delay 1 -autoboot_script "$work/trace.lua" >trace 2>&1 || { cat trace;exit 1; }
 cat trace
