@@ -18,7 +18,7 @@ The system also includes native compilers for C89, Pascal and Fortran 77, the Ap
 
 [**265bsd-02750.po**](265bsd-02750.po) (32 MiB) — bootable disk image for the Apple //e Enhanced, Apple2js and MAME.
 
-**Default accounts** — Use `root` for administration or `demo` for a regular session. Change the default passwords with `passwd` before connecting to an untrusted network.
+**Default accounts** Use `root` for administration or `demo` for a regular session. For both accounts, the default password is the same as the login name. Change the default passwords with passwd before connecting to an untrusted network.
 
 Keep the original image as a backup and boot from a writable copy.
 
